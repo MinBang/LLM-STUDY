@@ -5,6 +5,7 @@
 numpy
 pandas
 matplotlib
+koreanize-matplotlib   # 그래프의 한글 글꼴(나눔고딕)
 tqdm
 scikit-learn
 jupyterlab

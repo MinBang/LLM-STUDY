@@ -7,9 +7,11 @@
 설치(저장소 최상위 폴더에서):
     pip install -e .
 
+완성된 모듈:
+    llmstudy.attention    스케일드 닷-프로덕트 어텐션, 멀티헤드 어텐션, 마스크 (1.9)
+
 들어올 모듈(예정):
     llmstudy.tokenizer    BPE 토크나이저 (1.2)
-    llmstudy.attention    스케일드 닷-프로덕트 어텐션, 멀티헤드 어텐션 (1.9)
     llmstudy.transformer  위치 인코딩, 인코더·디코더 블록 (1.10)
     llmstudy.vit          비전 트랜스포머 (2.2)
     llmstudy.gpt          미니 GPT와 현대식 부품 (2.8, 2.9)
