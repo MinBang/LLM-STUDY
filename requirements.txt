@@ -30,6 +30,10 @@ jiwer
 # 한국어 처리 (형태소 분석)
 kiwipiepy
 
+# 단어 임베딩 (Word2Vec, FastText, GloVe 불러오기)
+gensim
+scipy
+
 # 2막: 이미지 · 음성 · 생성
 timm
 soundfile

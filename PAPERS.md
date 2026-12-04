@@ -3,7 +3,7 @@
 이 강의에서 다루는 논문을 연도순으로 모았습니다. 장별 목록은 각 장의 README에 있습니다.
 
 - **연도**는 최초 공개 연도입니다(arXiv에 먼저 공개된 논문은 arXiv 기준). 학회·저널 게재 정보는 '게재' 열에 적었습니다.
-- 제목에 링크가 걸린 논문은 arXiv나 ACL Anthology에서 무료로 읽을 수 있습니다.
+- 제목의 링크는 원문이나 초록을 볼 수 있는 곳으로 이어집니다. 대부분 arXiv, ACL Anthology, 학회 자료집에서 무료로 읽을 수 있고, 오래된 저널 논문 몇 편은 출판사 페이지라 유료일 수 있습니다.
 - 처음부터 논문을 다 읽을 필요는 없습니다. 각 장을 공부한 뒤 '한 줄 의의'를 확인하고, 관심 있는 논문의 초록과 그림부터 보기를 권합니다.
 
 ## 고전: 정보이론, 규칙, 통계, 그리고 첫 신경망 (~1999)
@@ -16,7 +16,7 @@
 | 1949 | Communication in the Presence of Noise | Shannon | Proceedings of the IRE | [2.5](act2-transformer-everywhere/part2-speech/ch05-audio-as-numbers/README.md) | 샘플링 정리(나이퀴스트-섀넌) |
 | 1950 | Computing Machinery and Intelligence | Turing | Mind | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | '기계가 생각할 수 있는가'를 대화로 판정하자는 튜링 테스트 제안 |
 | 1952 | Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons | Bradley & Terry | Biometrika | [2.10](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md) | 두 대상 중 어느 쪽이 나은지를 확률로 모델링(브래들리-테리 모형) |
-| 1954 | Distributional Structure | Harris | Word | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 분포 가설: 비슷한 문맥에 나오는 단어는 뜻도 비슷하다 |
+| 1954 | [Distributional Structure](https://doi.org/10.1080/00437956.1954.11659520) | Harris | Word | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 분포 가설: 비슷한 문맥에 나오는 단어는 뜻도 비슷하다 |
 | 1957 | A Synopsis of Linguistic Theory, 1930–1955 | Firth | Studies in Linguistic Analysis | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | "You shall know a word by the company it keeps" |
 | 1958 | [The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain](https://doi.org/10.1037/h0042519) | Rosenblatt | Psychological Review | [1.3](act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | 학습하는 인공 뉴런, 퍼셉트론의 탄생 |
 | 1966 | ELIZA — A Computer Program for the Study of Natural Language Communication between Man and Machine | Weizenbaum | Communications of the ACM | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 규칙(패턴 매칭)만으로 상담사를 흉내 낸 최초의 챗봇 |
@@ -43,7 +43,7 @@
 |---|---|---|---|---|---|
 | 2000 | Learning to Forget: Continual Prediction with LSTM | Gers, Schmidhuber & Cummins | Neural Computation | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 망각 게이트 추가. 오늘날 LSTM의 표준 형태 |
 | 2002 | BLEU: a Method for Automatic Evaluation of Machine Translation | Papineni, Roukos, Ward & Zhu | ACL 2002 | [1.7](act1-nlp-to-transformer/ch07-seq2seq/README.md) | 번역 품질 자동 평가 지표 BLEU |
-| 2003 | A Neural Probabilistic Language Model | Bengio, Ducharme, Vincent & Jauvin | JMLR | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 신경망 언어 모델(NNLM). 단어 임베딩으로 n-gram의 희소성 문제를 돌파 |
+| 2003 | [A Neural Probabilistic Language Model](https://www.jmlr.org/papers/v3/bengio03a.html) | Bengio, Ducharme, Vincent & Jauvin | JMLR | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 신경망 언어 모델(NNLM). 단어 임베딩으로 n-gram의 희소성 문제를 돌파 |
 | 2006 | Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks | Graves, Fernández, Gomez & Schmidhuber | ICML 2006 | [2.6](act2-transformer-everywhere/part2-speech/ch06-speech-recognition/README.md) | CTC. 정렬 정보 없이 시퀀스 레이블을 학습 |
 | 2004 | [The Georgetown-IBM Experiment Demonstrated in January 1954](https://aclanthology.org/2004.amta-papers.12/) | Hutchins | AMTA 2004 | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 1954년 조지타운-IBM 번역 실험이 어떻게 준비되고 알려졌는지 되짚은 역사 연구 |
 | 2007 | [Large Language Models in Machine Translation](https://aclanthology.org/D07-1090/) | Brants, Popat, Xu, Och & Dean | EMNLP-CoNLL 2007 | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 최대 3,000억 개 n-gram으로 만든 '대형 언어 모델' |
@@ -68,10 +68,11 @@
 | 2014 | [Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling](https://arxiv.org/abs/1412.3555) | Chung, Gulcehre, Cho & Bengio | NeurIPS 2014 Workshop | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | LSTM과 GRU 비교 실험 |
 | 2014 | [Generative Adversarial Networks](https://arxiv.org/abs/1406.2661) | Goodfellow et al. | NeurIPS 2014 | [2.12](act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | GAN. 생성자와 판별자의 경쟁 |
 | 2014 | [Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980) | Kingma & Ba | ICLR 2015 | [1.3](act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | 오늘날 가장 널리 쓰이는 옵티마이저 |
-| 2014 | GloVe: Global Vectors for Word Representation | Pennington, Socher & Manning | EMNLP 2014 | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 전체 말뭉치의 동시 등장 통계를 직접 활용한 임베딩 |
+| 2014 | [GloVe: Global Vectors for Word Representation](https://aclanthology.org/D14-1162/) | Pennington, Socher & Manning | EMNLP 2014 | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 전체 말뭉치의 동시 등장 통계를 직접 활용한 임베딩 |
 | 2014 | [Very Deep Convolutional Networks for Large-Scale Image Recognition](https://arxiv.org/abs/1409.1556) | Simonyan & Zisserman | ICLR 2015 | [2.1](act2-transformer-everywhere/part1-vision/ch01-images-as-numbers/README.md) | VGG. 작은 3×3 필터를 깊게 쌓기 |
 | 2014 | [Dropout: A Simple Way to Prevent Neural Networks from Overfitting](https://jmlr.org/papers/v15/srivastava14a.html) | Srivastava, Hinton, Krizhevsky, Sutskever & Salakhutdinov | JMLR | [1.3](act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | 학습 중 뉴런을 무작위로 끄는 과적합 방지법 |
 | 2014 | [Sequence to Sequence Learning with Neural Networks](https://arxiv.org/abs/1409.3215) | Sutskever, Vinyals & Le | NeurIPS 2014 | [1.7](act1-nlp-to-transformer/ch07-seq2seq/README.md) | LSTM 인코더-디코더(Seq2Seq)로 신경망 기계 번역의 문을 엶 |
+| 2014 | [Neural Word Embedding as Implicit Matrix Factorization](https://proceedings.neurips.cc/paper/2014/hash/b78666971ceae55a8e87efb7cbfd9ad4-Abstract.html) | Levy & Goldberg | NeurIPS 2014 | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 네거티브 샘플링 Skip-gram도 동시 등장 통계의 표를 압축하는 셈임을 보임 |
 | 2015 | [Scheduled Sampling for Sequence Prediction with Recurrent Neural Networks](https://arxiv.org/abs/1506.03099) | Bengio, Vinyals, Jaitly & Shazeer | NeurIPS 2015 | [1.7](act1-nlp-to-transformer/ch07-seq2seq/README.md) | 티처 포싱의 노출 편향을 줄이는 방법 |
 | 2015 | [Listen, Attend and Spell](https://arxiv.org/abs/1508.01211) | Chan, Jaitly, Le & Vinyals | ICASSP 2016 | [2.6](act2-transformer-everywhere/part2-speech/ch06-speech-recognition/README.md) | 어텐션 기반 인코더-디코더 음성 인식 |
 | 2015 | [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385) | He, Zhang, Ren & Sun | CVPR 2016 | [1.10](act1-nlp-to-transformer/ch10-transformer/README.md), [2.1](act2-transformer-everywhere/part1-vision/ch01-images-as-numbers/README.md) | 잔차 연결로 아주 깊은 신경망 학습을 가능하게 한 ResNet |
@@ -110,6 +111,7 @@
 | 2018 | [Deep Contextualized Word Representations](https://arxiv.org/abs/1802.05365) | Peters et al. | NAACL 2018 | [1.11](act1-nlp-to-transformer/ch11-pretrained-language-models/README.md) | ELMo. 문맥에 따라 달라지는 단어 벡터 |
 | 2018 | Improving Language Understanding by Generative Pre-Training | Radford, Narasimhan, Salimans & Sutskever | OpenAI 기술 보고서 | [1.11](act1-nlp-to-transformer/ch11-pretrained-language-models/README.md), [2.8](act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) | GPT-1. 트랜스포머 디코더 사전학습 + 미세조정 |
 | 2018 | [Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition](https://arxiv.org/abs/1804.03209) | Warden | arXiv | [2.5](act2-transformer-everywhere/part2-speech/ch05-audio-as-numbers/README.md) | 짧은 음성 명령어 데이터셋 |
+| 2018 | [Learning Word Vectors for 157 Languages](https://arxiv.org/abs/1802.06893) | Grave, Bojanowski, Gupta, Joulin & Mikolov | LREC 2018 | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 한국어를 포함한 157개 언어의 FastText 사전학습 벡터 |
 | 2019 | [What Does BERT Look At? An Analysis of BERT's Attention](https://arxiv.org/abs/1906.04341) | Clark, Khandelwal, Levy & Manning | BlackboxNLP 2019 | [1.9](act1-nlp-to-transformer/ch09-self-attention/README.md) | 목적어, 대명사의 지시 대상처럼 특정 관계를 따라가는 헤드를 찾아냄 |
 | 2019 | [The Curious Case of Neural Text Degeneration](https://arxiv.org/abs/1904.09751) | Holtzman, Buys, Du, Forbes & Choi | ICLR 2020 | [2.8](act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) | top-p(뉴클리어스) 샘플링 |
 | 2019 | [Parameter-Efficient Transfer Learning for NLP](https://arxiv.org/abs/1902.00751) | Houlsby et al. | ICML 2019 | [2.11](act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/README.md) | 어댑터. 작은 모듈만 끼워 학습 |
@@ -125,6 +127,7 @@
 | 2019 | [Fast Transformer Decoding: One Write-Head is All You Need](https://arxiv.org/abs/1911.02150) | Shazeer | arXiv | [2.9](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/README.md) | 멀티쿼리 어텐션(MQA)으로 KV 캐시 축소 |
 | 2019 | The Bitter Lesson | Sutton | 에세이 (개인 블로그) | [2.0](act2-transformer-everywhere/ch00-prologue-everything-is-a-token/README.md) | 결국 이기는 것은 사람의 지식보다 계산량을 잘 활용하는 일반적인 방법이라는 주장 |
 | 2019 | [Root Mean Square Layer Normalization](https://arxiv.org/abs/1910.07467) | Zhang & Sennrich | NeurIPS 2019 | [2.9](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/README.md) | RMSNorm. 평균 빼기를 생략한 가벼운 정규화 |
+| 2019 | [Lipstick on a Pig: Debiasing Methods Cover up Systematic Gender Biases in Word Embeddings But do not Remove Them](https://aclanthology.org/N19-1061/) | Gonen & Goldberg | NAACL 2019 | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 단어 임베딩의 편향을 지우는 방법이 편향을 숨길 뿐임을 보임 |
 
 ## 트랜스포머, 모든 분야로 (2020~2022)
 

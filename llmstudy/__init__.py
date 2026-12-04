@@ -9,7 +9,8 @@
 
 완성된 모듈:
     llmstudy.data         여러 장이 함께 쓰는 데이터셋 불러오기 (NSMC 등)
-    llmstudy.tokenizer    BPE 토크나이저 (1.2)
+    llmstudy.tokenizer    BPE 토크나이저 (1.2), 형태소 분석 도우미 (1.4)
+    llmstudy.embedding    Skip-gram과 네거티브 샘플링, 이웃 단어와 유추 (1.4)
     llmstudy.attention    스케일드 닷-프로덕트 어텐션, 멀티헤드 어텐션, 마스크 (1.9)
 
 들어올 모듈(예정):

@@ -84,7 +84,7 @@ def fig02_onehot_vs_dense():
             ax1.add_patch(Rectangle((j, y), 0.9, 0.8, fc=DATA_COLOR if on else NEUTRAL_FILL, ec="white"))
             ax1.text(j + 0.45, y + 0.4, "1" if on else "0", ha="center", va="center", fontsize=9,
                      color="white" if on else INK_2)
-        ax1.text(n + 0.2, y + 0.4, "… (14,834칸)", va="center", fontsize=10, color=INK_2)
+        ax1.text(n + 0.2, y + 0.4, "… (12,779칸)", va="center", fontsize=10, color=INK_2)
     ax1.set_title("원-핫 벡터: 칸이 어휘집 크기만큼, 1은 딱 한 칸", loc="left")
     ax1.text(-2.4, -1.2, "코사인 유사도   재밌다·재미있다 = 0.00   재밌다·팝콘 = 0.00\n"
              "→ 모든 단어 쌍이 똑같이 남남입니다", fontsize=10.5, color=ACCENT, va="center")
@@ -181,7 +181,7 @@ def fig04_nnlm():
     xs = [1.4, 3.6, 5.8]
     for x, w in zip(xs, ctx):
         box(ax, x - 0.75, 0.3, 1.5, 0.7, w, fc=NEUTRAL_FILL, ec=NEUTRAL_FILL, fs=11)
-    ax.text(0.1, 0.65, "앞 단어\n3개", ha="left", va="center", fontsize=9.5, color=INK_2)
+    ax.text(7.0, 0.65, "입력: 앞 단어 3개", fontsize=10, color=INK_2, va="center")
 
     # 공유 임베딩 표
     box(ax, 0.55, 1.65, 6.1, 0.75, "임베딩 표 C에서 각 단어의 줄 꺼내기 (세 단어가 같은 표를 씀)",
@@ -206,20 +206,20 @@ def fig04_nnlm():
     # 소프트맥스
     box(ax, 1.4, 6.6, 4.4, 0.65, "소프트맥스: 어휘집 전체에 확률 나눠 주기", fc="white", ec=ACCENT, color=INK, fs=10.5)
     arrow(ax, (3.6, 5.97), (3.6, 6.58), color=INK_2)
-    ax.text(5.95, 6.92, "← 단어 수만 개의 점수를\n    매번 모두 계산 (느림)", fontsize=9.5, color=ACCENT, va="center")
+    ax.text(5.95, 6.05, "↑ 단어 수만 개의 점수를\n   매번 모두 계산 (느림)", fontsize=9.5, color=ACCENT, va="center")
 
     # 출력 확률 막대
     cand = ["걷는다", "잔다", "뛴다", "먹는다", "…"]
     probs = [0.34, 0.27, 0.18, 0.06, 0.0]
-    bx = 8.0
+    bx = 8.8
     for i, (c, p) in enumerate(zip(cand, probs)):
         y = 7.75 - i * 0.48
         ax.text(bx - 0.1, y, c, ha="right", va="center", fontsize=10, color=INK)
         if p > 0:
-            ax.add_patch(Rectangle((bx, y - 0.15), p * 6, 0.3, fc=DATA_COLOR if i == 0 else DATA_LIGHT, ec="none"))
-            ax.text(bx + p * 6 + 0.08, y, f"{p:.2f}", va="center", fontsize=9, color=INK_2)
+            ax.add_patch(Rectangle((bx, y - 0.15), p * 5, 0.3, fc=DATA_COLOR if i == 0 else DATA_LIGHT, ec="none"))
+            ax.text(bx + p * 5 + 0.08, y, f"{p:.2f}", va="center", fontsize=9, color=INK_2)
     ax.text(bx + 0.9, 8.35, "다음 단어의 확률", ha="center", fontsize=10.5, color=INK)
-    arrow(ax, (5.85, 7.15), (7.0, 7.6), color=INK_2, connectionstyle="arc3,rad=-0.2")
+    arrow(ax, (5.85, 7.15), (7.95, 7.75), color=INK_2, connectionstyle="arc3,rad=-0.2")
     save(fig, "fig04_nnlm.png")
 
 
@@ -249,10 +249,10 @@ def fig05_skipgram_window():
             tx = i * 1.2 + w / 2
             arrow(ax, (cx, y + 0.72), (tx, y + 0.74), color=DATA_COLOR, lw=1.3,
                   connectionstyle=f"arc3,rad={-0.5 if i > center else 0.5}")
-        ax.add_patch(Rectangle(((center - 2) * 1.2 - 0.1, y - 0.12), 5 * 1.2 - 0.1, 0.94,
+        ax.add_patch(Rectangle(((center - 2) * 1.2 - 0.1, y - 0.12), 4 * 1.2 + w + 0.2, 0.94,
                                fill=False, ec=DATA_COLOR, lw=1.2, ls="--"))
         pairs = [toks[i] for i in range(center - 2, center + 3) if i != center and 0 <= i < len(toks)]
-        ax.text(-1.5, y + 0.35, f"{row + 1}번째\n위치", ha="left", va="center", fontsize=9.5, color=INK_2)
+        ax.text(-1.5, y + 0.35, ["첫 번째\n위치", "두 번째\n위치"][row], ha="left", va="center", fontsize=9.5, color=INK_2)
         ax.text(0.0, y - 0.42, "만드는 (가운데, 주변) 쌍:  " +
                 "   ".join(f"({toks[center]}, {p})" for p in pairs), fontsize=10, color=INK, va="center")
     ax.text(5.4, 4.75, "문맥 창(크기 2): 가운데 단어 양옆으로 두 칸씩", ha="center", fontsize=11, color=INK)
@@ -272,8 +272,8 @@ def fig06_negative_sampling():
     ax1.set_title("문제를 바꾸기", loc="left")
     box(ax1, 0.2, 6.3, 9.6, 3.0, "", fc=NEUTRAL_FILL, ec=NEUTRAL_FILL)
     ax1.text(0.5, 8.75, "원래 Skip-gram: 어휘집 전체에서 고르기", fontsize=11, color=INK, va="center")
-    ax1.text(0.5, 7.85, "'송강호' 옆에 올 단어는? 14,834개 중 하나", fontsize=10.5, color=INK_2, va="center")
-    ax1.text(0.5, 7.0, "→ 소프트맥스 분모에 14,834개의 점수가 모두 필요", fontsize=10.5, color=ACCENT, va="center")
+    ax1.text(0.5, 7.85, "'송강호' 옆에 올 단어는? 12,779개 중 하나", fontsize=10.5, color=INK_2, va="center")
+    ax1.text(0.5, 7.0, "→ 소프트맥스 분모에 12,779개의 점수가 모두 필요", fontsize=10.5, color=ACCENT, va="center")
     arrow(ax1, (5, 6.2), (5, 5.35), color=INK_2, lw=1.6)
     box(ax1, 0.2, 0.3, 9.6, 4.9, "", fc="white", ec=DATA_COLOR, lw=1.4)
     ax1.text(0.5, 4.6, "네거티브 샘플링: O/X 문제 몇 개", fontsize=11, color=DATA_COLOR, va="center")
@@ -292,7 +292,7 @@ def fig06_negative_sampling():
 
     # 오른쪽: 벡터 공간에서 당기고 밀기
     ax2.set_xlim(-3.2, 3.6)
-    ax2.set_ylim(-2.6, 2.6)
+    ax2.set_ylim(-2.95, 2.6)
     ax2.set_aspect("equal")
     ax2.axis("off")
     ax2.set_title("한 번의 학습 걸음이 하는 일", loc="left")
@@ -303,15 +303,15 @@ def fig06_negative_sampling():
     ax2.plot(*pos, "o", color=DATA_COLOR, ms=9, zorder=5)
     ax2.text(pos[0] + 0.15, pos[1] + 0.2, "연기 (진짜 이웃)", fontsize=10.5, color=INK)
     arrow(ax2, pos * 0.92, pos * 0.45, color=DATA_COLOR, lw=2.2, ms=16)
-    ax2.text(0.35, 1.05, "당기기", fontsize=10, color=DATA_COLOR, ha="right")
-    negs = {"팝콘": (-1.2, 1.1), "주말": (-1.5, -0.4), "ㅋㅋ": (-0.4, -1.4), "그래픽": (1.0, -1.2), "결말": (1.7, -0.1)}
+    ax2.text(0.95, 0.85, "당기기", fontsize=10, color=DATA_COLOR, ha="right")
+    negs = {"팝콘": (-1.2, 1.1), "주말": (-1.5, -0.4), "ㅋㅋ": (-0.45, -1.2), "그래픽": (1.0, -1.2), "결말": (1.7, -0.1)}
     for name, (x, y) in negs.items():
         p = np.array([x, y])
         ax2.plot(*p, "o", color=INK_2, ms=8, zorder=5)
         d = p / np.linalg.norm(p)
         arrow(ax2, p + d * 0.12, p + d * 0.75, color=INK_2, lw=1.4)
         ax2.text(*(p + d * 0.95 + np.array([0.0, 0.05])), name, fontsize=10, color=INK_2, ha="center", va="center")
-    ax2.text(-3.1, -2.45, "가짜 이웃은 밀어내기 (무작위로 K개, 여기서는 5개)", fontsize=10, color=INK_2)
+    ax2.text(-3.1, -2.85, "가짜 이웃은 밀어내기 (무작위로 K개, 여기서는 5개)", fontsize=10, color=INK_2)
     fig.tight_layout(w_pad=2)
     save(fig, "fig06_negative_sampling.png")
 
@@ -329,8 +329,9 @@ def fig08_fasttext():
     ax.axis("off")
     ax.text(0.2, 5.5, "단어:", fontsize=11, color=INK_2, va="center")
     box(ax, 1.1, 5.15, 2.3, 0.7, word, fc=NEUTRAL_FILL, ec=NEUTRAL_FILL, fs=13)
-    ax.text(3.7, 5.5, "앞뒤에 경계 표시 < > 를 붙이고 세 글자씩 자르기 (실제로는 길이 3~6을 모두 씀)",
-            fontsize=10, color=INK_2, va="center")
+    ax.text(3.7, 5.62, "앞뒤에 경계 표시 < > 를 붙이고 세 글자씩 자르기", fontsize=10.5, color=INK, va="center")
+    ax.text(3.7, 5.17, "그림에는 3글자 조각만 그렸지만 실제로는 여러 길이를 함께 씁니다(영어 기본값 3~6글자, 이 장의 실습 2~4글자).",
+            fontsize=9, color=INK_2, va="center")
     n = len(pieces)
     xs = np.linspace(0.9, 11.1, n)
     for i, (x, g) in enumerate(zip(xs, pieces)):
