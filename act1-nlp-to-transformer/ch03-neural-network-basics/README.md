@@ -131,7 +131,7 @@ L = -\sum_{i} y_i \log \hat{y}_i
 
 ## 새로 나오는 용어
 
-뉴런(Neuron) · 퍼셉트론(Perceptron) · 가중치(Weight) · 편향(Bias) · 파라미터(Parameter) · 활성화 함수(Activation Function) · 다층 퍼셉트론(Multi-Layer Perceptron, MLP) · 은닉층(Hidden Layer) · 로짓(Logit) · 소프트맥스(Softmax) · 손실 함수(Loss Function) · 교차 엔트로피(Cross-Entropy) · 경사 하강법(Gradient Descent) · 학습률(Learning Rate) · 역전파(Backpropagation) · 계산 그래프(Computational Graph) · 텐서(Tensor) · 자동 미분(Automatic Differentiation, Autograd) · 에포크(Epoch) · 미니배치(Mini-batch) · 옵티마이저(Optimizer) · 과적합(Overfitting) · 검증 데이터(Validation Data) · 드롭아웃(Dropout)
+뉴런(Neuron) · 퍼셉트론(Perceptron) · 가중치(Weight) · 편향(Bias) · 파라미터(Parameter) · 활성화 함수(Activation Function) · 다층 퍼셉트론(Multi-Layer Perceptron, MLP) · 은닉층(Hidden Layer) · 로짓(Logit) · 소프트맥스(Softmax) · 손실 함수(Loss Function) · 교차 엔트로피(Cross-Entropy) · 경사 하강법(Gradient Descent) · 학습률(Learning Rate) · 역전파(Backpropagation) · 계산 그래프(Computational Graph) · 텐서(Tensor) · 자동 미분(Automatic Differentiation, Autograd) · 에포크(Epoch) · 미니배치(Mini-batch) · 옵티마이저(Optimizer) · 과적합(Overfitting) · 드롭아웃(Dropout)
 
 > 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
 

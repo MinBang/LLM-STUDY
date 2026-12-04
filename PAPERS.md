@@ -3,15 +3,16 @@
 이 강의에서 다루는 논문을 연도순으로 모았습니다. 장별 목록은 각 장의 README에 있습니다.
 
 - **연도**는 최초 공개 연도입니다(arXiv에 먼저 공개된 논문은 arXiv 기준). 학회·저널 게재 정보는 '게재' 열에 적었습니다.
-- 제목에 링크가 걸린 논문은 arXiv에서 무료로 읽을 수 있습니다.
+- 제목에 링크가 걸린 논문은 arXiv나 ACL Anthology에서 무료로 읽을 수 있습니다.
 - 처음부터 논문을 다 읽을 필요는 없습니다. 각 장을 공부한 뒤 '한 줄 의의'를 확인하고, 관심 있는 논문의 초록과 그림부터 보기를 권합니다.
 
 ## 고전: 정보이론, 규칙, 통계, 그리고 첫 신경망 (~1999)
 
 | 연도 | 논문 | 저자 | 게재 | 다루는 장 | 한 줄 의의 |
 |---|---|---|---|---|---|
+| 1913 | An Example of Statistical Investigation of the Text Eugene Onegin Concerning the Connection of Samples in Chains | Markov | 상트페테르부르크 제국 학술원 강연 (영어 번역: Science in Context, 2006) | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 소설의 글자를 세어 바로 앞 글자가 다음 글자에 영향을 준다는 것을 보임. 마르코프 연쇄의 출발점 |
 | 1937 | A Scale for the Measurement of the Psychological Magnitude Pitch | Stevens, Volkmann & Newman | JASA | [2.5](act2-transformer-everywhere/part2-speech/ch05-audio-as-numbers/README.md) | 사람이 느끼는 음 높이를 반영한 멜 스케일 |
-| 1948 | A Mathematical Theory of Communication | Shannon | Bell System Technical Journal | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 정보이론의 출발점. 영어 글자·단어의 n-gram 근사로 '그럴듯한 문장'을 만들어 보인 최초의 언어 모델 실험 |
+| 1948 | A Mathematical Theory of Communication | Shannon | Bell System Technical Journal | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 정보이론의 출발점. 영어 글자·단어의 n-gram 근사로 '그럴듯한 문장'을 지어 보인 언어 모델 실험 |
 | 1949 | Communication in the Presence of Noise | Shannon | Proceedings of the IRE | [2.5](act2-transformer-everywhere/part2-speech/ch05-audio-as-numbers/README.md) | 샘플링 정리(나이퀴스트-섀넌) |
 | 1950 | Computing Machinery and Intelligence | Turing | Mind | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | '기계가 생각할 수 있는가'를 대화로 판정하자는 튜링 테스트 제안 |
 | 1952 | Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons | Bradley & Terry | Biometrika | [2.10](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md) | 두 대상 중 어느 쪽이 나은지를 확률로 모델링(브래들리-테리 모형) |
@@ -19,14 +20,17 @@
 | 1957 | A Synopsis of Linguistic Theory, 1930–1955 | Firth | Studies in Linguistic Analysis | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | "You shall know a word by the company it keeps" |
 | 1958 | The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain | Rosenblatt | Psychological Review | [1.3](act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | 학습하는 인공 뉴런, 퍼셉트론의 탄생 |
 | 1966 | ELIZA — A Computer Program for the Study of Natural Language Communication between Man and Machine | Weizenbaum | Communications of the ACM | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 규칙(패턴 매칭)만으로 상담사를 흉내 낸 최초의 챗봇 |
+| 1966 | Language and Machines: Computers in Translation and Linguistics (ALPAC 보고서) | ALPAC | National Academy of Sciences | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 기계 번역이 사람보다 느리고 부정확하고 비싸다고 평가. 기계 번역 연구비가 크게 줄어드는 계기 |
 | 1969 | Perceptrons | Minsky & Papert | MIT Press (단행본) | [1.3](act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | 단층 퍼셉트론의 한계(XOR)를 보여, 신경망 연구가 한동안 침체하는 계기가 됨 |
 | 1972 | A Statistical Interpretation of Term Specificity and Its Application in Retrieval | Spärck Jones | Journal of Documentation | [1.2](act1-nlp-to-transformer/ch02-text-to-numbers/README.md) | IDF(역문서 빈도) 개념의 출발점 |
 | 1980 | Comparison of Parametric Representations for Monosyllabic Word Recognition in Continuously Spoken Sentences | Davis & Mermelstein | IEEE Transactions on ASSP | [2.5](act2-transformer-everywhere/part2-speech/ch05-audio-as-numbers/README.md) | MFCC를 음성 인식 특징으로 정착시킴 |
 | 1986 | Learning Representations by Back-propagating Errors | Rumelhart, Hinton & Williams | Nature | [1.3](act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | 역전파로 다층 신경망을 학습시키는 방법을 널리 알림 |
+| 1990 | [A Statistical Approach to Machine Translation](https://aclanthology.org/J90-2002/) | Brown et al. | Computational Linguistics | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 번역을 확률 문제로 바꾼 IBM 연구진의 대표 논문 |
 | 1990 | Finding Structure in Time | Elman | Cognitive Science | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | 단순 순환 신경망(Elman 네트워크) |
 | 1990 | Backpropagation Through Time: What It Does and How to Do It | Werbos | Proceedings of the IEEE | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | 시간 펼침 역전파(BPTT) 정리 |
-| 1993 | The Mathematics of Statistical Machine Translation: Parameter Estimation | Brown, Della Pietra, Della Pietra & Mercer | Computational Linguistics | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | IBM 모델. 번역을 확률 문제로 바꾼 통계적 기계 번역의 기초 |
+| 1993 | [The Mathematics of Statistical Machine Translation: Parameter Estimation](https://aclanthology.org/J93-2003/) | Brown, Della Pietra, Della Pietra & Mercer | Computational Linguistics | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | IBM 모델. 번역을 확률 문제로 바꾼 통계적 기계 번역의 기초 |
 | 1994 | Learning Long-Term Dependencies with Gradient Descent is Difficult | Bengio, Simard & Frasconi | IEEE Transactions on Neural Networks | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | RNN의 기울기 소실 문제를 분석 |
+| 1995 | Improved Backing-off for M-gram Language Modeling | Kneser & Ney | ICASSP 1995 | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 신경망 이전 n-gram 언어 모델의 표준이 된 크네저-나이 스무딩 |
 | 1997 | Long Short-Term Memory | Hochreiter & Schmidhuber | Neural Computation | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 셀 상태와 게이트로 장기 기억을 가능하게 한 LSTM |
 | 1997 | Bidirectional Recurrent Neural Networks | Schuster & Paliwal | IEEE Transactions on Signal Processing | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 양방향 RNN |
 | 1998 | Gradient-Based Learning Applied to Document Recognition | LeCun, Bottou, Bengio & Haffner | Proceedings of the IEEE | [2.1](act2-transformer-everywhere/part1-vision/ch01-images-as-numbers/README.md) | LeNet. 합성곱 신경망의 원형 |
@@ -40,6 +44,8 @@
 | 2002 | BLEU: a Method for Automatic Evaluation of Machine Translation | Papineni, Roukos, Ward & Zhu | ACL 2002 | [1.7](act1-nlp-to-transformer/ch07-seq2seq/README.md) | 번역 품질 자동 평가 지표 BLEU |
 | 2003 | A Neural Probabilistic Language Model | Bengio, Ducharme, Vincent & Jauvin | JMLR | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 신경망 언어 모델(NNLM). 단어 임베딩으로 n-gram의 희소성 문제를 돌파 |
 | 2006 | Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks | Graves, Fernández, Gomez & Schmidhuber | ICML 2006 | [2.6](act2-transformer-everywhere/part2-speech/ch06-speech-recognition/README.md) | CTC. 정렬 정보 없이 시퀀스 레이블을 학습 |
+| 2004 | [The Georgetown-IBM Experiment Demonstrated in January 1954](https://aclanthology.org/2004.amta-papers.12/) | Hutchins | AMTA 2004 | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 1954년 조지타운-IBM 번역 실험이 어떻게 준비되고 알려졌는지 되짚은 역사 연구 |
+| 2007 | [Large Language Models in Machine Translation](https://aclanthology.org/D07-1090/) | Brants, Popat, Xu, Och & Dean | EMNLP-CoNLL 2007 | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 최대 3,000억 개 n-gram으로 만든 '대형 언어 모델' |
 | 2009 | ImageNet: A Large-Scale Hierarchical Image Database | Deng et al. | CVPR 2009 | [2.1](act2-transformer-everywhere/part1-vision/ch01-images-as-numbers/README.md) | 딥러닝 붐의 연료가 된 대규모 이미지 데이터셋 |
 | 2010 | Recurrent Neural Network Based Language Model | Mikolov, Karafiát, Burget, Černocký & Khudanpur | Interspeech 2010 | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | RNN 언어 모델로 n-gram을 크게 앞섬 |
 | 2012 | ImageNet Classification with Deep Convolutional Neural Networks | Krizhevsky, Sutskever & Hinton | NeurIPS 2012 | [2.1](act2-transformer-everywhere/part1-vision/ch01-images-as-numbers/README.md) | AlexNet. GPU로 학습한 CNN이 ImageNet을 압도하며 딥러닝 시대를 엶 |
