@@ -8,10 +8,12 @@
     pip install -e .
 
 완성된 모듈:
-    llmstudy.data         여러 장이 함께 쓰는 데이터셋 불러오기 (NSMC 등)
+    llmstudy.data         여러 장이 함께 쓰는 데이터셋 불러오기 (NSMC, 한영 뉴스 병렬 말뭉치 등)
     llmstudy.tokenizer    BPE 토크나이저 (1.2), 형태소 분석 도우미 (1.4)
     llmstudy.embedding    Skip-gram과 네거티브 샘플링, 이웃 단어와 유추 (1.4)
     llmstudy.charlm       글자 단위 언어 모델: 글자 어휘집, 배치, RNN·LSTM·GRU, 퍼플렉서티, 글 생성 (1.5)
+    llmstudy.minikoen     연습용 한영 병렬 말뭉치 생성기 (1.7, 1.8, 1.10)
+    llmstudy.seq2seq      GRU 인코더-디코더, 티처 포싱 학습, 그리디 디코딩, 빔 서치, BLEU (1.7)
     llmstudy.attention    스케일드 닷-프로덕트 어텐션, 멀티헤드 어텐션, 마스크 (1.9)
 
 들어올 모듈(예정):

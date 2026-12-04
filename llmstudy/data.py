@@ -6,15 +6,24 @@ NSMC(네이버 영화 리뷰 감성 말뭉치)
     1.1 n-gram, 1.2 토큰화, 1.3·1.6·1.11 감성 분류, 1.4 단어 임베딩에서 씁니다.
     감성 분류 장들은 nsmc_splits()로 똑같이 나눈 학습·검증·시험 데이터를 씁니다.
 
+한영 뉴스 병렬 말뭉치(Korean-English News v1)
+    https://github.com/jungyeul/korean-parallel-corpora  (CC BY-SA 3.0)
+    Park, Hong & Cha (2016). Korean Language Resources for Everyone. PACLIC 30.
+    뉴스 기사의 한국어 문장과 영어 문장 쌍. 학습용 94,123쌍, 검증용 1,000쌍, 시험용 2,000쌍.
+    1.7에서 '진짜 병렬 말뭉치는 어떻게 생겼나'를 살펴보고, 1.10에서 사전학습 번역 모델에 넣어 봅니다.
+
 처음 부르면 인터넷에서 내려받아 ~/.cache/llmstudy에 저장하고, 다음부터는 저장한 파일을 씁니다.
 """
 import csv
 import os
 import random
+import re
+import tarfile
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
-__all__ = ["load_nsmc", "nsmc_splits", "cache_dir"]
+__all__ = ["load_nsmc", "nsmc_splits", "cache_dir", "load_koen_news", "clean_koen_news"]
 
 NSMC_URL = "https://raw.githubusercontent.com/e9t/nsmc/master/ratings_{split}.txt"
 
@@ -74,3 +83,71 @@ def nsmc_splits(seed=0, valid_size=10_000):
     test_rows = keep(load_nsmc("test"))
     random.Random(seed).shuffle(train_all)
     return train_all[valid_size:], train_all[:valid_size], test_rows
+
+
+KOEN_URL = ("https://raw.githubusercontent.com/jungyeul/korean-parallel-corpora/master/"
+            "korean-english-news-v1/korean-english-park.{split}.tar.gz")
+
+
+def load_koen_news(split="train"):
+    """한영 뉴스 병렬 말뭉치를 (한국어, 영어) 목록으로 돌려줍니다. 손대지 않은 원래 줄 그대로입니다.
+
+    split: "train"(94,123쌍), "dev"(1,000쌍), "test"(2,000쌍)
+    """
+    if split not in ("train", "dev", "test"):
+        raise ValueError("split은 'train', 'dev', 'test' 가운데 하나여야 합니다.")
+    archive = _download(KOEN_URL.format(split=split), cache_dir() / f"koen_news_{split}.tar.gz")
+    lines = {}
+    with tarfile.open(archive) as tar:
+        for member in tar.getmembers():
+            lang = member.name.rsplit(".", 1)[-1]          # ...train.ko / ...train.en
+            if lang in ("ko", "en"):
+                lines[lang] = tar.extractfile(member).read().decode("utf-8").split("\n")
+    n = min(len(lines["ko"]), len(lines["en"]))
+    pairs = list(zip(lines["ko"][:n], lines["en"][:n]))
+    while pairs and not pairs[-1][0].strip() and not pairs[-1][1].strip():
+        pairs.pop()                                          # 파일 끝의 빈 줄
+    return pairs
+
+
+_NUM = re.compile(r"\d+")
+
+
+def _koen_problem(ko, en):
+    """문장 쌍 하나를 버려야 하는 이유. 쓸 만하면 None."""
+    if not ko or not en:
+        return "빈 줄"
+    if re.search(r"[\[\]【】]|\.\.\.|…|¡|¯", ko + en):
+        return "기사 제목이거나 잘린 문장"
+    if not re.search(r"(다|요|까|죠|라|자)[.?!\"”’']*$", ko):
+        return "한국어가 완결된 문장이 아님"
+    if not re.match(r"^[\"“‘'(]?[A-Z0-9]", en) or not re.search(r"[.?!][\"”’')]*$", en):
+        return "영어가 완결된 문장이 아님"
+    if re.search(r"[一-鿿]", ko):
+        return "한자가 섞임"
+    if sorted(_NUM.findall(ko.replace(",", ""))) != sorted(_NUM.findall(en.replace(",", ""))):
+        return "두 문장의 숫자가 다름"
+    if not 0.9 <= len(en.split()) / len(ko.split()) <= 2.6:
+        return "길이가 맞지 않음"
+    return None
+
+
+def clean_koen_news(pairs):
+    """간단한 규칙으로 짝이 맞지 않거나 문장이 아닌 쌍을 걸러 냅니다.
+
+    규칙: 기사 제목·잘린 문장 빼기, 양쪽 모두 완결된 문장만, 한자 섞인 문장 빼기,
+    두 문장에 나온 숫자가 같을 것, 영어 단어 수가 한국어 어절 수의 0.9~2.6배일 것, 같은 한국어 문장은 한 번만.
+    반환: (남은 쌍 목록, 이유별로 버린 개수 Counter)
+    """
+    seen, kept, reasons = set(), [], Counter()
+    for ko, en in pairs:
+        ko, en = ko.strip(), en.strip()
+        why = _koen_problem(ko, en)
+        if why is None and ko in seen:
+            why = "같은 문장이 또 나옴"
+        if why is None:
+            seen.add(ko)
+            kept.append((ko, en))
+        else:
+            reasons[why] += 1
+    return kept, reasons
