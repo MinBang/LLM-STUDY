@@ -51,7 +51,7 @@
 | 1.3 | [기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음](ch03-neural-network-basics/README.md) | [01_build_neural_net_numpy.ipynb](ch03-neural-network-basics/01_build_neural_net_numpy.ipynb)<br>[02_build_pytorch_basics.ipynb](ch03-neural-network-basics/02_build_pytorch_basics.ipynb)<br>[03_build_sentiment_mlp.ipynb](ch03-neural-network-basics/03_build_sentiment_mlp.ipynb) |
 | 1.4 | [단어의 뜻을 벡터로 — 단어 임베딩](ch04-word-embedding/README.md) | [01_build_word2vec.ipynb](ch04-word-embedding/01_build_word2vec.ipynb)<br>[02_use_pretrained_embeddings.ipynb](ch04-word-embedding/02_use_pretrained_embeddings.ipynb) |
 | 1.5 | [순서를 기억하는 신경망 — RNN](ch05-rnn/README.md) | [01_build_char_rnn.ipynb](ch05-rnn/01_build_char_rnn.ipynb)<br>[02_lab_vanishing_gradient.ipynb](ch05-rnn/02_lab_vanishing_gradient.ipynb) |
-| 1.6 | [오래 기억하는 법 — LSTM과 GRU](ch06-lstm-gru/README.md) | [01_build_lstm_gru.ipynb](ch06-lstm-gru/01_build_lstm_gru.ipynb)<br>[02_build_sentiment_lstm.ipynb](ch06-lstm-gru/02_build_sentiment_lstm.ipynb) |
+| 1.6 | [오래 기억하는 법 — LSTM과 GRU](ch06-lstm-gru/README.md) | [01_build_lstm_gru.ipynb](ch06-lstm-gru/01_build_lstm_gru.ipynb)<br>[02_lab_char_lstm.ipynb](ch06-lstm-gru/02_lab_char_lstm.ipynb)<br>[03_build_sentiment_lstm.ipynb](ch06-lstm-gru/03_build_sentiment_lstm.ipynb) |
 | 1.7 | [문장을 문장으로 — Seq2Seq](ch07-seq2seq/README.md) | [01_build_seq2seq.ipynb](ch07-seq2seq/01_build_seq2seq.ipynb)<br>[02_lab_bottleneck.ipynb](ch07-seq2seq/02_lab_bottleneck.ipynb) |
 | 1.8 | [어디를 볼 것인가 — 어텐션](ch08-attention/README.md) | [01_build_seq2seq_attention.ipynb](ch08-attention/01_build_seq2seq_attention.ipynb) |
 | 1.9 | [스스로를 바라보는 어텐션 — 셀프 어텐션과 멀티헤드 어텐션](ch09-self-attention/README.md) | [01_build_self_attention.ipynb](ch09-self-attention/01_build_self_attention.ipynb) |
@@ -72,11 +72,13 @@
 
 - 1회차 [1.3](ch03-neural-network-basics/README.md) TF-IDF + 다층 퍼셉트론: **85.24%**. 늘 '부정'으로 찍기만 해도 49.66%가 나오므로, 그 위의 약 35%포인트가 모델이 배운 몫입니다.
 - 덤 [1.4](ch04-word-embedding/README.md) 단어 벡터 평균 + 선형 모델: 81.23%. 단어의 뜻을 담아도 순서를 버리면 TF-IDF(85.23%)를 넘지 못합니다. 그래서 기록으로 남기지 않고, 순서를 읽는 모델로 넘어갑니다.
+- 2회차 [1.6](ch06-lstm-gru/README.md) 양방향 LSTM + Word2Vec: **86.93%**. 순서를 읽는 모델이 처음으로 TF-IDF를 넘었습니다. 틀리던 리뷰가 약 11% 줄었고, 단방향 LSTM만으로도 86.61%였습니다.
 
 **지금까지의 기록** (영화 리뷰 언어 모델, 시험 데이터의 글자당 퍼플렉서티, 낮을수록 좋음)
 
 - 1회차 [1.1](ch01-history-of-nlp/README.md) n-gram: 1.1에서 잰 단어 단위 퍼플렉서티는 잣대가 달라 RNN과 바로 비교할 수 없습니다. 그래서 1.5에서 같은 방법을 글자 단위로 다시 쟀습니다. 글자 5-gram **16.89**.
 - 2회차 [1.5](ch05-rnn/README.md) 글자 단위 RNN(메모 256칸): **17.73**. 7.5분의 1의 숫자로 5-gram에 거의 다가갔고, 둘을 섞으면 15.38로 둘 다보다 낫습니다. 그러나 실제로 쓰는 과거가 열몇 글자뿐입니다.
+- 덤 [1.6](ch06-lstm-gru/README.md) 글자 단위 LSTM(메모 256칸): 17.03. 5-gram과의 차이를 0.14로 좁혔고, 실제로 쓰는 과거가 30~50글자로 늘었습니다. 3회차는 2막의 미니 GPT입니다.
 
 ## 1막을 마치면
 

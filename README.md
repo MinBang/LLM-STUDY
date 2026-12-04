@@ -57,7 +57,7 @@ flowchart TD
 | 1.3 | [기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음](act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | [01_build_neural_net_numpy.ipynb](act1-nlp-to-transformer/ch03-neural-network-basics/01_build_neural_net_numpy.ipynb)<br>[02_build_pytorch_basics.ipynb](act1-nlp-to-transformer/ch03-neural-network-basics/02_build_pytorch_basics.ipynb)<br>[03_build_sentiment_mlp.ipynb](act1-nlp-to-transformer/ch03-neural-network-basics/03_build_sentiment_mlp.ipynb) |
 | 1.4 | [단어의 뜻을 벡터로 — 단어 임베딩](act1-nlp-to-transformer/ch04-word-embedding/README.md) | [01_build_word2vec.ipynb](act1-nlp-to-transformer/ch04-word-embedding/01_build_word2vec.ipynb)<br>[02_use_pretrained_embeddings.ipynb](act1-nlp-to-transformer/ch04-word-embedding/02_use_pretrained_embeddings.ipynb) |
 | 1.5 | [순서를 기억하는 신경망 — RNN](act1-nlp-to-transformer/ch05-rnn/README.md) | [01_build_char_rnn.ipynb](act1-nlp-to-transformer/ch05-rnn/01_build_char_rnn.ipynb)<br>[02_lab_vanishing_gradient.ipynb](act1-nlp-to-transformer/ch05-rnn/02_lab_vanishing_gradient.ipynb) |
-| 1.6 | [오래 기억하는 법 — LSTM과 GRU](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | [01_build_lstm_gru.ipynb](act1-nlp-to-transformer/ch06-lstm-gru/01_build_lstm_gru.ipynb)<br>[02_build_sentiment_lstm.ipynb](act1-nlp-to-transformer/ch06-lstm-gru/02_build_sentiment_lstm.ipynb) |
+| 1.6 | [오래 기억하는 법 — LSTM과 GRU](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | [01_build_lstm_gru.ipynb](act1-nlp-to-transformer/ch06-lstm-gru/01_build_lstm_gru.ipynb)<br>[02_lab_char_lstm.ipynb](act1-nlp-to-transformer/ch06-lstm-gru/02_lab_char_lstm.ipynb)<br>[03_build_sentiment_lstm.ipynb](act1-nlp-to-transformer/ch06-lstm-gru/03_build_sentiment_lstm.ipynb) |
 | 1.7 | [문장을 문장으로 — Seq2Seq](act1-nlp-to-transformer/ch07-seq2seq/README.md) | [01_build_seq2seq.ipynb](act1-nlp-to-transformer/ch07-seq2seq/01_build_seq2seq.ipynb)<br>[02_lab_bottleneck.ipynb](act1-nlp-to-transformer/ch07-seq2seq/02_lab_bottleneck.ipynb) |
 | 1.8 | [어디를 볼 것인가 — 어텐션](act1-nlp-to-transformer/ch08-attention/README.md) | [01_build_seq2seq_attention.ipynb](act1-nlp-to-transformer/ch08-attention/01_build_seq2seq_attention.ipynb) |
 | 1.9 | [스스로를 바라보는 어텐션 — 셀프 어텐션과 멀티헤드 어텐션](act1-nlp-to-transformer/ch09-self-attention/README.md) | [01_build_self_attention.ipynb](act1-nlp-to-transformer/ch09-self-attention/01_build_self_attention.ipynb) |
@@ -158,7 +158,7 @@ LLM-STUDY/
 - [x] 용어 사전, 논문 계보, 집필 가이드 초안
 - [ ] 0막 구성 확정
 - [x] 견본 장 완성: [1.9 셀프 어텐션](act1-nlp-to-transformer/ch09-self-attention/README.md) (본문, 그림, 노트북, `llmstudy.attention`)
-- [ ] 장별 본문 집필과 그림 제작 (6/25: 1.1, 1.2, 1.3, 1.4, 1.5, 1.9)
-- [ ] 장별 노트북 구현과 실행 검증 (9/48). Hugging Face에서 사전학습 모델을 내려받는 '가져다 쓰기' 노트북 일부는 실행 확인 전입니다.
+- [ ] 장별 본문 집필과 그림 제작 (7/25: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.9)
+- [ ] 장별 노트북 구현과 실행 검증 (12/49). Hugging Face에서 사전학습 모델을 내려받는 '가져다 쓰기' 노트북 일부는 실행 확인 전입니다.
 - [ ] GitHub Pages(github.io) 사이트 만들기와 공개
 - [ ] 데이터셋과 사전학습 모델 확정, 라이브러리 버전 고정

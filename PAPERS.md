@@ -33,8 +33,8 @@
 | 1994 | [Learning Long-Term Dependencies with Gradient Descent is Difficult](https://doi.org/10.1109/72.279181) | Bengio, Simard & Frasconi | IEEE Transactions on Neural Networks | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | 안정적인 기억과 먼 과거의 학습이 서로 부딪침을 보인 기울기 소실 분석 |
 | 1994 | [A New Algorithm for Data Compression](https://www.drdobbs.com/a-new-algorithm-for-data-compression/184402829) | Gage | The C Users Journal | [1.2](act1-nlp-to-transformer/ch02-text-to-numbers/README.md) | BPE의 원조. 자주 붙어 나오는 바이트 쌍을 안 쓰는 바이트로 바꿔 파일을 줄이는 압축 방법 |
 | 1995 | Improved Backing-off for M-gram Language Modeling | Kneser & Ney | ICASSP 1995 | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 신경망 이전 n-gram 언어 모델의 표준이 된 크네저-나이 스무딩 |
-| 1997 | Long Short-Term Memory | Hochreiter & Schmidhuber | Neural Computation | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 셀 상태와 게이트로 장기 기억을 가능하게 한 LSTM |
-| 1997 | Bidirectional Recurrent Neural Networks | Schuster & Paliwal | IEEE Transactions on Signal Processing | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 양방향 RNN |
+| 1997 | [Long Short-Term Memory](https://doi.org/10.1162/neco.1997.9.8.1735) | Hochreiter & Schmidhuber | Neural Computation | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 기울기가 깎이지 않고 흐르는 셀 상태와 게이트로 먼 과거를 학습하는 LSTM |
+| 1997 | [Bidirectional Recurrent Neural Networks](https://doi.org/10.1109/78.650093) | Schuster & Paliwal | IEEE Transactions on Signal Processing | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 앞뒤 두 방향으로 읽어 양쪽 문맥을 쓰는 양방향 RNN |
 | 1998 | Gradient-Based Learning Applied to Document Recognition | LeCun, Bottou, Bengio & Haffner | Proceedings of the IEEE | [2.1](act2-transformer-everywhere/part1-vision/ch01-images-as-numbers/README.md) | LeNet. 합성곱 신경망의 원형 |
 | 1999 | An Empirical Study of Smoothing Techniques for Language Modeling | Chen & Goodman | Computer Speech & Language | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | n-gram 스무딩 기법을 체계적으로 비교한 고전 |
 
@@ -42,7 +42,7 @@
 
 | 연도 | 논문 | 저자 | 게재 | 다루는 장 | 한 줄 의의 |
 |---|---|---|---|---|---|
-| 2000 | Learning to Forget: Continual Prediction with LSTM | Gers, Schmidhuber & Cummins | Neural Computation | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 망각 게이트 추가. 오늘날 LSTM의 표준 형태 |
+| 2000 | [Learning to Forget: Continual Prediction with LSTM](https://doi.org/10.1162/089976600300015015) | Gers, Schmidhuber & Cummins | Neural Computation | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 망각 게이트를 더해 셀 상태를 스스로 비울 수 있게 함. 오늘날 LSTM의 표준 형태 |
 | 2002 | BLEU: a Method for Automatic Evaluation of Machine Translation | Papineni, Roukos, Ward & Zhu | ACL 2002 | [1.7](act1-nlp-to-transformer/ch07-seq2seq/README.md) | 번역 품질 자동 평가 지표 BLEU |
 | 2003 | [A Neural Probabilistic Language Model](https://www.jmlr.org/papers/v3/bengio03a.html) | Bengio, Ducharme, Vincent & Jauvin | JMLR | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 신경망 언어 모델(NNLM). 단어 임베딩으로 n-gram의 희소성 문제를 돌파 |
 | 2006 | Connectionist Temporal Classification: Labelling Unsegmented Sequence Data with Recurrent Neural Networks | Graves, Fernández, Gomez & Schmidhuber | ICML 2006 | [2.6](act2-transformer-everywhere/part2-speech/ch06-speech-recognition/README.md) | CTC. 정렬 정보 없이 시퀀스 레이블을 학습 |
@@ -66,7 +66,7 @@
 | 2013 | [Visualizing and Understanding Convolutional Networks](https://arxiv.org/abs/1311.2901) | Zeiler & Fergus | ECCV 2014 | [2.1](act2-transformer-everywhere/part1-vision/ch01-images-as-numbers/README.md) | CNN의 층별 특징을 시각화 |
 | 2014 | [Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/abs/1409.0473) | Bahdanau, Cho & Bengio | ICLR 2015 | [1.8](act1-nlp-to-transformer/ch08-attention/README.md) | 어텐션의 시작. 고정 길이 문맥 벡터 병목을 해소 |
 | 2014 | [Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation](https://arxiv.org/abs/1406.1078) | Cho, van Merriënboer, Gulcehre, Bahdanau, Bougares, Schwenk & Bengio | EMNLP 2014 | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md), [1.7](act1-nlp-to-transformer/ch07-seq2seq/README.md) | GRU와 RNN 인코더-디코더 제안 |
-| 2014 | [Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling](https://arxiv.org/abs/1412.3555) | Chung, Gulcehre, Cho & Bengio | NeurIPS 2014 Workshop | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | LSTM과 GRU 비교 실험 |
+| 2014 | [Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling](https://arxiv.org/abs/1412.3555) | Chung, Gulcehre, Cho & Bengio | NeurIPS 2014 Workshop | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 게이트가 있는 LSTM과 GRU가 기본 RNN보다 훨씬 낫고, 둘 사이에는 뚜렷한 우열이 없음을 보임 |
 | 2014 | [Generative Adversarial Networks](https://arxiv.org/abs/1406.2661) | Goodfellow et al. | NeurIPS 2014 | [2.12](act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | GAN. 생성자와 판별자의 경쟁 |
 | 2014 | [Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980) | Kingma & Ba | ICLR 2015 | [1.3](act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | 오늘날 가장 널리 쓰이는 옵티마이저 |
 | 2014 | [GloVe: Global Vectors for Word Representation](https://aclanthology.org/D14-1162/) | Pennington, Socher & Manning | EMNLP 2014 | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 전체 말뭉치의 동시 등장 통계를 직접 활용한 임베딩 |
@@ -82,6 +82,8 @@
 | 2015 | [Deep Unsupervised Learning using Nonequilibrium Thermodynamics](https://arxiv.org/abs/1503.03585) | Sohl-Dickstein, Weiss, Maheswaranathan & Ganguli | ICML 2015 | [2.12](act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | 확산 모델의 원형 |
 | 2015 | [Rethinking the Inception Architecture for Computer Vision](https://arxiv.org/abs/1512.00567) | Szegedy, Vanhoucke, Ioffe, Shlens & Wojna | CVPR 2016 | [1.10](act1-nlp-to-transformer/ch10-transformer/README.md) | 레이블 스무딩 제안 |
 | 2015 | [Show, Attend and Tell: Neural Image Caption Generation with Visual Attention](https://arxiv.org/abs/1502.03044) | Xu et al. | ICML 2015 | [1.8](act1-nlp-to-transformer/ch08-attention/README.md) | 이미지 캡션 생성에 어텐션 적용. 2막의 예고편 |
+| 2015 | [An Empirical Exploration of Recurrent Network Architectures](https://proceedings.mlr.press/v37/jozefowicz15.html) | Jozefowicz, Zaremba & Sutskever | ICML 2015 | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 1만 개가 넘는 순환 구조를 비교. LSTM의 망각 게이트 편향을 1로 두면 GRU와의 차이가 거의 사라짐 |
+| 2015 | [Visualizing and Understanding Recurrent Networks](https://arxiv.org/abs/1506.02078) | Karpathy, Johnson & Fei-Fei | ICLR 2016 Workshop | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 글자 언어 모델 LSTM의 셀을 들여다봐 따옴표 안팎이나 줄 길이를 추적하는 칸을 찾음 |
 | 2016 | [Layer Normalization](https://arxiv.org/abs/1607.06450) | Ba, Kiros & Hinton | arXiv | [1.10](act1-nlp-to-transformer/ch10-transformer/README.md) | 층 정규화 |
 | 2016 | [Issues in Evaluating Semantic Spaces Using Word Analogies](https://aclanthology.org/W16-2503/) | Linzen | RepEval 2016 | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 유추 실험의 정답 상당수가 셋째 단어의 이웃만으로 나옴을 보이고 기준선 비교를 제안 |
 | 2016 | [Enriching Word Vectors with Subword Information](https://arxiv.org/abs/1607.04606) | Bojanowski, Grave, Joulin & Mikolov | TACL 2017 | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | FastText. 글자 n-gram으로 처음 보는 단어도 표현 |
@@ -207,7 +209,7 @@
 
 - Jurafsky & Martin, 『Speech and Language Processing』 3판 초안 — 3장 N-gram Language Models
 - Karpathy (2015), ["The Unreasonable Effectiveness of Recurrent Neural Networks"](https://karpathy.github.io/2015/05/21/rnn-effectiveness/) (블로그)
-- Olah (2015), "Understanding LSTM Networks" (블로그)
+- Olah (2015), ["Understanding LSTM Networks"](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) (블로그)
 - Alammar (2018), "The Illustrated Transformer" (블로그)
 - Rush (2018), "The Annotated Transformer" (Harvard NLP 블로그)
 - Karpathy, nanoGPT (GitHub 저장소)

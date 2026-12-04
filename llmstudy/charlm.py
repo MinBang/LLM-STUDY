@@ -3,7 +3,8 @@
 1.5의 실습 01에서 한 단계씩 만든 코드를 그대로 모아 둔 모듈입니다.
 영화 리뷰(NSMC)를 글자 단위로 읽는 언어 모델들을 같은 데이터, 같은 잣대(글자당 퍼플렉서티)로
 비교할 수 있게 해 줍니다. 비교 기준인 글자 n-gram(ngram_*)도 들어 있습니다.
-1.6의 LSTM·GRU와 2.8의 미니 GPT가 이 모듈을 다시 씁니다.
+1.6의 LSTM·GRU와 2.8의 미니 GPT가 이 모듈을 다시 씁니다. LSTM의 게이트 값을 한 걸음씩 꺼내 보는
+lstm_states는 1.6의 실습 01에서 만든 LSTM 셀과 같은 계산입니다.
 
     from llmstudy.data import nsmc_splits
     from llmstudy.charlm import char_stream, build_char_vocab, encode, CharLM, perplexity
@@ -22,7 +23,7 @@ import torch.nn.functional as F
 
 __all__ = ["UNK", "char_stream", "build_char_vocab", "encode", "batchify", "CharLM",
            "detach_state", "train_epoch", "next_char_logprobs", "perplexity", "generate",
-           "ngram_normalize", "ngram_counts", "ngram_order_probs", "fit_interpolation"]
+           "ngram_normalize", "ngram_counts", "ngram_order_probs", "fit_interpolation", "lstm_states"]
 
 UNK = "<unk>"
 
@@ -198,3 +199,30 @@ def fit_interpolation(P, iters=50):
         r /= r.sum(1, keepdims=True)
         lam = r.mean(0)
     return lam
+
+
+@torch.no_grad()
+def lstm_states(lstm, x, state=None):
+    """한 층짜리 nn.LSTM(batch_first=True)과 같은 계산을 한 걸음씩 하며, 모든 시점의 값을 돌려줍니다.
+
+    nn.LSTM은 마지막 셀 상태만 돌려주므로, 시점마다의 셀 상태와 게이트 값을 보려면 직접 계산해야 합니다.
+    x: (B, T, 입력 크기), state: nn.LSTM과 같은 (h0, c0) 묶음 또는 None.
+    돌려주는 값: 'h', 'c', 'f'(망각), 'i'(입력), 'g'(후보), 'o'(출력)를 키로 하는 사전. 각 값은 (B, T, H).
+    """
+    H = lstm.hidden_size
+    B, T, _ = x.shape
+    if state is None:
+        h, c = x.new_zeros(B, H), x.new_zeros(B, H)
+    else:
+        h, c = state[0][0], state[1][0]
+    pre = x @ lstm.weight_ih_l0.T + lstm.bias_ih_l0 + lstm.bias_hh_l0       # (B, T, 4H) 입력 쪽은 한 번에
+    out = {k: [] for k in "hcfigo"}
+    for t in range(T):
+        z = pre[:, t] + h @ lstm.weight_hh_l0.T
+        i, f, g, o = z.chunk(4, dim=1)                                       # PyTorch의 순서: 입력, 망각, 후보, 출력
+        i, f, g, o = torch.sigmoid(i), torch.sigmoid(f), torch.tanh(g), torch.sigmoid(o)
+        c = f * c + i * g
+        h = o * torch.tanh(c)
+        for k, v in zip("hcfigo", (h, c, f, i, g, o)):
+            out[k].append(v)
+    return {k: torch.stack(v, dim=1) for k, v in out.items()}
