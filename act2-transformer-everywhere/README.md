@@ -6,6 +6,22 @@
 
 트랜스포머는 '토큰의 나열'을 다루는 기계입니다. 그렇다면 토큰이 꼭 단어일 필요가 있을까요? 2020년, 이미지를 16×16 픽셀 크기의 조각으로 잘라 단어처럼 나열한 ViT가 등장했고, 같은 해 소리를 가리고 맞히는 wav2vec 2.0이 나왔습니다. 다음 토큰 예측을 극한까지 키운 GPT는 대화하는 AI가 되었고, 그림을 그리는 확산 모델의 심장도 트랜스포머로 바뀌었습니다. 2막은 이 흐름을 **이미지, 음성, 생성**의 세 부로 나눠 따라가고, 마지막에 모두를 하나로 잇습니다.
 
+## 2막을 꿰는 숫자 하나 — 7
+
+1막에 두 문장이 있었다면, 2막에는 숫자 하나가 있습니다.
+
+> 손으로 쓴 **7**, 누군가 소리 내어 말한 **"seven"**, 그리고 글자 **'7'**
+
+사람은 셋이 같은 것이라는 것을 단번에 압니다. 그런데 컴퓨터가 받는 것은 전혀 다른 숫자 묶음입니다. 손글씨 7은 밝기를 나타내는 숫자 784개(28×28)가 놓인 격자이고, "seven"은 1초 동안 공기의 떨림을 잰 숫자 16,000개의 줄이며, 글자 '7'은 어휘집 속 번호 하나입니다. 모양도, 길이도, 숫자가 뜻하는 것도 다릅니다. 2막은 트랜스포머가 이 셋을 어떻게 받아들이고, 마침내 어떻게 하나로 잇는지를 세 가닥의 실로 따라갑니다.
+
+| 실 | 질문 | 따라가는 장 |
+|---|---|---|
+| ① 토큰 | 이 감각을 무엇으로 잘라 트랜스포머에 넣을까? | [2.0](ch00-prologue-everything-is-a-token/README.md) 글은 서브워드로, 그림은 조각으로, 소리는 짧은 시간 조각으로 → [2.2](part1-vision/ch02-vision-transformer/README.md) 손글씨 7을 픽셀 조각 16개의 '문장'으로 → [2.5](part2-speech/ch05-audio-as-numbers/README.md) "seven"을 10ms 간격의 프레임 약 100개로 → [2.7](part2-speech/ch07-speech-synthesis/README.md) 소리를 낱말처럼 번호가 붙은 토큰으로 → [2.12](part3-generation/ch12-image-generation/README.md) 그림을 그리는 모델도 조각 단위로 |
+| ② 목표 | 무엇을 맞히게 할까? | 1.11에서 본 대로, 같은 몸통도 무엇을 맞히게 하느냐에 따라 다른 것을 배웁니다. [2.1](part1-vision/ch01-images-as-numbers/README.md)·[2.2](part1-vision/ch02-vision-transformer/README.md) 사람이 단 정답 → [2.3](part1-vision/ch03-self-supervised-vision/README.md) 가린 조각 맞히기(그림판 BERT) → [2.4](part1-vision/ch04-clip/README.md) 그림과 글의 짝 맞히기 → [2.6](part2-speech/ch06-speech-recognition/README.md) 소리에 맞는 글자 맞히기 → [2.8](part3-generation/ch08-gpt/README.md) 다음 토큰 맞히기 → [2.10](part3-generation/ch10-instruction-tuning-and-alignment/README.md) 사람이 더 좋아한 답 맞히기 → [2.12](part3-generation/ch12-image-generation/README.md) 그림에 섞인 잡음 맞히기 |
+| ③ 만남 | 그림 7, 소리 "seven", 글자 '7'이 같은 것임을 알 수 있을까? | [2.4](part1-vision/ch04-clip/README.md) 그림과 글을 한 공간에 놓기 → [2.6](part2-speech/ch06-speech-recognition/README.md) 소리를 글로 → [2.7](part2-speech/ch07-speech-synthesis/README.md) 글을 소리로 → [2.12](part3-generation/ch12-image-generation/README.md) 글로 그림을 → [2.13](ch13-epilogue-multimodal/README.md) 하나의 모델이 보고, 듣고, 답하기 |
+
+장마다 끝부분의 '7로 돌아가기'에서 그 장의 모델이 7을 어떻게 다루는지 확인합니다. 1막처럼, 이야기와 맞지 않는 장(현대 LLM의 구조를 뜯어보는 2.9 등)에서는 억지로 끼워 넣지 않고 건너뜁니다.
+
 ## 구성
 
 - **프롤로그** [2.0 프롤로그 — 모든 것은 토큰이다](ch00-prologue-everything-is-a-token/README.md)
@@ -18,7 +34,7 @@
 
 | 장 | 제목 | 실습 노트북 | 1막과의 연결 |
 |---|---|---|---|
-| 2.0 | [프롤로그 — 모든 것은 토큰이다](ch00-prologue-everything-is-a-token/README.md) | [01_lab_everything_is_a_token.ipynb](ch00-prologue-everything-is-a-token/01_lab_everything_is_a_token.ipynb) | 토큰화(1.2), 트랜스포머 인코더(1.10), 사전학습(1.11) |
+| 2.0 | [프롤로그 — 모든 것은 토큰이다](ch00-prologue-everything-is-a-token/README.md) | [01_lab_everything_is_a_token.ipynb](ch00-prologue-everything-is-a-token/01_lab_everything_is_a_token.ipynb)<br>[02_lab_scaling_law.ipynb](ch00-prologue-everything-is-a-token/02_lab_scaling_law.ipynb) | 토큰화(1.2), 글자 언어 모델(1.5), 트랜스포머 인코더(1.10), 사전학습(1.11) |
 | 2.1 | [이미지를 숫자로 — 픽셀, 합성곱, ResNet](part1-vision/ch01-images-as-numbers/README.md) | [01_build_cnn.ipynb](part1-vision/ch01-images-as-numbers/01_build_cnn.ipynb)<br>[02_use_pretrained_resnet.ipynb](part1-vision/ch01-images-as-numbers/02_use_pretrained_resnet.ipynb) | 신경망과 역전파(1.3), 잔차 연결(1.10) |
 | 2.2 | [16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](part1-vision/ch02-vision-transformer/README.md) | [01_build_vit.ipynb](part1-vision/ch02-vision-transformer/01_build_vit.ipynb)<br>[02_use_pretrained_vit.ipynb](part1-vision/ch02-vision-transformer/02_use_pretrained_vit.ipynb) | 토큰과 위치 임베딩(1.2, 1.10), 트랜스포머 인코더(1.10), [CLS] 토큰(1.11) |
 | 2.3 | [가려진 그림 맞히기 — 비전 자기지도 학습](part1-vision/ch03-self-supervised-vision/README.md) | [01_build_mini_mae.ipynb](part1-vision/ch03-self-supervised-vision/01_build_mini_mae.ipynb)<br>[02_use_dinov2_features.ipynb](part1-vision/ch03-self-supervised-vision/02_use_dinov2_features.ipynb) | 마스크 언어 모델링(1.11), ViT(2.2) |
@@ -32,6 +48,18 @@
 | 2.11 | [적은 자원으로 고쳐 쓰기 — LoRA와 RAG](part3-generation/ch11-lora-and-rag/README.md) | [01_build_lora.ipynb](part3-generation/ch11-lora-and-rag/01_build_lora.ipynb)<br>[02_use_peft_and_rag.ipynb](part3-generation/ch11-lora-and-rag/02_use_peft_and_rag.ipynb) | 행렬 곱(1.3), 임베딩과 코사인 유사도(1.4), 대조 학습(2.4), 미니 GPT(2.8) |
 | 2.12 | [그림을 그리는 트랜스포머 — 확산 모델과 DiT](part3-generation/ch12-image-generation/README.md) | [01_build_mini_dit.ipynb](part3-generation/ch12-image-generation/01_build_mini_dit.ipynb)<br>[02_use_diffusers.ipynb](part3-generation/ch12-image-generation/02_use_diffusers.ipynb) | ViT(2.2), CLIP(2.4), 층 정규화(1.10), 크로스 어텐션(1.10) |
 | 2.13 | [에필로그 — 하나의 모델, 모든 감각: 멀티모달](ch13-epilogue-multimodal/README.md) | [01_build_mini_vlm.ipynb](ch13-epilogue-multimodal/01_build_mini_vlm.ipynb)<br>[02_use_pretrained_vlm.ipynb](ch13-epilogue-multimodal/02_use_pretrained_vlm.ipynb) | 강의 전체: 토큰(1.2), 트랜스포머(1.10), ViT(2.2), CLIP(2.4), GPT(2.8), AI 정렬(2.10) |
+
+## 관통 과제: 같은 문제를 다른 도구로 다시 풀기
+
+1막처럼 2막에서도 같은 과제를 장이 바뀔 때마다 새 도구로 다시 풉니다. 이미지와 음성의 과제는 모두 '7'의 실과 같은 데이터(손글씨 숫자 MNIST, 말한 숫자 Speech Commands)를 씁니다.
+
+| 과제 | 1회차 | 2회차 | 3회차 |
+|---|---|---|---|
+| 손글씨 숫자 알아보기(MNIST) | [2.1](part1-vision/ch01-images-as-numbers/README.md) 합성곱 신경망(CNN) | [2.2](part1-vision/ch02-vision-transformer/README.md) 비전 트랜스포머(ViT) | [2.3](part1-vision/ch03-self-supervised-vision/README.md) 가린 조각 맞히기로 사전학습한 ViT |
+| 말한 숫자 알아듣기(Speech Commands) | [2.5](part2-speech/ch05-audio-as-numbers/README.md) 스펙트로그램 + 작은 신경망(낱말 하나) | [2.6](part2-speech/ch06-speech-recognition/README.md) 숫자 여러 개를 이어 말한 소리 받아쓰기 | |
+| 언어 모델과 글 생성(1막에서 이어짐) | [1.1](../act1-nlp-to-transformer/ch01-history-of-nlp/README.md) n-gram | [1.5](../act1-nlp-to-transformer/ch05-rnn/README.md) 글자 단위 RNN | [2.8](part3-generation/ch08-gpt/README.md) 미니 GPT |
+
+기록은 장을 마칠 때마다 이 자리에 채웁니다.
 
 ## 부품 재사용 지도
 

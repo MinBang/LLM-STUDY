@@ -12,18 +12,35 @@ NSMC(네이버 영화 리뷰 감성 말뭉치)
     뉴스 기사의 한국어 문장과 영어 문장 쌍. 학습용 94,123쌍, 검증용 1,000쌍, 시험용 2,000쌍.
     1.7에서 '진짜 병렬 말뭉치는 어떻게 생겼나'를 살펴보고, 1.10에서 사전학습 번역 모델에 넣어 봅니다.
 
+MNIST(손글씨 숫자)
+    Y. LeCun, C. Cortes, C. J. C. Burges. http://yann.lecun.com/exdb/mnist/  (CC BY-SA 3.0)
+    28×28 흑백 손글씨 숫자 그림. 학습용 6만 장, 시험용 1만 장. 내려받기는 torchvision과 같은 사본을 씁니다.
+    2막 1부(이미지)와 2.12(이미지 생성), 2.13(멀티모달)에서 씁니다.
+
+Speech Commands v0.02(짧은 영어 낱말 음성)
+    Warden (2018). Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition. arXiv:1804.03209.
+    https://www.tensorflow.org/datasets/catalog/speech_commands  (CC BY 4.0)
+    2,600여 명이 말한 1초짜리 낱말 35종, 10만 5천여 개(16kHz). 'zero'~'nine'의 숫자 낱말 10종을 주로 씁니다.
+    2막 2부(음성)와 2.13(멀티모달)에서 씁니다.
+
 처음 부르면 인터넷에서 내려받아 ~/.cache/llmstudy에 저장하고, 다음부터는 저장한 파일을 씁니다.
 """
 import csv
+import gzip
+import io
 import os
 import random
 import re
 import tarfile
 import urllib.request
+import wave
 from collections import Counter
 from pathlib import Path
 
-__all__ = ["load_nsmc", "nsmc_splits", "cache_dir", "load_koen_news", "clean_koen_news"]
+import numpy as np
+
+__all__ = ["load_nsmc", "nsmc_splits", "cache_dir", "load_koen_news", "clean_koen_news",
+           "load_mnist", "mnist_splits", "DIGIT_WORDS", "load_speech_commands", "load_speech_noise"]
 
 NSMC_URL = "https://raw.githubusercontent.com/e9t/nsmc/master/ratings_{split}.txt"
 
@@ -151,3 +168,122 @@ def clean_koen_news(pairs):
         else:
             reasons[why] += 1
     return kept, reasons
+
+
+MNIST_URL = "https://ossci-datasets.s3.amazonaws.com/mnist/{name}.gz"
+
+
+def _read_idx(path, offset):
+    with gzip.open(path, "rb") as f:
+        return np.frombuffer(f.read(), dtype=np.uint8, offset=offset)
+
+
+def load_mnist(split="train"):
+    """MNIST를 (그림, 레이블)로 돌려줍니다.
+
+    split: "train"(6만 장) 또는 "test"(1만 장)
+    그림: (N, 28, 28) uint8 배열. 0 = 검은 바탕, 255 = 가장 밝은 획.
+    레이블: (N,) int64 배열. 그림 속 숫자 0~9.
+    """
+    if split not in ("train", "test"):
+        raise ValueError("split은 'train' 또는 'test'여야 합니다.")
+    prefix = "train" if split == "train" else "t10k"
+    paths = {}
+    for kind in ("images-idx3-ubyte", "labels-idx1-ubyte"):
+        name = f"{prefix}-{kind}"
+        paths[kind] = _download(MNIST_URL.format(name=name), cache_dir() / f"mnist_{name}.gz")
+    images = _read_idx(paths["images-idx3-ubyte"], 16).reshape(-1, 28, 28)
+    labels = _read_idx(paths["labels-idx1-ubyte"], 8).astype(np.int64)
+    return images, labels
+
+
+def mnist_splits(seed=0, valid_size=5_000):
+    """2막 1부가 함께 쓰는 (학습, 검증, 시험) 데이터. 각각 (그림, 레이블) 짝입니다.
+
+    학습용 6만 장을 seed로 섞은 뒤 앞의 valid_size장을 검증 데이터로 씁니다.
+    기본값이면 학습 55,000장, 검증 5,000장, 시험 10,000장입니다.
+    """
+    images, labels = load_mnist("train")
+    order = np.random.default_rng(seed).permutation(len(images))
+    valid, train = order[:valid_size], order[valid_size:]
+    return (images[train], labels[train]), (images[valid], labels[valid]), load_mnist("test")
+
+
+SPEECH_COMMANDS_URL = "https://storage.googleapis.com/download.tensorflow.org/data/speech_commands_v0.02.tar.gz"
+DIGIT_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+SAMPLE_RATE = 16_000
+_SPLITS = {"train": 0, "valid": 1, "test": 2}
+
+
+def _read_wav(data):
+    with wave.open(io.BytesIO(data)) as w:
+        if (w.getframerate(), w.getsampwidth(), w.getnchannels()) != (SAMPLE_RATE, 2, 1):
+            raise ValueError("16kHz, 16비트, 모노 WAV가 아닙니다.")
+        return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+
+
+def _word_cache(word):
+    return cache_dir() / f"speech_commands_{word}.npz"
+
+
+def _extract_speech_commands(words):
+    """압축 파일을 한 번 훑으며, 아직 저장하지 않은 낱말과 배경 소음을 낱말마다 .npz 파일로 저장합니다."""
+    archive = _download(SPEECH_COMMANDS_URL, cache_dir() / "speech_commands_v0.02.tar.gz")
+    print("압축을 푸는 중입니다(처음 한 번, 1~3분)...")
+    clips, noise, lists = {w: [] for w in words}, {}, {}
+    with tarfile.open(archive, "r:gz") as tar:
+        for member in tar:
+            name = member.name[2:] if member.name.startswith("./") else member.name
+            if name in ("validation_list.txt", "testing_list.txt"):
+                lists[name] = set(tar.extractfile(member).read().decode("utf-8").split())
+            elif name.endswith(".wav") and "/" in name:
+                folder = name.split("/")[0]
+                if folder in clips:
+                    clips[folder].append((name, _read_wav(tar.extractfile(member).read())))
+                elif folder == "_background_noise_":
+                    noise[name.split("/")[1][:-4]] = _read_wav(tar.extractfile(member).read())
+    for word, items in clips.items():
+        items.sort()
+        waves = np.zeros((len(items), SAMPLE_RATE), dtype=np.int16)     # 1초보다 짧은 녹음은 뒤를 0(무음)으로 채움
+        for i, (_, audio) in enumerate(items):
+            waves[i, :min(len(audio), SAMPLE_RATE)] = audio[:SAMPLE_RATE]
+        names = [n for n, _ in items]
+        split = np.array([2 if n in lists["testing_list.txt"] else 1 if n in lists["validation_list.txt"] else 0
+                          for n in names], dtype=np.int8)
+        speaker = np.array([n.split("/")[1].split("_")[0] for n in names])
+        np.savez(_word_cache(word), waves=waves, split=split, speaker=speaker)
+    np.savez(_word_cache("_background_noise_"), **noise)
+
+
+def load_speech_commands(words=DIGIT_WORDS, split="train"):
+    """Speech Commands에서 고른 낱말들의 녹음을 돌려줍니다.
+
+    words: 낱말 목록. 기본값은 'zero'~'nine'. 레이블은 이 목록 안의 순서(0부터)입니다.
+    split: "train", "valid", "test". 데이터셋이 정한 나누기를 그대로 씁니다(한 사람의 목소리는 한쪽에만 들어감).
+    반환: (소리, 레이블, 화자)
+        소리: (N, 16000) int16 배열. 1초, 16kHz. 실수로 쓰려면 32768로 나눕니다.
+        레이블: (N,) int64 배열
+        화자: (N,) 문자열 배열. 말한 사람의 익명 ID
+    처음 부를 때 2.4GB 압축 파일을 내려받고, 고른 낱말만 풀어 저장합니다.
+    """
+    if split not in _SPLITS:
+        raise ValueError("split은 'train', 'valid', 'test' 가운데 하나여야 합니다.")
+    missing = [w for w in words if not _word_cache(w).exists()]
+    if missing or not _word_cache("_background_noise_").exists():
+        _extract_speech_commands(missing)
+    waves, labels, speakers = [], [], []
+    for label, word in enumerate(words):
+        data = np.load(_word_cache(word))
+        keep = data["split"] == _SPLITS[split]
+        waves.append(data["waves"][keep])
+        labels.append(np.full(int(keep.sum()), label, dtype=np.int64))
+        speakers.append(data["speaker"][keep])
+    return np.concatenate(waves), np.concatenate(labels), np.concatenate(speakers)
+
+
+def load_speech_noise():
+    """Speech Commands에 들어 있는 배경 소음(빗소리, 설거지 소리, 백색 소음 등 6개, 각 1분 안팎)을 이름: int16 배열로 돌려줍니다."""
+    if not _word_cache("_background_noise_").exists():
+        _extract_speech_commands([])
+    data = np.load(_word_cache("_background_noise_"))
+    return {name: data[name] for name in data.files}
