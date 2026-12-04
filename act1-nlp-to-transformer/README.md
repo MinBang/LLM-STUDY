@@ -53,7 +53,7 @@
 | 1.5 | [순서를 기억하는 신경망 — RNN](ch05-rnn/README.md) | [01_build_char_rnn.ipynb](ch05-rnn/01_build_char_rnn.ipynb)<br>[02_lab_vanishing_gradient.ipynb](ch05-rnn/02_lab_vanishing_gradient.ipynb) |
 | 1.6 | [오래 기억하는 법 — LSTM과 GRU](ch06-lstm-gru/README.md) | [01_build_lstm_gru.ipynb](ch06-lstm-gru/01_build_lstm_gru.ipynb)<br>[02_lab_char_lstm.ipynb](ch06-lstm-gru/02_lab_char_lstm.ipynb)<br>[03_build_sentiment_lstm.ipynb](ch06-lstm-gru/03_build_sentiment_lstm.ipynb) |
 | 1.7 | [문장을 문장으로 — Seq2Seq](ch07-seq2seq/README.md) | [01_build_seq2seq.ipynb](ch07-seq2seq/01_build_seq2seq.ipynb)<br>[02_lab_bottleneck.ipynb](ch07-seq2seq/02_lab_bottleneck.ipynb) |
-| 1.8 | [어디를 볼 것인가 — 어텐션](ch08-attention/README.md) | [01_build_seq2seq_attention.ipynb](ch08-attention/01_build_seq2seq_attention.ipynb) |
+| 1.8 | [어디를 볼 것인가 — 어텐션](ch08-attention/README.md) | [01_build_seq2seq_attention.ipynb](ch08-attention/01_build_seq2seq_attention.ipynb)<br>[02_lab_attention.ipynb](ch08-attention/02_lab_attention.ipynb) |
 | 1.9 | [스스로를 바라보는 어텐션 — 셀프 어텐션과 멀티헤드 어텐션](ch09-self-attention/README.md) | [01_build_self_attention.ipynb](ch09-self-attention/01_build_self_attention.ipynb) |
 | 1.10 | [어텐션만 있으면 된다 — 트랜스포머 조립하기](ch10-transformer/README.md) | [01_build_transformer.ipynb](ch10-transformer/01_build_transformer.ipynb)<br>[02_use_pretrained_translator.ipynb](ch10-transformer/02_use_pretrained_translator.ipynb) |
 | 1.11 | [사전학습의 시대 — ELMo, GPT, BERT](ch11-pretrained-language-models/README.md) | [01_build_mini_bert.ipynb](ch11-pretrained-language-models/01_build_mini_bert.ipynb)<br>[02_use_bert_finetuning.ipynb](ch11-pretrained-language-models/02_use_bert_finetuning.ipynb) |
@@ -82,7 +82,8 @@
 
 **지금까지의 기록** (한영 번역, 연습용 말뭉치 시험 데이터 4,000문장의 BLEU, 높을수록 좋음)
 
-- 1회차 [1.7](ch07-seq2seq/README.md) Seq2Seq(GRU, 문맥 벡터 256칸): 그리디 디코딩 84.15, 빔 서치 **85.28**. 절이 하나인 짧은 문장은 BLEU 99.4로 거의 완벽하지만, 절이 넷인 문장은 73.4로 떨어집니다. 원문 전체를 벡터 하나에 담아야 하는 병목 때문입니다.
+- 1회차 [1.7](ch07-seq2seq/README.md) Seq2Seq(GRU, 문맥 벡터 256칸): 그리디 디코딩 84.15, 빔 서치 **85.49**. 절이 하나인 짧은 문장은 BLEU 99.9로 거의 완벽하지만, 절이 넷인 문장은 73.5로 떨어집니다. 원문 전체를 벡터 하나에 담아야 하는 병목 때문입니다.
+- 2회차 [1.8](ch08-attention/README.md) Seq2Seq + 어텐션(루옹 방식, 내적 점수): 그리디 디코딩 99.76, 빔 서치 **99.77**. 매개변수는 1.7보다 적은데, 절이 넷인 문장도 BLEU 99.5로 길이에 따른 하락이 사라졌습니다. 디코더가 단어를 쓸 때마다 원문의 모든 메모를 다시 보기 때문입니다. 다만 '사과를 했다'를 '했다'만 보고 옮기는 지름길도 함께 배웠습니다.
 
 ## 1막을 마치면
 

@@ -1,6 +1,6 @@
-"""Seq2Seq 번역 모델 도우미 (1.7).
+"""Seq2Seq 번역 모델 도우미 (1.7, 1.8).
 
-1.7의 실습 01에서 한 단계씩 만든 코드를 그대로 모아 둔 모듈입니다.
+1.7의 실습 01에서 한 단계씩 만든 코드와 1.8에서 더한 어텐션 번역기를 모아 둔 모듈입니다.
 연습용 한영 말뭉치(llmstudy.minikoen)를 토큰 번호로 바꾸고, GRU 인코더-디코더를 학습하고,
 그리디 디코딩·빔 서치로 번역하고, BLEU로 채점합니다.
 1.8(어텐션)과 1.10(트랜스포머)은 이 모듈의 데이터 준비, 학습 루프, 디코딩, BLEU를 그대로 다시 씁니다.
@@ -17,6 +17,7 @@
     ko_tok, en_tok = build_tokenizers(train)
     train_items = encode_pairs(train, ko_tok, en_tok)
     model = Seq2Seq(len(ko_tok), len(en_tok))
+    model = AttnSeq2Seq(len(ko_tok), len(en_tok), kind="dot")     # 1.8의 어텐션 번역기
 """
 import math
 import random
@@ -29,7 +30,7 @@ import torch.nn.functional as F
 from .tokenizer import BPETokenizer, clean_text
 
 __all__ = ["PAD", "UNK", "BOS", "EOS", "build_tokenizers", "encode_pairs", "make_batches", "Encoder", "Decoder",
-           "Seq2Seq", "train_epoch", "evaluate_loss", "greedy_decode", "beam_search", "translate",
+           "Seq2Seq", "Attention", "AttnDecoder", "AttnSeq2Seq", "BahdanauDecoder", "BahdanauSeq2Seq", "train_epoch", "evaluate_loss", "greedy_decode", "beam_search", "translate",
            "translate_items", "ngram_counts", "corpus_bleu", "save_model", "load_model"]
 
 PAD, UNK, BOS, EOS = 0, 1, 2, 3      # llmstudy.tokenizer의 특수 토큰 번호와 같습니다
@@ -146,6 +147,131 @@ class Seq2Seq(nn.Module):
         return logits
 
 
+# ---------------------------------------------------------------------------
+# 어텐션 번역기 (1.8)
+# ---------------------------------------------------------------------------
+class Attention(nn.Module):
+    """점수 → [PAD] 가리기 → 소프트맥스 → 가중합. kind로 점수 함수를 고릅니다.
+
+    dot      : s·h                       (루옹 등, 2015)  학습할 가중치 없음
+    general  : s·(W h)                   (루옹 등, 2015)
+    additive : v·tanh(W_s s + W_h h)     (바다나우 등, 2014)
+    """
+
+    def __init__(self, hidden, kind="dot", attn_dim=256):
+        super().__init__()
+        self.kind = kind
+        if kind == "general":
+            self.W = nn.Linear(hidden, hidden, bias=False)
+        elif kind == "additive":
+            self.W_s = nn.Linear(hidden, attn_dim, bias=False)
+            self.W_h = nn.Linear(hidden, attn_dim, bias=False)
+            self.v = nn.Linear(attn_dim, 1, bias=False)
+        elif kind != "dot":
+            raise ValueError(f"kind는 dot, general, additive 가운데 하나입니다: {kind}")
+
+    def score(self, s, H):
+        """s (B, T, H) 디코더 상태, H (B, S, H) 인코더 은닉 상태 → 점수 (B, T, S)"""
+        if self.kind == "dot":
+            return s @ H.transpose(1, 2)
+        if self.kind == "general":
+            return s @ self.W(H).transpose(1, 2)
+        return self.v(torch.tanh(self.W_s(s).unsqueeze(2) + self.W_h(H).unsqueeze(1))).squeeze(-1)
+
+    def forward(self, s, H, mask):
+        """mask (B, S): True = 진짜 토큰. 반환: 문맥 벡터 (B, T, H), 가중치 (B, T, S)"""
+        e = self.score(s, H).masked_fill(~mask.unsqueeze(1), float("-inf"))
+        alpha = torch.softmax(e, dim=-1)
+        return alpha @ H, alpha
+
+
+class AttnDecoder(nn.Module):
+    """먼저 쓰고, 그다음 보는 디코더(루옹 등, 2015, 입력 먹이기 없이).
+
+    GRU가 s_t를 만들고 → s_t로 원문을 봐서 c_t를 만들고 → tanh(W_c [c_t; s_t])에서 다음 토큰을 냅니다.
+    학습할 때 모든 시점을 한꺼번에 계산할 수 있습니다.
+    """
+
+    def __init__(self, vocab_size, emb_dim=128, hidden=256, dropout=0.1, kind="dot"):
+        super().__init__()
+        self.embed = nn.Embedding(vocab_size, emb_dim, padding_idx=PAD)
+        self.rnn = nn.GRU(emb_dim, hidden, batch_first=True)
+        self.attn = Attention(hidden, kind)
+        self.combine = nn.Linear(2 * hidden, hidden)
+        self.out = nn.Linear(hidden, vocab_size)
+        self.drop = nn.Dropout(dropout)
+
+    def forward(self, Y_in, state, H, mask):
+        s, h = self.rnn(self.drop(self.embed(Y_in)), state.unsqueeze(0))
+        c, alpha = self.attn(s, H, mask)
+        s_tilde = torch.tanh(self.combine(torch.cat([c, s], dim=-1)))
+        return self.out(self.drop(s_tilde)), h[0], alpha
+
+
+class AttnSeq2Seq(nn.Module):
+    """1.7의 인코더 + 어텐션 디코더. 인코더의 모든 시점 은닉 상태 H와 [PAD] 마스크를 디코더에 넘깁니다.
+
+    model.last_attention에 마지막으로 계산한 어텐션 가중치 (B, T, S)가 남습니다.
+    """
+
+    def __init__(self, src_vocab, tgt_vocab, emb_dim=128, hidden=256, dropout=0.1, kind="dot"):
+        super().__init__()
+        self.encoder = Encoder(src_vocab, emb_dim, hidden, dropout)
+        self.decoder = AttnDecoder(tgt_vocab, emb_dim, hidden, dropout, kind)
+        self.config = dict(src_vocab=src_vocab, tgt_vocab=tgt_vocab, emb_dim=emb_dim, hidden=hidden,
+                           dropout=dropout, kind=kind)
+        self.last_attention = None
+
+    def encode(self, X, lengths):
+        H, c = self.encoder(X, lengths)
+        return {"H": H, "mask": X != PAD, "c": c}
+
+    def init_state(self, enc):
+        return enc["c"]
+
+    def decode(self, Y_in, state, enc):
+        logits, state, self.last_attention = self.decoder(Y_in, state, enc["H"], enc["mask"])
+        return logits, state
+
+    def forward(self, X, lengths, Y_in):
+        enc = self.encode(X, lengths)
+        return self.decode(Y_in, self.init_state(enc), enc)[0]
+
+
+class BahdanauDecoder(nn.Module):
+    """먼저 보고, 그다음 쓰는 디코더(바다나우 등, 2014의 순서, 덧셈 점수).
+
+    직전 상태 s_{t-1}로 원문을 봐서 c_t를 만들고, [앞 토큰 임베딩; c_t]를 GRU에 넣습니다.
+    c_t가 GRU의 입력이라 학습할 때도 한 시점씩 차례로 계산합니다.
+    (원래 논문의 양방향 인코더와 출력층은 따르지 않고 디코더의 순서만 따릅니다.)
+    """
+
+    def __init__(self, vocab_size, emb_dim=128, hidden=256, dropout=0.1):
+        super().__init__()
+        self.embed = nn.Embedding(vocab_size, emb_dim, padding_idx=PAD)
+        self.attn = Attention(hidden, "additive")
+        self.cell = nn.GRUCell(emb_dim + hidden, hidden)
+        self.combine = nn.Linear(2 * hidden, hidden)
+        self.out = nn.Linear(hidden, vocab_size)
+        self.drop = nn.Dropout(dropout)
+
+    def forward(self, Y_in, state, H, mask):
+        emb = self.drop(self.embed(Y_in))
+        s, outputs, alphas = state, [], []
+        for t in range(Y_in.size(1)):
+            c, alpha = self.attn(s.unsqueeze(1), H, mask)
+            s = self.cell(torch.cat([emb[:, t], c[:, 0]], dim=-1), s)
+            outputs.append(torch.tanh(self.combine(torch.cat([c[:, 0], s], dim=-1))))
+            alphas.append(alpha)
+        return self.out(self.drop(torch.stack(outputs, dim=1))), s, torch.cat(alphas, dim=1)
+
+
+class BahdanauSeq2Seq(AttnSeq2Seq):
+    def __init__(self, src_vocab, tgt_vocab, emb_dim=128, hidden=256, dropout=0.1, kind="additive"):
+        super().__init__(src_vocab, tgt_vocab, emb_dim, hidden, dropout, kind)
+        self.decoder = BahdanauDecoder(tgt_vocab, emb_dim, hidden, dropout)
+
+
 def _select(enc, index):
     """enc(dict)의 텐서를 배치 차원에서 골라냅니다(빔 서치에서 후보를 늘리거나 고를 때)."""
     return {k: v.index_select(0, index) for k, v in enc.items()}
@@ -220,7 +346,8 @@ def beam_search(model, src_ids, beam_size=5, alpha=1.0, max_len=60, return_all=F
 
     점수 = 로그 확률의 합 / (길이 ** alpha). alpha=0이면 길이 보정이 없습니다.
     길이는 [EOS]까지 센 토큰 수입니다. 매 시점 점수(로그 확률의 합)가 높은 후보 beam_size개를 남기고,
-    [EOS]로 끝난 후보가 beam_size개 모이면 그 가운데 보정 점수가 가장 높은 것을 고릅니다.
+    [EOS]로 끝난 후보는 따로 모아 둡니다. 끝난 후보 가운데 가장 좋은 것의 보정 점수가
+    아직 끝나지 않은 가장 좋은 후보의 보정 점수 이상이 되면 멈추고, 끝난 후보 가운데 가장 좋은 것을 고릅니다.
     return_all=True면 끝난 후보 전부를 (점수, 번호 목록, 로그 확률 합) 목록으로 돌려줍니다.
     """
     model.eval()
@@ -248,7 +375,10 @@ def beam_search(model, src_ids, beam_size=5, alpha=1.0, max_len=60, return_all=F
                 candidates.append((score, beams[b][1] + [tok], b))
             if len(candidates) == beam_size:
                 break
-        if len(finished) >= beam_size or not candidates:   # 끝난 후보가 beam_size개 모이면 멈춥니다
+        if not candidates:
+            break
+        best_alive = candidates[0][0] / (len(candidates[0][1]) + 1) ** alpha
+        if finished and max(f[0] for f in finished) >= best_alive:   # 남은 후보가 끝난 번역을 넘기 어려우면 멈춥니다
             break
         beams = [(c[0], c[1]) for c in candidates]
         state = new_state.index_select(0, torch.tensor([c[2] for c in candidates], device=device))
