@@ -20,17 +20,21 @@ __all__ = [
 
 
 def scaled_dot_product_attention(q, k, v, mask=None, dropout=None):
-    """softmax(QKᵀ / √d_k) V 를 계산합니다.
+    """softmax(QKᵀ / √d_k) V를 계산합니다.
 
     q: (..., n_q, d_k)   k: (..., n_k, d_k)   v: (..., n_k, d_v)
     mask: (..., n_q, n_k)로 브로드캐스트되는 bool 텐서. True = 볼 수 있음.
     반환: 출력 (..., n_q, d_v), 어텐션 가중치 (..., n_q, n_k)
+
+    주의: dropout을 주면 반환하는 가중치도 dropout을 거친 값이라 행의 합이 1이 아닐 수 있습니다
+    (PyTorch와 같은 동작). 가중치를 그려 볼 때는 model.eval()로 dropout을 끄세요.
+    한 행이 전부 False인 마스크는 소프트맥스 결과가 NaN이 되므로 쓰지 않습니다.
     """
     d_k = q.size(-1)
     scores = q @ k.transpose(-2, -1) / math.sqrt(d_k)  # (..., n_q, n_k)
     if mask is not None:
         scores = scores.masked_fill(~mask, float("-inf"))
-    weights = torch.softmax(scores, dim=-1)  # 행마다 합이 1
+    weights = torch.softmax(scores, dim=-1)  # 행마다 합이 1 (dropout 전)
     if dropout is not None:
         weights = dropout(weights)
     return weights @ v, weights
