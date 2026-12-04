@@ -2,7 +2,7 @@
 
 **단어에서 트랜스포머까지, 그리고 그 너머** — 기계학습을 처음 접하는 분이 트랜스포머를 밑바닥부터 직접 만들고 이해하도록 돕는 강의 자료입니다. 각 장은 **설명**(README.md)과 **실습 코드**(Jupyter Notebook, PyTorch)가 한 쌍으로 이루어져 있습니다.
 
-> **현재 상태**: 1막·2막 장 구성 설계를 마쳤습니다. 각 장의 README에 학습 목표, 목차, 핵심 수식, 핵심 논문, 실습 계획이 들어 있습니다. [1.9 셀프 어텐션](act1-nlp-to-transformer/ch09-self-attention/README.md)은 본문, 그림, 노트북까지 완성한 **견본 장**입니다. 지금은 이 형식을 따라 1막을 1.1부터 차례로 집필하고 있습니다([1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md), [1.2](act1-nlp-to-transformer/ch02-text-to-numbers/README.md), [1.3](act1-nlp-to-transformer/ch03-neural-network-basics/README.md), [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md), [1.5](act1-nlp-to-transformer/ch05-rnn/README.md), [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md), [1.7](act1-nlp-to-transformer/ch07-seq2seq/README.md) 완성). 0막(수학)은 구성 예정입니다.
+> **현재 상태**: 1막·2막 장 구성 설계를 마쳤고, **1막(1.1~1.11)은 본문, 그림, 노트북까지 완성했습니다.** 각 장의 README에 학습 목표, 목차, 핵심 수식, 핵심 논문, 실습 계획이 들어 있습니다. [1.9 셀프 어텐션](act1-nlp-to-transformer/ch09-self-attention/README.md)은 형식을 정하려고 먼저 만든 **견본 장**입니다. 다음은 2막을 집필할 차례이고, 0막(수학)은 구성 예정입니다.
 
 ## 이 강의가 지향하는 것
 
@@ -62,7 +62,7 @@ flowchart TD
 | 1.8 | [어디를 볼 것인가 — 어텐션](act1-nlp-to-transformer/ch08-attention/README.md) | [01_build_seq2seq_attention.ipynb](act1-nlp-to-transformer/ch08-attention/01_build_seq2seq_attention.ipynb) |
 | 1.9 | [스스로를 바라보는 어텐션 — 셀프 어텐션과 멀티헤드 어텐션](act1-nlp-to-transformer/ch09-self-attention/README.md) | [01_build_self_attention.ipynb](act1-nlp-to-transformer/ch09-self-attention/01_build_self_attention.ipynb) |
 | 1.10 | [어텐션만 있으면 된다 — 트랜스포머 조립하기](act1-nlp-to-transformer/ch10-transformer/README.md) | [01_build_transformer.ipynb](act1-nlp-to-transformer/ch10-transformer/01_build_transformer.ipynb)<br>[02_lab_transformer.ipynb](act1-nlp-to-transformer/ch10-transformer/02_lab_transformer.ipynb)<br>[03_use_pretrained_translator.ipynb](act1-nlp-to-transformer/ch10-transformer/03_use_pretrained_translator.ipynb) |
-| 1.11 | [사전학습의 시대 — ELMo, GPT, BERT](act1-nlp-to-transformer/ch11-pretrained-language-models/README.md) | [01_build_mini_bert.ipynb](act1-nlp-to-transformer/ch11-pretrained-language-models/01_build_mini_bert.ipynb)<br>[02_use_bert_finetuning.ipynb](act1-nlp-to-transformer/ch11-pretrained-language-models/02_use_bert_finetuning.ipynb) |
+| 1.11 | [사전학습의 시대 — ELMo, GPT, BERT](act1-nlp-to-transformer/ch11-pretrained-language-models/README.md) | [01_build_mini_bert.ipynb](act1-nlp-to-transformer/ch11-pretrained-language-models/01_build_mini_bert.ipynb)<br>[02_lab_pretraining.ipynb](act1-nlp-to-transformer/ch11-pretrained-language-models/02_lab_pretraining.ipynb)<br>[03_use_bert_finetuning.ipynb](act1-nlp-to-transformer/ch11-pretrained-language-models/03_use_bert_finetuning.ipynb) |
 
 ## 2막. 트랜스포머, 언어를 넘어서 — [자세히](act2-transformer-everywhere/README.md)
 
@@ -158,7 +158,7 @@ LLM-STUDY/
 - [x] 용어 사전, 논문 계보, 집필 가이드 초안
 - [ ] 0막 구성 확정
 - [x] 견본 장 완성: [1.9 셀프 어텐션](act1-nlp-to-transformer/ch09-self-attention/README.md) (본문, 그림, 노트북, `llmstudy.attention`)
-- [ ] 장별 본문 집필과 그림 제작 (10/25: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10)
-- [ ] 장별 노트북 구현과 실행 검증 (22/50). Hugging Face에서 사전학습 모델을 내려받는 '가져다 쓰기' 노트북 일부는 실행 확인 전입니다.
+- [ ] 장별 본문 집필과 그림 제작 (11/25: 1막 1.1~1.11 완성)
+- [ ] 장별 노트북 구현과 실행 검증 (25/52: 1막 완성). Hugging Face에서 사전학습 모델을 내려받는 '가져다 쓰기' 노트북 일부는 실행 확인 전입니다.
 - [ ] GitHub Pages(github.io) 사이트 만들기와 공개
 - [ ] 데이터셋과 사전학습 모델 확정, 라이브러리 버전 고정

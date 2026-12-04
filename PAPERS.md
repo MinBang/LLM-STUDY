@@ -124,7 +124,7 @@
 | 2018 | [Sharp Nearby, Fuzzy Far Away: How Neural Language Models Use Context](https://aclanthology.org/P18-1027/) | Khandelwal, He, Qi & Jurafsky | ACL 2018 | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | 문맥을 잘라 내는 실험으로, LSTM 언어 모델이 가까운 문맥은 또렷이, 먼 문맥은 흐릿하게 씀을 보임 |
 | 2018 | [A Call for Clarity in Reporting BLEU Scores](https://aclanthology.org/W18-6319/) | Post | WMT 2018 | [1.7](act1-nlp-to-transformer/ch07-seq2seq/README.md) | 같은 번역도 설정에 따라 BLEU가 달라지는 문제를 지적하고 표준 도구 sacrebleu를 내놓음 |
 | 2018 | [Learning Word Vectors for 157 Languages](https://arxiv.org/abs/1802.06893) | Grave, Bojanowski, Gupta, Joulin & Mikolov | LREC 2018 | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 한국어를 포함한 157개 언어의 FastText 사전학습 벡터 |
-| 2019 | [What Does BERT Look At? An Analysis of BERT's Attention](https://arxiv.org/abs/1906.04341) | Clark, Khandelwal, Levy & Manning | BlackboxNLP 2019 | [1.9](act1-nlp-to-transformer/ch09-self-attention/README.md) | 목적어, 대명사의 지시 대상처럼 특정 관계를 따라가는 헤드를 찾아냄 |
+| 2019 | [What Does BERT Look At? An Analysis of BERT's Attention](https://arxiv.org/abs/1906.04341) | Clark, Khandelwal, Levy & Manning | BlackboxNLP 2019 | [1.9](act1-nlp-to-transformer/ch09-self-attention/README.md), [1.11](act1-nlp-to-transformer/ch11-pretrained-language-models/README.md) | 목적어, 대명사의 지시 대상처럼 특정 관계를 따라가는 헤드를 찾아냄 |
 | 2019 | [The Curious Case of Neural Text Degeneration](https://arxiv.org/abs/1904.09751) | Holtzman, Buys, Du, Forbes & Choi | ICLR 2020 | [2.8](act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) | top-p(뉴클리어스) 샘플링 |
 | 2019 | [Parameter-Efficient Transfer Learning for NLP](https://arxiv.org/abs/1902.00751) | Houlsby et al. | ICML 2019 | [2.11](act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/README.md) | 어댑터. 작은 모듈만 끼워 학습 |
 | 2019 | [Attention is not Explanation](https://arxiv.org/abs/1902.10186) | Jain & Wallace | NAACL 2019 | [1.8](act1-nlp-to-transformer/ch08-attention/README.md) | 어텐션 가중치를 곧바로 '설명'으로 해석하면 안 된다는 경고 |
@@ -153,6 +153,7 @@
 | 2020 | [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) | Brown et al. | NeurIPS 2020 | [2.8](act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) | GPT-3. 1,750억 파라미터와 문맥 내 학습(퓨샷) |
 | 2020 | [End-to-End Object Detection with Transformers](https://arxiv.org/abs/2005.12872) | Carion et al. | ECCV 2020 | [2.2](act2-transformer-everywhere/part1-vision/ch02-vision-transformer/README.md) | DETR. 트랜스포머로 객체 탐지 |
 | 2020 | [A Simple Framework for Contrastive Learning of Visual Representations](https://arxiv.org/abs/2002.05709) | Chen, Kornblith, Norouzi & Hinton | ICML 2020 | [2.3](act2-transformer-everywhere/part1-vision/ch03-self-supervised-vision/README.md) | SimCLR. 같은 이미지의 두 변형을 가깝게 하는 대조 학습 |
+| 2020 | [ELECTRA: Pre-training Text Encoders as Discriminators Rather Than Generators](https://arxiv.org/abs/2003.10555) | Clark, Luong, Le & Manning | ICLR 2020 | [1.11](act1-nlp-to-transformer/ch11-pretrained-language-models/README.md) | 빈칸을 채우는 대신 바뀐 토큰을 가려내게 해, 모든 자리에서 학습 신호를 얻는 효율적인 사전학습 |
 | 2020 | [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale](https://arxiv.org/abs/2010.11929) | Dosovitskiy et al. | ICLR 2021 | [2.0](act2-transformer-everywhere/ch00-prologue-everything-is-a-token/README.md), [2.2](act2-transformer-everywhere/part1-vision/ch02-vision-transformer/README.md) | ViT. 이미지 패치를 토큰으로 삼은 순수 트랜스포머 |
 | 2020 | [Shortcut Learning in Deep Neural Networks](https://arxiv.org/abs/2004.07780) | Geirhos, Jacobsen, Michaelis, Zemel, Brendel, Bethge & Wichmann | Nature Machine Intelligence | [1.8](act1-nlp-to-transformer/ch08-attention/README.md) | 신경망이 의도한 규칙 대신 데이터에서만 통하는 손쉬운 단서를 배우는 '지름길 학습'을 정리 |
 | 2020 | [Bootstrap Your Own Latent: A New Approach to Self-Supervised Learning](https://arxiv.org/abs/2006.07733) | Grill et al. | NeurIPS 2020 | [2.3](act2-transformer-everywhere/part1-vision/ch03-self-supervised-vision/README.md) | BYOL. 음성 예시 없이 교사-학생 구조로 학습 |
@@ -224,4 +225,6 @@
 - Olah (2015), ["Understanding LSTM Networks"](https://colah.github.io/posts/2015-08-Understanding-LSTMs/) (블로그)
 - Alammar (2018), "The Illustrated Transformer" (블로그)
 - Rush (2018), "The Annotated Transformer" (Harvard NLP 블로그)
+- Ruder (2018), ["NLP's ImageNet moment has arrived"](https://thegradient.pub/nlp-imagenet/) (The Gradient)
+- Alammar (2018), ["The Illustrated BERT, ELMo, and co."](https://jalammar.github.io/illustrated-bert/) (블로그)
 - Karpathy, nanoGPT (GitHub 저장소)

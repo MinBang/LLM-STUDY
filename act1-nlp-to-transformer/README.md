@@ -56,7 +56,7 @@
 | 1.8 | [어디를 볼 것인가 — 어텐션](ch08-attention/README.md) | [01_build_seq2seq_attention.ipynb](ch08-attention/01_build_seq2seq_attention.ipynb)<br>[02_lab_attention.ipynb](ch08-attention/02_lab_attention.ipynb) |
 | 1.9 | [스스로를 바라보는 어텐션 — 셀프 어텐션과 멀티헤드 어텐션](ch09-self-attention/README.md) | [01_build_self_attention.ipynb](ch09-self-attention/01_build_self_attention.ipynb) |
 | 1.10 | [어텐션만 있으면 된다 — 트랜스포머 조립하기](ch10-transformer/README.md) | [01_build_transformer.ipynb](ch10-transformer/01_build_transformer.ipynb)<br>[02_lab_transformer.ipynb](ch10-transformer/02_lab_transformer.ipynb)<br>[03_use_pretrained_translator.ipynb](ch10-transformer/03_use_pretrained_translator.ipynb) |
-| 1.11 | [사전학습의 시대 — ELMo, GPT, BERT](ch11-pretrained-language-models/README.md) | [01_build_mini_bert.ipynb](ch11-pretrained-language-models/01_build_mini_bert.ipynb)<br>[02_use_bert_finetuning.ipynb](ch11-pretrained-language-models/02_use_bert_finetuning.ipynb) |
+| 1.11 | [사전학습의 시대 — ELMo, GPT, BERT](ch11-pretrained-language-models/README.md) | [01_build_mini_bert.ipynb](ch11-pretrained-language-models/01_build_mini_bert.ipynb)<br>[02_lab_pretraining.ipynb](ch11-pretrained-language-models/02_lab_pretraining.ipynb)<br>[03_use_bert_finetuning.ipynb](ch11-pretrained-language-models/03_use_bert_finetuning.ipynb) |
 
 ## 관통 과제: 같은 문제를 더 좋은 도구로 다시 풀기
 
@@ -64,7 +64,7 @@
 
 | 과제 | 1회차 | 2회차 | 3회차 |
 |---|---|---|---|
-| 영화 리뷰 감성 분류(NSMC) | [1.3](ch03-neural-network-basics/README.md) TF-IDF + 다층 퍼셉트론 | [1.6](ch06-lstm-gru/README.md) 양방향 LSTM | [1.11](ch11-pretrained-language-models/README.md) 사전학습 BERT 미세조정 |
+| 영화 리뷰 감성 분류(NSMC) | [1.3](ch03-neural-network-basics/README.md) TF-IDF + 다층 퍼셉트론 | [1.6](ch06-lstm-gru/README.md) 양방향 LSTM | [1.11](ch11-pretrained-language-models/README.md) 미니 BERT 사전학습 + 미세조정 |
 | 한영 번역 | [1.7](ch07-seq2seq/README.md) Seq2Seq | [1.8](ch08-attention/README.md) Seq2Seq + 어텐션 | [1.10](ch10-transformer/README.md) 트랜스포머 |
 | 언어 모델과 글 생성 | [1.1](ch01-history-of-nlp/README.md) n-gram | [1.5](ch05-rnn/README.md) 글자 단위 RNN | [2.8](../act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) 미니 GPT (2막) |
 
@@ -73,6 +73,7 @@
 - 1회차 [1.3](ch03-neural-network-basics/README.md) TF-IDF + 다층 퍼셉트론: **85.24%**. 늘 '부정'으로 찍기만 해도 49.66%가 나오므로, 그 위의 약 35%포인트가 모델이 배운 몫입니다.
 - 덤 [1.4](ch04-word-embedding/README.md) 단어 벡터 평균 + 선형 모델: 81.23%. 단어의 뜻을 담아도 순서를 버리면 TF-IDF(85.23%)를 넘지 못합니다. 그래서 기록으로 남기지 않고, 순서를 읽는 모델로 넘어갑니다.
 - 2회차 [1.6](ch06-lstm-gru/README.md) 양방향 LSTM + Word2Vec: **86.93%**. 순서를 읽는 모델이 처음으로 TF-IDF를 넘었습니다. 틀리던 리뷰가 약 11% 줄었고, 단방향 LSTM만으로도 86.61%였습니다.
+- 3회차 [1.11](ch11-pretrained-language-models/README.md) 미니 BERT 사전학습 + 미세조정: **86.26%**. 학습용 리뷰를 정답 없이 읽혀 빈칸 채우기로 사전학습한 뒤 미세조정했습니다. 같은 구조를 처음부터 학습하면 85.57%이므로 사전학습이 0.69%포인트를 보탰지만, 1.6에는 못 미쳤습니다. 사전학습한 글이 미세조정의 데이터와 같은 200만 토큰뿐이었기 때문입니다. 사전학습의 진짜 힘은 정답이 적을 때 드러납니다. 정답이 1,000개뿐이면 처음부터 학습한 몸통은 66.85%, 사전학습한 몸통은 73.49%입니다(검증 정확도). 큰 말뭉치로 사전학습한 한국어 BERT는 실습 03에서 직접 미세조정해 볼 수 있습니다.
 
 **지금까지의 기록** (영화 리뷰 언어 모델, 시험 데이터의 글자당 퍼플렉서티, 낮을수록 좋음)
 
