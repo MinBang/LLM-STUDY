@@ -66,12 +66,17 @@
 |---|---|---|---|
 | 영화 리뷰 감성 분류(NSMC) | [1.3](ch03-neural-network-basics/README.md) TF-IDF + 다층 퍼셉트론 | [1.6](ch06-lstm-gru/README.md) 양방향 LSTM | [1.11](ch11-pretrained-language-models/README.md) 사전학습 BERT 미세조정 |
 | 한영 번역 | [1.7](ch07-seq2seq/README.md) Seq2Seq | [1.8](ch08-attention/README.md) Seq2Seq + 어텐션 | [1.10](ch10-transformer/README.md) 트랜스포머 |
-| 언어 모델과 글 생성 | [1.1](ch01-history-of-nlp/README.md) n-gram | [1.5](ch05-rnn/README.md) 문자 단위 RNN | [2.8](../act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) 미니 GPT (2막) |
+| 언어 모델과 글 생성 | [1.1](ch01-history-of-nlp/README.md) n-gram | [1.5](ch05-rnn/README.md) 글자 단위 RNN | [2.8](../act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) 미니 GPT (2막) |
 
 **지금까지의 기록** (영화 리뷰 감성 분류, 시험 데이터 정확도)
 
 - 1회차 [1.3](ch03-neural-network-basics/README.md) TF-IDF + 다층 퍼셉트론: **85.24%**. 늘 '부정'으로 찍기만 해도 49.66%가 나오므로, 그 위의 약 35%포인트가 모델이 배운 몫입니다.
 - 덤 [1.4](ch04-word-embedding/README.md) 단어 벡터 평균 + 선형 모델: 81.23%. 단어의 뜻을 담아도 순서를 버리면 TF-IDF(85.23%)를 넘지 못합니다. 그래서 기록으로 남기지 않고, 순서를 읽는 모델로 넘어갑니다.
+
+**지금까지의 기록** (영화 리뷰 언어 모델, 시험 데이터의 글자당 퍼플렉서티, 낮을수록 좋음)
+
+- 1회차 [1.1](ch01-history-of-nlp/README.md) n-gram: 1.1에서 잰 단어 단위 퍼플렉서티는 잣대가 달라 RNN과 바로 비교할 수 없습니다. 그래서 1.5에서 같은 방법을 글자 단위로 다시 쟀습니다. 글자 5-gram **16.89**.
+- 2회차 [1.5](ch05-rnn/README.md) 글자 단위 RNN(메모 256칸): **17.73**. 7.5분의 1의 숫자로 5-gram에 거의 다가갔고, 둘을 섞으면 15.38로 둘 다보다 낫습니다. 그러나 실제로 쓰는 과거가 열몇 글자뿐입니다.
 
 ## 1막을 마치면
 

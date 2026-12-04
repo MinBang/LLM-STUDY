@@ -4,8 +4,8 @@
     pip install koreanize-matplotlib
     python act1-nlp-to-transformer/ch05-rnn/images/make_figures.py
 
-이 스크립트는 개념 그림(fig01, fig02, fig03, fig06, fig07)을 그립니다.
-실험 결과 그림은 노트북이 그립니다(fig04, fig05, fig12는 01 노트북, fig08~fig11은 02 노트북).
+이 스크립트는 개념 그림(fig01, fig02, fig04, fig07, fig12)을 그립니다.
+실험 결과 그림은 노트북이 그립니다(fig03, fig05, fig06은 01 노트북, fig08~fig11은 02 노트북).
 색은 STYLE_GUIDE.md 6절의 색표를 따릅니다.
 """
 from pathlib import Path
@@ -138,7 +138,7 @@ def fig02_folded_unrolled():
     save(fig, "fig02_folded_unrolled.png")
 
 
-def fig03_io_shapes():
+def fig12_io_shapes():
     """입력과 출력의 네 가지 모양."""
     panels = [
         ("다대일", "리뷰 → 긍정/부정\n(감성 분류, 1.6)", [1, 1, 1, 1], [0, 0, 0, 1], 4),
@@ -165,7 +165,7 @@ def fig03_io_shapes():
         ax.text((n - 1) / 2, -0.95, desc, ha="center", va="center", fontsize=10, color=INK_2)
     fig.text(0.5, -0.03, "회색 칸: 입력   보라 칸: RNN 셀(모두 같은 가중치)   주황 칸: 출력",
              ha="center", fontsize=10, color=INK_2)
-    save(fig, "fig03_io_shapes.png")
+    save(fig, "fig12_io_shapes.png")
 
 
 def fig07_bptt_fading():
@@ -177,7 +177,7 @@ def fig07_bptt_fading():
     n = 6
     xs = [0.6 + 2.3 * i for i in range(n)]
     cy = 2.6
-    factor = 0.5
+    factor = 0.6
     for i, x in enumerate(xs):
         rnn_cell(ax, x, cy, label=rf"$\mathbf{{h}}_{i + 1}$")
         if i < n - 1:
@@ -196,12 +196,12 @@ def fig07_bptt_fading():
         ax.text(x, 0.55, f"{g:.2f}" if g < 1 else "1", ha="center", fontsize=11, color=ACCENT if g > 0.1 else FADED,
                 weight="bold")
     ax.text(xs[0] - 0.55, 1.65, "← 기울기가 거꾸로", fontsize=10, color=ACCENT)
-    ax.text(6.3, -0.45, "한 걸음 거슬러 갈 때마다 기울기가 0.5배가 된다면, 다섯 걸음 앞의 칸에는 3%만 닿습니다.",
+    ax.text(6.3, -0.45, "한 걸음 거슬러 갈 때마다 기울기가 0.6배가 된다면(수식 ④의 예), 다섯 걸음 앞의 칸에는 8%만 닿습니다.",
             ha="center", fontsize=10.5, color=INK)
     save(fig, "fig07_bptt_fading.png")
 
 
-def fig06_temperature():
+def fig04_temperature():
     """온도에 따라 달라지는 다음 글자 확률."""
     cands = ["재", "최", "감", "별"]
     z = np.array([2.0, 1.0, 0.5, -1.0])
@@ -223,12 +223,12 @@ def fig06_temperature():
     fig.text(0.5, -0.04, "점수(로짓) 2.0, 1.0, 0.5, -1.0을 온도 T로 나눈 뒤 소프트맥스에 넣은 결과",
              ha="center", fontsize=10, color=INK_2)
     fig.tight_layout()
-    save(fig, "fig06_temperature.png")
+    save(fig, "fig04_temperature.png")
 
 
 if __name__ == "__main__":
     fig01_postit_reader()
     fig02_folded_unrolled()
-    fig03_io_shapes()
+    fig04_temperature()
     fig07_bptt_fading()
-    fig06_temperature()
+    fig12_io_shapes()

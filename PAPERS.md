@@ -27,10 +27,10 @@
 | 1986 | [Learning Representations by Back-propagating Errors](https://doi.org/10.1038/323533a0) | Rumelhart, Hinton & Williams | Nature | [1.3](act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | 역전파로 다층 신경망을 학습시키는 방법을 널리 알림 |
 | 1990 | [A Statistical Approach to Machine Translation](https://aclanthology.org/J90-2002/) | Brown et al. | Computational Linguistics | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 번역을 확률 문제로 바꾼 IBM 연구진의 대표 논문 |
 | 1990 | [Indexing by Latent Semantic Analysis](https://www.microsoft.com/en-us/research/publication/indexing-by-latent-semantic-analysis/) | Deerwester, Dumais, Furnas, Landauer & Harshman | Journal of the American Society for Information Science | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 잠재 의미 분석(LSA). 단어-문서 횟수 표를 압축한 촘촘한 단어 벡터 |
-| 1990 | Finding Structure in Time | Elman | Cognitive Science | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | 단순 순환 신경망(Elman 네트워크) |
-| 1990 | Backpropagation Through Time: What It Does and How to Do It | Werbos | Proceedings of the IEEE | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | 시간 펼침 역전파(BPTT) 정리 |
+| 1990 | [Finding Structure in Time](https://doi.org/10.1207/s15516709cog1402_1) | Elman | Cognitive Science | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | 단순 순환 신경망(Elman 네트워크). 다음 글자·단어 예측만으로 단어 경계와 품사 같은 구조가 드러남 |
+| 1990 | [Backpropagation Through Time: What It Does and How to Do It](https://doi.org/10.1109/5.58337) | Werbos | Proceedings of the IEEE | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | 시간 펼침 역전파(BPTT) 정리 |
 | 1993 | [The Mathematics of Statistical Machine Translation: Parameter Estimation](https://aclanthology.org/J93-2003/) | Brown, Della Pietra, Della Pietra & Mercer | Computational Linguistics | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | IBM 모델. 번역을 확률 문제로 바꾼 통계적 기계 번역의 기초 |
-| 1994 | Learning Long-Term Dependencies with Gradient Descent is Difficult | Bengio, Simard & Frasconi | IEEE Transactions on Neural Networks | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | RNN의 기울기 소실 문제를 분석 |
+| 1994 | [Learning Long-Term Dependencies with Gradient Descent is Difficult](https://doi.org/10.1109/72.279181) | Bengio, Simard & Frasconi | IEEE Transactions on Neural Networks | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | 안정적인 기억과 먼 과거의 학습이 서로 부딪침을 보인 기울기 소실 분석 |
 | 1994 | [A New Algorithm for Data Compression](https://www.drdobbs.com/a-new-algorithm-for-data-compression/184402829) | Gage | The C Users Journal | [1.2](act1-nlp-to-transformer/ch02-text-to-numbers/README.md) | BPE의 원조. 자주 붙어 나오는 바이트 쌍을 안 쓰는 바이트로 바꿔 파일을 줄이는 압축 방법 |
 | 1995 | Improved Backing-off for M-gram Language Modeling | Kneser & Ney | ICASSP 1995 | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 신경망 이전 n-gram 언어 모델의 표준이 된 크네저-나이 스무딩 |
 | 1997 | Long Short-Term Memory | Hochreiter & Schmidhuber | Neural Computation | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 셀 상태와 게이트로 장기 기억을 가능하게 한 LSTM |
@@ -49,7 +49,7 @@
 | 2004 | [The Georgetown-IBM Experiment Demonstrated in January 1954](https://aclanthology.org/2004.amta-papers.12/) | Hutchins | AMTA 2004 | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 1954년 조지타운-IBM 번역 실험이 어떻게 준비되고 알려졌는지 되짚은 역사 연구 |
 | 2007 | [Large Language Models in Machine Translation](https://aclanthology.org/D07-1090/) | Brants, Popat, Xu, Och & Dean | EMNLP-CoNLL 2007 | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 최대 3,000억 개 n-gram으로 만든 '대형 언어 모델' |
 | 2009 | ImageNet: A Large-Scale Hierarchical Image Database | Deng et al. | CVPR 2009 | [2.1](act2-transformer-everywhere/part1-vision/ch01-images-as-numbers/README.md) | 딥러닝 붐의 연료가 된 대규모 이미지 데이터셋 |
-| 2010 | Recurrent Neural Network Based Language Model | Mikolov, Karafiát, Burget, Černocký & Khudanpur | Interspeech 2010 | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | RNN 언어 모델로 n-gram을 크게 앞섬 |
+| 2010 | [Recurrent Neural Network Based Language Model](https://www.isca-archive.org/interspeech_2010/mikolov10_interspeech.html) | Mikolov, Karafiát, Burget, Černocký & Khudanpur | Interspeech 2010 | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | RNN 언어 모델로 n-gram을 앞서고 음성 인식 오류를 줄임 |
 | 2012 | ImageNet Classification with Deep Convolutional Neural Networks | Krizhevsky, Sutskever & Hinton | NeurIPS 2012 | [2.1](act2-transformer-everywhere/part1-vision/ch01-images-as-numbers/README.md) | AlexNet. GPU로 학습한 CNN이 ImageNet을 압도하며 딥러닝 시대를 엶 |
 | 2012 | [On the Difficulty of Training Recurrent Neural Networks](https://arxiv.org/abs/1211.5063) | Pascanu, Mikolov & Bengio | ICML 2013 | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | 기울기 소실·폭주 분석과 기울기 클리핑 |
 | 2012 | [Japanese and Korean Voice Search](https://doi.org/10.1109/ICASSP.2012.6289079) | Schuster & Nakajima | ICASSP 2012 | [1.2](act1-nlp-to-transformer/ch02-text-to-numbers/README.md) | WordPiece 토큰화의 원조. 일본어·한국어 음성 검색을 위해 고안 |
@@ -113,6 +113,7 @@
 | 2018 | [Deep Contextualized Word Representations](https://arxiv.org/abs/1802.05365) | Peters et al. | NAACL 2018 | [1.11](act1-nlp-to-transformer/ch11-pretrained-language-models/README.md) | ELMo. 문맥에 따라 달라지는 단어 벡터 |
 | 2018 | Improving Language Understanding by Generative Pre-Training | Radford, Narasimhan, Salimans & Sutskever | OpenAI 기술 보고서 | [1.11](act1-nlp-to-transformer/ch11-pretrained-language-models/README.md), [2.8](act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) | GPT-1. 트랜스포머 디코더 사전학습 + 미세조정 |
 | 2018 | [Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition](https://arxiv.org/abs/1804.03209) | Warden | arXiv | [2.5](act2-transformer-everywhere/part2-speech/ch05-audio-as-numbers/README.md) | 짧은 음성 명령어 데이터셋 |
+| 2018 | [Sharp Nearby, Fuzzy Far Away: How Neural Language Models Use Context](https://aclanthology.org/P18-1027/) | Khandelwal, He, Qi & Jurafsky | ACL 2018 | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | 문맥을 잘라 내는 실험으로, LSTM 언어 모델이 가까운 문맥은 또렷이, 먼 문맥은 흐릿하게 씀을 보임 |
 | 2018 | [Learning Word Vectors for 157 Languages](https://arxiv.org/abs/1802.06893) | Grave, Bojanowski, Gupta, Joulin & Mikolov | LREC 2018 | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 한국어를 포함한 157개 언어의 FastText 사전학습 벡터 |
 | 2019 | [What Does BERT Look At? An Analysis of BERT's Attention](https://arxiv.org/abs/1906.04341) | Clark, Khandelwal, Levy & Manning | BlackboxNLP 2019 | [1.9](act1-nlp-to-transformer/ch09-self-attention/README.md) | 목적어, 대명사의 지시 대상처럼 특정 관계를 따라가는 헤드를 찾아냄 |
 | 2019 | [The Curious Case of Neural Text Degeneration](https://arxiv.org/abs/1904.09751) | Holtzman, Buys, Du, Forbes & Choi | ICLR 2020 | [2.8](act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) | top-p(뉴클리어스) 샘플링 |
@@ -205,7 +206,7 @@
 ## 함께 보면 좋은 자료
 
 - Jurafsky & Martin, 『Speech and Language Processing』 3판 초안 — 3장 N-gram Language Models
-- Karpathy (2015), "The Unreasonable Effectiveness of Recurrent Neural Networks" (블로그)
+- Karpathy (2015), ["The Unreasonable Effectiveness of Recurrent Neural Networks"](https://karpathy.github.io/2015/05/21/rnn-effectiveness/) (블로그)
 - Olah (2015), "Understanding LSTM Networks" (블로그)
 - Alammar (2018), "The Illustrated Transformer" (블로그)
 - Rush (2018), "The Annotated Transformer" (Harvard NLP 블로그)

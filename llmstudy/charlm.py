@@ -1,8 +1,9 @@
-"""문자 단위 언어 모델 도우미 (1.5).
+"""글자 단위 언어 모델 도우미 (1.5).
 
 1.5의 실습 01에서 한 단계씩 만든 코드를 그대로 모아 둔 모듈입니다.
-영화 리뷰(NSMC)를 글자 단위로 읽는 언어 모델을 같은 데이터, 같은 잣대(글자당 퍼플렉서티)로
-비교할 수 있게 해 줍니다. 1.6의 LSTM·GRU와 2.8의 미니 GPT가 이 모듈을 다시 씁니다.
+영화 리뷰(NSMC)를 글자 단위로 읽는 언어 모델들을 같은 데이터, 같은 잣대(글자당 퍼플렉서티)로
+비교할 수 있게 해 줍니다. 비교 기준인 글자 n-gram(ngram_*)도 들어 있습니다.
+1.6의 LSTM·GRU와 2.8의 미니 GPT가 이 모듈을 다시 씁니다.
 
     from llmstudy.data import nsmc_splits
     from llmstudy.charlm import char_stream, build_char_vocab, encode, CharLM, perplexity
@@ -20,7 +21,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 __all__ = ["UNK", "char_stream", "build_char_vocab", "encode", "batchify", "CharLM",
-           "detach_state", "train_epoch", "perplexity", "generate"]
+           "detach_state", "train_epoch", "next_char_logprobs", "perplexity", "generate",
+           "ngram_normalize", "ngram_counts", "ngram_order_probs", "fit_interpolation"]
 
 UNK = "<unk>"
 
@@ -103,16 +105,24 @@ def train_epoch(model, x, y, optimizer, seq_len, clip=1.0, scheduler=None, devic
 
 
 @torch.no_grad()
-def perplexity(model, ids, batch_size=64, seq_len=100, device="cpu"):
-    """글자당 퍼플렉서티: 정답 글자에 준 확률의 -log를 평균해 exp를 씌운 값입니다."""
+def next_char_logprobs(model, ids, batch_size=64, seq_len=200, device="cpu"):
+    """ids의 각 글자(첫 글자 제외)에 모델이 준 log 확률을 1차원 텐서로 돌려줍니다.
+
+    batchify로 나란히 계산한 뒤 원래 순서로 펼치므로, 결과의 m번째 값은 ids[1 + m]의 log 확률입니다.
+    batch_size로 나눠 떨어지지 않는 끝의 몇 글자는 빠집니다.
+    """
     model.eval()
     x, y = batchify(ids, batch_size)
-    h, total = None, 0.0
+    h, out = None, []
     for i in range(0, x.size(1), seq_len):
-        xb, yb = x[:, i:i + seq_len].to(device), y[:, i:i + seq_len].to(device)
-        logits, h = model(xb, h)
-        total += F.cross_entropy(logits.reshape(-1, logits.size(-1)), yb.reshape(-1), reduction="sum").item()
-    return math.exp(total / y.numel())
+        logits, h = model(x[:, i:i + seq_len].to(device), h)
+        out.append(-F.cross_entropy(logits.transpose(1, 2), y[:, i:i + seq_len].to(device), reduction="none").cpu())
+    return torch.cat(out, dim=1).reshape(-1)
+
+
+def perplexity(model, ids, batch_size=64, seq_len=200, device="cpu"):
+    """글자당 퍼플렉서티: 정답 글자에 준 확률의 -log를 평균해 exp를 씌운 값입니다."""
+    return math.exp(-next_char_logprobs(model, ids, batch_size, seq_len, device).mean().item())
 
 
 @torch.no_grad()
@@ -134,3 +144,57 @@ def generate(model, vocab, prompt, n_chars=100, temperature=1.0, generator=None,
         out.append(vocab[nxt])
         logits, h = model(torch.tensor([[nxt]], device=device), h)
     return prompt + "".join(out)
+
+
+# ---------------------------------------------------------------------------
+# 비교 기준: 글자 n-gram (1.1의 방법을 글자에 적용)
+# ---------------------------------------------------------------------------
+UNK_CHAR = "\x00"
+
+
+def ngram_normalize(text, vocab):
+    """어휘집에 없는 글자를 모두 한 글자(UNK_CHAR)로 바꿉니다. 신경망 모델의 <unk>와 같은 처리입니다."""
+    known = set(vocab[1:])
+    return "".join(c if c in known else UNK_CHAR for c in text)
+
+
+def ngram_counts(text, order=5):
+    """1글자부터 order글자까지 모든 조각의 횟수를 셉니다. counts[k-1]이 k글자 조각의 횟수입니다."""
+    return [Counter(text[i:i + k] for i in range(len(text) - k + 1)) for k in range(1, order + 1)]
+
+
+def ngram_order_probs(text, counts):
+    """text의 각 위치 t에서 차수 k = 1..order의 n-gram이 정답 글자 text[t]에 준 확률을 표로 돌려줍니다.
+
+    반환: P (len(text), order) 배열과 seen (len(text),) 배열.
+    seen[t]는 '앞 k-1글자 문맥을 학습 데이터에서 본 적 있는' 가장 큰 차수 k입니다.
+    """
+    import numpy as np
+
+    order, total = len(counts), sum(counts[0].values())
+    rows, seen = [], []
+    for t, c in enumerate(text):
+        row, s = [counts[0][c] / total] + [0.0] * (order - 1), 1
+        for k in range(2, order + 1):
+            if t - k + 1 < 0:
+                break
+            ctx = text[t - k + 1:t]
+            d = counts[k - 2][ctx]
+            if d == 0:                      # 이 문맥을 본 적이 없으면 더 긴 문맥도 본 적이 없습니다
+                break
+            row[k - 1], s = counts[k - 1][ctx + c] / d, k
+        rows.append(row)
+        seen.append(s)
+    return np.array(rows), np.array(seen)
+
+
+def fit_interpolation(P, iters=50):
+    """차수별 확률 표 P를 섞을 가중치 λ를 EM으로 찾습니다(검증 데이터의 P를 넣으세요)."""
+    import numpy as np
+
+    lam = np.full(P.shape[1], 1 / P.shape[1])
+    for _ in range(iters):
+        r = P * lam
+        r /= r.sum(1, keepdims=True)
+        lam = r.mean(0)
+    return lam
