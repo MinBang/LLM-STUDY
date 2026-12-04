@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 데이터와 학습 결과물 (용량이 커서 저장소에 넣지 않음)
+data/
+checkpoints/
+runs/
+wandb/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+
+# 편집기·운영체제
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,59 @@
+# 1막. 단어에서 트랜스포머까지 — 자연어 처리의 계보
+
+> **1막의 목표**: "트랜스포머는 왜 이렇게 생겼을까?"라는 질문에 스스로 답할 수 있게 되는 것.
+
+## 1막의 이야기
+
+1950년대 사람들은 문법 규칙을 하나하나 적어 컴퓨터에게 말을 가르치려 했습니다. 규칙은 끝없이 늘어났고, 1990년대에는 데이터에서 단어의 확률을 세는 통계적 방법이 그 자리를 차지했습니다. 하지만 확률표는 처음 보는 단어 조합 앞에서 무력했습니다. 2000년대에 신경망은 단어를 의미가 담긴 벡터로 바꾸어 이 문제를 풀었고, RNN과 LSTM은 문장의 순서를 읽기 시작했습니다. 번역을 위해 등장한 Seq2Seq는 문장 전체를 벡터 하나에 담아야 하는 병목에 부딪혔고, 어텐션이 이를 풀었습니다. 그리고 2017년, "어텐션만 있으면 된다"는 트랜스포머가 순환 구조를 걷어 내며 오늘날 AI의 뼈대가 되었습니다.
+
+1막은 이 70년을 **'앞 모델이 남긴 문제를 다음 모델이 어떻게 풀었는가'** 라는 한 줄의 사슬로 따라갑니다. 모든 모델은 PyTorch로 직접 만들어 봅니다.
+
+## 문제와 해결의 사슬
+
+| 장 | 시대·모델 | 풀어낸 문제 | 남긴 문제 |
+|---|---|---|---|
+| [1.1](ch01-history-of-nlp/README.md) | 규칙 기반 → 통계 기반(n-gram) | 사람이 규칙을 일일이 적는 대신, 데이터에서 단어의 확률을 배운다 | 처음 보는 단어 조합에 약하고(희소성), 바로 앞 몇 단어밖에 보지 못한다 |
+| [1.2](ch02-text-to-numbers/README.md) | 토큰화, 원-핫 벡터, TF-IDF | 글자를 계산할 수 있는 숫자와 벡터로 바꾼다 | 원-핫 벡터끼리는 모두 똑같이 떨어져 있어, 단어 사이의 의미 거리를 담지 못한다 |
+| [1.3](ch03-neural-network-basics/README.md) | 퍼셉트론 → 다층 신경망과 역전파 | 직선 하나로 나눌 수 없는 문제(XOR)를 풀고, 수많은 가중치를 데이터로부터 자동으로 조정한다 | (도구를 갖추는 장) 이제 이 학습 방법으로 단어의 의미 자체를 배울 차례 |
+| [1.4](ch04-word-embedding/README.md) | 신경망 언어 모델(NNLM), Word2Vec | 비슷한 단어를 비슷한 벡터로 표현해, 처음 보는 조합에도 일반화한다(희소성 완화) | 단어 순서와 문맥을 모르고, 뜻이 여럿인 단어도 벡터가 하나뿐이다 |
+| [1.5](ch05-rnn/README.md) | 순환 신경망(RNN) | 길이가 제각각인 순서 데이터를 같은 가중치로 처리하고, 앞 내용을 은닉 상태로 이어 간다 | 문장이 길어지면 기울기가 소실되어 먼 앞부분을 학습하지 못한다(장기 의존성 문제) |
+| [1.6](ch06-lstm-gru/README.md) | LSTM, GRU | 게이트와 덧셈 경로로 기울기 소실을 줄여 긴 문맥을 기억한다 | 문장 하나에 답 하나는 잘하지만, 번역처럼 길이가 다른 문장으로 바꾸는 일은 아직 못 한다 |
+| [1.7](ch07-seq2seq/README.md) | Seq2Seq(인코더-디코더) | 입력과 출력의 길이가 다른 '문장 → 문장' 변환을 하나의 신경망으로 학습한다 | 입력 전체를 고정 길이 벡터 하나에 눌러 담아야 해서, 문장이 길어질수록 성능이 떨어진다(병목) |
+| [1.8](ch08-attention/README.md) | 어텐션(Bahdanau, Luong) | 매 순간 입력 전체를 다시 보며 필요한 부분만 골라 써서, 고정 길이 벡터 병목을 없앤다 | 여전히 RNN이 단어를 하나씩 차례로 읽어야 해서 느리고, 병렬 계산이 어렵다 |
+| [1.9](ch09-self-attention/README.md) | 셀프 어텐션, 멀티헤드 어텐션 | 순환 없이 모든 단어 쌍의 관계를 한 번에(병렬로) 계산하고, 먼 단어도 한 걸음에 연결한다 | 단어의 순서를 모르고, 이것만으로는 깊게 쌓았을 때 학습이 불안정하다 |
+| [1.10](ch10-transformer/README.md) | 트랜스포머 | 순환을 완전히 없애 병렬로 학습하고, 위치 인코딩·잔차 연결·층 정규화로 깊게 쌓아도 안정적으로 학습한다 | 과제마다 데이터를 모아 처음부터 학습하기엔 비싸다. 문장 길이의 제곱으로 늘어나는 계산량도 숙제로 남는다 |
+| [1.11](ch11-pretrained-language-models/README.md) | 사전학습 언어 모델(ELMo, GPT, BERT) | 레이블 없는 대량의 글로 언어를 먼저 배워, 적은 데이터로도 여러 과제를 잘 풀고 문맥에 따라 단어 벡터가 달라진다 | (2막으로) 토큰이라면 글자가 아니어도 되지 않을까? 다음 토큰 예측을 끝까지 키우면 무엇이 될까? |
+
+## 장 목록
+
+| 장 | 제목 | 실습 노트북 |
+|---|---|---|
+| 1.1 | [자연어 처리의 긴 여정 — 규칙에서 통계까지](ch01-history-of-nlp/README.md) | [01_build_ngram_lm.ipynb](ch01-history-of-nlp/01_build_ngram_lm.ipynb)<br>[02_use_nlp_pipelines.ipynb](ch01-history-of-nlp/02_use_nlp_pipelines.ipynb) |
+| 1.2 | [텍스트를 숫자로 — 토큰화와 단어 표현](ch02-text-to-numbers/README.md) | [01_build_bpe_and_tfidf.ipynb](ch02-text-to-numbers/01_build_bpe_and_tfidf.ipynb)<br>[02_use_pretrained_tokenizers.ipynb](ch02-text-to-numbers/02_use_pretrained_tokenizers.ipynb) |
+| 1.3 | [기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음](ch03-neural-network-basics/README.md) | [01_build_neural_net_numpy.ipynb](ch03-neural-network-basics/01_build_neural_net_numpy.ipynb)<br>[02_build_pytorch_basics.ipynb](ch03-neural-network-basics/02_build_pytorch_basics.ipynb)<br>[03_build_sentiment_mlp.ipynb](ch03-neural-network-basics/03_build_sentiment_mlp.ipynb) |
+| 1.4 | [단어의 뜻을 벡터로 — 단어 임베딩](ch04-word-embedding/README.md) | [01_build_word2vec.ipynb](ch04-word-embedding/01_build_word2vec.ipynb)<br>[02_use_pretrained_embeddings.ipynb](ch04-word-embedding/02_use_pretrained_embeddings.ipynb) |
+| 1.5 | [순서를 기억하는 신경망 — RNN](ch05-rnn/README.md) | [01_build_char_rnn.ipynb](ch05-rnn/01_build_char_rnn.ipynb)<br>[02_lab_vanishing_gradient.ipynb](ch05-rnn/02_lab_vanishing_gradient.ipynb) |
+| 1.6 | [오래 기억하는 법 — LSTM과 GRU](ch06-lstm-gru/README.md) | [01_build_lstm_gru.ipynb](ch06-lstm-gru/01_build_lstm_gru.ipynb)<br>[02_build_sentiment_lstm.ipynb](ch06-lstm-gru/02_build_sentiment_lstm.ipynb) |
+| 1.7 | [문장을 문장으로 — Seq2Seq](ch07-seq2seq/README.md) | [01_build_seq2seq.ipynb](ch07-seq2seq/01_build_seq2seq.ipynb)<br>[02_lab_bottleneck.ipynb](ch07-seq2seq/02_lab_bottleneck.ipynb) |
+| 1.8 | [어디를 볼 것인가 — 어텐션](ch08-attention/README.md) | [01_build_seq2seq_attention.ipynb](ch08-attention/01_build_seq2seq_attention.ipynb) |
+| 1.9 | [스스로를 바라보는 어텐션 — 셀프 어텐션과 멀티헤드 어텐션](ch09-self-attention/README.md) | [01_build_self_attention.ipynb](ch09-self-attention/01_build_self_attention.ipynb) |
+| 1.10 | [어텐션만 있으면 된다 — 트랜스포머 조립하기](ch10-transformer/README.md) | [01_build_transformer.ipynb](ch10-transformer/01_build_transformer.ipynb)<br>[02_use_pretrained_translator.ipynb](ch10-transformer/02_use_pretrained_translator.ipynb) |
+| 1.11 | [사전학습의 시대 — ELMo, GPT, BERT](ch11-pretrained-language-models/README.md) | [01_build_mini_bert.ipynb](ch11-pretrained-language-models/01_build_mini_bert.ipynb)<br>[02_use_bert_finetuning.ipynb](ch11-pretrained-language-models/02_use_bert_finetuning.ipynb) |
+
+## 관통 과제: 같은 문제를 더 좋은 도구로 다시 풀기
+
+1막에서는 같은 과제를 장이 바뀔 때마다 새 도구로 다시 풉니다. 성능 숫자가 오르는 것을 직접 확인하면 '왜 다음 모델이 필요했는지'가 몸으로 이해됩니다.
+
+| 과제 | 1회차 | 2회차 | 3회차 |
+|---|---|---|---|
+| 영화 리뷰 감성 분류(NSMC) | [1.3](ch03-neural-network-basics/README.md) TF-IDF + 다층 퍼셉트론 | [1.6](ch06-lstm-gru/README.md) 양방향 LSTM | [1.11](ch11-pretrained-language-models/README.md) 사전학습 BERT 미세조정 |
+| 한영 번역 | [1.7](ch07-seq2seq/README.md) Seq2Seq | [1.8](ch08-attention/README.md) Seq2Seq + 어텐션 | [1.10](ch10-transformer/README.md) 트랜스포머 |
+| 언어 모델과 글 생성 | [1.1](ch01-history-of-nlp/README.md) n-gram | [1.5](ch05-rnn/README.md) 문자 단위 RNN | [2.8](../act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) 미니 GPT (2막) |
+
+## 1막을 마치면
+
+- 자연어 처리 70년의 흐름을 '문제 → 해결'의 사슬로 설명할 수 있습니다.
+- 셀프 어텐션과 트랜스포머를 PyTorch로 밑바닥부터 구현할 수 있습니다.
+- 사전학습 모델을 불러와 미세조정하고, 그 안의 구조를 직접 만든 코드와 대응시켜 읽을 수 있습니다.
+
+→ 다음: [2막. 트랜스포머, 언어를 넘어서](../act2-transformer-everywhere/README.md)
