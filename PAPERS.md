@@ -30,6 +30,7 @@
 | 1990 | Backpropagation Through Time: What It Does and How to Do It | Werbos | Proceedings of the IEEE | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | 시간 펼침 역전파(BPTT) 정리 |
 | 1993 | [The Mathematics of Statistical Machine Translation: Parameter Estimation](https://aclanthology.org/J93-2003/) | Brown, Della Pietra, Della Pietra & Mercer | Computational Linguistics | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | IBM 모델. 번역을 확률 문제로 바꾼 통계적 기계 번역의 기초 |
 | 1994 | Learning Long-Term Dependencies with Gradient Descent is Difficult | Bengio, Simard & Frasconi | IEEE Transactions on Neural Networks | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | RNN의 기울기 소실 문제를 분석 |
+| 1994 | A New Algorithm for Data Compression | Gage | The C Users Journal | [1.2](act1-nlp-to-transformer/ch02-text-to-numbers/README.md) | BPE의 원조. 자주 붙어 나오는 바이트 쌍을 안 쓰는 바이트로 바꿔 파일을 줄이는 압축 방법 |
 | 1995 | Improved Backing-off for M-gram Language Modeling | Kneser & Ney | ICASSP 1995 | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 신경망 이전 n-gram 언어 모델의 표준이 된 크네저-나이 스무딩 |
 | 1997 | Long Short-Term Memory | Hochreiter & Schmidhuber | Neural Computation | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 셀 상태와 게이트로 장기 기억을 가능하게 한 LSTM |
 | 1997 | Bidirectional Recurrent Neural Networks | Schuster & Paliwal | IEEE Transactions on Signal Processing | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 양방향 RNN |
