@@ -2,13 +2,13 @@
 
 > **상태**: 설계 완료 · 본문 집필 예정  
 > **위치**: [2막](../../README.md) › [1부 이미지](../README.md) › 2.3  
-> 이전: [2.2 이미지는 16×16 단어다 — 비전 트랜스포머(ViT)](../ch02-vision-transformer/README.md) · 다음: [2.4 그림과 말을 잇다 — CLIP](../ch04-clip/README.md)
+> 이전: [2.2 16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](../ch02-vision-transformer/README.md) · 다음: [2.4 그림과 말을 잇다 — CLIP](../ch04-clip/README.md)
 
 **한 줄 요약** — 레이블 없이 이미지만으로 학습하는 방법을 배웁니다. BERT의 빈칸 채우기를 이미지로 옮긴 MAE와, 스스로를 가르치는 DINO를 살펴봅니다.
 
 **비유로 먼저 보기** — MAE는 그림의 75%를 포스트잇으로 가리고 남은 25%만 보고 전체를 그려 내는 연습입니다. 이 연습을 많이 하면 '그림이 대체로 어떻게 생겼는지'를 깊이 이해하게 됩니다.
 
-**1막과의 연결** — 마스크 언어 모델(1.11), ViT(2.2)
+**1막과의 연결** — 마스크 언어 모델링(1.11), ViT(2.2)
 
 ## 이 장에서 던지는 질문
 
@@ -27,7 +27,7 @@
 
 ## 미리 알아 둘 것
 
-- **앞선 내용**: [2.2 이미지는 16×16 단어다 — 비전 트랜스포머(ViT)](../ch02-vision-transformer/README.md), [1.11 사전학습의 시대 — ELMo, GPT, BERT](../../../act1-nlp-to-transformer/ch11-pretrained-language-models/README.md)
+- **앞선 내용**: [2.2 16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](../ch02-vision-transformer/README.md), [1.11 사전학습의 시대 — ELMo, GPT, BERT](../../../act1-nlp-to-transformer/ch11-pretrained-language-models/README.md)
 - **수학** ([0막](../../../act0-math/README.md), 구성 예정): 노름(벡터의 길이), 지수 이동 평균, 엔트로피와 교차 엔트로피
 
 ## 이야기 흐름
@@ -51,7 +51,7 @@
 L = \frac{1}{|\mathcal{M}|}\sum_{i \in \mathcal{M}} \lVert \mathbf{x}_i - \hat{\mathbf{x}}_i \rVert^2
 ```
 
-가려진 패치(M)에 대해서만 원래 픽셀과 복원한 픽셀의 차이를 잽니다.
+가려진 패치(M)에서만 원래 픽셀과 복원한 픽셀의 차이를 잽니다.
 
 **② DINO 손실**
 

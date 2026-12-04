@@ -2,7 +2,7 @@
 
 > **상태**: 설계 완료 · 본문 집필 예정  
 > **위치**: [2막](../../README.md) › [3부 생성](../README.md) › 2.11  
-> 이전: [2.10 사람의 뜻에 맞추기 — 지시 학습과 정렬](../ch10-instruction-tuning-and-alignment/README.md) · 다음: [2.12 그림을 그리는 트랜스포머 — 확산 모델과 DiT](../ch12-image-generation/README.md)
+> 이전: [2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬](../ch10-instruction-tuning-and-alignment/README.md) · 다음: [2.12 그림을 그리는 트랜스포머 — 확산 모델과 DiT](../ch12-image-generation/README.md)
 
 **한 줄 요약** — 수십억 개 파라미터를 다 고치지 않고 작은 행렬 두 개만 학습하는 LoRA, 모델 크기를 줄이는 양자화, 그리고 모델이 모르는 지식을 검색해서 넣어 주는 RAG로 'LLM을 내 문제에 맞춰 쓰는 법'을 배웁니다.
 
@@ -28,7 +28,7 @@
 
 ## 미리 알아 둘 것
 
-- **앞선 내용**: [2.8 다음 토큰을 맞혀라 — GPT와 언어 생성](../ch08-gpt/README.md), [2.10 사람의 뜻에 맞추기 — 지시 학습과 정렬](../ch10-instruction-tuning-and-alignment/README.md)
+- **앞선 내용**: [2.8 다음 토큰을 맞혀라 — GPT와 언어 생성](../ch08-gpt/README.md), [2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬](../ch10-instruction-tuning-and-alignment/README.md)
 - **수학** ([0막](../../../act0-math/README.md), 구성 예정): 행렬의 랭크와 저랭크 분해, 부동소수점과 수의 표현, 내적과 코사인 유사도
 
 ## 이야기 흐름

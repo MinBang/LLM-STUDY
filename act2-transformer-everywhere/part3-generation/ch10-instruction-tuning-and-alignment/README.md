@@ -1,10 +1,10 @@
-# 2.10 사람의 뜻에 맞추기 — 지시 학습과 정렬
+# 2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬
 
 > **상태**: 설계 완료 · 본문 집필 예정  
 > **위치**: [2막](../../README.md) › [3부 생성](../README.md) › 2.10  
 > 이전: [2.9 오늘날의 LLM은 어떻게 생겼나 — 현대 트랜스포머 해부](../ch09-modern-llm-architecture/README.md) · 다음: [2.11 적은 자원으로 고쳐 쓰기 — LoRA와 RAG](../ch11-lora-and-rag/README.md)
 
-**한 줄 요약** — 글을 이어 쓰기만 하던 언어 모델이 어떻게 질문에 답하고 지시를 따르는 어시스턴트가 될까요? 지도 미세조정(SFT), 인간 피드백 기반 강화학습(RLHF), DPO, 그리고 추론 모델까지 정렬의 흐름을 배웁니다.
+**한 줄 요약** — 글을 이어 쓰기만 하던 언어 모델이 어떻게 질문에 답하고 지시를 따르는 어시스턴트가 될까요? 지도 미세조정(SFT), 인간 피드백 기반 강화학습(RLHF), DPO, 그리고 추론(reasoning) 모델까지 AI 정렬(alignment)의 흐름을 배웁니다.
 
 **비유로 먼저 보기** — 사전학습만 마친 모델은 '아는 것은 많지만 일하는 법은 모르는 신입'입니다. SFT는 모범 답안을 보여 주며 일을 가르치는 실무 교육이고, RLHF와 DPO는 '이 답보다 저 답이 낫다'는 선배의 피드백으로 감각을 다듬는 과정입니다.
 
@@ -25,7 +25,7 @@
 - 보상 모델(브래들리-테리 모형)과 PPO 기반 RLHF의 흐름, KL 페널티의 역할을 설명할 수 있습니다.
 - DPO 손실을 이해하고 직접 구현할 수 있습니다.
 - 생각의 사슬과 추론 모델(검증 가능한 보상을 쓰는 강화학습)의 핵심을 설명할 수 있습니다.
-- 정렬의 한계(보상 해킹, 아첨, 환각)를 설명할 수 있습니다.
+- AI 정렬의 한계(보상 해킹, 아첨, 환각)를 설명할 수 있습니다.
 
 ## 미리 알아 둘 것
 
@@ -40,9 +40,9 @@
 4. 보상 모델: 브래들리-테리 모형
 5. RLHF: PPO로 보상을 높이되, KL 페널티로 원래 모델에서 너무 멀어지지 않게
 6. DPO(2023): 보상 모델 없이 선호를 바로 학습
-7. AI 피드백과 원칙 기반 정렬(Constitutional AI)
+7. AI 피드백과 원칙 기반 AI 정렬(Constitutional AI)
 8. 생각의 사슬과 추론 모델: 검증 가능한 보상으로 '생각하는 법' 강화하기
-9. 정렬의 한계: 보상 해킹, 아첨, 환각
+9. AI 정렬의 한계: 보상 해킹, 아첨, 환각
 
 ## 핵심 수식 미리 보기
 
@@ -86,7 +86,7 @@ L_{\text{DPO}} = -\log \sigma\left(\beta \log \frac{\pi_\theta(y_w \mid x)}{\pi_
 - **Christiano et al. (2017)**. [Deep Reinforcement Learning from Human Preferences](https://arxiv.org/abs/1706.03741). *NeurIPS 2017*. — 사람의 선호 비교로 보상을 학습하는 RLHF의 원형
 - **Schulman, Wolski, Dhariwal, Radford & Klimov (2017)**. [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347). *arXiv*. — PPO. 안정적인 정책 최적화 알고리즘
 - **Stiennon et al. (2020)**. [Learning to Summarize from Human Feedback](https://arxiv.org/abs/2009.01325). *NeurIPS 2020*. — 언어 모델에 RLHF를 적용한 요약 연구
-- **Bai et al. (2022)**. [Constitutional AI: Harmlessness from AI Feedback](https://arxiv.org/abs/2212.08073). *arXiv*. — 원칙(헌법)과 AI 피드백으로 정렬
+- **Bai et al. (2022)**. [Constitutional AI: Harmlessness from AI Feedback](https://arxiv.org/abs/2212.08073). *arXiv*. — 원칙(헌법)과 AI 피드백을 쓰는 AI 정렬 방법
 - **Ouyang et al. (2022)**. [Training Language Models to Follow Instructions with Human Feedback](https://arxiv.org/abs/2203.02155). *NeurIPS 2022*. — InstructGPT. SFT → 보상 모델 → PPO 3단계 레시피
 - **Wei et al. (2022)**. [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903). *NeurIPS 2022*. — 생각의 사슬(CoT) 프롬프팅
 - **Rafailov et al. (2023)**. [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](https://arxiv.org/abs/2305.18290). *NeurIPS 2023*. — DPO. 보상 모델과 강화학습 없이 선호를 직접 학습
@@ -99,7 +99,7 @@ L_{\text{DPO}} = -\log \sigma\left(\beta \log \frac{\pi_\theta(y_w \mid x)}{\pi_
 | 노트북 | 종류 | 내용 |
 |---|---|---|
 | [01_build_sft_and_dpo.ipynb](01_build_sft_and_dpo.ipynb) | 만들기 | **SFT와 DPO 직접 구현하기** — 채팅 템플릿 만들기 / 손실 마스킹을 적용한 SFT 구현 / 작은 선호 데이터 준비 / DPO 손실 직접 구현과 학습 / 학습 전후 응답 비교 |
-| [02_use_trl.ipynb](02_use_trl.ipynb) | 가져다 쓰기 | **TRL 라이브러리로 정렬하기** — TRL로 SFT 재현 / TRL로 DPO 재현 / 공개 모델의 채팅 템플릿 살펴보기 |
+| [02_use_trl.ipynb](02_use_trl.ipynb) | 가져다 쓰기 | **TRL 라이브러리로 SFT와 DPO 하기** — TRL로 SFT 재현 / TRL로 DPO 재현 / 공개 모델의 채팅 템플릿 살펴보기 |
 
 > 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
 
@@ -120,6 +120,6 @@ AI 정렬(AI Alignment) · 지시 학습(Instruction Tuning) · 지도 미세조
 
 ## 남은 문제, 그리고 다음 장
 
-이 모든 과정을 수십억 개 파라미터 전체에 대해 하려면 GPU가 너무 많이 듭니다. 그리고 모델이 학습한 뒤에 생긴 지식은 어떻게 알려 줄까요?
+이 모든 과정을 수십억 개 파라미터를 모두 고쳐 가며 하려면 GPU가 너무 많이 듭니다. 그리고 모델이 학습한 뒤에 생긴 지식은 어떻게 알려 줄까요?
 
 → 다음: [2.11 적은 자원으로 고쳐 쓰기 — LoRA와 RAG](../ch11-lora-and-rag/README.md)

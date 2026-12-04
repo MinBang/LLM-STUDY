@@ -2,7 +2,7 @@
 
 > **상태**: 설계 완료 · 본문 집필 예정  
 > **위치**: [2막](../../README.md) › [3부 생성](../README.md) › 2.9  
-> 이전: [2.8 다음 토큰을 맞혀라 — GPT와 언어 생성](../ch08-gpt/README.md) · 다음: [2.10 사람의 뜻에 맞추기 — 지시 학습과 정렬](../ch10-instruction-tuning-and-alignment/README.md)
+> 이전: [2.8 다음 토큰을 맞혀라 — GPT와 언어 생성](../ch08-gpt/README.md) · 다음: [2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬](../ch10-instruction-tuning-and-alignment/README.md)
 
 **한 줄 요약** — 2017년의 트랜스포머와 오늘날의 LLM(LLaMA 계열 등)은 무엇이 다를까요? RMSNorm, RoPE, SwiGLU, GQA, KV 캐시, MoE를 하나씩 미니 GPT에 끼워 넣으며 그 이유를 이해합니다.
 
@@ -133,4 +133,4 @@ RMSNorm(Root Mean Square Normalization) · Pre-LN(Pre-Layer Normalization) · Ro
 
 구조는 완성됐습니다. 그런데 사전학습만 한 모델에게 질문을 하면 답 대신 엉뚱한 글을 이어 씁니다. 어떻게 해야 '말이 통하는' 어시스턴트가 될까요?
 
-→ 다음: [2.10 사람의 뜻에 맞추기 — 지시 학습과 정렬](../ch10-instruction-tuning-and-alignment/README.md)
+→ 다음: [2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬](../ch10-instruction-tuning-and-alignment/README.md)

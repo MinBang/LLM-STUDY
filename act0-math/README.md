@@ -44,7 +44,7 @@
 | 지수와 로그 | [1.1 자연어 처리의 긴 여정 — 규칙에서 통계까지](../act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | [1.1](../act1-nlp-to-transformer/ch01-history-of-nlp/README.md), [1.2](../act1-nlp-to-transformer/ch02-text-to-numbers/README.md), [1.7](../act1-nlp-to-transformer/ch07-seq2seq/README.md), [2.0](../act2-transformer-everywhere/ch00-prologue-everything-is-a-token/README.md), [2.5](../act2-transformer-everywhere/part2-speech/ch05-audio-as-numbers/README.md), [2.6](../act2-transformer-everywhere/part2-speech/ch06-speech-recognition/README.md), [2.8](../act2-transformer-everywhere/part3-generation/ch08-gpt/README.md), [2.10](../act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md) | 소프트맥스, 로그 확률, 퍼플렉서티, 로그-로그 그래프 |
 | 시그모이드·tanh·소프트맥스 | [1.3 기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음](../act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | [1.3](../act1-nlp-to-transformer/ch03-neural-network-basics/README.md), [1.4](../act1-nlp-to-transformer/ch04-word-embedding/README.md), [1.6](../act1-nlp-to-transformer/ch06-lstm-gru/README.md), [1.8](../act1-nlp-to-transformer/ch08-attention/README.md), [1.9](../act1-nlp-to-transformer/ch09-self-attention/README.md), [2.4](../act2-transformer-everywhere/part1-vision/ch04-clip/README.md), [2.8](../act2-transformer-everywhere/part3-generation/ch08-gpt/README.md), [2.10](../act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md) | 확률로 바꾸기, 게이트, 어텐션 가중치, 온도 |
 | 미분과 기울기 | [1.3 기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음](../act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | [1.3](../act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | 학습의 출발점 |
-| 편미분과 그래디언트 | [1.3 기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음](../act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | [1.3](../act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | 수많은 가중치의 기울기를 한꺼번에 |
+| 편미분과 기울기 벡터 | [1.3 기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음](../act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | [1.3](../act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | 수많은 가중치의 기울기를 한꺼번에 |
 | 연쇄 법칙(미분) | [1.3 기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음](../act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | [1.3](../act1-nlp-to-transformer/ch03-neural-network-basics/README.md), [1.5](../act1-nlp-to-transformer/ch05-rnn/README.md), [1.6](../act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 역전파, 기울기 소실 분석 |
 | 경사 하강법 | [1.3 기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음](../act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | [1.3](../act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | 모든 학습 |
 
@@ -57,8 +57,8 @@
 | 최대우도 추정 | [1.1 자연어 처리의 긴 여정 — 규칙에서 통계까지](../act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | [1.1](../act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | n-gram 확률, 교차 엔트로피 손실의 의미 |
 | 가중 평균 | [1.8 어디를 볼 것인가 — 어텐션](../act1-nlp-to-transformer/ch08-attention/README.md) | [1.8](../act1-nlp-to-transformer/ch08-attention/README.md) | 어텐션은 값들의 가중 평균 |
 | 기댓값과 분산 | [1.9 스스로를 바라보는 어텐션 — 셀프 어텐션과 멀티헤드 어텐션](../act1-nlp-to-transformer/ch09-self-attention/README.md) | [1.9](../act1-nlp-to-transformer/ch09-self-attention/README.md), [1.10](../act1-nlp-to-transformer/ch10-transformer/README.md), [2.10](../act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md), [2.12](../act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | √d_k 스케일링, 층 정규화, 확산 모델 |
-| 정규분포 | [2.12 그림을 그리는 트랜스포머 — 확산 모델과 DiT](../act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | [2.12](../act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | 확산 모델의 노이즈 |
-| 확률분포와 샘플링 | [2.8 다음 토큰을 맞혀라 — GPT와 언어 생성](../act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) | [2.8](../act2-transformer-everywhere/part3-generation/ch08-gpt/README.md), [2.12](../act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | 텍스트 생성, 이미지 생성 |
+| 정규 분포 | [2.12 그림을 그리는 트랜스포머 — 확산 모델과 DiT](../act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | [2.12](../act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | 확산 모델의 노이즈 |
+| 확률 분포와 샘플링 | [2.8 다음 토큰을 맞혀라 — GPT와 언어 생성](../act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) | [2.8](../act2-transformer-everywhere/part3-generation/ch08-gpt/README.md), [2.12](../act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | 텍스트 생성, 이미지 생성 |
 | 지수 이동 평균 | [2.3 가려진 그림 맞히기 — 비전 자기지도 학습](../act2-transformer-everywhere/part1-vision/ch03-self-supervised-vision/README.md) | [2.3](../act2-transformer-everywhere/part1-vision/ch03-self-supervised-vision/README.md) | DINO의 교사 갱신 (Adam 옵티마이저의 모멘텀도 같은 원리) |
 
 ### 정보이론
@@ -66,7 +66,7 @@
 | 개념 | 처음 쓰이는 장 | 쓰이는 장 | 어디에 쓰이나 |
 |---|---|---|---|
 | 엔트로피와 교차 엔트로피 | [1.3 기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음](../act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | [1.3](../act1-nlp-to-transformer/ch03-neural-network-basics/README.md), [1.11](../act1-nlp-to-transformer/ch11-pretrained-language-models/README.md), [2.3](../act2-transformer-everywhere/part1-vision/ch03-self-supervised-vision/README.md), [2.4](../act2-transformer-everywhere/part1-vision/ch04-clip/README.md) | 분류 손실, 언어 모델 손실, InfoNCE |
-| KL 발산 | [2.10 사람의 뜻에 맞추기 — 지시 학습과 정렬](../act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md) | [2.10](../act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md), [2.12](../act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | RLHF의 KL 페널티, VAE |
+| KL 발산 | [2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬](../act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md) | [2.10](../act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md), [2.12](../act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | RLHF의 KL 페널티, VAE |
 
 ### 신호와 주기
 
@@ -90,8 +90,8 @@
 | 후보 | 주제 | 담을 개념 |
 |---|---|---|
 | 0.1 | 숫자 목록에 뜻을 담다 — 벡터와 행렬 | 벡터, 내적, 노름, 행렬 곱, 텐서와 shape, 선형 변환 |
-| 0.2 | 변화를 읽는 법 — 미분과 경사 하강법 | 함수, 지수와 로그, 미분, 그래디언트, 연쇄 법칙, 경사 하강법 |
-| 0.3 | 불확실성을 다루는 법 — 확률과 통계 | 조건부 확률, 확률의 연쇄 법칙, 최대우도, 기댓값과 분산, 정규분포, 샘플링 |
+| 0.2 | 변화를 읽는 법 — 미분과 경사 하강법 | 함수, 지수와 로그, 미분, 기울기, 연쇄 법칙, 경사 하강법 |
+| 0.3 | 불확실성을 다루는 법 — 확률과 통계 | 조건부 확률, 확률의 연쇄 법칙, 최대우도, 기댓값과 분산, 정규 분포, 샘플링 |
 | 0.4 | 놀람을 재는 법 — 정보이론 | 엔트로피, 교차 엔트로피, KL 발산, 퍼플렉서티 |
 | 0.5 | 파동과 회전 — 삼각함수, 복소수, 푸리에 변환 | 삼각함수, 회전 행렬, 오일러 공식, 푸리에 변환 |
 | 0.6 | 더 깊이 — 행렬의 구조와 컴퓨터 속의 수 | 고윳값 직관, 랭크와 저랭크 분해, 부동소수점 |

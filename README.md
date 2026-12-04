@@ -1,6 +1,6 @@
 # 딥러닝으로 배우는 자연어 처리
 
-**단어에서 트랜스포머까지, 그리고 그 너머** — 기계학습을 처음 접하는 분이 트랜스포머를 밑바닥부터 직접 만들고 이해하도록 돕는 강의 자료입니다. 각 장은 **설명(README.md)** 과 **실습 코드(Jupyter Notebook, PyTorch)** 가 한 쌍으로 이루어져 있습니다.
+**단어에서 트랜스포머까지, 그리고 그 너머** — 기계학습을 처음 접하는 분이 트랜스포머를 밑바닥부터 직접 만들고 이해하도록 돕는 강의 자료입니다. 각 장은 **설명**(README.md)과 **실습 코드**(Jupyter Notebook, PyTorch)가 한 쌍으로 이루어져 있습니다.
 
 > **현재 상태**: 1막·2막 장 구성 설계를 마쳤습니다. 각 장의 README에 학습 목표, 목차, 핵심 수식, 핵심 논문, 실습 계획이 들어 있고, 노트북은 뼈대만 있습니다. 0막(수학)은 구성 예정입니다.
 
@@ -23,7 +23,7 @@
 |---|---|---|
 | [0막](act0-math/README.md) | 그림으로 이해하는 자연어 처리를 위한 수학 | 벡터와 행렬, 미분, 확률, 정보이론, 푸리에 변환 등 (구성 예정) |
 | [1막](act1-nlp-to-transformer/README.md) | 단어에서 트랜스포머까지 — 자연어 처리의 계보 | 규칙 기반 → 통계 → 임베딩 → RNN·LSTM → Seq2Seq → 어텐션 → 트랜스포머 → 사전학습 |
-| [2막](act2-transformer-everywhere/README.md) | 트랜스포머, 언어를 넘어서 | 이미지(ViT, MAE, CLIP) · 음성(Whisper, TTS) · 생성(GPT, 정렬, LoRA·RAG, 확산 모델) · 멀티모달 |
+| [2막](act2-transformer-everywhere/README.md) | 트랜스포머, 언어를 넘어서 | 이미지(ViT, MAE, CLIP) · 음성(Whisper, TTS) · 생성(GPT, AI 정렬, LoRA·RAG, 확산 모델) · 멀티모달 |
 
 ## 한눈에 보는 계보
 
@@ -77,7 +77,7 @@ flowchart TD
 | 장 | 제목 | 실습 노트북 |
 |---|---|---|
 | 2.1 | [이미지를 숫자로 — 픽셀, 합성곱, ResNet](act2-transformer-everywhere/part1-vision/ch01-images-as-numbers/README.md) | [01_build_cnn.ipynb](act2-transformer-everywhere/part1-vision/ch01-images-as-numbers/01_build_cnn.ipynb)<br>[02_use_pretrained_resnet.ipynb](act2-transformer-everywhere/part1-vision/ch01-images-as-numbers/02_use_pretrained_resnet.ipynb) |
-| 2.2 | [이미지는 16×16 단어다 — 비전 트랜스포머(ViT)](act2-transformer-everywhere/part1-vision/ch02-vision-transformer/README.md) | [01_build_vit.ipynb](act2-transformer-everywhere/part1-vision/ch02-vision-transformer/01_build_vit.ipynb)<br>[02_use_pretrained_vit.ipynb](act2-transformer-everywhere/part1-vision/ch02-vision-transformer/02_use_pretrained_vit.ipynb) |
+| 2.2 | [16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](act2-transformer-everywhere/part1-vision/ch02-vision-transformer/README.md) | [01_build_vit.ipynb](act2-transformer-everywhere/part1-vision/ch02-vision-transformer/01_build_vit.ipynb)<br>[02_use_pretrained_vit.ipynb](act2-transformer-everywhere/part1-vision/ch02-vision-transformer/02_use_pretrained_vit.ipynb) |
 | 2.3 | [가려진 그림 맞히기 — 비전 자기지도 학습](act2-transformer-everywhere/part1-vision/ch03-self-supervised-vision/README.md) | [01_build_mini_mae.ipynb](act2-transformer-everywhere/part1-vision/ch03-self-supervised-vision/01_build_mini_mae.ipynb)<br>[02_use_dinov2_features.ipynb](act2-transformer-everywhere/part1-vision/ch03-self-supervised-vision/02_use_dinov2_features.ipynb) |
 | 2.4 | [그림과 말을 잇다 — CLIP](act2-transformer-everywhere/part1-vision/ch04-clip/README.md) | [01_build_mini_clip.ipynb](act2-transformer-everywhere/part1-vision/ch04-clip/01_build_mini_clip.ipynb)<br>[02_use_pretrained_clip.ipynb](act2-transformer-everywhere/part1-vision/ch04-clip/02_use_pretrained_clip.ipynb) |
 
@@ -95,7 +95,7 @@ flowchart TD
 |---|---|---|
 | 2.8 | [다음 토큰을 맞혀라 — GPT와 언어 생성](act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) | [01_build_mini_gpt.ipynb](act2-transformer-everywhere/part3-generation/ch08-gpt/01_build_mini_gpt.ipynb)<br>[02_use_pretrained_llm.ipynb](act2-transformer-everywhere/part3-generation/ch08-gpt/02_use_pretrained_llm.ipynb) |
 | 2.9 | [오늘날의 LLM은 어떻게 생겼나 — 현대 트랜스포머 해부](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/README.md) | [01_build_modern_llm.ipynb](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/01_build_modern_llm.ipynb)<br>[02_use_model_configs.ipynb](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/02_use_model_configs.ipynb) |
-| 2.10 | [사람의 뜻에 맞추기 — 지시 학습과 정렬](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md) | [01_build_sft_and_dpo.ipynb](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/01_build_sft_and_dpo.ipynb)<br>[02_use_trl.ipynb](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/02_use_trl.ipynb) |
+| 2.10 | [사람의 뜻에 맞추기 — 지시 학습과 AI 정렬](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md) | [01_build_sft_and_dpo.ipynb](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/01_build_sft_and_dpo.ipynb)<br>[02_use_trl.ipynb](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/02_use_trl.ipynb) |
 | 2.11 | [적은 자원으로 고쳐 쓰기 — LoRA와 RAG](act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/README.md) | [01_build_lora.ipynb](act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/01_build_lora.ipynb)<br>[02_use_peft_and_rag.ipynb](act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/02_use_peft_and_rag.ipynb) |
 | 2.12 | [그림을 그리는 트랜스포머 — 확산 모델과 DiT](act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | [01_build_mini_dit.ipynb](act2-transformer-everywhere/part3-generation/ch12-image-generation/01_build_mini_dit.ipynb)<br>[02_use_diffusers.ipynb](act2-transformer-everywhere/part3-generation/ch12-image-generation/02_use_diffusers.ipynb) |
 
@@ -107,7 +107,7 @@ flowchart TD
 
 ## 공부하는 방법
 
-1. 장의 **README.md** 를 읽으며 질문과 비유로 감을 잡고, 개념과 수식을 이해합니다.
+1. 장의 **README.md**를 읽으며 질문과 비유로 감을 잡고, 개념과 수식을 이해합니다.
 2. **`*_build_*.ipynb`**(만들기) 노트북에서 모델을 직접 만들고 학습합니다.
 3. **`*_use_*.ipynb`**(가져다 쓰기) 노트북에서 사전학습 모델을 불러와 씁니다. **`*_lab_*.ipynb`**(실험) 노트북은 현상을 눈으로 확인하는 짧은 실험입니다.
 4. 모르는 용어는 [용어 사전](GLOSSARY.md)에서, 논문은 [논문 계보](PAPERS.md)에서 찾아봅니다.

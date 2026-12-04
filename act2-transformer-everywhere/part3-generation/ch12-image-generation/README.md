@@ -6,7 +6,7 @@
 
 **한 줄 요약** — 노이즈에서 출발해 조금씩 노이즈를 걷어 내며 그림을 완성하는 확산 모델을 배우고, 그 심장부를 U-Net에서 트랜스포머로 바꾼 DiT를 직접 만들어 작은 이미지를 생성합니다.
 
-**비유로 먼저 보기** — 확산 모델은 김 서린 유리창을 닦아 바깥 풍경을 드러내는 일과 같습니다. 학습할 때는 깨끗한 사진에 김이 조금씩 서리는 과정을 보여 주고, 생성할 때는 완전히 김 서린 창을 한 번에 조금씩 닦아 내는 법을 씁니다. 텍스트 조건은 '어떤 풍경이 나와야 하는지' 적어 둔 주문서입니다.
+**비유로 먼저 보기** — 확산 모델은 김 서린 유리창을 닦아 바깥 풍경을 드러내는 일과 같습니다. 학습할 때는 깨끗한 사진에 김이 조금씩 서리는 과정을 보여 주고, 생성할 때는 완전히 김 서린 창을 한 단계에 조금씩 닦아 냅니다. 다만 실제 유리창과 달리 창 너머에 정해진 풍경은 없습니다. 모델은 닦아 내면서 그럴듯한 풍경을 새로 지어냅니다. 텍스트 조건은 '어떤 풍경이 나와야 하는지' 적어 둔 주문서입니다.
 
 **1막과의 연결** — ViT(2.2), CLIP(2.4), 층 정규화(1.10), 크로스 어텐션(1.10)
 
@@ -29,15 +29,15 @@
 
 ## 미리 알아 둘 것
 
-- **앞선 내용**: [2.2 이미지는 16×16 단어다 — 비전 트랜스포머(ViT)](../../part1-vision/ch02-vision-transformer/README.md), [2.4 그림과 말을 잇다 — CLIP](../../part1-vision/ch04-clip/README.md)
-- **수학** ([0막](../../../act0-math/README.md), 구성 예정): 정규분포, 확률분포와 샘플링, 기댓값과 분산, KL 발산
+- **앞선 내용**: [2.2 16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](../../part1-vision/ch02-vision-transformer/README.md), [2.4 그림과 말을 잇다 — CLIP](../../part1-vision/ch04-clip/README.md)
+- **수학** ([0막](../../../act0-math/README.md), 구성 예정): 정규 분포, 확률 분포와 샘플링, 기댓값과 분산, KL 발산
 
 ## 이야기 흐름
 
 1. 생성 모델이란: 데이터 분포를 배우고 거기서 샘플 뽑기
-2. 생성 모델 계보: VAE(2013), GAN(2014), 자기회귀(VQ-VAE, DALL·E), 확산(2020)
+2. 생성 모델 계보: VAE(2013), GAN(2014), 자기회귀(VQ-VAE + PixelCNN, DALL·E), 확산(2015년 제안, 2020년 DDPM으로 도약)
 3. DDPM의 순방향 과정: 노이즈 더하기
-4. 역방향 과정: 노이즈 예측 네트워크
+4. 역방향 과정: 노이즈 예측 신경망
 5. 샘플링 알고리즘
 6. 잠재 확산(Stable Diffusion): 압축된 공간에서 그리기
 7. 텍스트 조건: 텍스트 인코더와 크로스 어텐션(2.4와 연결)
@@ -106,9 +106,9 @@ L = \mathbb{E}_{t,\, \mathbf{x}_0,\, \boldsymbol{\epsilon}}\left[\lVert \boldsym
 - **van den Oord, Vinyals & Kavukcuoglu (2017)**. [Neural Discrete Representation Learning](https://arxiv.org/abs/1711.00937). *NeurIPS 2017*. — VQ-VAE. 이미지를 이산 토큰으로
 - **Ho, Jain & Abbeel (2020)**. [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239). *NeurIPS 2020*. — DDPM. 노이즈 예측으로 단순해진 확산 모델
 - **Song et al. (2020)**. [Score-Based Generative Modeling through Stochastic Differential Equations](https://arxiv.org/abs/2011.13456). *ICLR 2021*. — 확산을 연속 시간 확률 미분 방정식으로 통합
+- **Ho & Salimans (2021)**. [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598). *NeurIPS 2021 Workshop*. — 분류기 없는 가이던스(CFG)
 - **Ramesh et al. (2021)**. [Zero-Shot Text-to-Image Generation](https://arxiv.org/abs/2102.12092). *ICML 2021*. — DALL·E. 이미지 토큰을 GPT처럼 생성
 - **Rombach, Blattmann, Lorenz, Esser & Ommer (2021)**. [High-Resolution Image Synthesis with Latent Diffusion Models](https://arxiv.org/abs/2112.10752). *CVPR 2022*. — 잠재 확산(Stable Diffusion의 기반)
-- **Ho & Salimans (2022)**. [Classifier-Free Diffusion Guidance](https://arxiv.org/abs/2207.12598). *NeurIPS 2021 Workshop*. — 분류기 없는 가이던스(CFG)
 - **Lipman, Chen, Ben-Hamu, Nickel & Le (2022)**. [Flow Matching for Generative Modeling](https://arxiv.org/abs/2210.02747). *ICLR 2023*. — 플로 매칭. 노이즈에서 데이터로 가는 속도장을 학습
 - **Peebles & Xie (2022)**. [Scalable Diffusion Models with Transformers](https://arxiv.org/abs/2212.09748). *ICCV 2023*. — DiT. 확산 모델의 U-Net을 트랜스포머로 교체
 - **Esser et al. (2024)**. [Scaling Rectified Flow Transformers for High-Resolution Image Synthesis](https://arxiv.org/abs/2403.03206). *ICML 2024*. — Stable Diffusion 3. 플로 매칭 + 트랜스포머
@@ -120,7 +120,7 @@ L = \mathbb{E}_{t,\, \mathbf{x}_0,\, \boldsymbol{\epsilon}}\left[\lVert \boldsym
 | 노트북 | 종류 | 내용 |
 |---|---|---|
 | [01_build_mini_dit.ipynb](01_build_mini_dit.ipynb) | 만들기 | **미니 DiT 직접 만들기** — 노이즈 스케줄과 순방향 과정 시각화 / 2.2 ViT를 고쳐 미니 DiT 만들기(adaLN 조건) / Fashion-MNIST로 노이즈 예측 학습 / 샘플링 알고리즘 구현과 생성 과정 시각화 / 클래스 조건과 CFG로 원하는 옷 종류 생성 |
-| [02_use_diffusers.ipynb](02_use_diffusers.ipynb) | 가져다 쓰기 | **사전학습 텍스트-이미지 모델 써 보기** — diffusers로 사전학습 모델 불러오기(GPU 권장) / 프롬프트로 이미지 생성 / 스텝 수와 가이던스 크기에 따른 결과 비교 |
+| [02_use_diffusers.ipynb](02_use_diffusers.ipynb) | 가져다 쓰기 | **사전학습 텍스트-이미지 모델 써 보기** — diffusers로 사전학습 모델 불러오기(GPU 권장) / 프롬프트로 이미지 생성 / 단계 수와 가이던스 크기에 따른 결과 비교 |
 
 > 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
 

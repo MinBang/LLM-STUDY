@@ -1,4 +1,4 @@
-# 2.2 이미지는 16×16 단어다 — 비전 트랜스포머(ViT)
+# 2.2 16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)
 
 > **상태**: 설계 완료 · 본문 집필 예정  
 > **위치**: [2막](../../README.md) › [1부 이미지](../README.md) › 2.2  
@@ -62,7 +62,7 @@
 \mathbf{z}'_\ell = \mathrm{MSA}(\mathrm{LN}(\mathbf{z}_{\ell-1})) + \mathbf{z}_{\ell-1}, \qquad \mathbf{z}_\ell = \mathrm{MLP}(\mathrm{LN}(\mathbf{z}'_\ell)) + \mathbf{z}'_\ell
 ```
 
-1.10에서 만든 Pre-LN 인코더 블록과 똑같습니다.
+1.10에서 만든 인코더 블록을 Pre-LN 배치로 쓴 것과 같습니다.
 
 **③ 분류**
 

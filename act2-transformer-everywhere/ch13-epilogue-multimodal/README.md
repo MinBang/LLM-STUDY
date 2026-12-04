@@ -8,7 +8,7 @@
 
 **비유로 먼저 보기** — 눈(이미지 인코더)과 뇌(LLM) 사이에 통역 케이블(프로젝터) 하나만 잘 연결하면, 말만 하던 모델이 그림을 보고 설명할 수 있게 됩니다.
 
-**1막과의 연결** — 강의 전체: 토큰(1.2), 트랜스포머(1.10), ViT(2.2), CLIP(2.4), GPT(2.8), 정렬(2.10)
+**1막과의 연결** — 강의 전체: 토큰(1.2), 트랜스포머(1.10), ViT(2.2), CLIP(2.4), GPT(2.8), AI 정렬(2.10)
 
 ## 이 장에서 던지는 질문
 
@@ -27,12 +27,12 @@
 
 ## 미리 알아 둘 것
 
-- **앞선 내용**: [2.4 그림과 말을 잇다 — CLIP](../part1-vision/ch04-clip/README.md), [2.8 다음 토큰을 맞혀라 — GPT와 언어 생성](../part3-generation/ch08-gpt/README.md), [2.10 사람의 뜻에 맞추기 — 지시 학습과 정렬](../part3-generation/ch10-instruction-tuning-and-alignment/README.md)
+- **앞선 내용**: [2.4 그림과 말을 잇다 — CLIP](../part1-vision/ch04-clip/README.md), [2.8 다음 토큰을 맞혀라 — GPT와 언어 생성](../part3-generation/ch08-gpt/README.md), [2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬](../part3-generation/ch10-instruction-tuning-and-alignment/README.md)
 - **수학** ([0막](../../act0-math/README.md), 구성 예정): 선형 변환(투영), 확률의 연쇄 법칙
 
 ## 이야기 흐름
 
-1. 멀티모달 모델을 잇는 세 가지 방식
+1. 멀티모달 모델을 잇는 네 가지 방식
 2. Flamingo: 크로스 어텐션으로 이미지 끼워 넣기
 3. BLIP-2와 LLaVA: 작은 다리(프로젝터)로 잇기
 4. 시각 지시 학습 데이터
@@ -81,7 +81,7 @@ H_v = W \cdot Z_v, \qquad Z_v = g(X_v)
 ## 그림 계획
 
 - 눈 - 통역 케이블 - 뇌
-- 세 가지 연결 방식 비교
+- 네 가지 연결 방식 비교
 - LLaVA 구조
 - 이미지 토큰과 텍스트 토큰이 이어진 시퀀스
 - 1막과 2막을 한 장에 담은 계보 대단원 지도

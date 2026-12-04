@@ -6,7 +6,7 @@
 
 **한 줄 요약** — 공기의 떨림인 소리가 어떻게 숫자 배열(파형)이 되고, 다시 '시간-주파수 그림'인 스펙트로그램이 되는지 배웁니다. 음성 모델이 실제로 보는 입력을 직접 만들어 봅니다.
 
-**비유로 먼저 보기** — 스펙트로그램은 '소리의 악보'입니다. 가로축은 시간, 세로축은 음의 높이(주파수), 색의 진하기는 그 음의 세기입니다. 푸리에 변환은 섞인 화음을 듣고 어떤 음들이 섞였는지 알아맞히는 절대음감과 같습니다.
+**비유로 먼저 보기** — 스펙트로그램은 '소리의 악보'입니다. 가로축은 시간, 세로축은 음의 높이(주파수), 색의 진하기는 그 음의 세기입니다.
 
 **1막과의 연결** — 벡터와 행렬(1.3), 사인·코사인(1.10 위치 인코딩), 패치 토큰화(2.2)
 
@@ -22,7 +22,7 @@
 
 - 샘플링, 샘플링 레이트, 나이퀴스트 주파수, 비트 깊이를 설명할 수 있습니다.
 - 푸리에 변환을 '소리를 사인파들로 분해하기'로 직관적으로 설명할 수 있습니다.
-- STFT로 스펙트로그램을 만들고 창 크기와 홉 길이의 트레이드오프를 설명할 수 있습니다.
+- STFT로 스펙트로그램을 만들고, 창 크기에 따른 시간·주파수 해상도의 트레이드오프와 홉 길이의 역할을 설명할 수 있습니다.
 - 멜 스케일, 로그 멜 스펙트로그램, MFCC를 계산하고 시각화할 수 있습니다.
 - 멜 스펙트로그램과 작은 트랜스포머로 음성 명령을 분류할 수 있습니다.
 
@@ -34,9 +34,9 @@
 ## 이야기 흐름
 
 1. 소리란: 공기 압력의 변화
-2. 디지털화: 샘플링과 양자화, 표본화 정리
+2. 디지털화: 샘플링과 양자화, 샘플링 정리(나이퀴스트-섀넌)
 3. 파형으로 볼 수 있는 것과 없는 것
-4. 푸리에 변환: 복잡한 소리 = 여러 사인파의 합
+4. 푸리에 변환: 복잡한 소리 = 여러 사인파의 합 (화음을 듣고 어떤 음이 섞였는지 알아맞히는 절대음감처럼)
 5. 단시간 푸리에 변환(STFT)과 스펙트로그램
 6. 사람의 귀를 닮은 멜 스케일과 로그 멜 스펙트로그램
 7. 데이터 증강: SpecAugment
@@ -52,7 +52,7 @@
 x[n] = x\!\left(\frac{n}{f_s}\right), \qquad f_{\max} < \frac{f_s}{2}
 ```
 
-1초에 f_s번 소리의 높이를 재서 저장합니다. 이때 f_s의 절반보다 높은 주파수는 담을 수 없습니다.
+1초에 f_s번, 그 순간의 공기 압력 값(진폭)을 재서 저장합니다. 이때 f_s의 절반보다 높은 주파수는 담을 수 없습니다.
 
 **② 이산 푸리에 변환(DFT)**
 
@@ -81,7 +81,7 @@ m = 2595 \log_{10}\left(1 + \frac{f}{700}\right)
 ## 핵심 논문과 자료
 
 - **Stevens, Volkmann & Newman (1937)**. A Scale for the Measurement of the Psychological Magnitude Pitch. *JASA*. — 사람이 느끼는 음 높이를 반영한 멜 스케일
-- **Shannon (1949)**. Communication in the Presence of Noise. *Proceedings of the IRE*. — 표본화 정리(나이퀴스트-섀넌)
+- **Shannon (1949)**. Communication in the Presence of Noise. *Proceedings of the IRE*. — 샘플링 정리(나이퀴스트-섀넌)
 - **Davis & Mermelstein (1980)**. Comparison of Parametric Representations for Monosyllabic Word Recognition in Continuously Spoken Sentences. *IEEE Transactions on ASSP*. — MFCC를 음성 인식 특징으로 정착시킴
 - **Warden (2018)**. [Speech Commands: A Dataset for Limited-Vocabulary Speech Recognition](https://arxiv.org/abs/1804.03209). *arXiv*. — 짧은 음성 명령어 데이터셋
 - **Park et al. (2019)**. [SpecAugment: A Simple Data Augmentation Method for Automatic Speech Recognition](https://arxiv.org/abs/1904.08779). *Interspeech 2019*. — 스펙트로그램을 가리는 단순한 데이터 증강

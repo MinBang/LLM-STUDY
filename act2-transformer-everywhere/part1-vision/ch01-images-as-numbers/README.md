@@ -2,7 +2,7 @@
 
 > **상태**: 설계 완료 · 본문 집필 예정  
 > **위치**: [2막](../../README.md) › [1부 이미지](../README.md) › 2.1  
-> 이전: [2.0 프롤로그 — 모든 것은 토큰이다](../../ch00-prologue-everything-is-a-token/README.md) · 다음: [2.2 이미지는 16×16 단어다 — 비전 트랜스포머(ViT)](../ch02-vision-transformer/README.md)
+> 이전: [2.0 프롤로그 — 모든 것은 토큰이다](../../ch00-prologue-everything-is-a-token/README.md) · 다음: [2.2 16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](../ch02-vision-transformer/README.md)
 
 **한 줄 요약** — 이미지가 숫자 격자라는 사실에서 출발해 합성곱 신경망(CNN)의 원리를 배우고, 트랜스포머 이전 비전 분야의 강자였던 ResNet까지 살펴봅니다. ViT를 이해하기 위한 비교 기준을 세우는 장입니다.
 
@@ -69,7 +69,7 @@ H_{\text{out}} = \left\lfloor \frac{H + 2P - K}{S} \right\rfloor + 1
 \mathbf{y} = F(\mathbf{x}) + \mathbf{x}
 ```
 
-층이 '전체'를 배우는 대신 '입력에서 고칠 부분(잔차)'만 배우게 합니다. 최악이어도 입력을 그대로 넘기면 되니 깊게 쌓아도 손해가 없습니다.
+층이 '전체'를 배우는 대신 '입력에서 고칠 부분(잔차)'만 배우게 합니다. 필요 없으면 F를 0에 가깝게 배워 입력을 그대로 넘기기 쉬우므로, 깊게 쌓아도 성능이 잘 떨어지지 않습니다.
 
 ## 핵심 논문과 자료
 
@@ -109,4 +109,4 @@ H_{\text{out}} = \left\lfloor \frac{H + 2P - K}{S} \right\rfloor + 1
 
 CNN은 '가까운 픽셀끼리 관련 있다'는 가정 덕분에 적은 데이터로도 잘 배웁니다. 이 가정을 버리고 이미지를 단어처럼 나열하면 어떻게 될까요?
 
-→ 다음: [2.2 이미지는 16×16 단어다 — 비전 트랜스포머(ViT)](../ch02-vision-transformer/README.md)
+→ 다음: [2.2 16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](../ch02-vision-transformer/README.md)

@@ -11,7 +11,7 @@
 | 계보 속 위치 | 내용 |
 |---|---|
 | 시대·모델 | 사전학습 언어 모델(ELMo, GPT, BERT) |
-| 풀어낸 문제 | 레이블 없는 대량의 글로 언어를 먼저 배워, 적은 데이터로도 여러 과제를 잘 풀고 문맥에 따라 단어 벡터가 달라진다 |
+| 풀어낸 문제 | 레이블 없는 대량의 글로 언어를 먼저 배워 적은 데이터로도 여러 과제를 잘 풀고, 같은 단어라도 문맥에 따라 다른 벡터를 준다 |
 | 남긴 문제 | (2막으로) 토큰이라면 글자가 아니어도 되지 않을까? 다음 토큰 예측을 끝까지 키우면 무엇이 될까? |
 
 ## 이 장에서 던지는 질문
@@ -27,7 +27,7 @@
 - 전이 학습, 사전학습, 미세조정의 개념을 설명할 수 있습니다.
 - ELMo가 문맥 임베딩으로 다의어 문제를 어떻게 풀었는지 설명할 수 있습니다.
 - 다음 토큰 예측(GPT)과 빈칸 채우기(BERT)라는 두 자기지도 학습 목표를 비교할 수 있습니다.
-- 인코더형, 디코더형, 인코더-디코더형 모델의 차이와 쓰임새를 설명할 수 있습니다.
+- 인코더 전용, 디코더 전용, 인코더-디코더 모델의 차이와 쓰임새를 설명할 수 있습니다.
 - 미니 BERT를 사전학습하고, 사전학습된 BERT를 미세조정할 수 있습니다.
 - 관통 과제 3회차: 1.3, 1.6과 성능을 비교해 1막의 발전을 숫자로 확인할 수 있습니다.
 
@@ -42,7 +42,7 @@
 2. ELMo(2018): 문맥에 따라 바뀌는 단어 벡터
 3. ULMFiT(2018): 언어 모델 미세조정의 레시피
 4. GPT(2018): 트랜스포머 디코더 + 다음 토큰 예측
-5. BERT(2018): 트랜스포머 인코더 + 마스크 언어 모델 + 다음 문장 예측
+5. BERT(2018): 트랜스포머 인코더 + 마스크 언어 모델링 + 다음 문장 예측
 6. [CLS] 토큰과 과제별 헤드: 분류, 개체명 인식, 질의응답
 7. T5(2019): 모든 과제를 '텍스트 → 텍스트'로
 8. 한국어 사전학습 모델과 벤치마크(KLUE)
@@ -75,7 +75,7 @@ L_{\text{MLM}} = -\sum_{i \in \mathcal{M}} \log P(x_i \mid \mathbf{x}_{\setminus
 \hat{\mathbf{y}} = \mathrm{softmax}(W\mathbf{h}_{\texttt{[CLS]}} + \mathbf{b})
 ```
 
-문장 맨 앞 [CLS] 토큰의 마지막 벡터를 문장 전체의 요약으로 보고, 그 위에 작은 분류기 하나만 얹습니다.
+문장 맨 앞 [CLS] 토큰의 마지막 층 벡터를 문장 전체의 요약으로 보고, 그 위에 작은 분류기 하나만 얹습니다.
 
 ## 핵심 논문과 자료
 
@@ -103,12 +103,12 @@ L_{\text{MLM}} = -\sum_{i \in \mathcal{M}} \log P(x_i \mid \mathbf{x}_{\setminus
 - 교양 교육 → 직무 교육의 2단계 그림
 - GPT(한 방향)와 BERT(양방향)가 문맥을 보는 방식 비교
 - MLM 빈칸 채우기 예시
-- 인코더형·디코더형·인코더-디코더형 가계도
+- 인코더 전용·디코더 전용·인코더-디코더 가계도
 - 1막 전체 계보 한 장 요약
 
 ## 새로 나오는 용어
 
-전이 학습(Transfer Learning) · 사전학습(Pre-training) · 미세조정(Fine-tuning) · 자기지도 학습(Self-supervised Learning) · 레이블(Label) · 문맥 임베딩(Contextual Embedding) · 인과 언어 모델링(Causal Language Modeling) · 마스크 언어 모델(Masked Language Model, MLM) · 다음 문장 예측(Next Sentence Prediction, NSP) · [CLS] 토큰(Classification Token) · 과제 헤드(Task Head) · 벤치마크(Benchmark)
+전이 학습(Transfer Learning) · 사전학습(Pre-training) · 미세조정(Fine-tuning) · 자기지도 학습(Self-supervised Learning) · 레이블(Label) · 문맥 임베딩(Contextual Embedding) · 인과 언어 모델링(Causal Language Modeling) · 마스크 언어 모델링(Masked Language Modeling, MLM) · 다음 문장 예측(Next Sentence Prediction, NSP) · [CLS] 토큰(Classification Token) · 과제 헤드(Task Head) · 인코더 전용(Encoder-only) · 디코더 전용(Decoder-only) · 벤치마크(Benchmark)
 
 > 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
 

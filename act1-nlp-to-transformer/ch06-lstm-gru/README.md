@@ -80,7 +80,7 @@
 \begin{aligned} \mathbf{z}_t &= \sigma(W_z[\mathbf{h}_{t-1}; \mathbf{x}_t]), \quad \mathbf{r}_t = \sigma(W_r[\mathbf{h}_{t-1}; \mathbf{x}_t]) \\ \tilde{\mathbf{h}}_t &= \tanh(W[\mathbf{r}_t \odot \mathbf{h}_{t-1}; \mathbf{x}_t]) \\ \mathbf{h}_t &= (1 - \mathbf{z}_t) \odot \mathbf{h}_{t-1} + \mathbf{z}_t \odot \tilde{\mathbf{h}}_t \end{aligned}
 ```
 
-갱신 게이트 z 하나로 '옛것을 얼마나 남기고 새것을 얼마나 받을지'를 함께 정합니다.
+갱신 게이트 z 하나로 '옛것을 얼마나 남기고 새것을 얼마나 받을지'를 함께 정합니다. 논문과 교재마다 z를 쓰는 방향이 다릅니다. PyTorch의 `nn.GRU`는 $`h_t = (1 - z_t) \odot \tilde{h}_t + z_t \odot h_{t-1}`$처럼 반대 방향으로 쓰고 리셋 게이트도 행렬 곱 뒤에 곱하므로, 내장 모듈과 결과를 맞춰 보려면 그 형태로 구현합니다.
 
 ## 핵심 논문과 자료
 
