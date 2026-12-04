@@ -119,7 +119,7 @@ def fig02_neuron():
         ax1.add_patch(Circle((8.95, body[1] + dy), 0.09, color=INK_2))
     ax1.text(0.2, 5.0, "가지돌기: 다른 뉴런의 신호를 받는다", ha="left", fontsize=10.5, color=INK)
     ax1.text(body[0] + 0.5, 2.15, "세포체: 신호를 모은다", ha="left", va="top", fontsize=10.5, color=INK)
-    ax1.text(6.5, 3.3, "축삭\n충분히 모이면 신호를 보낸다", ha="center", va="bottom", fontsize=10.5, color=INK)
+    ax1.text(3.7, 3.55, "축삭: 충분히 모이면 신호를 보낸다", ha="left", va="bottom", fontsize=10.5, color=INK)
     ax1.set_title("생물의 뉴런", loc="left")
 
     # 오른쪽: 인공 뉴런 (입력 × 가중치 → 합 + 편향 → 활성화 함수 → 출력)
@@ -141,7 +141,7 @@ def fig02_neuron():
     ax2.text(*f, r"$\sigma$", ha="center", va="center", fontsize=16, color="white")
     arrow(ax2, (f[0] + 0.52, 3.0), (9.6, 3.0), color=INK_2)
     ax2.text(9.75, 3.0, "$y$", ha="left", va="center", fontsize=14, color=INK)
-    ax2.text(s[0], 4.35, "가중합\n$z = \\mathbf{w} \\cdot \\mathbf{x} + b$", ha="center", fontsize=10.5, color=INK)
+    ax2.text(s[0], 4.35, "가중합 + 편향\n$z = \\mathbf{w} \\cdot \\mathbf{x} + b$", ha="center", fontsize=10.5, color=INK)
     ax2.text(f[0], 1.75, "활성화 함수", ha="center", fontsize=10.5, color=INK)
     ax2.text(1.0, 5.6, "입력", ha="center", fontsize=10.5, color=INK)
     ax2.set_title("인공 뉴런", loc="left")
