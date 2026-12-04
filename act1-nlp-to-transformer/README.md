@@ -68,6 +68,10 @@
 | 한영 번역 | [1.7](ch07-seq2seq/README.md) Seq2Seq | [1.8](ch08-attention/README.md) Seq2Seq + 어텐션 | [1.10](ch10-transformer/README.md) 트랜스포머 |
 | 언어 모델과 글 생성 | [1.1](ch01-history-of-nlp/README.md) n-gram | [1.5](ch05-rnn/README.md) 문자 단위 RNN | [2.8](../act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) 미니 GPT (2막) |
 
+**지금까지의 기록** (영화 리뷰 감성 분류, 시험 데이터 정확도)
+
+- 1회차 [1.3](ch03-neural-network-basics/README.md) TF-IDF + 다층 퍼셉트론: **85.24%**. 늘 '부정'으로 찍기만 해도 49.66%가 나오므로, 그 위의 약 35%포인트가 모델이 배운 몫입니다.
+
 ## 1막을 마치면
 
 - 자연어 처리 70년의 흐름을 '문제 → 해결'의 사슬로 설명할 수 있습니다.
