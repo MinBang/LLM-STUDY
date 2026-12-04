@@ -1,7 +1,8 @@
-"""1.2 BPE 토크나이저.
+"""1.2 BPE 토크나이저와 1.4 형태소 토큰화.
 
 1.2 노트북(01_build_bpe_and_tfidf.ipynb)에서 한 단계씩 만든 코드를 정리한 모듈입니다.
-1.3 감성 분류, 1.4 단어 임베딩, 1.6 LSTM, 1.7 이후의 번역에서 이 모듈을 불러다 씁니다.
+1.3 감성 분류, 1.6 LSTM, 1.7 이후의 번역에서 이 모듈을 불러다 씁니다.
+1.4 단어 임베딩에서 쓰는 형태소 토큰화(morphs, nsmc_morphs)도 여기에 있습니다.
 
 약속
 - 문장은 먼저 clean_text()로 소문자로 바꾸고 한글·영문·숫자만 남긴 뒤 띄어쓰기로 자릅니다(1.1과 같은 방식).
@@ -15,7 +16,8 @@ import re
 from collections import Counter, defaultdict
 from pathlib import Path
 
-__all__ = ["clean_text", "train_bpe", "BPETokenizer", "nsmc_bpe", "SPECIAL_TOKENS", "WORD_START"]
+__all__ = ["clean_text", "train_bpe", "BPETokenizer", "nsmc_bpe", "morphs", "nsmc_morphs",
+           "SPECIAL_TOKENS", "WORD_START"]
 
 WORD_START = "▁"
 SPECIAL_TOKENS = ["[PAD]", "[UNK]", "[BOS]", "[EOS]"]
@@ -154,3 +156,50 @@ def nsmc_bpe(num_merges=8000):
     tok = BPETokenizer.train([clean_text(t) for t, _ in load_nsmc("train")], num_merges)
     tok.save(path)
     return tok
+
+
+# ---------------------------------------------------------------------------
+# 1.4 형태소 토큰화: 단어 임베딩을 배울 때 쓰는 단위
+# ---------------------------------------------------------------------------
+
+# 문장 부호와 기호(마침표, 따옴표, 괄호 등)는 버립니다.
+_DROP_TAGS = {"SF", "SP", "SS", "SSO", "SSC", "SE", "SO", "SW"}
+_kiwi = None
+
+
+def morphs(texts):
+    """문장 목록을 형태소 목록의 목록으로 바꿉니다(1.4 단어 임베딩의 단위).
+
+    약속
+    - 형태소 분석기는 kiwipiepy(1.2 실습 02)를 씁니다.
+    - 동사(VV)와 형용사(VA)는 '-다'를 붙여 사전에 실리는 모양으로 적습니다.
+      '재밌었다', '재밌는', '재밌고'가 모두 '재밌다' 하나로 모입니다.
+    - 문장 부호와 기호는 버립니다.
+    """
+    global _kiwi
+    if _kiwi is None:
+        from kiwipiepy import Kiwi
+        _kiwi = Kiwi()
+    out = []
+    for tokens in _kiwi.tokenize(list(texts), compatible_jamo=True):
+        row = []
+        for t in tokens:
+            tag = t.tag.split("-")[0]
+            if tag in _DROP_TAGS:
+                continue
+            row.append(t.form + "다" if tag in ("VV", "VA") else t.form)
+        out.append(row)
+    return out
+
+
+def nsmc_morphs(split="train"):
+    """NSMC 리뷰를 형태소로 자른 목록. 처음 한 번 분석(학습용 20초 남짓)해 캐시에 저장합니다."""
+    from .data import cache_dir, load_nsmc
+
+    path = cache_dir() / f"nsmc_morphs_{split}.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    print(f"NSMC {split} 리뷰를 형태소로 자릅니다(처음 한 번만).")
+    rows = morphs(t for t, _ in load_nsmc(split))
+    path.write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
+    return rows
