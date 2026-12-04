@@ -1,0 +1,136 @@
+"""문자 단위 언어 모델 도우미 (1.5).
+
+1.5의 실습 01에서 한 단계씩 만든 코드를 그대로 모아 둔 모듈입니다.
+영화 리뷰(NSMC)를 글자 단위로 읽는 언어 모델을 같은 데이터, 같은 잣대(글자당 퍼플렉서티)로
+비교할 수 있게 해 줍니다. 1.6의 LSTM·GRU와 2.8의 미니 GPT가 이 모듈을 다시 씁니다.
+
+    from llmstudy.data import nsmc_splits
+    from llmstudy.charlm import char_stream, build_char_vocab, encode, CharLM, perplexity
+
+    train_rows, valid_rows, test_rows = nsmc_splits()
+    train_text = char_stream(train_rows)
+    vocab = build_char_vocab(train_text)          # 5번 이상 나온 글자 + <unk>
+    train_ids = encode(train_text, vocab)
+"""
+import math
+from collections import Counter
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+__all__ = ["UNK", "char_stream", "build_char_vocab", "encode", "batchify", "CharLM",
+           "detach_state", "train_epoch", "perplexity", "generate"]
+
+UNK = "<unk>"
+
+
+def char_stream(rows):
+    """(리뷰, 레이블) 목록을 리뷰마다 줄바꿈('\\n')을 붙여 이은 긴 글 하나로 만듭니다.
+
+    줄바꿈은 '리뷰가 끝났다'는 표시이자, 모델이 맞혀야 할 글자이기도 합니다.
+    """
+    return "".join(text.strip() + "\n" for text, _ in rows)
+
+
+def build_char_vocab(text, min_count=5):
+    """min_count번 이상 나온 글자로 어휘집을 만듭니다. 0번 자리는 모르는 글자 <unk>입니다."""
+    counts = Counter(text)
+    return [UNK] + sorted(c for c, n in counts.items() if n >= min_count)
+
+
+def encode(text, vocab):
+    """글을 글자 번호의 1차원 텐서로 바꿉니다. 어휘집에 없는 글자는 0(<unk>)이 됩니다."""
+    stoi = {c: i for i, c in enumerate(vocab)}
+    return torch.tensor([stoi.get(c, 0) for c in text], dtype=torch.long)
+
+
+def batchify(ids, batch_size):
+    """긴 번호 열을 batch_size개의 줄로 나란히 자릅니다.
+
+    입력 x와 정답 y는 한 글자씩 어긋나 있습니다(y는 x의 다음 글자). 모양은 둘 다 (batch_size, 줄 길이)입니다.
+    각 줄은 원래 글의 이어진 한 토막이므로, 줄마다 은닉 상태를 다음 조각으로 넘겨줄 수 있습니다.
+    """
+    n = (len(ids) - 1) // batch_size
+    x = ids[: n * batch_size].view(batch_size, n)
+    y = ids[1 : n * batch_size + 1].view(batch_size, n)
+    return x, y
+
+
+class CharLM(nn.Module):
+    """글자 임베딩 → 순환 층(RNN, LSTM, GRU 가운데 하나) → 다음 글자 점수(로짓)."""
+
+    def __init__(self, vocab_size, emb_dim=64, hidden_size=256, cell="rnn"):
+        super().__init__()
+        self.cell = cell
+        self.emb = nn.Embedding(vocab_size, emb_dim)
+        rnn_class = {"rnn": nn.RNN, "lstm": nn.LSTM, "gru": nn.GRU}[cell]
+        self.rnn = rnn_class(emb_dim, hidden_size, batch_first=True)
+        self.out = nn.Linear(hidden_size, vocab_size)
+
+    def forward(self, x, h=None):
+        y, h = self.rnn(self.emb(x), h)        # y: (B, T, H) 모든 시점의 은닉 상태
+        return self.out(y), h                  # (B, T, V) 다음 글자 점수, 마지막 은닉 상태
+
+
+def detach_state(h):
+    """은닉 상태를 계산 그래프에서 떼어 냅니다(잘린 BPTT). LSTM의 (h, c) 묶음도 처리합니다."""
+    if h is None:
+        return None
+    if isinstance(h, tuple):
+        return tuple(t.detach() for t in h)
+    return h.detach()
+
+
+def train_epoch(model, x, y, optimizer, seq_len, clip=1.0, scheduler=None, device="cpu"):
+    """batchify로 만든 (x, y)를 seq_len 글자씩 잘라 한 바퀴 학습하고, 조각마다의 손실 목록을 돌려줍니다."""
+    model.train()
+    h, losses = None, []
+    for i in range(0, x.size(1), seq_len):
+        xb, yb = x[:, i:i + seq_len].to(device), y[:, i:i + seq_len].to(device)
+        h = detach_state(h)                    # 앞 조각의 상태는 이어 받되, 기울기는 여기서 끊습니다
+        logits, h = model(xb, h)
+        loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), yb.reshape(-1))
+        optimizer.zero_grad()
+        loss.backward()
+        if clip:
+            nn.utils.clip_grad_norm_(model.parameters(), clip)
+        optimizer.step()
+        if scheduler is not None:
+            scheduler.step()
+        losses.append(loss.item())
+    return losses
+
+
+@torch.no_grad()
+def perplexity(model, ids, batch_size=64, seq_len=100, device="cpu"):
+    """글자당 퍼플렉서티: 정답 글자에 준 확률의 -log를 평균해 exp를 씌운 값입니다."""
+    model.eval()
+    x, y = batchify(ids, batch_size)
+    h, total = None, 0.0
+    for i in range(0, x.size(1), seq_len):
+        xb, yb = x[:, i:i + seq_len].to(device), y[:, i:i + seq_len].to(device)
+        logits, h = model(xb, h)
+        total += F.cross_entropy(logits.reshape(-1, logits.size(-1)), yb.reshape(-1), reduction="sum").item()
+    return math.exp(total / y.numel())
+
+
+@torch.no_grad()
+def generate(model, vocab, prompt, n_chars=100, temperature=1.0, generator=None, stop=None, device="cpu"):
+    """prompt를 읽힌 뒤, 온도 temperature로 다음 글자를 하나씩 뽑아 이어 씁니다.
+
+    stop 글자(예: 리뷰의 끝을 뜻하는 '\\n')가 뽑히면 거기서 멈춥니다.
+    """
+    model.eval()
+    stoi = {c: i for i, c in enumerate(vocab)}
+    ids = torch.tensor([[stoi.get(c, 0) for c in prompt]], device=device)
+    logits, h = model(ids)
+    out = []
+    for _ in range(n_chars):
+        probs = torch.softmax(logits[0, -1] / temperature, dim=-1)
+        nxt = torch.multinomial(probs.cpu(), 1, generator=generator).item()
+        if stop is not None and vocab[nxt] == stop:
+            break
+        out.append(vocab[nxt])
+        logits, h = model(torch.tensor([[nxt]], device=device), h)
+    return prompt + "".join(out)
