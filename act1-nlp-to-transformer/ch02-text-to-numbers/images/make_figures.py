@@ -69,7 +69,7 @@ def fig01_lego():
     words = SENTENCE_A1.split()
     subwords = bpe.tokenize(SENTENCE_A1)
     chars = [c for c in SENTENCE_A1 if c != " "]
-    unknown_in_11 = {"영희에게", "건넸다"}  # 1.1의 n-gram 어휘집에 없던 단어
+    unknown_in_11 = {"철수는", "영희에게", "건넸다"}  # 1.1의 n-gram 어휘집에 없던 단어
 
     fig, ax = plt.subplots(figsize=(12, 4.6))
     ax.set_xlim(-3.2, 13.6)
@@ -233,7 +233,7 @@ def fig06_onehot():
     for i in range(3):
         a, b = np.array(tips[i]), np.array(tips[(i + 1) % 3])
         ax.plot(*zip(a, b), color=ACCENT, ls="--", lw=1.4)
-    ax.text(0.5, 0.5, -0.12, "√2", color=ACCENT, fontsize=12)
+    ax.text(0.5, 0.5, -0.12, r"$\sqrt{2}$", color=ACCENT, fontsize=12)
     ax.set_xlim(0, 1.1)
     ax.set_ylim(0, 1.1)
     ax.set_zlim(0, 1.1)
@@ -245,22 +245,20 @@ def fig06_onehot():
     ax2.axis("off")
     ax2.set_xlim(0, 1)
     ax2.set_ylim(0, 1)
-    lines = [
-        ("영화    = [1, 0, 0]", INK),
-        ("드라마 = [0, 1, 0]", INK),
-        ("ㅋㅋ    = [0, 0, 1]", INK),
-    ]
-    for k, (t, c) in enumerate(lines):
-        ax2.text(0.02, 0.86 - k * 0.11, t, fontsize=13, color=c)
+    lines = [("영화", "[1, 0, 0]"), ("드라마", "[0, 1, 0]"), ("ㅋㅋ", "[0, 0, 1]")]
+    for k, (name, vec) in enumerate(lines):  # 이름과 벡터를 따로 써서 '='의 줄을 맞춘다
+        ax2.text(0.02, 0.86 - k * 0.11, name, fontsize=13, color=INK)
+        ax2.text(0.20, 0.86 - k * 0.11, f"=  {vec}", fontsize=13, color=INK)
     notes = [
         "• 세 벡터는 서로 직각입니다. 어느 두 벡터의 내적도 0입니다.",
-        "• 끝점 사이의 거리(주황 점선)는 모두 √2 ≈ 1.414로 같습니다.",
+        r"• 끝점 사이의 거리(주황 점선)는 모두 $\sqrt{2}$ ≈ 1.414로 같습니다.",
         "• '영화'와 '드라마'가 '영화'와 'ㅋㅋ'보다 가깝다는 것을\n   나타낼 방법이 없습니다.",
         "• 실제 어휘집은 1만 개가 넘으므로, 1만 개가 넘는 축이\n   모두 서로 직각인 공간입니다.",
     ]
     y = 0.48
-    for t in notes:
-        ax2.text(0.02, y, t, fontsize=11, color=INK, va="top", linespacing=1.4)
+    for t in notes:  # 수식이 섞인 줄도 글머리표 모양이 같도록 '•'는 따로 그린다
+        ax2.plot(0.03, y - 0.024, "o", ms=3.5, color=INK, clip_on=False)
+        ax2.text(0.06, y, t[2:].replace("\n   ", "\n"), fontsize=11, color=INK, va="top", linespacing=1.4)
         y -= 0.13 if "\n" not in t else 0.2
     save(fig, "fig06_onehot.png")
 

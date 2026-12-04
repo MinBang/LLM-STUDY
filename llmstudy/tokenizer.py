@@ -135,11 +135,11 @@ class BPETokenizer:
 
     def save(self, path):
         base = [t for t in self.id_to_token if len(t) == 1 and t != WORD_START]
-        Path(path).write_text(json.dumps({"base_chars": base, "merges": self.merges}, ensure_ascii=False))
+        Path(path).write_text(json.dumps({"base_chars": base, "merges": self.merges}, ensure_ascii=False), encoding="utf-8")
 
     @classmethod
     def load(cls, path):
-        data = json.loads(Path(path).read_text())
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
         return cls(data["base_chars"], data["merges"])
 
 

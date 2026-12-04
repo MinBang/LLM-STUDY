@@ -22,7 +22,7 @@
 | 1966 | ELIZA — A Computer Program for the Study of Natural Language Communication between Man and Machine | Weizenbaum | Communications of the ACM | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 규칙(패턴 매칭)만으로 상담사를 흉내 낸 최초의 챗봇 |
 | 1966 | Language and Machines: Computers in Translation and Linguistics (ALPAC 보고서) | ALPAC | National Academy of Sciences | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 기계 번역이 사람보다 느리고 부정확하고 비싸다고 평가. 기계 번역 연구비가 크게 줄어드는 계기 |
 | 1969 | Perceptrons | Minsky & Papert | MIT Press (단행본) | [1.3](act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | 단층 퍼셉트론의 한계(XOR)를 보여, 신경망 연구가 한동안 침체하는 계기가 됨 |
-| 1972 | A Statistical Interpretation of Term Specificity and Its Application in Retrieval | Spärck Jones | Journal of Documentation | [1.2](act1-nlp-to-transformer/ch02-text-to-numbers/README.md) | IDF(역문서 빈도) 개념의 출발점 |
+| 1972 | [A Statistical Interpretation of Term Specificity and Its Application in Retrieval](https://doi.org/10.1108/eb026526) | Spärck Jones | Journal of Documentation | [1.2](act1-nlp-to-transformer/ch02-text-to-numbers/README.md) | IDF(역문서 빈도) 개념의 출발점 |
 | 1980 | Comparison of Parametric Representations for Monosyllabic Word Recognition in Continuously Spoken Sentences | Davis & Mermelstein | IEEE Transactions on ASSP | [2.5](act2-transformer-everywhere/part2-speech/ch05-audio-as-numbers/README.md) | MFCC를 음성 인식 특징으로 정착시킴 |
 | 1986 | Learning Representations by Back-propagating Errors | Rumelhart, Hinton & Williams | Nature | [1.3](act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | 역전파로 다층 신경망을 학습시키는 방법을 널리 알림 |
 | 1990 | [A Statistical Approach to Machine Translation](https://aclanthology.org/J90-2002/) | Brown et al. | Computational Linguistics | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 번역을 확률 문제로 바꾼 IBM 연구진의 대표 논문 |
@@ -30,7 +30,7 @@
 | 1990 | Backpropagation Through Time: What It Does and How to Do It | Werbos | Proceedings of the IEEE | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | 시간 펼침 역전파(BPTT) 정리 |
 | 1993 | [The Mathematics of Statistical Machine Translation: Parameter Estimation](https://aclanthology.org/J93-2003/) | Brown, Della Pietra, Della Pietra & Mercer | Computational Linguistics | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | IBM 모델. 번역을 확률 문제로 바꾼 통계적 기계 번역의 기초 |
 | 1994 | Learning Long-Term Dependencies with Gradient Descent is Difficult | Bengio, Simard & Frasconi | IEEE Transactions on Neural Networks | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | RNN의 기울기 소실 문제를 분석 |
-| 1994 | A New Algorithm for Data Compression | Gage | The C Users Journal | [1.2](act1-nlp-to-transformer/ch02-text-to-numbers/README.md) | BPE의 원조. 자주 붙어 나오는 바이트 쌍을 안 쓰는 바이트로 바꿔 파일을 줄이는 압축 방법 |
+| 1994 | [A New Algorithm for Data Compression](https://www.drdobbs.com/a-new-algorithm-for-data-compression/184402829) | Gage | The C Users Journal | [1.2](act1-nlp-to-transformer/ch02-text-to-numbers/README.md) | BPE의 원조. 자주 붙어 나오는 바이트 쌍을 안 쓰는 바이트로 바꿔 파일을 줄이는 압축 방법 |
 | 1995 | Improved Backing-off for M-gram Language Modeling | Kneser & Ney | ICASSP 1995 | [1.1](act1-nlp-to-transformer/ch01-history-of-nlp/README.md) | 신경망 이전 n-gram 언어 모델의 표준이 된 크네저-나이 스무딩 |
 | 1997 | Long Short-Term Memory | Hochreiter & Schmidhuber | Neural Computation | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 셀 상태와 게이트로 장기 기억을 가능하게 한 LSTM |
 | 1997 | Bidirectional Recurrent Neural Networks | Schuster & Paliwal | IEEE Transactions on Signal Processing | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 양방향 RNN |
@@ -51,7 +51,7 @@
 | 2010 | Recurrent Neural Network Based Language Model | Mikolov, Karafiát, Burget, Černocký & Khudanpur | Interspeech 2010 | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | RNN 언어 모델로 n-gram을 크게 앞섬 |
 | 2012 | ImageNet Classification with Deep Convolutional Neural Networks | Krizhevsky, Sutskever & Hinton | NeurIPS 2012 | [2.1](act2-transformer-everywhere/part1-vision/ch01-images-as-numbers/README.md) | AlexNet. GPU로 학습한 CNN이 ImageNet을 압도하며 딥러닝 시대를 엶 |
 | 2012 | [On the Difficulty of Training Recurrent Neural Networks](https://arxiv.org/abs/1211.5063) | Pascanu, Mikolov & Bengio | ICML 2013 | [1.5](act1-nlp-to-transformer/ch05-rnn/README.md) | 기울기 소실·폭주 분석과 기울기 클리핑 |
-| 2012 | Japanese and Korean Voice Search | Schuster & Nakajima | ICASSP 2012 | [1.2](act1-nlp-to-transformer/ch02-text-to-numbers/README.md) | WordPiece 토큰화의 원조. 일본어·한국어 음성 검색을 위해 고안 |
+| 2012 | [Japanese and Korean Voice Search](https://doi.org/10.1109/ICASSP.2012.6289079) | Schuster & Nakajima | ICASSP 2012 | [1.2](act1-nlp-to-transformer/ch02-text-to-numbers/README.md) | WordPiece 토큰화의 원조. 일본어·한국어 음성 검색을 위해 고안 |
 
 ## 임베딩, Seq2Seq, 어텐션 (2013~2016)
 
