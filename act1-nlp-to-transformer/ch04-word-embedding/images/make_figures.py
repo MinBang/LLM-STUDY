@@ -87,7 +87,7 @@ def fig02_onehot_vs_dense():
         ax1.text(n + 0.2, y + 0.4, "… (12,779칸)", va="center", fontsize=10, color=INK_2)
     ax1.set_title("원-핫 벡터: 칸이 어휘집 크기만큼, 1은 딱 한 칸", loc="left")
     ax1.text(-2.4, -1.2, "코사인 유사도   재밌다·재미있다 = 0.00   재밌다·팝콘 = 0.00\n"
-             "→ 모든 단어 쌍이 똑같이 남남입니다", fontsize=10.5, color=ACCENT, va="center")
+             "→ 모든 단어 쌍이 똑같이 남남입니다", linespacing=1.4, fontsize=10.5, color=ACCENT, va="center")
 
     vmax = np.abs(dense).max()
     for r, w in enumerate(words):
@@ -102,8 +102,8 @@ def fig02_onehot_vs_dense():
     ax2.set_title("밀집 벡터: 칸은 적고, 모든 칸에 숫자가 들어 있음", loc="left")
     c1, c2 = cosine(dense[0], dense[1]), cosine(dense[0], dense[2])
     ax2.text(-2.4, -1.2, f"코사인 유사도   재밌다·재미있다 = {c1:.2f}   재밌다·팝콘 = {c2:.2f}\n"
-             "→ 뜻이 가까운 단어는 숫자 무늬도 닮습니다 (숫자는 예시)".replace("-", "−"),
-             fontsize=10.5, color=DATA_COLOR, va="center")
+             "→ 뜻이 가까운 단어는 숫자 무늬도 닮습니다 (숫자는 예시)",
+             linespacing=1.4, fontsize=10.5, color=DATA_COLOR, va="center")
     fig.tight_layout(w_pad=2)
     save(fig, "fig02_onehot_vs_dense.png")
 
@@ -135,7 +135,7 @@ def fig03_embedding_lookup():
                 color="white" if on else INK_2, fontsize=11)
         ax.text(ox + j * cw + cw * 0.475, oy + ch + 0.12, words[j], ha="center", va="bottom",
                 fontsize=8.5, color=INK_2, rotation=0)
-    ax.text(ox + 2.5 * cw, oy - 0.45, "'사과'의 원-핫 벡터\n(1 × 5)", ha="center", va="top", fontsize=10, color=INK)
+    ax.text(ox + 2.5 * cw, oy - 0.45, "'사과'의 원-핫 벡터\n(1 × 5)", ha="center", va="top", linespacing=1.3, fontsize=10, color=INK)
     ax.text(ox + 5 * cw + 0.35, oy + ch / 2, "×", fontsize=20, ha="center", va="center", color=INK)
 
     # 임베딩 행렬 (5×3)
@@ -152,7 +152,7 @@ def fig03_embedding_lookup():
                     ha="center", va="center", fontsize=10, color=INK)
     ax.add_patch(Rectangle((ex - 0.05, ey + (4 - k) * ch - 0.05), 3 * cw + 0.05, ch + 0.05,
                            fill=False, ec=DATA_COLOR, lw=2))
-    ax.text(ex + 1.5 * cw, ey - 0.3, "임베딩 행렬 E\n(어휘 5개 × 3차원)", ha="center", va="top", fontsize=10, color=INK)
+    ax.text(ex + 1.5 * cw, ey - 0.3, "임베딩 행렬 E\n(어휘 5개 × 3차원)", ha="center", va="top", linespacing=1.3, fontsize=10, color=INK)
     ax.text(ex + 3 * cw + 0.45, oy + ch / 2, "=", fontsize=20, ha="center", va="center", color=INK)
 
     # 결과 (1×3)
@@ -162,11 +162,11 @@ def fig03_embedding_lookup():
         ax.text(rx + j * cw + cw * 0.475, ry + ch * 0.475, f"{E[k, j]:+.1f}".replace("-", "−"),
                 ha="center", va="center", fontsize=10, color=INK)
     ax.text(rx + 1.5 * cw, ry - 0.45, "'사과'의 임베딩\n(1 × 3) = E의 3번째 줄", ha="center", va="top",
-            fontsize=10, color=INK)
+            linespacing=1.3, fontsize=10, color=INK)
     arrow(ax, (ex + 3 * cw + 0.1, ey + (4 - k) * ch + ch / 2 + 0.55), (rx - 0.1, ry + ch + 0.25),
           color=DATA_COLOR, lw=1.6, connectionstyle="arc3,rad=-0.35")
     ax.text(13.4, 4.9, "곱셈을 할 필요 없이\n표에서 '사과' 줄만\n꺼내면 같은 결과",
-            fontsize=10.5, color=DATA_COLOR, ha="left", va="top")
+            linespacing=1.3, fontsize=10.5, color=DATA_COLOR, ha="left", va="top")
     save(fig, "fig03_embedding_lookup.png")
 
 
@@ -206,7 +206,7 @@ def fig04_nnlm():
     # 소프트맥스
     box(ax, 1.4, 6.6, 4.4, 0.65, "소프트맥스: 어휘집 전체에 확률 나눠 주기", fc="white", ec=ACCENT, color=INK, fs=10.5)
     arrow(ax, (3.6, 5.97), (3.6, 6.58), color=INK_2)
-    ax.text(5.95, 6.05, "↑ 단어 수만 개의 점수를\n   매번 모두 계산 (느림)", fontsize=9.5, color=ACCENT, va="center")
+    ax.text(5.95, 6.05, "↑ 단어 수만 개의 점수를\n   매번 모두 계산 (느림)", linespacing=1.3, fontsize=9.5, color=ACCENT, va="center")
 
     # 출력 확률 막대
     cand = ["걷는다", "잔다", "뛴다", "먹는다", "…"]
@@ -252,12 +252,12 @@ def fig05_skipgram_window():
         ax.add_patch(Rectangle(((center - 2) * 1.2 - 0.1, y - 0.12), 4 * 1.2 + w + 0.2, 0.94,
                                fill=False, ec=DATA_COLOR, lw=1.2, ls="--"))
         pairs = [toks[i] for i in range(center - 2, center + 3) if i != center and 0 <= i < len(toks)]
-        ax.text(-1.5, y + 0.35, ["첫 번째\n위치", "두 번째\n위치"][row], ha="left", va="center", fontsize=9.5, color=INK_2)
+        ax.text(-1.5, y + 0.35, ["가운데:\n'사과'", "가운데:\n'를'"][row], ha="left", va="center", linespacing=1.3, fontsize=9.5, color=INK_2)
         ax.text(0.0, y - 0.42, "만드는 (가운데, 주변) 쌍:  " +
                 "   ".join(f"({toks[center]}, {p})" for p in pairs), fontsize=10, color=INK, va="center")
     ax.text(5.4, 4.75, "문맥 창(크기 2): 가운데 단어 양옆으로 두 칸씩", ha="center", fontsize=11, color=INK)
     arrow(ax, (10.75, 3.0), (10.75, 1.5), color=INK_2, lw=1.2)
-    ax.text(10.9, 2.25, "한 칸\n이동", fontsize=9.5, color=INK_2, va="center")
+    ax.text(10.9, 2.25, "한 칸\n이동", linespacing=1.3, fontsize=9.5, color=INK_2, va="center")
     save(fig, "fig05_skipgram_window.png")
 
 
@@ -343,7 +343,7 @@ def fig08_fasttext():
             ax.add_patch(Rectangle((x - 0.6 + j * 0.3, 2.45), 0.28, 0.38, fc=DATA_LIGHT, ec="white"))
         arrow(ax, (x, 3.58), (x, 2.86), color=INK_2, lw=1.1)
         arrow(ax, (x, 2.42), (6.0, 1.33), color=DATA_LIGHT, lw=1.0, ms=8)
-    ax.text(xs[-1], 4.45, "단어 전체도\n조각 하나로", ha="center", fontsize=9, color=INK_2)
+    ax.text(xs[-1], 4.45, "단어 전체도\n조각 하나로", ha="center", linespacing=1.3, fontsize=9, color=INK_2)
     for j in range(4):
         ax.add_patch(Rectangle((5.4 + j * 0.3, 0.85), 0.28, 0.45, fc=DATA_COLOR, ec="white"))
     ax.text(5.15, 1.07, "모두 더하기 →", ha="right", va="center", fontsize=10.5, color=INK)
