@@ -55,7 +55,7 @@
 | 1.7 | [문장을 문장으로 — Seq2Seq](ch07-seq2seq/README.md) | [01_build_seq2seq.ipynb](ch07-seq2seq/01_build_seq2seq.ipynb)<br>[02_lab_bottleneck.ipynb](ch07-seq2seq/02_lab_bottleneck.ipynb) |
 | 1.8 | [어디를 볼 것인가 — 어텐션](ch08-attention/README.md) | [01_build_seq2seq_attention.ipynb](ch08-attention/01_build_seq2seq_attention.ipynb)<br>[02_lab_attention.ipynb](ch08-attention/02_lab_attention.ipynb) |
 | 1.9 | [스스로를 바라보는 어텐션 — 셀프 어텐션과 멀티헤드 어텐션](ch09-self-attention/README.md) | [01_build_self_attention.ipynb](ch09-self-attention/01_build_self_attention.ipynb) |
-| 1.10 | [어텐션만 있으면 된다 — 트랜스포머 조립하기](ch10-transformer/README.md) | [01_build_transformer.ipynb](ch10-transformer/01_build_transformer.ipynb)<br>[02_use_pretrained_translator.ipynb](ch10-transformer/02_use_pretrained_translator.ipynb) |
+| 1.10 | [어텐션만 있으면 된다 — 트랜스포머 조립하기](ch10-transformer/README.md) | [01_build_transformer.ipynb](ch10-transformer/01_build_transformer.ipynb)<br>[02_lab_transformer.ipynb](ch10-transformer/02_lab_transformer.ipynb)<br>[03_use_pretrained_translator.ipynb](ch10-transformer/03_use_pretrained_translator.ipynb) |
 | 1.11 | [사전학습의 시대 — ELMo, GPT, BERT](ch11-pretrained-language-models/README.md) | [01_build_mini_bert.ipynb](ch11-pretrained-language-models/01_build_mini_bert.ipynb)<br>[02_use_bert_finetuning.ipynb](ch11-pretrained-language-models/02_use_bert_finetuning.ipynb) |
 
 ## 관통 과제: 같은 문제를 더 좋은 도구로 다시 풀기
@@ -84,6 +84,7 @@
 
 - 1회차 [1.7](ch07-seq2seq/README.md) Seq2Seq(GRU, 문맥 벡터 256칸): 그리디 디코딩 84.15, 빔 서치 **85.49**. 절이 하나인 짧은 문장은 BLEU 99.9로 거의 완벽하지만, 절이 넷인 문장은 73.5로 떨어집니다. 원문 전체를 벡터 하나에 담아야 하는 병목 때문입니다.
 - 2회차 [1.8](ch08-attention/README.md) Seq2Seq + 어텐션(루옹 방식, 내적 점수): 그리디 디코딩 99.76, 빔 서치 **99.77**. 매개변수는 1.7보다 적은데, 절이 넷인 문장도 BLEU 99.5로 길이에 따른 하락이 사라졌습니다. 디코더가 단어를 쓸 때마다 원문의 모든 메모를 다시 보기 때문입니다. 다만 '사과를 했다'를 '했다'만 보고 옮기는 지름길도 함께 배웠습니다.
+- 3회차 [1.10](ch10-transformer/README.md) 트랜스포머(블록 2개씩, 헤드 4개): 그리디 디코딩 99.68, 빔 서치 **99.68**. 순환 없이 어텐션만으로 1.8과 어깨를 나란히 했고, 절이 넷인 문장도 99.3입니다. 이 과제는 이미 천장에 닿아 있어 점수로는 더 오를 곳이 없습니다. 트랜스포머의 진짜 이점은 문장이 길어질수록 커지는 학습 속도에 있습니다. '했다' 지름길은 그대로 남았습니다. 구조가 아니라 데이터에서 온 버릇이기 때문입니다.
 
 ## 1막을 마치면
 

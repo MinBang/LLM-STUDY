@@ -280,18 +280,26 @@ def _select(enc, index):
 # ---------------------------------------------------------------------------
 # 학습
 # ---------------------------------------------------------------------------
-def train_epoch(model, items, optimizer, batch_size=64, clip=1.0, rng=None, device="cpu"):
-    """티처 포싱으로 한 epoch 학습하고 토큰당 평균 손실을 돌려줍니다."""
+def train_epoch(model, items, optimizer, batch_size=64, clip=1.0, rng=None, device="cpu",
+                label_smoothing=0.0, scheduler=None):
+    """티처 포싱으로 한 epoch 학습하고 토큰당 평균 손실을 돌려줍니다.
+
+    label_smoothing: 레이블 스무딩의 ε(1.10). 0이면 보통의 교차 엔트로피입니다.
+    scheduler: 배치마다 한 번 step()을 부를 학습률 스케줄러(1.10의 워밍업).
+    """
     model.train()
     total, count = 0.0, 0
     for X, L, Y_in, Y_out, _ in make_batches(items, batch_size, shuffle=True, rng=rng):
         X, Y_in, Y_out = X.to(device), Y_in.to(device), Y_out.to(device)
         logits = model(X, L, Y_in)
-        loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), Y_out.reshape(-1), ignore_index=PAD)
+        loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), Y_out.reshape(-1), ignore_index=PAD,
+                               label_smoothing=label_smoothing)
         optimizer.zero_grad()
         loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(), clip)
         optimizer.step()
+        if scheduler is not None:
+            scheduler.step()
         n = (Y_out != PAD).sum().item()
         total, count = total + loss.item() * n, count + n
     return total / count

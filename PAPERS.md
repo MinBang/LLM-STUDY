@@ -83,15 +83,16 @@
 | 2015 | [Sequence Level Training with Recurrent Neural Networks](https://arxiv.org/abs/1511.06732) | Ranzato, Chopra, Auli & Zaremba | ICLR 2016 | [1.7](act1-nlp-to-transformer/ch07-seq2seq/README.md) | 학습과 생성의 차이를 '노출 편향'이라 이름 붙이고 문장 단위 점수로 학습하는 방법을 제안 |
 | 2015 | [Neural Machine Translation of Rare Words with Subword Units](https://arxiv.org/abs/1508.07909) | Sennrich, Haddow & Birch | ACL 2016 | [1.2](act1-nlp-to-transformer/ch02-text-to-numbers/README.md) | BPE를 자연어 처리에 도입해 처음 보는 단어(OOV) 문제를 완화 |
 | 2015 | [Deep Unsupervised Learning using Nonequilibrium Thermodynamics](https://arxiv.org/abs/1503.03585) | Sohl-Dickstein, Weiss, Maheswaranathan & Ganguli | ICML 2015 | [2.12](act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | 확산 모델의 원형 |
-| 2015 | [Rethinking the Inception Architecture for Computer Vision](https://arxiv.org/abs/1512.00567) | Szegedy, Vanhoucke, Ioffe, Shlens & Wojna | CVPR 2016 | [1.10](act1-nlp-to-transformer/ch10-transformer/README.md) | 레이블 스무딩 제안 |
+| 2015 | [Rethinking the Inception Architecture for Computer Vision](https://arxiv.org/abs/1512.00567) | Szegedy, Vanhoucke, Ioffe, Shlens & Wojna | CVPR 2016 | [1.10](act1-nlp-to-transformer/ch10-transformer/README.md) | 모델이 정답을 과신하지 않게 하는 레이블 스무딩 제안 |
 | 2015 | [Show, Attend and Tell: Neural Image Caption Generation with Visual Attention](https://arxiv.org/abs/1502.03044) | Xu et al. | ICML 2015 | [1.8](act1-nlp-to-transformer/ch08-attention/README.md) | 이미지 캡션 생성에 어텐션을 쓰고 소프트·하드 어텐션을 비교. 2막의 예고편 |
 | 2015 | [An Empirical Exploration of Recurrent Network Architectures](https://proceedings.mlr.press/v37/jozefowicz15.html) | Jozefowicz, Zaremba & Sutskever | ICML 2015 | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 1만 개가 넘는 순환 구조를 비교. LSTM의 망각 게이트 편향을 1로 두면 GRU와의 차이가 거의 사라짐 |
 | 2015 | [Visualizing and Understanding Recurrent Networks](https://arxiv.org/abs/1506.02078) | Karpathy, Johnson & Fei-Fei | ICLR 2016 Workshop | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 글자 언어 모델 LSTM의 셀을 들여다봐 따옴표 안팎이나 줄 길이를 추적하는 칸을 찾음 |
 | 2016 | [Korean Language Resources for Everyone](https://aclanthology.org/Y16-2002/) | Park, Hong & Cha | PACLIC 30 | [1.7](act1-nlp-to-transformer/ch07-seq2seq/README.md) | 한영 뉴스 병렬 말뭉치를 비롯한 한국어 자원 공개 |
-| 2016 | [Layer Normalization](https://arxiv.org/abs/1607.06450) | Ba, Kiros & Hinton | arXiv | [1.10](act1-nlp-to-transformer/ch10-transformer/README.md) | 층 정규화 |
+| 2016 | [Layer Normalization](https://arxiv.org/abs/1607.06450) | Ba, Kiros & Hinton | arXiv | [1.10](act1-nlp-to-transformer/ch10-transformer/README.md) | 배치가 아니라 벡터 하나 안에서 정규화하는 층 정규화 |
 | 2016 | [Issues in Evaluating Semantic Spaces Using Word Analogies](https://aclanthology.org/W16-2503/) | Linzen | RepEval 2016 | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 유추 실험의 정답 상당수가 셋째 단어의 이웃만으로 나옴을 보이고 기준선 비교를 제안 |
 | 2016 | [Enriching Word Vectors with Subword Information](https://arxiv.org/abs/1607.04606) | Bojanowski, Grave, Joulin & Mikolov | TACL 2017 | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | FastText. 글자 n-gram으로 처음 보는 단어도 표현 |
 | 2016 | [Man is to Computer Programmer as Woman is to Homemaker? Debiasing Word Embeddings](https://arxiv.org/abs/1607.06520) | Bolukbasi, Chang, Zou, Saligrama & Kalai | NeurIPS 2016 | [1.4](act1-nlp-to-transformer/ch04-word-embedding/README.md) | 단어 임베딩에 스며든 사회적 편향을 드러냄 |
+| 2016 | [Using the Output Embedding to Improve Language Models](https://arxiv.org/abs/1608.05859) | Press & Wolf | EACL 2017 | [1.10](act1-nlp-to-transformer/ch10-transformer/README.md) | 임베딩과 출력층의 가중치를 공유하면 매개변수가 줄고 언어 모델의 성능도 좋아짐 |
 | 2016 | [Long Short-Term Memory-Networks for Machine Reading](https://arxiv.org/abs/1601.06733) | Cheng, Dong & Lapata | EMNLP 2016 | [1.9](act1-nlp-to-transformer/ch09-self-attention/README.md) | 문장 내부 어텐션(셀프 어텐션)의 초기 형태 |
 | 2016 | [Gaussian Error Linear Units (GELUs)](https://arxiv.org/abs/1606.08415) | Hendrycks & Gimpel | arXiv | [2.9](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/README.md) | GELU 활성화 함수 |
 | 2016 | [WaveNet: A Generative Model for Raw Audio](https://arxiv.org/abs/1609.03499) | van den Oord et al. | arXiv | [2.7](act2-transformer-everywhere/part2-speech/ch07-speech-synthesis/README.md) | 파형을 샘플 단위로 생성하는 신경망 보코더의 시작 |
@@ -102,6 +103,7 @@
 | 연도 | 논문 | 저자 | 게재 | 다루는 장 | 한 줄 의의 |
 |---|---|---|---|---|---|
 | 2017 | [Deep Reinforcement Learning from Human Preferences](https://arxiv.org/abs/1706.03741) | Christiano et al. | NeurIPS 2017 | [2.10](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md) | 사람의 선호 비교로 보상을 학습하는 RLHF의 원형 |
+| 2017 | [Convolutional Sequence to Sequence Learning](https://arxiv.org/abs/1705.03122) | Gehring, Auli, Grangier, Yarats & Dauphin | ICML 2017 | [1.10](act1-nlp-to-transformer/ch10-transformer/README.md) | RNN 대신 합성곱으로 만든 번역기(ConvS2S). 트랜스포머 직전의 '순환 없애기' 시도 |
 | 2017 | [A Structured Self-attentive Sentence Embedding](https://arxiv.org/abs/1703.03130) | Lin et al. | ICLR 2017 | [1.9](act1-nlp-to-transformer/ch09-self-attention/README.md) | 셀프 어텐션으로 문장 임베딩을 만듦 |
 | 2017 | [Neural Discrete Representation Learning](https://arxiv.org/abs/1711.00937) | van den Oord, Vinyals & Kavukcuoglu | NeurIPS 2017 | [2.12](act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | VQ-VAE. 이미지를 이산 토큰으로 |
 | 2017 | [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) | Schulman, Wolski, Dhariwal, Radford & Klimov | arXiv | [2.10](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md) | PPO. 안정적인 정책 최적화 알고리즘 |
@@ -145,6 +147,7 @@
 | 연도 | 논문 | 저자 | 게재 | 다루는 장 | 한 줄 의의 |
 |---|---|---|---|---|---|
 | 2020 | [Quantifying Attention Flow in Transformers](https://arxiv.org/abs/2005.00928) | Abnar & Zuidema | ACL 2020 | [2.2](act2-transformer-everywhere/part1-vision/ch02-vision-transformer/README.md) | 어텐션 롤아웃: 여러 층의 어텐션을 이어 붙여 보기 |
+| 2020 | [Transformer Feed-Forward Layers Are Key-Value Memories](https://arxiv.org/abs/2012.14913) | Geva, Schuster, Berant & Levy | EMNLP 2021 | [1.10](act1-nlp-to-transformer/ch10-transformer/README.md) | 피드포워드 층의 스위치가 특정 문장 패턴에 켜지는 키-값 기억 장치처럼 작동함을 보임 |
 | 2020 | [Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning](https://arxiv.org/abs/2012.13255) | Aghajanyan, Zettlemoyer & Gupta | ACL 2021 | [2.11](act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/README.md) | 미세조정에 필요한 변화는 생각보다 저차원이라는 관찰 |
 | 2020 | [wav2vec 2.0: A Framework for Self-Supervised Learning of Speech Representations](https://arxiv.org/abs/2006.11477) | Baevski, Zhou, Mohamed & Auli | NeurIPS 2020 | [2.6](act2-transformer-everywhere/part2-speech/ch06-speech-recognition/README.md) | 소리를 가리고 맞히는 자기지도 음성 사전학습 |
 | 2020 | [Language Models are Few-Shot Learners](https://arxiv.org/abs/2005.14165) | Brown et al. | NeurIPS 2020 | [2.8](act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) | GPT-3. 1,750억 파라미터와 문맥 내 학습(퓨샷) |
@@ -163,6 +166,7 @@
 | 2020 | [GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202) | Shazeer | arXiv | [2.9](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/README.md) | SwiGLU 피드포워드 |
 | 2020 | [Score-Based Generative Modeling through Stochastic Differential Equations](https://arxiv.org/abs/2011.13456) | Song et al. | ICLR 2021 | [2.12](act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | 확산을 연속 시간 확률 미분 방정식으로 통합 |
 | 2020 | [Learning to Summarize from Human Feedback](https://arxiv.org/abs/2009.01325) | Stiennon et al. | NeurIPS 2020 | [2.10](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md) | 언어 모델에 RLHF를 적용한 요약 연구 |
+| 2020 | [OPUS-MT — Building open translation services for the World](https://aclanthology.org/2020.eamt-1.61/) | Tiedemann & Thottingal | EAMT 2020 | [1.10](act1-nlp-to-transformer/ch10-transformer/README.md) | 공개 병렬 말뭉치(OPUS)로 학습한 수많은 언어 쌍의 번역 모델 공개 |
 | 2020 | [Training data-efficient image transformers & distillation through attention](https://arxiv.org/abs/2012.12877) | Touvron et al. | ICML 2021 | [2.2](act2-transformer-everywhere/part1-vision/ch02-vision-transformer/README.md) | DeiT. 적은 데이터로 ViT 학습하기 |
 | 2020 | [On Layer Normalization in the Transformer Architecture](https://arxiv.org/abs/2002.04745) | Xiong et al. | ICML 2020 | [1.10](act1-nlp-to-transformer/ch10-transformer/README.md), [2.9](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/README.md) | Pre-LN이 학습을 안정시키는 이유 분석 |
 | 2021 | [BEiT: BERT Pre-Training of Image Transformers](https://arxiv.org/abs/2106.08254) | Bao, Dong, Piao & Wei | ICLR 2022 | [2.3](act2-transformer-everywhere/part1-vision/ch03-self-supervised-vision/README.md) | 이미지 토큰을 맞히는 BERT식 사전학습 |
@@ -193,6 +197,7 @@
 | 2022 | [Scalable Diffusion Models with Transformers](https://arxiv.org/abs/2212.09748) | Peebles & Xie | ICCV 2023 | [2.12](act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | DiT. 확산 모델의 U-Net을 트랜스포머로 교체 |
 | 2022 | [Robust Speech Recognition via Large-Scale Weak Supervision](https://arxiv.org/abs/2212.04356) | Radford et al. | ICML 2023 | [2.6](act2-transformer-everywhere/part2-speech/ch06-speech-recognition/README.md) | Whisper. 68만 시간 약지도 학습으로 만든 다국어 음성 인식 |
 | 2022 | [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](https://arxiv.org/abs/2201.11903) | Wei et al. | NeurIPS 2022 | [2.10](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md) | 생각의 사슬(CoT) 프롬프팅 |
+| 2022 | [Transformer Language Models without Positional Encodings Still Learn Positional Information](https://arxiv.org/abs/2203.16634) | Haviv, Ram, Press, Izsak & Levy | Findings of EMNLP 2022 | [1.10](act1-nlp-to-transformer/ch10-transformer/README.md) | 위치 인코딩이 없어도 인과 마스크를 쓰는 디코더는 자리 정보를 스스로 얻는다는 관찰 |
 
 ## LLM과 멀티모달 (2023~)
 
