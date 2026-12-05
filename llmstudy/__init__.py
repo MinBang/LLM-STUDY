@@ -20,6 +20,7 @@
     llmstudy.vision       MNIST 텐서와 관통 과제 도구, 데이터 증강, 분류기 학습, 작은 CNN (2.1)
     llmstudy.vit          조각 자르기, 패치 임베딩, 비전 트랜스포머, 어텐션 롤아웃과 어텐션 거리 (2.2)
     llmstudy.mae          무작위 조각 가리기, 마스크 오토인코더(MAE) 사전학습, MAE 인코더로 ViT 만들기 (2.3)
+    llmstudy.clip         손글씨 그림의 설명 글 짓기, 글자 단위 글 인코더, 미니 CLIP과 InfoNCE 학습 (2.4)
 
 들어올 모듈(예정):
     llmstudy.gpt          미니 GPT와 현대식 부품 (2.8, 2.9)
