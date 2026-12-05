@@ -23,6 +23,13 @@ Speech Commands v0.02(짧은 영어 낱말 음성)
     2,600여 명이 말한 1초짜리 낱말 35종, 10만 5천여 개(16kHz). 'zero'~'nine'의 숫자 낱말 10종을 주로 씁니다.
     2막 2부(음성)와 2.13(멀티모달)에서 씁니다.
 
+Zeroth-Korean(한국어 낭독 음성)
+    https://www.openslr.org/40/  (CC BY 4.0). Hugging Face의 kresnik/zeroth_korean 사본을 씁니다.
+    문장을 소리 내어 읽은 녹음(16kHz)과 받아 적은 글. 학습용 22,263문장(105명, 51.6시간), 시험용 457문장(10명, 1.2시간).
+    이 강의에서는 시험용만 씁니다.
+    2.6에서 Whisper의 한국어 받아쓰기를 평가합니다. huggingface_hub, pyarrow, soundfile이 필요하고,
+    내려받은 파일은 Hugging Face의 캐시 폴더에 저장됩니다.
+
 처음 부르면 인터넷에서 내려받아 ~/.cache/llmstudy에 저장하고, 다음부터는 저장한 파일을 씁니다.
 """
 import csv
@@ -40,7 +47,8 @@ from pathlib import Path
 import numpy as np
 
 __all__ = ["load_nsmc", "nsmc_splits", "cache_dir", "load_koen_news", "clean_koen_news",
-           "load_mnist", "mnist_splits", "DIGIT_WORDS", "load_speech_commands", "load_speech_noise"]
+           "load_mnist", "mnist_splits", "DIGIT_WORDS", "load_speech_commands", "load_speech_noise",
+           "load_zeroth_korean"]
 
 NSMC_URL = "https://raw.githubusercontent.com/e9t/nsmc/master/ratings_{split}.txt"
 
@@ -287,3 +295,31 @@ def load_speech_noise():
         _extract_speech_commands([])
     data = np.load(_word_cache("_background_noise_"))
     return {name: data[name] for name in data.files}
+
+
+ZEROTH_REPO = "kresnik/zeroth_korean"
+
+
+def load_zeroth_korean(split="test"):
+    """Zeroth-Korean의 시험용 녹음 457개를 돌려줍니다(처음 한 번 60MB 남짓 내려받음).
+
+    반환: (소리, 글, 화자)
+        소리: 길이가 제각각인 float32 배열(-1~1, 16kHz)의 목록. 2~20초 안팎
+        글: 받아 적은 문장의 목록. 숫자도 소리 나는 대로 한글로 적혀 있습니다(예: '오 쩜 구 사 시간')
+        화자: (N,) 정수 배열. 말한 사람의 ID
+    """
+    if split != "test":
+        raise ValueError("이 강의에서는 시험용(split='test')만 씁니다. 학습용은 2.8GB입니다.")
+    import pyarrow.parquet as pq
+    import soundfile as sf
+    from huggingface_hub import hf_hub_download
+
+    path = hf_hub_download(ZEROTH_REPO, "data/test-00000-of-00001.parquet", repo_type="dataset")
+    table = pq.read_table(path, columns=["audio", "text", "speaker_id"]).to_pydict()
+    waves = []
+    for audio in table["audio"]:
+        x, sr = sf.read(io.BytesIO(audio["bytes"]), dtype="float32")
+        if sr != SAMPLE_RATE:
+            raise ValueError("16kHz 녹음이 아닙니다.")
+        waves.append(x)
+    return waves, table["text"], np.array(table["speaker_id"])

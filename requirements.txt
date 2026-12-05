@@ -36,7 +36,8 @@ scipy
 
 # 2막: 이미지 · 음성 · 생성
 timm
-soundfile
+soundfile              # 2.6 Zeroth-Korean의 FLAC 녹음 읽기
+pyarrow                # 2.6 Zeroth-Korean의 parquet 파일 읽기
 peft
 trl
 diffusers

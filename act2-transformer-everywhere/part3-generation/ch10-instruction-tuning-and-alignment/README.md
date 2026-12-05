@@ -114,7 +114,7 @@ L_{\text{DPO}} = -\log \sigma\left(\beta \log \frac{\pi_\theta(y_w \mid x)}{\pi_
 
 ## 새로 나오는 용어
 
-AI 정렬(AI Alignment) · 지시 학습(Instruction Tuning) · 지도 미세조정(Supervised Fine-Tuning, SFT) · 채팅 템플릿(Chat Template) · 손실 마스킹(Loss Masking) · 선호 데이터(Preference Data) · 보상 모델(Reward Model) · 강화학습(Reinforcement Learning, RL) · 정책(Policy) · RLHF(Reinforcement Learning from Human Feedback) · KL 발산(Kullback-Leibler Divergence) · DPO(Direct Preference Optimization) · 생각의 사슬(Chain-of-Thought, CoT) · 추론 모델(Reasoning Model) · 보상 해킹(Reward Hacking) · 환각(Hallucination)
+AI 정렬(AI Alignment) · 지시 학습(Instruction Tuning) · 지도 미세조정(Supervised Fine-Tuning, SFT) · 채팅 템플릿(Chat Template) · 손실 마스킹(Loss Masking) · 선호 데이터(Preference Data) · 보상 모델(Reward Model) · 강화학습(Reinforcement Learning, RL) · 정책(Policy) · RLHF(Reinforcement Learning from Human Feedback) · KL 발산(Kullback-Leibler Divergence) · DPO(Direct Preference Optimization) · 생각의 사슬(Chain-of-Thought, CoT) · 추론 모델(Reasoning Model) · 보상 해킹(Reward Hacking)
 
 > 쉬운 설명은 [용어 사전](../../../GLOSSARY.md)에 있습니다.
 

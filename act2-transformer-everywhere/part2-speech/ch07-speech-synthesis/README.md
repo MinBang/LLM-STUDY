@@ -115,7 +115,7 @@ P(\mathbf{a}_{1:T} \mid \text{text}, \text{prompt}) = \prod_{t=1}^{T} P(\mathbf{
 
 ## 새로 나오는 용어
 
-음성 합성(Text-to-Speech, TTS) · 발음 변환(Grapheme-to-Phoneme, G2P) · 음향 모델(Acoustic Model) · 보코더(Vocoder) · 자기회귀(Autoregressive) · 비자기회귀(Non-autoregressive) · 오디오 코덱(Audio Codec) · 벡터 양자화(Vector Quantization, VQ) · 코드북(Codebook) · 잔차 벡터 양자화(Residual Vector Quantization, RVQ) · MOS(Mean Opinion Score)
+음성 합성(Text-to-Speech, TTS) · 발음 변환(Grapheme-to-Phoneme, G2P) · 음향 모델(Acoustic Model) · 보코더(Vocoder) · 자기회귀(Autoregressive) · 비자기회귀(Non-autoregressive) · 오디오 코덱(Audio Codec) · 잔차 벡터 양자화(Residual Vector Quantization, RVQ) · MOS(Mean Opinion Score)
 
 > 쉬운 설명은 [용어 사전](../../../GLOSSARY.md)에 있습니다.
 
