@@ -39,7 +39,7 @@
 | 2.2 | [16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](part1-vision/ch02-vision-transformer/README.md) | [01_build_vit.ipynb](part1-vision/ch02-vision-transformer/01_build_vit.ipynb)<br>[02_lab_data_vs_bias.ipynb](part1-vision/ch02-vision-transformer/02_lab_data_vs_bias.ipynb)<br>[03_use_pretrained_vit.ipynb](part1-vision/ch02-vision-transformer/03_use_pretrained_vit.ipynb) | 토큰과 위치 임베딩(1.2, 1.10), 트랜스포머 인코더(1.10), [CLS] 토큰(1.11), 합성곱과 관통 과제 도구(2.1) |
 | 2.3 | [가려진 그림 맞히기 — 비전 자기지도 학습](part1-vision/ch03-self-supervised-vision/README.md) | [01_build_mini_mae.ipynb](part1-vision/ch03-self-supervised-vision/01_build_mini_mae.ipynb)<br>[02_lab_mask_ratio.ipynb](part1-vision/ch03-self-supervised-vision/02_lab_mask_ratio.ipynb)<br>[03_use_dinov2_features.ipynb](part1-vision/ch03-self-supervised-vision/03_use_dinov2_features.ipynb) | 자기지도 학습과 마스크 언어 모델링(1.11), 미세조정(1.11), ViT와 관통 과제 2회차(2.2), 지식 증류(2.2) |
 | 2.4 | [그림과 말을 잇다 — CLIP](part1-vision/ch04-clip/README.md) | [01_build_mini_clip.ipynb](part1-vision/ch04-clip/01_build_mini_clip.ipynb)<br>[02_lab_temperature.ipynb](part1-vision/ch04-clip/02_lab_temperature.ipynb)<br>[03_use_pretrained_clip.ipynb](part1-vision/ch04-clip/03_use_pretrained_clip.ipynb) | 임베딩 공간과 코사인 유사도(1.4), 소프트맥스와 교차 엔트로피(1.3), 온도(1.5), [CLS]와 인코더 블록(1.10, 1.11), ViT(2.2), 대조 학습(2.3) |
-| 2.5 | [소리를 숫자로 — 디지털 오디오와 스펙트로그램](part2-speech/ch05-audio-as-numbers/README.md) | [01_build_spectrogram.ipynb](part2-speech/ch05-audio-as-numbers/01_build_spectrogram.ipynb)<br>[02_build_keyword_spotting.ipynb](part2-speech/ch05-audio-as-numbers/02_build_keyword_spotting.ipynb) | 벡터와 행렬(1.3), 사인·코사인(1.10 위치 인코딩), 패치 토큰화(2.2) |
+| 2.5 | [소리를 숫자로 — 디지털 오디오와 스펙트로그램](part2-speech/ch05-audio-as-numbers/README.md) | [01_build_spectrogram.ipynb](part2-speech/ch05-audio-as-numbers/01_build_spectrogram.ipynb)<br>[02_build_keyword_spotting.ipynb](part2-speech/ch05-audio-as-numbers/02_build_keyword_spotting.ipynb)<br>[03_lab_audio_inputs.ipynb](part2-speech/ch05-audio-as-numbers/03_lab_audio_inputs.ipynb)<br>[04_use_ast.ipynb](part2-speech/ch05-audio-as-numbers/04_use_ast.ipynb) | 내적과 코사인 유사도(1.4), 사인·코사인(1.10 위치 인코딩), 인코더 블록(1.10), 샘플링 레이트와 프레임(2.0), 조각 토큰과 ViT(2.2), 데이터 증강(2.1) |
 | 2.6 | [듣는 트랜스포머 — 음성 인식(ASR)](part2-speech/ch06-speech-recognition/README.md) | [01_build_ctc_asr.ipynb](part2-speech/ch06-speech-recognition/01_build_ctc_asr.ipynb)<br>[02_use_whisper.ipynb](part2-speech/ch06-speech-recognition/02_use_whisper.ipynb) | Seq2Seq와 인코더-디코더(1.7, 1.10), 마스크 언어 모델링(1.11), 대조 학습(2.4) |
 | 2.7 | [말하는 트랜스포머 — 음성 합성(TTS)과 오디오 토큰](part2-speech/ch07-speech-synthesis/README.md) | [01_build_vector_quantization.ipynb](part2-speech/ch07-speech-synthesis/01_build_vector_quantization.ipynb)<br>[02_use_tts_and_codec.ipynb](part2-speech/ch07-speech-synthesis/02_use_tts_and_codec.ipynb) | 자기회귀 생성(1.7), 트랜스포머(1.10), 멜 스펙트로그램(2.5), GPT(2.8 예고) |
 | 2.8 | [다음 토큰을 맞혀라 — GPT와 언어 생성](part3-generation/ch08-gpt/README.md) | [01_build_mini_gpt.ipynb](part3-generation/ch08-gpt/01_build_mini_gpt.ipynb)<br>[02_use_pretrained_llm.ipynb](part3-generation/ch08-gpt/02_use_pretrained_llm.ipynb) | 언어 모델(1.1), 인과 마스크(1.9), 디코더 블록(1.10), GPT-1(1.11) |
@@ -56,7 +56,7 @@
 | 과제 | 1회차 | 2회차 | 3회차 |
 |---|---|---|---|
 | 손글씨 숫자 알아보기(MNIST) | [2.1](part1-vision/ch01-images-as-numbers/README.md) 합성곱 신경망(CNN) | [2.2](part1-vision/ch02-vision-transformer/README.md) 비전 트랜스포머(ViT) | [2.3](part1-vision/ch03-self-supervised-vision/README.md) 가린 조각 맞히기로 사전학습한 ViT |
-| 말한 숫자 알아듣기(Speech Commands) | [2.5](part2-speech/ch05-audio-as-numbers/README.md) 스펙트로그램 + 작은 신경망(낱말 하나) | [2.6](part2-speech/ch06-speech-recognition/README.md) 숫자 여러 개를 이어 말한 소리 받아쓰기 | |
+| 말한 숫자 알아듣기(Speech Commands) | [2.5](part2-speech/ch05-audio-as-numbers/README.md) 로그 멜 스펙트로그램 + 작은 트랜스포머(낱말 하나) | [2.6](part2-speech/ch06-speech-recognition/README.md) 숫자 여러 개를 이어 말한 소리 받아쓰기 | |
 | 언어 모델과 글 생성(1막에서 이어짐) | [1.1](../act1-nlp-to-transformer/ch01-history-of-nlp/README.md) n-gram | [1.5](../act1-nlp-to-transformer/ch05-rnn/README.md) 글자 단위 RNN | [2.8](part3-generation/ch08-gpt/README.md) 미니 GPT |
 
 **지금까지의 기록** (손글씨 숫자 알아보기, 시험 그림 10,000장의 정확도. 학습 그림 55,000장의 정답을 모두 쓴 경우 / 숫자마다 100장씩 고른 정답 1,000개만 쓴 경우. 데이터 증강 없이)
@@ -64,6 +64,10 @@
 - 1회차 [2.1](part1-vision/ch01-images-as-numbers/README.md) 작은 CNN(매개변수 72,666개): **99.51% / 96.89%**. 같은 조건의 완전 연결 신경망(MLP, 269,322개)은 97.80% / 90.02%였습니다. 매개변수가 4분의 1 남짓인데도 틀린 그림이 220장에서 49장으로 줄었고, 정답이 적을수록 차이가 더 벌어집니다. '가까운 픽셀끼리 관련이 깊다'는 가정(귀납 편향)의 힘입니다.
 - 2회차 [2.2](part1-vision/ch02-vision-transformer/README.md) 작은 ViT(매개변수 139,018개): **97.32% / 88.20%**. 같은 규칙에서 CNN에, MLP에게도 졌습니다. 그림에 대한 가정이 없어 모든 것을 데이터에서 배워야 하기 때문입니다. 정답이 많을수록, 오래 학습할수록 차이가 줄고(정답 55,000개, 3,900걸음에서 98.50%), 정답 1,000개에서도 데이터 증강과 CNN 선생님이 정답 없는 그림 54,000장에 달아 준 답(의사 레이블)을 보태면 **98.02%**까지 오릅니다.
 - 3회차 [2.3](part1-vision/ch03-self-supervised-vision/README.md) MAE로 사전학습한 ViT(2.2와 같은 ViT. 먼저 학습 그림 55,000장으로 정답 없이 가린 조각 맞히기를 학습): **98.36% / 95.15%**. 구조도 정답도 학습 규칙도 그대로이고 출발점만 바뀌었는데, 정답 1,000개에서 7%p 가까이 올랐습니다. 데이터 증강과 긴 학습을 더하면 정답 1,000개로 **97.79%**입니다. 선생님 없이 그림만으로, CNN 선생님의 답을 빌린 2.2의 98.02%에 다가섰습니다.
+
+**말한 숫자 알아듣기**(Speech Commands의 'zero'~'nine', 학습 31,158개. 시험 4,107개는 학습에 없는 241명의 목소리)
+
+- 1회차 [2.5](part2-speech/ch05-audio-as-numbers/README.md) 로그 멜 스펙트로그램 + 작은 트랜스포머(40ms 시간 조각을 토큰으로, 매개변수 146,634개): **96.69%**. 많이 헷갈린 것은 'nine'과 'five', 'one'과 'nine'처럼 모음이나 끝소리가 닮은 낱말끼리였습니다. 같은 시험 데이터로 사전학습 AST(8,540만 개)는 99.25%입니다.
 
 기록은 장을 마칠 때마다 이 자리에 채웁니다.
 
