@@ -136,7 +136,7 @@ L = \mathbb{E}_{t,\, \mathbf{x}_0,\, \boldsymbol{\epsilon}}\left[\lVert \boldsym
 
 ## 새로 나오는 용어
 
-생성 모델(Generative Model) · 데이터 분포(Data Distribution) · 샘플링(Sampling) · 오토인코더(Autoencoder) · 잠재 공간(Latent Space) · VAE(Variational Autoencoder) · GAN(Generative Adversarial Network) · 확산 모델(Diffusion Model) · 노이즈 스케줄(Noise Schedule) · 잠재 확산(Latent Diffusion) · 분류기 없는 가이던스(Classifier-Free Guidance, CFG) · DiT(Diffusion Transformer) · 플로 매칭(Flow Matching)
+생성 모델(Generative Model) · 데이터 분포(Data Distribution) · 샘플링(Sampling) · 잠재 공간(Latent Space) · VAE(Variational Autoencoder) · GAN(Generative Adversarial Network) · 확산 모델(Diffusion Model) · 노이즈 스케줄(Noise Schedule) · 잠재 확산(Latent Diffusion) · 분류기 없는 가이던스(Classifier-Free Guidance, CFG) · DiT(Diffusion Transformer) · 플로 매칭(Flow Matching)
 
 > 쉬운 설명은 [용어 사전](../../../GLOSSARY.md)에 있습니다.
 

@@ -98,7 +98,7 @@ N×N 유사도 행렬의 각 행에서 '대각선이 정답'인 N지선다 분�
 
 ## 새로 나오는 용어
 
-멀티모달(Multimodal) · 대조 학습(Contrastive Learning) · InfoNCE(InfoNCE Loss) · 온도(Temperature) · 제로샷(Zero-shot) · 공유 임베딩 공간(Shared Embedding Space) · 프롬프트(Prompt)
+멀티모달(Multimodal) · InfoNCE(InfoNCE Loss) · 온도(Temperature) · 제로샷(Zero-shot) · 공유 임베딩 공간(Shared Embedding Space) · 프롬프트(Prompt)
 
 > 쉬운 설명은 [용어 사전](../../../GLOSSARY.md)에 있습니다.
 
