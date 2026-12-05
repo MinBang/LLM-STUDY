@@ -35,7 +35,7 @@
 | 장 | 제목 | 실습 노트북 | 1막과의 연결 |
 |---|---|---|---|
 | 2.0 | [프롤로그 — 모든 것은 토큰이다](ch00-prologue-everything-is-a-token/README.md) | [01_lab_everything_is_a_token.ipynb](ch00-prologue-everything-is-a-token/01_lab_everything_is_a_token.ipynb)<br>[02_lab_scaling_law.ipynb](ch00-prologue-everything-is-a-token/02_lab_scaling_law.ipynb) | 토큰화(1.2), 글자 언어 모델(1.5), 트랜스포머 인코더(1.10), 사전학습(1.11) |
-| 2.1 | [이미지를 숫자로 — 픽셀, 합성곱, ResNet](part1-vision/ch01-images-as-numbers/README.md) | [01_build_cnn.ipynb](part1-vision/ch01-images-as-numbers/01_build_cnn.ipynb)<br>[02_use_pretrained_resnet.ipynb](part1-vision/ch01-images-as-numbers/02_use_pretrained_resnet.ipynb) | 신경망과 역전파(1.3), 잔차 연결(1.10) |
+| 2.1 | [이미지를 숫자로 — 픽셀, 합성곱, ResNet](part1-vision/ch01-images-as-numbers/README.md) | [01_build_cnn.ipynb](part1-vision/ch01-images-as-numbers/01_build_cnn.ipynb)<br>[02_lab_residual_depth.ipynb](part1-vision/ch01-images-as-numbers/02_lab_residual_depth.ipynb)<br>[03_use_pretrained_resnet.ipynb](part1-vision/ch01-images-as-numbers/03_use_pretrained_resnet.ipynb) | 신경망과 역전파(1.3), 잔차 연결(1.10) |
 | 2.2 | [16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](part1-vision/ch02-vision-transformer/README.md) | [01_build_vit.ipynb](part1-vision/ch02-vision-transformer/01_build_vit.ipynb)<br>[02_use_pretrained_vit.ipynb](part1-vision/ch02-vision-transformer/02_use_pretrained_vit.ipynb) | 토큰과 위치 임베딩(1.2, 1.10), 트랜스포머 인코더(1.10), [CLS] 토큰(1.11) |
 | 2.3 | [가려진 그림 맞히기 — 비전 자기지도 학습](part1-vision/ch03-self-supervised-vision/README.md) | [01_build_mini_mae.ipynb](part1-vision/ch03-self-supervised-vision/01_build_mini_mae.ipynb)<br>[02_use_dinov2_features.ipynb](part1-vision/ch03-self-supervised-vision/02_use_dinov2_features.ipynb) | 마스크 언어 모델링(1.11), ViT(2.2) |
 | 2.4 | [그림과 말을 잇다 — CLIP](part1-vision/ch04-clip/README.md) | [01_build_mini_clip.ipynb](part1-vision/ch04-clip/01_build_mini_clip.ipynb)<br>[02_use_pretrained_clip.ipynb](part1-vision/ch04-clip/02_use_pretrained_clip.ipynb) | 임베딩 공간과 코사인 유사도(1.2, 1.4), 소프트맥스와 교차 엔트로피(1.3), ViT(2.2) |
@@ -59,6 +59,10 @@
 | 말한 숫자 알아듣기(Speech Commands) | [2.5](part2-speech/ch05-audio-as-numbers/README.md) 스펙트로그램 + 작은 신경망(낱말 하나) | [2.6](part2-speech/ch06-speech-recognition/README.md) 숫자 여러 개를 이어 말한 소리 받아쓰기 | |
 | 언어 모델과 글 생성(1막에서 이어짐) | [1.1](../act1-nlp-to-transformer/ch01-history-of-nlp/README.md) n-gram | [1.5](../act1-nlp-to-transformer/ch05-rnn/README.md) 글자 단위 RNN | [2.8](part3-generation/ch08-gpt/README.md) 미니 GPT |
 
+**지금까지의 기록** (손글씨 숫자 알아보기, 시험 그림 10,000장의 정확도. 학습 그림 55,000장의 정답을 모두 쓴 경우 / 숫자마다 100장씩 고른 정답 1,000개만 쓴 경우. 데이터 증강 없이)
+
+- 1회차 [2.1](part1-vision/ch01-images-as-numbers/README.md) 작은 CNN(매개변수 72,666개): **99.51% / 96.89%**. 같은 조건의 완전 연결 신경망(MLP, 269,322개)은 97.80% / 90.02%였습니다. 매개변수가 4분의 1 남짓인데도 틀린 그림이 220장에서 49장으로 줄었고, 정답이 적을수록 차이가 더 벌어집니다. '가까운 픽셀끼리 관련이 깊다'는 가정(귀납 편향)의 힘입니다.
+
 기록은 장을 마칠 때마다 이 자리에 채웁니다.
 
 ## 부품 재사용 지도
@@ -69,6 +73,7 @@
 |---|---|---|
 | BPE 토크나이저 | [1.2](../act1-nlp-to-transformer/ch02-text-to-numbers/README.md) | [2.8](part3-generation/ch08-gpt/README.md) |
 | 학습 루프 | [1.3](../act1-nlp-to-transformer/ch03-neural-network-basics/README.md) | 이후 모든 장 |
+| 작은 CNN, MNIST 텐서와 관통 과제 도구(`llmstudy.vision`) | [2.1](part1-vision/ch01-images-as-numbers/README.md) | [2.2](part1-vision/ch02-vision-transformer/README.md), [2.3](part1-vision/ch03-self-supervised-vision/README.md) |
 | 멀티헤드 어텐션 | [1.9](../act1-nlp-to-transformer/ch09-self-attention/README.md) | [1.10](../act1-nlp-to-transformer/ch10-transformer/README.md), 이후 모든 트랜스포머 |
 | 트랜스포머 인코더 | [1.10](../act1-nlp-to-transformer/ch10-transformer/README.md) | [2.0](ch00-prologue-everything-is-a-token/README.md), [2.2](part1-vision/ch02-vision-transformer/README.md), [2.5](part2-speech/ch05-audio-as-numbers/README.md), [2.6](part2-speech/ch06-speech-recognition/README.md) |
 | 트랜스포머 디코더 블록 | [1.10](../act1-nlp-to-transformer/ch10-transformer/README.md) | [2.8](part3-generation/ch08-gpt/README.md) |

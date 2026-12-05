@@ -17,6 +17,7 @@
     llmstudy.attention    스케일드 닷-프로덕트 어텐션, 멀티헤드 어텐션, 마스크 (1.9)
     llmstudy.transformer  위치 인코딩, 인코더·디코더 블록, 트랜스포머 번역기 (1.10)
     llmstudy.bert         미니 BERT, 마스킹, 문장 분류 헤드 (1.11)
+    llmstudy.vision       MNIST 텐서와 관통 과제 도구, 데이터 증강, 분류기 학습, 작은 CNN (2.1)
 
 들어올 모듈(예정):
     llmstudy.vit          비전 트랜스포머 (2.2)

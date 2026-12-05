@@ -8,7 +8,7 @@
 
 | 장 | 제목 | 실습 노트북 | 1막과의 연결 |
 |---|---|---|---|
-| 2.1 | [이미지를 숫자로 — 픽셀, 합성곱, ResNet](ch01-images-as-numbers/README.md) | [01_build_cnn.ipynb](ch01-images-as-numbers/01_build_cnn.ipynb)<br>[02_use_pretrained_resnet.ipynb](ch01-images-as-numbers/02_use_pretrained_resnet.ipynb) | 신경망과 역전파(1.3), 잔차 연결(1.10) |
+| 2.1 | [이미지를 숫자로 — 픽셀, 합성곱, ResNet](ch01-images-as-numbers/README.md) | [01_build_cnn.ipynb](ch01-images-as-numbers/01_build_cnn.ipynb)<br>[02_lab_residual_depth.ipynb](ch01-images-as-numbers/02_lab_residual_depth.ipynb)<br>[03_use_pretrained_resnet.ipynb](ch01-images-as-numbers/03_use_pretrained_resnet.ipynb) | 신경망과 역전파(1.3), 잔차 연결(1.10) |
 | 2.2 | [16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](ch02-vision-transformer/README.md) | [01_build_vit.ipynb](ch02-vision-transformer/01_build_vit.ipynb)<br>[02_use_pretrained_vit.ipynb](ch02-vision-transformer/02_use_pretrained_vit.ipynb) | 토큰과 위치 임베딩(1.2, 1.10), 트랜스포머 인코더(1.10), [CLS] 토큰(1.11) |
 | 2.3 | [가려진 그림 맞히기 — 비전 자기지도 학습](ch03-self-supervised-vision/README.md) | [01_build_mini_mae.ipynb](ch03-self-supervised-vision/01_build_mini_mae.ipynb)<br>[02_use_dinov2_features.ipynb](ch03-self-supervised-vision/02_use_dinov2_features.ipynb) | 마스크 언어 모델링(1.11), ViT(2.2) |
 | 2.4 | [그림과 말을 잇다 — CLIP](ch04-clip/README.md) | [01_build_mini_clip.ipynb](ch04-clip/01_build_mini_clip.ipynb)<br>[02_use_pretrained_clip.ipynb](ch04-clip/02_use_pretrained_clip.ipynb) | 임베딩 공간과 코사인 유사도(1.2, 1.4), 소프트맥스와 교차 엔트로피(1.3), ViT(2.2) |
