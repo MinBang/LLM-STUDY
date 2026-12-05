@@ -36,7 +36,7 @@
 |---|---|---|---|
 | 2.0 | [프롤로그 — 모든 것은 토큰이다](ch00-prologue-everything-is-a-token/README.md) | [01_lab_everything_is_a_token.ipynb](ch00-prologue-everything-is-a-token/01_lab_everything_is_a_token.ipynb)<br>[02_lab_scaling_law.ipynb](ch00-prologue-everything-is-a-token/02_lab_scaling_law.ipynb) | 토큰화(1.2), 글자 언어 모델(1.5), 트랜스포머 인코더(1.10), 사전학습(1.11) |
 | 2.1 | [이미지를 숫자로 — 픽셀, 합성곱, ResNet](part1-vision/ch01-images-as-numbers/README.md) | [01_build_cnn.ipynb](part1-vision/ch01-images-as-numbers/01_build_cnn.ipynb)<br>[02_lab_residual_depth.ipynb](part1-vision/ch01-images-as-numbers/02_lab_residual_depth.ipynb)<br>[03_use_pretrained_resnet.ipynb](part1-vision/ch01-images-as-numbers/03_use_pretrained_resnet.ipynb) | 신경망과 역전파(1.3), 잔차 연결(1.10) |
-| 2.2 | [16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](part1-vision/ch02-vision-transformer/README.md) | [01_build_vit.ipynb](part1-vision/ch02-vision-transformer/01_build_vit.ipynb)<br>[02_use_pretrained_vit.ipynb](part1-vision/ch02-vision-transformer/02_use_pretrained_vit.ipynb) | 토큰과 위치 임베딩(1.2, 1.10), 트랜스포머 인코더(1.10), [CLS] 토큰(1.11) |
+| 2.2 | [16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](part1-vision/ch02-vision-transformer/README.md) | [01_build_vit.ipynb](part1-vision/ch02-vision-transformer/01_build_vit.ipynb)<br>[02_lab_data_vs_bias.ipynb](part1-vision/ch02-vision-transformer/02_lab_data_vs_bias.ipynb)<br>[03_use_pretrained_vit.ipynb](part1-vision/ch02-vision-transformer/03_use_pretrained_vit.ipynb) | 토큰과 위치 임베딩(1.2, 1.10), 트랜스포머 인코더(1.10), [CLS] 토큰(1.11), 합성곱과 관통 과제 도구(2.1) |
 | 2.3 | [가려진 그림 맞히기 — 비전 자기지도 학습](part1-vision/ch03-self-supervised-vision/README.md) | [01_build_mini_mae.ipynb](part1-vision/ch03-self-supervised-vision/01_build_mini_mae.ipynb)<br>[02_use_dinov2_features.ipynb](part1-vision/ch03-self-supervised-vision/02_use_dinov2_features.ipynb) | 마스크 언어 모델링(1.11), ViT(2.2) |
 | 2.4 | [그림과 말을 잇다 — CLIP](part1-vision/ch04-clip/README.md) | [01_build_mini_clip.ipynb](part1-vision/ch04-clip/01_build_mini_clip.ipynb)<br>[02_use_pretrained_clip.ipynb](part1-vision/ch04-clip/02_use_pretrained_clip.ipynb) | 임베딩 공간과 코사인 유사도(1.2, 1.4), 소프트맥스와 교차 엔트로피(1.3), ViT(2.2) |
 | 2.5 | [소리를 숫자로 — 디지털 오디오와 스펙트로그램](part2-speech/ch05-audio-as-numbers/README.md) | [01_build_spectrogram.ipynb](part2-speech/ch05-audio-as-numbers/01_build_spectrogram.ipynb)<br>[02_build_keyword_spotting.ipynb](part2-speech/ch05-audio-as-numbers/02_build_keyword_spotting.ipynb) | 벡터와 행렬(1.3), 사인·코사인(1.10 위치 인코딩), 패치 토큰화(2.2) |
@@ -62,6 +62,7 @@
 **지금까지의 기록** (손글씨 숫자 알아보기, 시험 그림 10,000장의 정확도. 학습 그림 55,000장의 정답을 모두 쓴 경우 / 숫자마다 100장씩 고른 정답 1,000개만 쓴 경우. 데이터 증강 없이)
 
 - 1회차 [2.1](part1-vision/ch01-images-as-numbers/README.md) 작은 CNN(매개변수 72,666개): **99.51% / 96.89%**. 같은 조건의 완전 연결 신경망(MLP, 269,322개)은 97.80% / 90.02%였습니다. 매개변수가 4분의 1 남짓인데도 틀린 그림이 220장에서 49장으로 줄었고, 정답이 적을수록 차이가 더 벌어집니다. '가까운 픽셀끼리 관련이 깊다'는 가정(귀납 편향)의 힘입니다.
+- 2회차 [2.2](part1-vision/ch02-vision-transformer/README.md) 작은 ViT(매개변수 139,018개): **97.32% / 88.20%**. 같은 규칙에서 CNN에, MLP에게도 졌습니다. 그림에 대한 가정이 없어 모든 것을 데이터에서 배워야 하기 때문입니다. 정답이 많을수록, 오래 학습할수록 차이가 줄고(정답 55,000개, 3,900걸음에서 98.50%), 정답 1,000개에서도 데이터 증강과 CNN 선생님이 정답 없는 그림 54,000장에 달아 준 답(의사 레이블)을 보태면 **98.02%**까지 오릅니다.
 
 기록은 장을 마칠 때마다 이 자리에 채웁니다.
 
@@ -77,7 +78,7 @@
 | 멀티헤드 어텐션 | [1.9](../act1-nlp-to-transformer/ch09-self-attention/README.md) | [1.10](../act1-nlp-to-transformer/ch10-transformer/README.md), 이후 모든 트랜스포머 |
 | 트랜스포머 인코더 | [1.10](../act1-nlp-to-transformer/ch10-transformer/README.md) | [2.0](ch00-prologue-everything-is-a-token/README.md), [2.2](part1-vision/ch02-vision-transformer/README.md), [2.5](part2-speech/ch05-audio-as-numbers/README.md), [2.6](part2-speech/ch06-speech-recognition/README.md) |
 | 트랜스포머 디코더 블록 | [1.10](../act1-nlp-to-transformer/ch10-transformer/README.md) | [2.8](part3-generation/ch08-gpt/README.md) |
-| ViT | [2.2](part1-vision/ch02-vision-transformer/README.md) | [2.3](part1-vision/ch03-self-supervised-vision/README.md), [2.4](part1-vision/ch04-clip/README.md), [2.12](part3-generation/ch12-image-generation/README.md) |
+| ViT, 어텐션 롤아웃(`llmstudy.vit`) | [2.2](part1-vision/ch02-vision-transformer/README.md) | [2.3](part1-vision/ch03-self-supervised-vision/README.md), [2.4](part1-vision/ch04-clip/README.md), [2.12](part3-generation/ch12-image-generation/README.md) |
 | CLIP | [2.4](part1-vision/ch04-clip/README.md) | [2.12](part3-generation/ch12-image-generation/README.md), [2.13](ch13-epilogue-multimodal/README.md) |
 | 미니 GPT | [2.8](part3-generation/ch08-gpt/README.md) | [2.9](part3-generation/ch09-modern-llm-architecture/README.md), [2.11](part3-generation/ch11-lora-and-rag/README.md), [2.13](ch13-epilogue-multimodal/README.md) |
 

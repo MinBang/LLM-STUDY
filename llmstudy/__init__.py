@@ -18,8 +18,8 @@
     llmstudy.transformer  위치 인코딩, 인코더·디코더 블록, 트랜스포머 번역기 (1.10)
     llmstudy.bert         미니 BERT, 마스킹, 문장 분류 헤드 (1.11)
     llmstudy.vision       MNIST 텐서와 관통 과제 도구, 데이터 증강, 분류기 학습, 작은 CNN (2.1)
+    llmstudy.vit          조각 자르기, 패치 임베딩, 비전 트랜스포머, 어텐션 롤아웃과 어텐션 거리 (2.2)
 
 들어올 모듈(예정):
-    llmstudy.vit          비전 트랜스포머 (2.2)
     llmstudy.gpt          미니 GPT와 현대식 부품 (2.8, 2.9)
 """
