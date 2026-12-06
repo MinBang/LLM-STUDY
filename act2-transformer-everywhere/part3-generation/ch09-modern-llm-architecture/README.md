@@ -125,7 +125,7 @@ m번째 위치의 쿼리·키를 m에 비례한 각도만큼 돌립니다. 그�
 
 ## 새로 나오는 용어
 
-RMSNorm(Root Mean Square Normalization) · Pre-LN(Pre-Layer Normalization) · RoPE(Rotary Position Embedding) · SwiGLU(Swish-Gated Linear Unit) · KV 캐시(Key-Value Cache) · 그룹쿼리 어텐션(Grouped-Query Attention, GQA) · FlashAttention(FlashAttention) · 전문가 혼합(Mixture of Experts, MoE) · 문맥 길이(Context Length)
+RMSNorm(Root Mean Square Normalization) · Pre-LN(Pre-Layer Normalization) · RoPE(Rotary Position Embedding) · SwiGLU(Swish-Gated Linear Unit) · KV 캐시(Key-Value Cache) · 그룹쿼리 어텐션(Grouped-Query Attention, GQA) · FlashAttention(FlashAttention) · 전문가 혼합(Mixture of Experts, MoE)
 
 > 쉬운 설명은 [용어 사전](../../../GLOSSARY.md)에 있습니다.
 

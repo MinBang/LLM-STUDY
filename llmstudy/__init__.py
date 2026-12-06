@@ -24,7 +24,8 @@
     llmstudy.audio        스펙트로그램, 멜 필터뱅크, MFCC, SpecAugment, 말한 숫자를 알아듣는 작은 트랜스포머 (2.5)
     llmstudy.asr          숫자를 이어 말한 소리 만들기, CTC 축약 규칙과 손실, 받아쓰기 트랜스포머, CER과 WER (2.6)
     llmstudy.codec        k-평균 코드북, 벡터 양자화와 RVQ, EnCodec 토큰 변환, 숫자를 말하는 미니 코덱 언어 모델 (2.7)
+    llmstudy.gpt          미니 GPT, 다음 토큰 맞히기 학습, 창을 밀며 재는 퍼플렉서티, 온도·top-k·top-p 생성 (2.8)
 
 들어올 모듈(예정):
-    llmstudy.gpt          미니 GPT와 현대식 부품 (2.8, 2.9)
+    llmstudy.gpt          현대식 부품: RMSNorm, RoPE, SwiGLU, KV 캐시 (2.9)
 """
