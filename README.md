@@ -2,7 +2,7 @@
 
 **단어에서 트랜스포머까지, 그리고 그 너머** — 기계학습을 처음 접하는 분이 트랜스포머를 밑바닥부터 직접 만들고 이해하도록 돕는 강의 자료입니다. 각 장은 **설명**(README.md)과 **실습 코드**(Jupyter Notebook, PyTorch)가 한 쌍으로 이루어져 있습니다.
 
-> **현재 상태**: 1막·2막 장 구성 설계를 마쳤고, **1막(1.1~1.11)과 2막의 2.0~2.8은 본문, 그림, 노트북까지 완성했습니다.** 각 장의 README에 학습 목표, 목차, 핵심 수식, 핵심 논문, 실습 계획이 들어 있습니다. [1.9 셀프 어텐션](act1-nlp-to-transformer/ch09-self-attention/README.md)은 형식을 정하려고 먼저 만든 **견본 장**입니다. 지금은 2막을 차례대로 집필하고 있고, 0막(수학)은 구성 예정입니다.
+> **현재 상태**: 1막·2막 장 구성 설계를 마쳤고, **1막(1.1~1.11)과 2막의 2.0~2.9는 본문, 그림, 노트북까지 완성했습니다.** 각 장의 README에 학습 목표, 목차, 핵심 수식, 핵심 논문, 실습 계획이 들어 있습니다. [1.9 셀프 어텐션](act1-nlp-to-transformer/ch09-self-attention/README.md)은 형식을 정하려고 먼저 만든 **견본 장**입니다. 지금은 2막을 차례대로 집필하고 있고, 0막(수학)은 구성 예정입니다.
 
 ## 이 강의가 지향하는 것
 
@@ -94,7 +94,7 @@ flowchart TD
 | 장 | 제목 | 실습 노트북 |
 |---|---|---|
 | 2.8 | [다음 토큰을 맞혀라 — GPT와 언어 생성](act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) | [01_build_mini_gpt.ipynb](act2-transformer-everywhere/part3-generation/ch08-gpt/01_build_mini_gpt.ipynb)<br>[02_lab_scaling_law.ipynb](act2-transformer-everywhere/part3-generation/ch08-gpt/02_lab_scaling_law.ipynb)<br>[03_use_pretrained_llm.ipynb](act2-transformer-everywhere/part3-generation/ch08-gpt/03_use_pretrained_llm.ipynb) |
-| 2.9 | [오늘날의 LLM은 어떻게 생겼나 — 현대 트랜스포머 해부](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/README.md) | [01_build_modern_llm.ipynb](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/01_build_modern_llm.ipynb)<br>[02_use_model_configs.ipynb](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/02_use_model_configs.ipynb) |
+| 2.9 | [오늘날의 LLM은 어떻게 생겼나 — 현대 트랜스포머 해부](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/README.md) | [01_build_modern_llm.ipynb](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/01_build_modern_llm.ipynb)<br>[02_lab_parts_ablation.ipynb](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/02_lab_parts_ablation.ipynb)<br>[03_use_model_configs.ipynb](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/03_use_model_configs.ipynb) |
 | 2.10 | [사람의 뜻에 맞추기 — 지시 학습과 AI 정렬](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md) | [01_build_sft_and_dpo.ipynb](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/01_build_sft_and_dpo.ipynb)<br>[02_use_trl.ipynb](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/02_use_trl.ipynb) |
 | 2.11 | [적은 자원으로 고쳐 쓰기 — LoRA와 RAG](act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/README.md) | [01_build_lora.ipynb](act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/01_build_lora.ipynb)<br>[02_use_peft_and_rag.ipynb](act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/02_use_peft_and_rag.ipynb) |
 | 2.12 | [그림을 그리는 트랜스포머 — 확산 모델과 DiT](act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | [01_build_mini_dit.ipynb](act2-transformer-everywhere/part3-generation/ch12-image-generation/01_build_mini_dit.ipynb)<br>[02_use_diffusers.ipynb](act2-transformer-everywhere/part3-generation/ch12-image-generation/02_use_diffusers.ipynb) |
@@ -158,7 +158,7 @@ LLM-STUDY/
 - [x] 용어 사전, 논문 계보, 집필 가이드 초안
 - [ ] 0막 구성 확정
 - [x] 견본 장 완성: [1.9 셀프 어텐션](act1-nlp-to-transformer/ch09-self-attention/README.md) (본문, 그림, 노트북, `llmstudy.attention`)
-- [ ] 장별 본문 집필과 그림 제작 (20/25: 1막 1.1~1.11, 2막 2.0~2.8 완성)
-- [ ] 장별 노트북 구현과 실행 검증 (53/63: 1막, 2막 2.0~2.8 완성). 사전학습 모델을 내려받는 '가져다 쓰기' 노트북까지 모두 실제 가중치로 실행해 확인했습니다. GPU가 있어야 도는 일부 셀(정답 전부로 BERT 미세조정 등)은 CPU 집필 환경에서 건너뛰었습니다.
+- [ ] 장별 본문 집필과 그림 제작 (21/25: 1막 1.1~1.11, 2막 2.0~2.9 완성)
+- [ ] 장별 노트북 구현과 실행 검증 (56/64: 1막, 2막 2.0~2.9 완성). 사전학습 모델을 내려받는 '가져다 쓰기' 노트북까지 모두 실제 가중치로 실행해 확인했습니다. GPU가 있어야 도는 일부 셀(정답 전부로 BERT 미세조정 등)은 CPU 집필 환경에서 건너뛰었습니다.
 - [ ] GitHub Pages(github.io) 사이트 만들기와 공개
 - [ ] 데이터셋과 사전학습 모델 확정, 라이브러리 버전 고정

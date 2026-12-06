@@ -223,6 +223,7 @@
 | 연도 | 논문 | 저자 | 게재 | 다루는 장 | 한 줄 의의 |
 |---|---|---|---|---|---|
 | 2023 | [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://arxiv.org/abs/2305.13245) | Ainslie et al. | EMNLP 2023 | [2.9](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/README.md) | 그룹쿼리 어텐션(GQA) |
+| 2023 | [Extending Context Window of Large Language Models via Positional Interpolation](https://arxiv.org/abs/2306.15595) | Chen, Wong, Chen & Tian | arXiv | [2.9](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/README.md) | 위치 보간. 자리 번호를 줄여 넣어 RoPE 모델의 문맥을 늘림 |
 | 2023 | [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314) | Dettmers, Pagnoni, Holtzman & Zettlemoyer | NeurIPS 2023 | [2.11](act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/README.md) | 4비트 양자화 모델 위에서 LoRA 학습 |
 | 2023 | [Segment Anything](https://arxiv.org/abs/2304.02643) | Kirillov et al. | ICCV 2023 | [2.2](act2-transformer-everywhere/part1-vision/ch02-vision-transformer/README.md) | SAM. 무엇이든 분할하는 범용 분할 모델 |
 | 2023 | [BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models](https://arxiv.org/abs/2301.12597) | Li, Li, Savarese & Hoi | ICML 2023 | [2.13](act2-transformer-everywhere/ch13-epilogue-multimodal/README.md) | 고정된 이미지 인코더와 LLM을 작은 다리(Q-Former)로 연결 |

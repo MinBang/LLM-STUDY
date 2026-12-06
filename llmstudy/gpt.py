@@ -62,11 +62,12 @@ def random_windows(ids, n, length, generator=None):
 
 
 def train_lm(model, ids, steps, batch_size=64, lr=3e-3, weight_decay=0.01, warmup=0.05, seed=0, log_every=0,
-             eval_fn=None, eval_every=0):
+             eval_fn=None, eval_every=0, aux_weight=0.01):
     """다음 토큰 맞히기 학습. 걸음마다 무작위 토막 batch_size개(길이 block_size)를 뽑는다.
 
     학습률은 처음 warmup 비율 동안 올렸다가 끝까지 내린다(OneCycle). 반환: (손실 기록 [(걸음, 평균 손실)],
     평가 기록 [(걸음, eval_fn(model))]). eval_fn은 eval_every걸음마다 부른다.
+    모델에 aux_loss(2.9의 전문가 혼합의 부하 균형 손실)가 있으면 aux_weight를 곱해 더한다. 기록하는 손실은 교차 엔트로피만이다.
     """
     gen = torch.Generator().manual_seed(seed)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
@@ -77,8 +78,9 @@ def train_lm(model, ids, steps, batch_size=64, lr=3e-3, weight_decay=0.01, warmu
         x, y = random_windows(ids, batch_size, model.block_size, gen)
         logits = model(x)
         loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), y.reshape(-1))
+        aux = getattr(model, "aux_loss", 0.0)
         opt.zero_grad()
-        loss.backward()
+        (loss + aux_weight * aux if torch.is_tensor(aux) else loss).backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
         sched.step()

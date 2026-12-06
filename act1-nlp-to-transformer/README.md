@@ -81,6 +81,7 @@
 - 2회차 [1.5](ch05-rnn/README.md) 글자 단위 RNN(메모 256칸): **17.73**. 7.5분의 1의 숫자로 5-gram에 거의 다가갔고, 둘을 섞으면 15.38로 둘 다보다 낫습니다. 그러나 실제로 쓰는 과거가 열몇 글자뿐입니다.
 - 덤 [1.6](ch06-lstm-gru/README.md) 글자 단위 LSTM(메모 256칸): 17.03. 5-gram과의 차이를 0.14로 좁혔고, 실제로 쓰는 과거가 30~50글자로 늘었습니다. 3회차는 2막의 미니 GPT입니다.
 - 3회차 [2.8](../act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) 미니 GPT(디코더 전용 트랜스포머, 블록 4층, 매개변수 1,044,224개, 문맥 길이 128글자): **14.55**. 같은 데이터·어휘집·잣대로 5-gram, RNN, LSTM을 모두 넘었고, 둘을 섞은 15.38보다도 낮습니다. 실제로 쓰는 과거는 32~64글자였습니다. 어텐션이 문맥 안의 어느 자리든 한 번에 보기 때문입니다.
+- 덤 [2.9](../act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/README.md) LLaMA식 미니 GPT(RMSNorm, RoPE, SwiGLU, 그룹쿼리 어텐션): **13.74**. 2.8과 같은 조건에서 부품만 오늘날의 것으로 바꿨습니다.
 
 **지금까지의 기록** (한영 번역, 연습용 말뭉치 시험 데이터 4,000문장의 BLEU, 높을수록 좋음)
 
