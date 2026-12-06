@@ -95,6 +95,7 @@
 | 2015 | [Sequence Level Training with Recurrent Neural Networks](https://arxiv.org/abs/1511.06732) | Ranzato, Chopra, Auli & Zaremba | ICLR 2016 | [1.7](act1-nlp-to-transformer/ch07-seq2seq/README.md) | 학습과 생성의 차이를 '노출 편향'이라 이름 붙이고 문장 단위 점수로 학습하는 방법을 제안 |
 | 2015 | [Neural Machine Translation of Rare Words with Subword Units](https://arxiv.org/abs/1508.07909) | Sennrich, Haddow & Birch | ACL 2016 | [1.2](act1-nlp-to-transformer/ch02-text-to-numbers/README.md) | BPE를 자연어 처리에 도입해 처음 보는 단어(OOV) 문제를 완화 |
 | 2015 | [Deep Unsupervised Learning using Nonequilibrium Thermodynamics](https://arxiv.org/abs/1503.03585) | Sohl-Dickstein, Weiss, Maheswaranathan & Ganguli | ICML 2015 | [2.12](act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | 확산 모델의 원형 |
+| 2015 | [U-Net: Convolutional Networks for Biomedical Image Segmentation](https://arxiv.org/abs/1505.04597) | Ronneberger, Fischer & Brox | MICCAI 2015 | [2.12](act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | U-Net. 줄였다 키우며 같은 크기끼리 지름길로 잇는 합성곱 신경망. 오랫동안 확산 모델의 몸통 |
 | 2015 | [Rethinking the Inception Architecture for Computer Vision](https://arxiv.org/abs/1512.00567) | Szegedy, Vanhoucke, Ioffe, Shlens & Wojna | CVPR 2016 | [1.10](act1-nlp-to-transformer/ch10-transformer/README.md) | 모델이 정답을 과신하지 않게 하는 레이블 스무딩 제안 |
 | 2015 | [Show, Attend and Tell: Neural Image Caption Generation with Visual Attention](https://arxiv.org/abs/1502.03044) | Xu et al. | ICML 2015 | [1.8](act1-nlp-to-transformer/ch08-attention/README.md) | 이미지 캡션 생성에 어텐션을 쓰고 소프트·하드 어텐션을 비교. 2막의 예고편 |
 | 2015 | [An Empirical Exploration of Recurrent Network Architectures](https://proceedings.mlr.press/v37/jozefowicz15.html) | Jozefowicz, Zaremba & Sutskever | ICML 2015 | [1.6](act1-nlp-to-transformer/ch06-lstm-gru/README.md) | 1만 개가 넘는 순환 구조를 비교. LSTM의 망각 게이트 편향을 1로 두면 GRU와의 차이가 거의 사라짐 |
@@ -159,6 +160,7 @@
 
 | 연도 | 논문 | 저자 | 게재 | 다루는 장 | 한 줄 의의 |
 |---|---|---|---|---|---|
+| 2020 | [Denoising Diffusion Implicit Models](https://arxiv.org/abs/2010.02502) | Song, Meng & Ermon | ICLR 2021 | [2.12](act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | DDIM. 같은 모델로 걸음을 건너뛰며 결정적으로 샘플링 |
 | 2020 | [Quantifying Attention Flow in Transformers](https://arxiv.org/abs/2005.00928) | Abnar & Zuidema | ACL 2020 | [2.2](act2-transformer-everywhere/part1-vision/ch02-vision-transformer/README.md) | 어텐션 롤아웃: 여러 층의 어텐션을 이어 붙여 보기 |
 | 2020 | [Transformer Feed-Forward Layers Are Key-Value Memories](https://arxiv.org/abs/2012.14913) | Geva, Schuster, Berant & Levy | EMNLP 2021 | [1.10](act1-nlp-to-transformer/ch10-transformer/README.md) | 피드포워드 층의 스위치가 특정 문장 패턴에 켜지는 키-값 기억 장치처럼 작동함을 보임 |
 | 2020 | [Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning](https://arxiv.org/abs/2012.13255) | Aghajanyan, Zettlemoyer & Gupta | ACL 2021 | [2.11](act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/README.md) | 미세조정에 필요한 변화는 생각보다 저차원이라는 관찰 |
@@ -222,6 +224,7 @@
 
 | 연도 | 논문 | 저자 | 게재 | 다루는 장 | 한 줄 의의 |
 |---|---|---|---|---|---|
+| 2023 | [Adversarial Diffusion Distillation](https://arxiv.org/abs/2311.17042) | Sauer, Lorenz, Blattmann & Rombach | arXiv | [2.12](act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | 1~4걸음 만에 그리도록 증류(SD-Turbo) |
 | 2023 | [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](https://arxiv.org/abs/2305.13245) | Ainslie et al. | EMNLP 2023 | [2.9](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/README.md) | 그룹쿼리 어텐션(GQA) |
 | 2023 | [Extending Context Window of Large Language Models via Positional Interpolation](https://arxiv.org/abs/2306.15595) | Chen, Wong, Chen & Tian | arXiv | [2.9](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/README.md) | 위치 보간. 자리 번호를 줄여 넣어 RoPE 모델의 문맥을 늘림 |
 | 2023 | [QLoRA: Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314) | Dettmers, Pagnoni, Holtzman & Zettlemoyer | NeurIPS 2023 | [2.11](act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/README.md) | 4비트 양자화 모델 위에서 LoRA 학습 |
@@ -238,6 +241,7 @@
 | 2024 | [Scaling Rectified Flow Transformers for High-Resolution Image Synthesis](https://arxiv.org/abs/2403.03206) | Esser et al. | ICML 2024 | [2.12](act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | Stable Diffusion 3. 플로 매칭 + 트랜스포머 |
 | 2024 | [Mixtral of Experts](https://arxiv.org/abs/2401.04088) | Jiang et al. | arXiv | [2.9](act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/README.md) | 공개 MoE LLM |
 | 2024 | [Qwen2.5 Technical Report](https://arxiv.org/abs/2412.15115) | Qwen Team | arXiv | [2.8](act2-transformer-everywhere/part3-generation/ch08-gpt/README.md) | 18조 토큰으로 사전학습한 공개 LLM. 실습에서 쓴 작은 모델의 출처 |
+| 2025 | [Back to Basics: Let Denoising Generative Models Denoise](https://arxiv.org/abs/2511.13720) | Li & He | CVPR 2026 | [2.12](act2-transformer-everywhere/part3-generation/ch12-image-generation/README.md) | 노이즈가 아니라 원본을 맞히게 하면 트랜스포머 확산 모델이 잘 배운다 |
 | 2025 | [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](https://arxiv.org/abs/2501.12948) | DeepSeek-AI | arXiv | [2.10](act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/README.md) | 검증 가능한 보상의 강화학습으로 추론 능력을 끌어올림 |
 
 ## 함께 보면 좋은 자료

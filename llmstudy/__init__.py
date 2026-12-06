@@ -28,4 +28,5 @@
     llmstudy.modern       RMSNorm, RoPE, SwiGLU, 그룹쿼리 어텐션과 KV 캐시, 전문가 혼합, 부품을 골라 끼우는 미니 GPT (2.9)
     llmstudy.align        채팅 템플릿과 손실 마스킹 SFT, 보상 모델(브래들리-테리), DPO, 감정 판정기 (2.10)
     llmstudy.lora         학습 메모리 계산, LoRA 층, absmax 양자화, RAG용 문서 쪼개기와 문장 임베딩 검색 (2.11)
+    llmstudy.diffusion    노이즈 스케줄과 순방향 과정, 미니 DiT(adaLN-Zero), 노이즈·원본 예측 학습, DDPM·DDIM 샘플링과 분류기 없는 가이던스 (2.12)
 """
