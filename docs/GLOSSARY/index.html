@@ -425,6 +425,8 @@
       
         
       
+        
+      
     
     
     
@@ -878,6 +880,111 @@
     
   
     실습 01 · 접고, 세고, 줄이고, 담기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../act0-math/ch05-derivatives/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.5 언덕을 내려가는 법 — 미분과 경사 하강법
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    0.5 언덕을 내려가는 법 — 미분과 경사 하강법
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../act0-math/ch05-derivatives/01_lab_derivatives/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 기울기를 재고, 언덕을 내려가기
   
 
     
@@ -5295,6 +5402,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#05-언덕을-내려가는-법--미분과-경사-하강법" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5 언덕을 내려가는 법 — 미분과 경사 하강법
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#11-자연어-처리의-긴-여정--규칙에서-통계까지" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5694,6 +5812,17 @@
     <span class="md-ellipsis">
       
         0.4 곱셈을 세는 법 — 지수와 로그
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#05-언덕을-내려가는-법--미분과-경사-하강법" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.5 언덕을 내려가는 법 — 미분과 경사 하강법
       
     </span>
   </a>
@@ -6179,6 +6308,56 @@
 <td><strong>bfloat16</strong></td>
 <td>Brain Floating Point 16, bf16</td>
 <td>구글 브레인이 딥러닝용으로 만든 16비트 부동소수점 형식입니다. float32의 지수 칸 8비트를 그대로 두어 범위는 같고, 가수를 7비트로 줄여 정밀도만 낮췄습니다.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="05-언덕을-내려가는-법--미분과-경사-하강법">0.5 언덕을 내려가는 법 — 미분과 경사 하강법<a class="headerlink" href="#05-언덕을-내려가는-법--미분과-경사-하강법" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>미분, 편미분, 기울기, 경사 하강법, 학습률, 수치 미분, 연쇄 법칙, 역전파는 1.3에 실려 있습니다.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>용어</th>
+<th>영어</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>변화율</strong></td>
+<td>Rate of Change</td>
+<td>한 값이 변할 때 다른 값이 몇 배로 변하는지입니다. 직선에서는 '오른쪽으로 1 가면 위로 얼마나 가나', 곧 기울기입니다.</td>
+</tr>
+<tr>
+<td><strong>할선</strong></td>
+<td>Secant Line</td>
+<td>곡선 위의 두 점을 잇는 직선입니다. 두 점을 한없이 가까이 하면 접선이 됩니다.</td>
+</tr>
+<tr>
+<td><strong>접선</strong></td>
+<td>Tangent Line</td>
+<td>곡선의 한 점에 살짝 닿기만 하는 직선입니다. 그 점을 크게 확대하면 곡선이 접선과 겹쳐 보이고, 접선의 기울기가 그 점에서의 미분입니다.</td>
+</tr>
+<tr>
+<td><strong>선형 근사</strong></td>
+<td>Linear Approximation</td>
+<td>조금만 움직일 때는 곡선을 접선으로 여겨, '기울기 × 움직인 양'만큼 변한다고 어림하는 것입니다. 경사 하강법이 통하는 까닭입니다.</td>
+</tr>
+<tr>
+<td><strong>도함수</strong></td>
+<td>Derivative Function</td>
+<td>자리마다 접선의 기울기를 재어 모은 새 함수입니다. <span class="arithmatex">\(x^2\)</span>의 도함수는 <span class="arithmatex">\(2x\)</span>, <span class="arithmatex">\(e^x\)</span>의 도함수는 <span class="arithmatex">\(e^x\)</span>입니다.</td>
+</tr>
+<tr>
+<td><strong>극솟값</strong></td>
+<td>Local Minimum</td>
+<td>주변보다는 낮지만 전체에서 가장 낮지는 않을 수도 있는 바닥의 값입니다. 경사 하강법은 출발점에 따라 이런 얕은 골짜기에 머물 수 있습니다.</td>
+</tr>
+<tr>
+<td><strong>등고선</strong></td>
+<td>Contour Line</td>
+<td>지도에서 높이가 같은 곳을 이은 선입니다. 손실의 언덕을 위에서 볼 때 쓰고, 기울기 벡터는 언제나 등고선에 수직입니다.</td>
 </tr>
 </tbody>
 </table>
