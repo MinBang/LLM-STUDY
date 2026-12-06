@@ -38,6 +38,7 @@ scipy
 timm
 soundfile              # 2.6 Zeroth-Korean의 FLAC 녹음 읽기
 pyarrow                # 2.6 Zeroth-Korean의 parquet 파일 읽기
+uroman                 # 2.7 한국어 MMS-TTS에 넣을 로마자 변환
 peft
 trl
 diffusers

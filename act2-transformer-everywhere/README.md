@@ -41,7 +41,7 @@
 | 2.4 | [그림과 말을 잇다 — CLIP](part1-vision/ch04-clip/README.md) | [01_build_mini_clip.ipynb](part1-vision/ch04-clip/01_build_mini_clip.ipynb)<br>[02_lab_temperature.ipynb](part1-vision/ch04-clip/02_lab_temperature.ipynb)<br>[03_use_pretrained_clip.ipynb](part1-vision/ch04-clip/03_use_pretrained_clip.ipynb) | 임베딩 공간과 코사인 유사도(1.4), 소프트맥스와 교차 엔트로피(1.3), 온도(1.5), [CLS]와 인코더 블록(1.10, 1.11), ViT(2.2), 대조 학습(2.3) |
 | 2.5 | [소리를 숫자로 — 디지털 오디오와 스펙트로그램](part2-speech/ch05-audio-as-numbers/README.md) | [01_build_spectrogram.ipynb](part2-speech/ch05-audio-as-numbers/01_build_spectrogram.ipynb)<br>[02_build_keyword_spotting.ipynb](part2-speech/ch05-audio-as-numbers/02_build_keyword_spotting.ipynb)<br>[03_lab_audio_inputs.ipynb](part2-speech/ch05-audio-as-numbers/03_lab_audio_inputs.ipynb)<br>[04_use_ast.ipynb](part2-speech/ch05-audio-as-numbers/04_use_ast.ipynb) | 내적과 코사인 유사도(1.4), 사인·코사인(1.10 위치 인코딩), 인코더 블록(1.10), 샘플링 레이트와 프레임(2.0), 조각 토큰과 ViT(2.2), 데이터 증강(2.1) |
 | 2.6 | [듣는 트랜스포머 — 음성 인식(ASR)](part2-speech/ch06-speech-recognition/README.md) | [01_build_ctc_asr.ipynb](part2-speech/ch06-speech-recognition/01_build_ctc_asr.ipynb)<br>[02_lab_ctc_token_length.ipynb](part2-speech/ch06-speech-recognition/02_lab_ctc_token_length.ipynb)<br>[03_use_wav2vec2.ipynb](part2-speech/ch06-speech-recognition/03_use_wav2vec2.ipynb)<br>[04_use_whisper.ipynb](part2-speech/ch06-speech-recognition/04_use_whisper.ipynb) | Seq2Seq와 인코더-디코더(1.7, 1.10), 그리디 디코딩(1.7), 마스크 언어 모델링과 미세조정(1.11), 로그 멜 스펙트로그램과 시간 조각 토큰(2.5), 대조 학습과 InfoNCE(2.4), 관통 과제 '말한 숫자' 2회차(2.5) |
-| 2.7 | [말하는 트랜스포머 — 음성 합성(TTS)과 오디오 토큰](part2-speech/ch07-speech-synthesis/README.md) | [01_build_vector_quantization.ipynb](part2-speech/ch07-speech-synthesis/01_build_vector_quantization.ipynb)<br>[02_use_tts_and_codec.ipynb](part2-speech/ch07-speech-synthesis/02_use_tts_and_codec.ipynb) | 자기회귀 생성(1.7), 트랜스포머(1.10), 멜 스펙트로그램(2.5), GPT(2.8 예고) |
+| 2.7 | [말하는 트랜스포머 — 음성 합성(TTS)과 오디오 토큰](part2-speech/ch07-speech-synthesis/README.md) | [01_build_vector_quantization.ipynb](part2-speech/ch07-speech-synthesis/01_build_vector_quantization.ipynb)<br>[02_build_codec_lm.ipynb](part2-speech/ch07-speech-synthesis/02_build_codec_lm.ipynb)<br>[03_use_tts_and_codec.ipynb](part2-speech/ch07-speech-synthesis/03_use_tts_and_codec.ipynb) | 자기회귀 생성(1.5, 1.7), 인과 마스크(1.9), 트랜스포머(1.10), 멜 스펙트로그램(2.5), 벡터 양자화와 Whisper(2.6), 관통 과제 '말한 숫자' 3회차, GPT(2.8 예고) |
 | 2.8 | [다음 토큰을 맞혀라 — GPT와 언어 생성](part3-generation/ch08-gpt/README.md) | [01_build_mini_gpt.ipynb](part3-generation/ch08-gpt/01_build_mini_gpt.ipynb)<br>[02_use_pretrained_llm.ipynb](part3-generation/ch08-gpt/02_use_pretrained_llm.ipynb) | 언어 모델(1.1), 인과 마스크(1.9), 디코더 블록(1.10), GPT-1(1.11) |
 | 2.9 | [오늘날의 LLM은 어떻게 생겼나 — 현대 트랜스포머 해부](part3-generation/ch09-modern-llm-architecture/README.md) | [01_build_modern_llm.ipynb](part3-generation/ch09-modern-llm-architecture/01_build_modern_llm.ipynb)<br>[02_use_model_configs.ipynb](part3-generation/ch09-modern-llm-architecture/02_use_model_configs.ipynb) | 트랜스포머 부품 전체(1.9, 1.10), 미니 GPT(2.8) |
 | 2.10 | [사람의 뜻에 맞추기 — 지시 학습과 AI 정렬](part3-generation/ch10-instruction-tuning-and-alignment/README.md) | [01_build_sft_and_dpo.ipynb](part3-generation/ch10-instruction-tuning-and-alignment/01_build_sft_and_dpo.ipynb)<br>[02_use_trl.ipynb](part3-generation/ch10-instruction-tuning-and-alignment/02_use_trl.ipynb) | 미세조정(1.11), 교차 엔트로피(1.3), 미니 GPT(2.8) |
@@ -56,7 +56,7 @@
 | 과제 | 1회차 | 2회차 | 3회차 |
 |---|---|---|---|
 | 손글씨 숫자 알아보기(MNIST) | [2.1](part1-vision/ch01-images-as-numbers/README.md) 합성곱 신경망(CNN) | [2.2](part1-vision/ch02-vision-transformer/README.md) 비전 트랜스포머(ViT) | [2.3](part1-vision/ch03-self-supervised-vision/README.md) 가린 조각 맞히기로 사전학습한 ViT |
-| 말한 숫자 알아듣기(Speech Commands) | [2.5](part2-speech/ch05-audio-as-numbers/README.md) 로그 멜 스펙트로그램 + 작은 트랜스포머(낱말 하나) | [2.6](part2-speech/ch06-speech-recognition/README.md) 숫자 여러 개를 이어 말한 소리 받아쓰기 | |
+| 말한 숫자 알아듣기(Speech Commands) | [2.5](part2-speech/ch05-audio-as-numbers/README.md) 로그 멜 스펙트로그램 + 작은 트랜스포머(낱말 하나) | [2.6](part2-speech/ch06-speech-recognition/README.md) 숫자 여러 개를 이어 말한 소리 받아쓰기 | [2.7](part2-speech/ch07-speech-synthesis/README.md) 거꾸로, 숫자를 소리로 말하기(코덱 토큰 언어 모델) |
 | 언어 모델과 글 생성(1막에서 이어짐) | [1.1](../act1-nlp-to-transformer/ch01-history-of-nlp/README.md) n-gram | [1.5](../act1-nlp-to-transformer/ch05-rnn/README.md) 글자 단위 RNN | [2.8](part3-generation/ch08-gpt/README.md) 미니 GPT |
 
 **지금까지의 기록** (손글씨 숫자 알아보기, 시험 그림 10,000장의 정확도. 학습 그림 55,000장의 정답을 모두 쓴 경우 / 숫자마다 100장씩 고른 정답 1,000개만 쓴 경우. 데이터 증강 없이)
@@ -69,6 +69,7 @@
 
 - 1회차 [2.5](part2-speech/ch05-audio-as-numbers/README.md) 로그 멜 스펙트로그램 + 작은 트랜스포머(40ms 시간 조각을 토큰으로, 매개변수 146,634개): **96.69%**. 많이 헷갈린 것은 'nine'과 'five', 'one'과 'nine'처럼 모음이나 끝소리가 닮은 낱말끼리였습니다. 같은 시험 데이터로 사전학습 AST(8,540만 개)는 99.25%입니다.
 - 2회차 [2.6](part2-speech/ch06-speech-recognition/README.md) 숫자 2~5개를 이어 말한 4초짜리 소리 받아쓰기(시험 문제 1,000개, 학습에 없는 241명의 목소리). 로그 멜 + 작은 트랜스포머 + CTC(40ms 토큰, 매개변수 317,500개): **CER 2.61%, WER 6.29%**, 문제 전체를 맞힌 비율 85.0%. 정렬을 알려 주지 않았는데도 낱말이 들리는 동안에만 글자를 차례로 냈고, 실수는 대부분 'sevn'처럼 글자 한두 개의 철자와 띄어쓰기였습니다. 오디오북으로 미세조정한 wav2vec 2.0(9,440만 개)은 'four'를 'for'로 적는 등 CER 9.41%로 오히려 못했습니다. Whisper base(7,260만 개)는 92.6%를 통째로 맞혔지만, 10개에서 같은 토큰을 끝없이 되풀이해 CER이 72.64%로 치솟았습니다(그 10개를 빼면 2.72%).
+- 3회차 [2.7](part2-speech/ch07-speech-synthesis/README.md) 거꾸로, 숫자를 소리로 말하기. 숫자 토큰 다음에 EnCodec 토큰(코드북 2개)을 이어 쓰는 미니 코덱 언어 모델(매개변수 1,077,120개, 녹음 10,000개로 CPU 15분 학습)이 말한 소리 500개를, 사전학습 AST가 **73.2%** 그 숫자로 알아들었습니다(아무렇게나 고르면 10%. 진짜 녹음을 같은 토큰으로 되살린 소리는 97.0%). 온도를 0.6으로 낮추면 무음만 만들어 27.5%로 떨어졌습니다. 문장을 읽은 녹음으로 배운 영어 MMS-TTS는 숫자 낱말 하나만 읽히면 Whisper가 12.0%만 알아들었지만, 문장 속에서 읽히면 90.0%였습니다.
 
 기록은 장을 마칠 때마다 이 자리에 채웁니다.
 
@@ -87,7 +88,8 @@
 | ViT, 어텐션 롤아웃(`llmstudy.vit`) | [2.2](part1-vision/ch02-vision-transformer/README.md) | [2.3](part1-vision/ch03-self-supervised-vision/README.md), [2.4](part1-vision/ch04-clip/README.md), [2.12](part3-generation/ch12-image-generation/README.md) |
 | 미니 CLIP(`llmstudy.clip`) | [2.4](part1-vision/ch04-clip/README.md) | [2.12](part3-generation/ch12-image-generation/README.md), [2.13](ch13-epilogue-multimodal/README.md) |
 | 로그 멜 스펙트로그램, 시간 조각 트랜스포머(`llmstudy.audio`) | [2.5](part2-speech/ch05-audio-as-numbers/README.md) | [2.6](part2-speech/ch06-speech-recognition/README.md), [2.7](part2-speech/ch07-speech-synthesis/README.md) |
-| 숫자를 이어 말한 소리, CTC 받아쓰기 모델, CER과 WER(`llmstudy.asr`) | [2.6](part2-speech/ch06-speech-recognition/README.md) | [2.7](part2-speech/ch07-speech-synthesis/README.md)(만든 소리를 받아써 확인하기) |
+| 숫자를 이어 말한 소리, CTC 받아쓰기 모델, CER과 WER(`llmstudy.asr`) | [2.6](part2-speech/ch06-speech-recognition/README.md) | [2.7](part2-speech/ch07-speech-synthesis/README.md)(만든 소리를 받아써 CER로 확인하기) |
+| 벡터 양자화와 RVQ, 미니 코덱 언어 모델(`llmstudy.codec`) | [2.7](part2-speech/ch07-speech-synthesis/README.md) | [2.13](ch13-epilogue-multimodal/README.md)(소리 토큰과 글 토큰을 한 모델에) |
 | 미니 GPT | [2.8](part3-generation/ch08-gpt/README.md) | [2.9](part3-generation/ch09-modern-llm-architecture/README.md), [2.11](part3-generation/ch11-lora-and-rag/README.md), [2.13](ch13-epilogue-multimodal/README.md) |
 
 ## 실행 환경 안내
