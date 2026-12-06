@@ -85,6 +85,8 @@
 a @ b            # 또는 np.dot(a, b), (a * b).sum()
 ```
 
+> **잠깐, 곱하기만 하고 더하지 않으면?** 같은 자리끼리 곱한 결과를 더하지 않고 그대로 늘어놓으면 벡터가 하나 나옵니다. 장보기라면 $`(3, 2, 5)`$와 $`(500, 1000, 200)`$에서 과일별 금액 $`(1500, 2000, 1000)`$입니다. 이것을 1.6의 **원소별 곱**(element-wise product, 아다마르 곱)이라 하고 $`\mathbf{a} \odot \mathbf{b}`$로 씁니다. 코드로는 `a * b`이고, 내적은 원소별 곱을 모두 더한 것(`(a * b).sum()`)입니다. 1.6의 LSTM은 0~1 사이 값의 벡터를 원소별로 곱해 '칸마다 얼마나 통과시킬지'를 정하고(게이트), 2.9의 SwiGLU도 두 벡터를 원소별로 곱합니다.
+
 ## 2. 그림으로 보기: 그림자
 
 1절의 계산을 화살표 그림으로 보면 놀라운 일이 일어납니다. 내적이 **그림자의 길이 × 바닥의 길이**와 같습니다. 화살표 $`\mathbf{a}`$를 화살표 $`\mathbf{b}`$ 위에 수직으로 떨어뜨린 그림자의 길이는, 중학교 삼각비로 $`\lVert\mathbf{a}\rVert \cos\theta`$입니다(빗변이 $`\lVert\mathbf{a}\rVert`$, 밑변이 그림자인 직각삼각형). 여기에 $`\mathbf{b}`$의 길이를 곱한 것이 내적입니다.
@@ -236,7 +238,7 @@ y = [x[i:i + k] @ w for i in range(len(x) - k + 1)]
 
 ## 새로 나오는 용어
 
-내적(Dot Product) · 가중합(Weighted Sum) · 직교(Orthogonal) · 코사인 유사도(Cosine Similarity) · 쿼리(Query) · 키(Key) · 값(Value) · 합성곱(Convolution) · 필터(Filter)
+내적(Dot Product) · 가중합(Weighted Sum) · 원소별 곱(Element-wise Product) · 직교(Orthogonal) · 코사인 유사도(Cosine Similarity) · 쿼리(Query) · 키(Key) · 값(Value) · 합성곱(Convolution) · 필터(Filter)
 
 > 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
 

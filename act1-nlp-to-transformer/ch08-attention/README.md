@@ -58,7 +58,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [1.7](../ch07-seq2seq/README.md) 전체(특히 인코더의 시점별 은닉 상태, 문맥 벡터, 9절의 병목 실험, 5절의 노출 편향), [1.3](../ch03-neural-network-basics/README.md)의 소프트맥스, [1.4](../ch04-word-embedding/README.md)의 내적과 코사인 유사도, [1.5](../ch05-rnn/README.md)의 tanh
-- **수학** ([0막](../../act0-math/README.md), 구성 예정): 벡터의 내적, 가중평균, 소프트맥스, 행렬 곱
+- **수학** ([0막](../../act0-math/README.md) [0.2](../../act0-math/ch02-dot-product/README.md), [0.3](../../act0-math/ch03-matrices/README.md), [0.4](../../act0-math/ch04-exponents-and-logs/README.md), [0.6](../../act0-math/ch06-probability/README.md)): 벡터의 내적, 가중평균, 소프트맥스, 행렬 곱
 
 새로 나오는 수학은 '가중평균'(2절) 하나입니다. 내적은 1.4에서 본 것을 3절에서 다시 짚습니다.
 

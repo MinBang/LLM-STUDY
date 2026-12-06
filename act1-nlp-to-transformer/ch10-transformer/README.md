@@ -62,7 +62,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [1.9](../ch09-self-attention/README.md) 전체(쿼리·키·값, 스케일드 닷-프로덕트 어텐션, 멀티헤드 어텐션, 패딩 마스크와 인과 마스크, 8절의 '셀프 어텐션은 순서를 모른다'), [1.8](../ch08-attention/README.md)의 어텐션 번역기와 [1.7](../ch07-seq2seq/README.md)의 학습·번역·BLEU, [1.3](../ch03-neural-network-basics/README.md)의 2층 신경망과 ReLU, 교차 엔트로피, [1.5](../ch05-rnn/README.md)의 기울기 소실
-- **수학** ([0막](../../act0-math/README.md), 구성 예정): 삼각함수와 주기, 평균과 분산, 행렬 곱
+- **수학** ([0막](../../act0-math/README.md) [0.3](../../act0-math/ch03-matrices/README.md), [0.6](../../act0-math/ch06-probability/README.md), [0.8](../../act0-math/ch08-waves-and-rotation/README.md)): 삼각함수와 주기, 평균과 분산, 행렬 곱
 
 새로 나오는 수학은 삼각함수의 주기와 덧셈 정리(2절), 평균과 분산(4절)입니다. 둘 다 본문의 '잠깐, 수학' 상자에서 짚고 넘어갑니다.
 

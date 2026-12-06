@@ -50,7 +50,7 @@ GPT는 엄청나게 많은 글을 읽은 '이어 쓰기 장인'입니다. 앞 �
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [1.1](../../../act1-nlp-to-transformer/ch01-history-of-nlp/README.md)의 n-gram 언어 모델과 퍼플렉서티, [1.5](../../../act1-nlp-to-transformer/ch05-rnn/README.md)의 글자 단위 언어 모델(관통 과제 2회차), [1.7](../../../act1-nlp-to-transformer/ch07-seq2seq/README.md)의 그리디 디코딩과 빔 서치, [1.9](../../../act1-nlp-to-transformer/ch09-self-attention/README.md)의 인과 마스크, [1.10 어텐션만 있으면 된다 — 트랜스포머 조립하기](../../../act1-nlp-to-transformer/ch10-transformer/README.md), [1.11 사전학습의 시대 — ELMo, GPT, BERT](../../../act1-nlp-to-transformer/ch11-pretrained-language-models/README.md), [2.4](../../part1-vision/ch04-clip/README.md)와 [2.7](../../part2-speech/ch07-speech-synthesis/README.md)의 온도
-- **수학** ([0막](../../../act0-math/README.md), 구성 예정): 확률 분포와 샘플링, 소프트맥스, 지수와 로그, 거듭제곱과 로그-로그 그래프
+- **수학** ([0막](../../../act0-math/README.md) [0.4](../../../act0-math/ch04-exponents-and-logs/README.md), [0.6](../../../act0-math/ch06-probability/README.md)): 확률 분포와 샘플링, 소프트맥스, 지수와 로그, 거듭제곱과 로그-로그 그래프
 
 ## 1. 1.1의 귀환: 결국 모든 것은 언어 모델
 

@@ -431,6 +431,8 @@
       
         
       
+        
+      
     
     
     
@@ -1199,6 +1201,111 @@
     
   
     실습 01 · 비트로 재는 놀람, 헷갈림, 틀림
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../act0-math/ch08-waves-and-rotation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.8 돌고 도는 수 — 삼각함수, 복소수, 푸리에 변환
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_9" id="__nav_2_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    0.8 돌고 도는 수 — 삼각함수, 복소수, 푸리에 변환
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../act0-math/ch08-waves-and-rotation/01_lab_waves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 돌리고, 펼치고, 더하고, 나누기
   
 
     
@@ -6018,7 +6125,7 @@
 <h2 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>앞선 내용</strong>: <a href="../../../act1-nlp-to-transformer/ch10-transformer/">1.10</a>의 층 정규화, 사인파 위치 인코딩, 크로스 어텐션, <a href="../../part1-vision/ch01-images-as-numbers/">2.1</a>의 MNIST와 작은 CNN, <a href="../../part1-vision/ch02-vision-transformer/">2.2 16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)</a>, <a href="../../part1-vision/ch04-clip/">2.4 그림과 말을 잇다 — CLIP</a>, <a href="../ch08-gpt/">2.8</a>의 자기회귀 생성</li>
-<li><strong>수학</strong> (<a href="../../../act0-math/">0막</a>, 구성 예정): 정규 분포, 확률 분포와 샘플링, 기댓값과 분산</li>
+<li><strong>수학</strong> (<a href="../../../act0-math/">0막</a> <a href="../../../act0-math/ch06-probability/">0.6</a>): 정규 분포, 확률 분포와 샘플링, 기댓값과 분산</li>
 </ul>
 <h2 id="1-생성-모델이란-데이터-분포에서-뽑기">1. 생성 모델이란: 데이터 분포에서 뽑기<a class="headerlink" href="#1-생성-모델이란-데이터-분포에서-뽑기" title="Permanent link">&para;</a></h2>
 <p>MNIST 그림 한 장은 <span class="arithmatex">\(28 \times 28 = 784\)</span>개의 밝기입니다. 784개의 수를 아무렇게나 고르면 거의 언제나 TV 화면의 지지직거림처럼 보이고, 손글씨 숫자처럼 보일 확률은 사실상 0입니다. 손글씨 숫자는 784차원 공간의 아주 좁은 곳에 모여 있습니다. 그 '모여 있는 모양과 확률'이 <strong>데이터 분포</strong>(data distribution) <span class="arithmatex">\(p(\mathbf{x})\)</span>입니다.</p>

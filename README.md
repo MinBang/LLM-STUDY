@@ -2,7 +2,7 @@
 
 **단어에서 트랜스포머까지, 그리고 그 너머** — 기계학습을 처음 접하는 분이 트랜스포머를 밑바닥부터 직접 만들고 이해하도록 돕는 강의 자료입니다. 각 장은 **설명**(README.md)과 **실습 코드**(Jupyter Notebook, PyTorch)가 한 쌍으로 이루어져 있습니다.
 
-> **현재 상태**: 1막·2막 장 구성 설계를 마쳤고, **1막(1.1~1.11)과 2막(2.0~2.13) 전체의 본문, 그림, 노트북을 완성했습니다.** 각 장의 README에 학습 목표, 목차, 핵심 수식, 핵심 논문, 실습 계획이 들어 있습니다. [1.9 셀프 어텐션](act1-nlp-to-transformer/ch09-self-attention/README.md)은 형식을 정하려고 먼저 만든 **견본 장**입니다. 0막(수학)은 중학교 수학에서 출발하는 8장으로 구성을 정하고 차례로 쓰고 있습니다.
+> **현재 상태**: **0막(0.1~0.8), 1막(1.1~1.11), 2막(2.0~2.13) 전체의 본문, 그림, 노트북을 완성했습니다.** 각 장의 README에 학습 목표, 목차, 핵심 수식, 핵심 논문, 실습 계획이 들어 있습니다. [1.9 셀프 어텐션](act1-nlp-to-transformer/ch09-self-attention/README.md)은 형식을 정하려고 먼저 만든 **견본 장**입니다. 0막(수학)은 중학교 수학에서 출발해 그림과 공간 감각으로 1·2막의 수학을 채우는 8장입니다.
 
 ## 이 강의가 지향하는 것
 
@@ -21,7 +21,7 @@
 
 | 막 | 제목 | 다루는 내용 |
 |---|---|---|
-| [0막](act0-math/README.md) | 그림으로 이해하는 자연어 처리를 위한 수학 | 벡터와 행렬, 지수와 로그, 미분, 확률, 정보이론, 푸리에 변환 — 중학교 수학에서 출발해 그림으로 (집필 중) |
+| [0막](act0-math/README.md) | 그림으로 이해하는 자연어 처리를 위한 수학 | 벡터와 행렬, 지수와 로그, 미분, 확률, 정보이론, 푸리에 변환 — 중학교 수학에서 출발해 그림으로 |
 | [1막](act1-nlp-to-transformer/README.md) | 단어에서 트랜스포머까지 — 자연어 처리의 계보 | 규칙 기반 → 통계 → 임베딩 → RNN·LSTM → Seq2Seq → 어텐션 → 트랜스포머 → 사전학습 |
 | [2막](act2-transformer-everywhere/README.md) | 트랜스포머, 언어를 넘어서 | 이미지(ViT, MAE, CLIP) · 음성(Whisper, TTS) · 생성(GPT, AI 정렬, LoRA·RAG, 확산 모델) · 멀티모달 |
 
@@ -57,7 +57,7 @@ flowchart TD
 | 0.5 | [언덕을 내려가는 법 — 미분과 경사 하강법](act0-math/ch05-derivatives/README.md) | [01_lab_derivatives.ipynb](act0-math/ch05-derivatives/01_lab_derivatives.ipynb) |
 | 0.6 | [가능성을 세는 법 — 확률과 통계](act0-math/ch06-probability/README.md) | [01_lab_probability.ipynb](act0-math/ch06-probability/01_lab_probability.ipynb) |
 | 0.7 | [놀람을 재는 법 — 정보이론](act0-math/ch07-information/README.md) | [01_lab_information.ipynb](act0-math/ch07-information/01_lab_information.ipynb) |
-| 0.8 | 삼각함수, 복소수, 푸리에 변환 | 집필 중 |
+| 0.8 | [돌고 도는 수 — 삼각함수, 복소수, 푸리에 변환](act0-math/ch08-waves-and-rotation/README.md) | [01_lab_waves.ipynb](act0-math/ch08-waves-and-rotation/01_lab_waves.ipynb) |
 
 ## 1막. 단어에서 트랜스포머까지 — [자세히](act1-nlp-to-transformer/README.md)
 
@@ -146,7 +146,7 @@ LLM-STUDY/
 ├── requirements.txt
 ├── pyproject.toml
 ├── llmstudy/                ← 장마다 완성한 부품을 모아 두는 파이썬 패키지
-├── act0-math/               ← 0막 (집필 중)
+├── act0-math/               ← 0막 (수학 8장, 장마다 실험 노트북)
 ├── act1-nlp-to-transformer/
 │   ├── README.md
 │   ├── ch01-history-of-nlp/
@@ -168,9 +168,9 @@ LLM-STUDY/
 - [x] 1막·2막 장 구성 설계 (학습 목표, 목차, 핵심 수식, 논문, 실습 계획)
 - [x] 용어 사전, 논문 계보, 집필 가이드 초안
 - [x] 0막 구성 확정 (중학교 수학에서 출발하는 8장)
-- [ ] 0막 집필 (7/8: 0.1~0.7 완성)
+- [x] 0막 집필 (8/8: 0.1~0.8 완성, 장마다 그림과 실험 노트북)
 - [x] 견본 장 완성: [1.9 셀프 어텐션](act1-nlp-to-transformer/ch09-self-attention/README.md) (본문, 그림, 노트북, `llmstudy.attention`)
-- [x] 장별 본문 집필과 그림 제작 (25/25: 1막 1.1~1.11, 2막 2.0~2.13 완성)
-- [x] 장별 노트북 구현과 실행 검증 (64/64: 1막, 2막 2.0~2.13 완성). 사전학습 모델을 내려받는 '가져다 쓰기' 노트북까지 모두 실제 가중치로 실행해 확인했습니다. GPU가 있어야 도는 일부 셀(정답 전부로 BERT 미세조정 등)은 CPU 집필 환경에서 건너뛰었습니다.
+- [x] 장별 본문 집필과 그림 제작 (33/33: 0막 0.1~0.8, 1막 1.1~1.11, 2막 2.0~2.13 완성)
+- [x] 장별 노트북 구현과 실행 검증 (72/72: 0막 8개, 1막과 2막 64개 완성). 사전학습 모델을 내려받는 '가져다 쓰기' 노트북까지 모두 실제 가중치로 실행해 확인했습니다. GPU가 있어야 도는 일부 셀(정답 전부로 BERT 미세조정 등)은 CPU 집필 환경에서 건너뛰었습니다.
 - [ ] GitHub Pages(github.io) 사이트 만들기와 공개
 - [ ] 데이터셋과 사전학습 모델 확정, 라이브러리 버전 고정

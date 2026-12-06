@@ -51,7 +51,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [1.10](../../../act1-nlp-to-transformer/ch10-transformer/README.md)의 층 정규화, 사인파 위치 인코딩, 크로스 어텐션, [2.1](../../part1-vision/ch01-images-as-numbers/README.md)의 MNIST와 작은 CNN, [2.2 16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](../../part1-vision/ch02-vision-transformer/README.md), [2.4 그림과 말을 잇다 — CLIP](../../part1-vision/ch04-clip/README.md), [2.8](../ch08-gpt/README.md)의 자기회귀 생성
-- **수학** ([0막](../../../act0-math/README.md), 구성 예정): 정규 분포, 확률 분포와 샘플링, 기댓값과 분산
+- **수학** ([0막](../../../act0-math/README.md) [0.6](../../../act0-math/ch06-probability/README.md)): 정규 분포, 확률 분포와 샘플링, 기댓값과 분산
 
 ## 1. 생성 모델이란: 데이터 분포에서 뽑기
 

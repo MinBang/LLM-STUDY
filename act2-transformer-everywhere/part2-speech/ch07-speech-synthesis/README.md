@@ -56,7 +56,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [2.5 소리를 숫자로 — 디지털 오디오와 스펙트로그램](../ch05-audio-as-numbers/README.md)(멜 스펙트로그램, 위상, 신호 대 잡음비), [2.6 듣는 트랜스포머 — 음성 인식(ASR)](../ch06-speech-recognition/README.md)(정렬, 벡터 양자화와 코드북, Whisper), [1.5](../../../act1-nlp-to-transformer/ch05-rnn/README.md)의 글자 단위 언어 모델과 글 생성, [1.9](../../../act1-nlp-to-transformer/ch09-self-attention/README.md)의 인과 마스크, [1.10](../../../act1-nlp-to-transformer/ch10-transformer/README.md)의 인코더 블록
-- **수학** ([0막](../../../act0-math/README.md), 구성 예정): 벡터의 거리(노름), 평균, 확률의 연쇄 법칙, 로그(비트)
+- **수학** ([0막](../../../act0-math/README.md) [0.1](../../../act0-math/ch01-vectors/README.md), [0.4](../../../act0-math/ch04-exponents-and-logs/README.md), [0.6](../../../act0-math/ch06-probability/README.md), [0.7](../../../act0-math/ch07-information/README.md)): 벡터의 거리(노름), 평균, 확률의 연쇄 법칙, 로그(비트)
 
 ## 1. 음성 합성이라는 문제
 

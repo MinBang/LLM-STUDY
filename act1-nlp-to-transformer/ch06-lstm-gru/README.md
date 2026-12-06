@@ -54,7 +54,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [1.5](../ch05-rnn/README.md)의 RNN 한 걸음, 글자 단위 언어 모델과 퍼플렉서티, 기울기 소실과 '첫 숫자 기억하기' 과제, [1.3](../ch03-neural-network-basics/README.md)의 시그모이드, 드롭아웃, [1.4](../ch04-word-embedding/README.md)의 단어 벡터
-- **수학** ([0막](../../act0-math/README.md), 구성 예정): 시그모이드와 tanh, 원소별 곱(아다마르 곱), 연쇄 법칙, 거듭제곱
+- **수학** ([0막](../../act0-math/README.md) [0.2](../../act0-math/ch02-dot-product/README.md), [0.4](../../act0-math/ch04-exponents-and-logs/README.md), [0.5](../../act0-math/ch05-derivatives/README.md)): 시그모이드와 tanh, 원소별 곱(아다마르 곱), 연쇄 법칙, 거듭제곱
 
 새로 나오는 수학은 '원소별 곱' 하나입니다. 같은 자리끼리 곱하는 간단한 연산이라 2절에서 짧게 짚습니다.
 

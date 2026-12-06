@@ -51,7 +51,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [2.1 이미지를 숫자로 — 픽셀, 합성곱, ResNet](../ch01-images-as-numbers/README.md)(관통 과제 1회차, 합성곱, 수용 영역, 데이터 증강), [2.0 프롤로그](../../ch00-prologue-everything-is-a-token/README.md)의 패치와 귀납 편향, [1.9](../../../act1-nlp-to-transformer/ch09-self-attention/README.md)의 셀프 어텐션('순서를 모른다'), [1.10](../../../act1-nlp-to-transformer/ch10-transformer/README.md)의 인코더 블록과 Pre-LN, [1.11](../../../act1-nlp-to-transformer/ch11-pretrained-language-models/README.md)의 [CLS] 토큰과 위치 임베딩
-- **수학** ([0막](../../../act0-math/README.md), 구성 예정): 텐서와 shape, 행렬 곱(선형 변환), 코사인 유사도
+- **수학** ([0막](../../../act0-math/README.md) [0.2](../../../act0-math/ch02-dot-product/README.md), [0.3](../../../act0-math/ch03-matrices/README.md)): 텐서와 shape, 행렬 곱(선형 변환), 코사인 유사도
 
 ## 1. 그림을 문장으로: 조각이 낱말
 

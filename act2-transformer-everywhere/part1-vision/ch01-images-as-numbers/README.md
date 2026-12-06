@@ -51,7 +51,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [2.0 프롤로그 — 모든 것은 토큰이다](../../ch00-prologue-everything-is-a-token/README.md)의 귀납 편향, [1.3 기계는 어떻게 배우는가](../../../act1-nlp-to-transformer/ch03-neural-network-basics/README.md)의 신경망·역전파·경사 하강법, [1.10 트랜스포머](../../../act1-nlp-to-transformer/ch10-transformer/README.md)의 잔차 연결과 정규화
-- **수학** ([0막](../../../act0-math/README.md), 구성 예정): 텐서와 shape, 합성곱, 미분의 연쇄 법칙
+- **수학** ([0막](../../../act0-math/README.md) [0.2](../../../act0-math/ch02-dot-product/README.md), [0.3](../../../act0-math/ch03-matrices/README.md), [0.5](../../../act0-math/ch05-derivatives/README.md)): 텐서와 shape, 합성곱, 미분의 연쇄 법칙
 
 ## 1. 사진은 숫자 격자
 

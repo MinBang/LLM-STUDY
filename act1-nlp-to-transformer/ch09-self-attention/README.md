@@ -57,7 +57,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [1.8 어디를 볼 것인가 — 어텐션](../ch08-attention/README.md)
-- **수학** ([0막](../../act0-math/README.md), 구성 예정): 행렬과 행렬 곱, 전치, 텐서와 shape, 선형 변환(투영), 기댓값과 분산, 소프트맥스
+- **수학** ([0막](../../act0-math/README.md) [0.3](../../act0-math/ch03-matrices/README.md), [0.4](../../act0-math/ch04-exponents-and-logs/README.md), [0.6](../../act0-math/ch06-probability/README.md)): 행렬과 행렬 곱, 전치, 텐서와 shape, 선형 변환(투영), 기댓값과 분산, 소프트맥스
 
 0막이 준비되기 전까지는 이 장에 필요한 수학을 '잠깐, 수학' 상자에서 짧게 짚고 넘어갑니다. 그리고 이 장에서는 토큰(1.2)을 편의상 '단어'라고 부릅니다.
 

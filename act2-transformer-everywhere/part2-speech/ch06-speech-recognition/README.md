@@ -54,7 +54,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [2.5 소리를 숫자로 — 디지털 오디오와 스펙트로그램](../ch05-audio-as-numbers/README.md)(로그 멜 스펙트로그램, 시간 조각 토큰, 말한 숫자 1회차), [1.7 문장을 문장으로 — Seq2Seq](../../../act1-nlp-to-transformer/ch07-seq2seq/README.md)(인코더-디코더, 그리디 디코딩), [1.10](../../../act1-nlp-to-transformer/ch10-transformer/README.md)의 인코더 블록과 크로스 어텐션, [1.11 사전학습의 시대 — ELMo, GPT, BERT](../../../act1-nlp-to-transformer/ch11-pretrained-language-models/README.md)(마스크 언어 모델링, 미세조정), [2.4](../../part1-vision/ch04-clip/README.md)의 InfoNCE
-- **수학** ([0막](../../../act0-math/README.md), 구성 예정): 확률의 곱셈과 덧셈, 동적 계획법, 지수와 로그, 코사인 유사도
+- **수학** ([0막](../../../act0-math/README.md) [0.2](../../../act0-math/ch02-dot-product/README.md), [0.4](../../../act0-math/ch04-exponents-and-logs/README.md), [0.6](../../../act0-math/ch06-probability/README.md)): 확률의 곱셈과 덧셈, 동적 계획법, 지수와 로그, 코사인 유사도
 
 ## 1. 음성 인식이라는 문제
 

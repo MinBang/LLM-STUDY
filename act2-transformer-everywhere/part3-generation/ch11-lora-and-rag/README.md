@@ -48,7 +48,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [1.3](../../../act1-nlp-to-transformer/ch03-neural-network-basics/README.md)의 행렬 곱과 Adam, [1.4](../../../act1-nlp-to-transformer/ch04-word-embedding/README.md)의 임베딩과 코사인 유사도, [2.4](../../part1-vision/ch04-clip/README.md)의 대조 학습, [2.5](../../part2-speech/ch05-audio-as-numbers/README.md)의 양자화(소리), [2.8 다음 토큰을 맞혀라 — GPT와 언어 생성](../ch08-gpt/README.md), [2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬](../ch10-instruction-tuning-and-alignment/README.md)
-- **수학** ([0막](../../../act0-math/README.md), 구성 예정): 행렬의 랭크와 저랭크 분해, 부동소수점과 수의 표현, 내적과 코사인 유사도
+- **수학** ([0막](../../../act0-math/README.md) [0.2](../../../act0-math/ch02-dot-product/README.md), [0.3](../../../act0-math/ch03-matrices/README.md), [0.4](../../../act0-math/ch04-exponents-and-logs/README.md)): 행렬의 랭크와 저랭크 분해, 부동소수점과 수의 표현, 내적과 코사인 유사도
 
 ## 1. 미세조정은 왜 비쌀까: 메모리 계산
 

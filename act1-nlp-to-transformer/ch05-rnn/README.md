@@ -52,7 +52,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [1.1](../ch01-history-of-nlp/README.md)의 n-gram, 보간, 퍼플렉서티, [1.3](../ch03-neural-network-basics/README.md)의 tanh, 소프트맥스, 교차 엔트로피, 연쇄 법칙과 역전파, Adam, [1.4](../ch04-word-embedding/README.md)의 임베딩 층
-- **수학** ([0막](../../act0-math/README.md), 구성 예정): 행렬과 벡터의 곱, 연쇄 법칙, 노름(벡터의 길이), 거듭제곱, 고윳값의 직관
+- **수학** ([0막](../../act0-math/README.md) [0.1](../../act0-math/ch01-vectors/README.md), [0.3](../../act0-math/ch03-matrices/README.md), [0.4](../../act0-math/ch04-exponents-and-logs/README.md), [0.5](../../act0-math/ch05-derivatives/README.md)): 행렬과 벡터의 곱, 연쇄 법칙, 노름(벡터의 길이), 거듭제곱, 고윳값의 직관
 
 새로 나오는 수학은 9~10절의 '행렬을 거듭 곱하면 어떻게 되는가' 하나입니다. 같은 수를 100번 곱하는 계산에서 출발해 차근차근 풉니다.
 

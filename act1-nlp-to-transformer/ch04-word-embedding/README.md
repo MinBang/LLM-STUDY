@@ -54,7 +54,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [1.1](../ch01-history-of-nlp/README.md)의 n-gram과 희소성 문제, [1.2](../ch02-text-to-numbers/README.md)의 형태소, 원-핫 벡터, 내적, 코사인 유사도, [1.3](../ch03-neural-network-basics/README.md)의 시그모이드, 소프트맥스, 교차 엔트로피, 경사 하강법, 데이터 누수
-- **수학** ([0막](../../act0-math/README.md), 구성 예정): 내적과 코사인 유사도, 행렬 곱, 고차원 공간의 직관, 시그모이드, 지수와 로그
+- **수학** ([0막](../../act0-math/README.md) [0.1](../../act0-math/ch01-vectors/README.md), [0.2](../../act0-math/ch02-dot-product/README.md), [0.3](../../act0-math/ch03-matrices/README.md), [0.4](../../act0-math/ch04-exponents-and-logs/README.md)): 내적과 코사인 유사도, 행렬 곱, 고차원 공간의 직관, 시그모이드, 지수와 로그
 
 새로운 수학은 거의 없습니다. 1.3에서 배운 '점수 → 시그모이드나 소프트맥스 → 교차 엔트로피 → 경사 하강법'을 그대로 쓰고, 무엇을 점수로 삼느냐만 달라집니다.
 

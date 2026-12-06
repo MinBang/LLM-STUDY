@@ -54,7 +54,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [1.10 트랜스포머](../ch10-transformer/README.md)의 인코더 블록과 디코더 블록, 인과 마스크. [1.4 단어 임베딩](../ch04-word-embedding/README.md)의 Word2Vec. [1.1](../ch01-history-of-nlp/README.md)의 언어 모델과 퍼플렉서티.
-- **수학** ([0막](../../act0-math/README.md), 구성 예정): 확률과 조건부 확률, 로그, 교차 엔트로피, 코사인 유사도
+- **수학** ([0막](../../act0-math/README.md) [0.2](../../act0-math/ch02-dot-product/README.md), [0.4](../../act0-math/ch04-exponents-and-logs/README.md), [0.6](../../act0-math/ch06-probability/README.md), [0.7](../../act0-math/ch07-information/README.md)): 확률과 조건부 확률, 로그, 교차 엔트로피, 코사인 유사도
 
 ---
 

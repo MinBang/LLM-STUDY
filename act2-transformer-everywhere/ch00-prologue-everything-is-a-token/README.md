@@ -50,7 +50,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [1.2 텍스트를 숫자로](../../act1-nlp-to-transformer/ch02-text-to-numbers/README.md)의 토큰화, [1.9 셀프 어텐션](../../act1-nlp-to-transformer/ch09-self-attention/README.md)의 '순서를 모르는 셀프 어텐션', [1.10 트랜스포머](../../act1-nlp-to-transformer/ch10-transformer/README.md), [1.11 사전학습의 시대](../../act1-nlp-to-transformer/ch11-pretrained-language-models/README.md)
-- **수학** ([0막](../../act0-math/README.md), 구성 예정): 텐서와 shape, 지수와 로그(로그-로그 그래프)
+- **수학** ([0막](../../act0-math/README.md) [0.3](../../act0-math/ch03-matrices/README.md), [0.4](../../act0-math/ch04-exponents-and-logs/README.md)): 텐서와 shape, 지수와 로그(로그-로그 그래프)
 
 ## 1. 2017년 이후: 트랜스포머가 번진 길
 

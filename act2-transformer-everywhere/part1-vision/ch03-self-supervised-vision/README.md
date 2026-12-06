@@ -54,7 +54,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [2.2 16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](../ch02-vision-transformer/README.md)(ViT, 관통 과제 2회차, 지식 증류와 의사 레이블), [1.11 사전학습의 시대 — ELMo, GPT, BERT](../../../act1-nlp-to-transformer/ch11-pretrained-language-models/README.md)(자기지도 학습, 마스크 언어 모델링, 미세조정), [1.4](../../../act1-nlp-to-transformer/ch04-word-embedding/README.md)의 코사인 유사도, [2.1](../ch01-images-as-numbers/README.md)의 특징 추출과 데이터 증강
-- **수학** ([0막](../../../act0-math/README.md), 구성 예정): 평균 제곱 오차, 노름, 소프트맥스와 온도, 교차 엔트로피, 지수 이동 평균
+- **수학** ([0막](../../../act0-math/README.md) [0.1](../../../act0-math/ch01-vectors/README.md), [0.4](../../../act0-math/ch04-exponents-and-logs/README.md), [0.6](../../../act0-math/ch06-probability/README.md), [0.7](../../../act0-math/ch07-information/README.md)): 평균 제곱 오차, 노름, 소프트맥스와 온도, 교차 엔트로피, 지수 이동 평균
 
 ## 1. 정답은 비싸다: 자기지도 학습
 

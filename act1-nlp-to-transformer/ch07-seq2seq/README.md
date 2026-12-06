@@ -54,7 +54,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [1.1](../ch01-history-of-nlp/README.md)의 확률의 연쇄 법칙과 기계 번역의 역사, [1.2](../ch02-text-to-numbers/README.md)의 BPE와 특수 토큰, [1.3](../ch03-neural-network-basics/README.md)의 소프트맥스와 교차 엔트로피, [1.5](../ch05-rnn/README.md)의 언어 모델(다음 토큰 맞히기)과 기울기 자르기, [1.6](../ch06-lstm-gru/README.md)의 GRU와 packed sequence
-- **수학** ([0막](../../act0-math/README.md), 구성 예정): 조건부 확률과 확률의 연쇄 법칙, 지수와 로그, 기하평균
+- **수학** ([0막](../../act0-math/README.md) [0.4](../../act0-math/ch04-exponents-and-logs/README.md), [0.6](../../act0-math/ch06-probability/README.md)): 조건부 확률과 확률의 연쇄 법칙, 지수와 로그, 기하평균
 
 새로 나오는 수학은 '기하평균' 하나입니다. BLEU를 다루는 7절에서 짧게 짚습니다.
 

@@ -53,7 +53,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [2.2 16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](../ch02-vision-transformer/README.md)(ViT, [CLS] 토큰), [2.3 가려진 그림 맞히기 — 비전 자기지도 학습](../ch03-self-supervised-vision/README.md)(대조 학습, 표현, 최근접 이웃), [1.4](../../../act1-nlp-to-transformer/ch04-word-embedding/README.md)의 임베딩과 코사인 유사도, [1.3](../../../act1-nlp-to-transformer/ch03-neural-network-basics/README.md)의 소프트맥스와 교차 엔트로피, [1.5](../../../act1-nlp-to-transformer/ch05-rnn/README.md)의 온도, [1.11](../../../act1-nlp-to-transformer/ch11-pretrained-language-models/README.md)의 [CLS]와 BERT, [2.0](../../ch00-prologue-everything-is-a-token/README.md)의 7로 돌아가기
-- **수학** ([0막](../../../act0-math/README.md), 구성 예정): 내적과 코사인 유사도, 노름, 소프트맥스와 온도, 교차 엔트로피
+- **수학** ([0막](../../../act0-math/README.md) [0.1](../../../act0-math/ch01-vectors/README.md), [0.2](../../../act0-math/ch02-dot-product/README.md), [0.4](../../../act0-math/ch04-exponents-and-logs/README.md), [0.7](../../../act0-math/ch07-information/README.md)): 내적과 코사인 유사도, 노름, 소프트맥스와 온도, 교차 엔트로피
 
 ## 1. 정답 목록 대신 설명 글
 

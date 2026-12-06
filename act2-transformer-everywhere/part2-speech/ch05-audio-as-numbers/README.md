@@ -53,7 +53,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [2.0 프롤로그 — 모든 것은 토큰이다](../../ch00-prologue-everything-is-a-token/README.md)(샘플링 레이트, 프레임, 소리 토큰의 수), [2.2 16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](../../part1-vision/ch02-vision-transformer/README.md)(조각을 토큰으로, [CLS]), [2.1](../../part1-vision/ch01-images-as-numbers/README.md)의 데이터 증강, [1.10](../../../act1-nlp-to-transformer/ch10-transformer/README.md)의 인코더 블록과 사인·코사인 위치 인코딩
-- **수학** ([0막](../../../act0-math/README.md), 구성 예정): 삼각함수와 주기, 복소수와 오일러 공식, 내적, 지수와 로그
+- **수학** ([0막](../../../act0-math/README.md) [0.2](../../../act0-math/ch02-dot-product/README.md), [0.4](../../../act0-math/ch04-exponents-and-logs/README.md), [0.8](../../../act0-math/ch08-waves-and-rotation/README.md)): 삼각함수와 주기, 복소수와 오일러 공식, 내적, 지수와 로그
 
 ## 1. 소리는 공기의 떨림
 

@@ -53,7 +53,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [1.9](../../../act1-nlp-to-transformer/ch09-self-attention/README.md)의 멀티헤드 어텐션과 인과 마스크, [1.10 어텐션만 있으면 된다 — 트랜스포머 조립하기](../../../act1-nlp-to-transformer/ch10-transformer/README.md)의 위치 인코딩, 층 정규화, Pre-LN, [1.6](../../../act1-nlp-to-transformer/ch06-lstm-gru/README.md)의 게이트, [2.8 다음 토큰을 맞혀라 — GPT와 언어 생성](../ch08-gpt/README.md)
-- **수학** ([0막](../../../act0-math/README.md), 구성 예정): 회전 행렬, 복소수와 오일러 공식, 행렬과 행렬 곱, 원소별 곱(아다마르 곱)
+- **수학** ([0막](../../../act0-math/README.md) [0.2](../../../act0-math/ch02-dot-product/README.md), [0.3](../../../act0-math/ch03-matrices/README.md), [0.8](../../../act0-math/ch08-waves-and-rotation/README.md)): 회전 행렬, 복소수와 오일러 공식, 행렬과 행렬 곱, 원소별 곱(아다마르 곱)
 
 ## 1. 2017년과 오늘: 부품 비교표
 

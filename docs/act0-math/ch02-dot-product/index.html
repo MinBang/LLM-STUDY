@@ -433,6 +433,8 @@
       
         
       
+        
+      
     
     
     
@@ -1227,6 +1229,114 @@
     
   
     실습 01 · 비트로 재는 놀람, 헷갈림, 틀림
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch08-waves-and-rotation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.8 돌고 도는 수 — 삼각함수, 복소수, 푸리에 변환
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_9" id="__nav_2_9_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    0.8 돌고 도는 수 — 삼각함수, 복소수, 푸리에 변환
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch08-waves-and-rotation/01_lab_waves/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 돌리고, 펼치고, 더하고, 나누기
   
 
     
@@ -5967,6 +6077,9 @@
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">a</span> <span class="o">@</span> <span class="n">b</span>            <span class="c1"># 또는 np.dot(a, b), (a * b).sum()</span>
 </code></pre></div>
+<blockquote>
+<p><strong>잠깐, 곱하기만 하고 더하지 않으면?</strong> 같은 자리끼리 곱한 결과를 더하지 않고 그대로 늘어놓으면 벡터가 하나 나옵니다. 장보기라면 <span class="arithmatex">\((3, 2, 5)\)</span>와 <span class="arithmatex">\((500, 1000, 200)\)</span>에서 과일별 금액 <span class="arithmatex">\((1500, 2000, 1000)\)</span>입니다. 이것을 1.6의 <strong>원소별 곱</strong>(element-wise product, 아다마르 곱)이라 하고 <span class="arithmatex">\(\mathbf{a} \odot \mathbf{b}\)</span>로 씁니다. 코드로는 <code>a * b</code>이고, 내적은 원소별 곱을 모두 더한 것(<code>(a * b).sum()</code>)입니다. 1.6의 LSTM은 0~1 사이 값의 벡터를 원소별로 곱해 '칸마다 얼마나 통과시킬지'를 정하고(게이트), 2.9의 SwiGLU도 두 벡터를 원소별로 곱합니다.</p>
+</blockquote>
 <h2 id="2-그림으로-보기-그림자">2. 그림으로 보기: 그림자<a class="headerlink" href="#2-그림으로-보기-그림자" title="Permanent link">&para;</a></h2>
 <p>1절의 계산을 화살표 그림으로 보면 놀라운 일이 일어납니다. 내적이 <strong>그림자의 길이 × 바닥의 길이</strong>와 같습니다. 화살표 <span class="arithmatex">\(\mathbf{a}\)</span>를 화살표 <span class="arithmatex">\(\mathbf{b}\)</span> 위에 수직으로 떨어뜨린 그림자의 길이는, 중학교 삼각비로 <span class="arithmatex">\(\lVert\mathbf{a}\rVert \cos\theta\)</span>입니다(빗변이 <span class="arithmatex">\(\lVert\mathbf{a}\rVert\)</span>, 밑변이 그림자인 직각삼각형). 여기에 <span class="arithmatex">\(\mathbf{b}\)</span>의 길이를 곱한 것이 내적입니다.</p>
 <p><strong>핵심 수식 ② — 내적과 각도</strong></p>
@@ -6099,7 +6212,7 @@ y_i = \sum_{j=1}^{k} w_j \, x_{i+j-1}
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
 <p>이 장의 그림 1~6은 <a href="https://github.com/MinBang/LLM-STUDY/blob/ccr-8d3e9f7e-6zg2qs/act0-math/ch02-dot-product/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 7과 8은 노트북 01이 그립니다. 그림 5의 쿼리와 키는 생각을 보이려고 손으로 정한 좌표입니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>내적(Dot Product) · 가중합(Weighted Sum) · 직교(Orthogonal) · 코사인 유사도(Cosine Similarity) · 쿼리(Query) · 키(Key) · 값(Value) · 합성곱(Convolution) · 필터(Filter)</p>
+<p>내적(Dot Product) · 가중합(Weighted Sum) · 원소별 곱(Element-wise Product) · 직교(Orthogonal) · 코사인 유사도(Cosine Similarity) · 쿼리(Query) · 키(Key) · 값(Value) · 합성곱(Convolution) · 필터(Filter)</p>
 <blockquote>
 <p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
 </blockquote>

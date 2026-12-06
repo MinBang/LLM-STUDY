@@ -51,7 +51,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [1.3](../../../act1-nlp-to-transformer/ch03-neural-network-basics/README.md)의 교차 엔트로피와 시그모이드, [1.11](../../../act1-nlp-to-transformer/ch11-pretrained-language-models/README.md)의 미세조정, [2.6](../../part2-speech/ch06-speech-recognition/README.md)의 환각, [2.8 다음 토큰을 맞혀라 — GPT와 언어 생성](../ch08-gpt/README.md), [2.9 오늘날의 LLM은 어떻게 생겼나 — 현대 트랜스포머 해부](../ch09-modern-llm-architecture/README.md)
-- **수학** ([0막](../../../act0-math/README.md), 구성 예정): KL 발산, 시그모이드·tanh·소프트맥스, 기댓값과 분산, 지수와 로그
+- **수학** ([0막](../../../act0-math/README.md) [0.4](../../../act0-math/ch04-exponents-and-logs/README.md), [0.6](../../../act0-math/ch06-probability/README.md), [0.7](../../../act0-math/ch07-information/README.md)): KL 발산, 시그모이드·tanh·소프트맥스, 기댓값과 분산, 지수와 로그
 
 ## 1. 이어 쓰기 기계와 조수의 차이
 

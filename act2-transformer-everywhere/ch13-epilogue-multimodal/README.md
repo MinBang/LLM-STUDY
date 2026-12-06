@@ -49,7 +49,7 @@
 ## 미리 알아 둘 것
 
 - **앞선 내용**: [2.0 프롤로그 — 모든 것은 토큰이다](../ch00-prologue-everything-is-a-token/README.md), [2.4 그림과 말을 잇다 — CLIP](../part1-vision/ch04-clip/README.md), [2.5](../part2-speech/ch05-audio-as-numbers/README.md)의 소리 트랜스포머, [2.8 다음 토큰을 맞혀라 — GPT와 언어 생성](../part3-generation/ch08-gpt/README.md), [2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬](../part3-generation/ch10-instruction-tuning-and-alignment/README.md)
-- **수학** ([0막](../../act0-math/README.md), 구성 예정): 선형 변환(투영), 확률의 연쇄 법칙, 코사인 유사도
+- **수학** ([0막](../../act0-math/README.md) [0.2](../../act0-math/ch02-dot-product/README.md), [0.3](../../act0-math/ch03-matrices/README.md), [0.6](../../act0-math/ch06-probability/README.md)): 선형 변환(투영), 확률의 연쇄 법칙, 코사인 유사도
 
 ## 1. 멀티모달 모델을 잇는 네 가지 방식
 
@@ -325,6 +325,6 @@ loss = F.cross_entropy(logits[answer_mask], targets[answer_mask])
 
 ## 남은 문제, 그리고 다음 장
 
-이 강의의 마지막 장입니다. 1.1에서 앞 단어 몇 개를 세던 n-gram이, 그림을 보고 소리를 듣고 글로 답하는 모델이 되기까지의 길을 함께 걸었습니다. 그 길의 모든 부품을 직접 만들어 보았으니, 이제 여러분의 문제에 트랜스포머를 적용해 볼 차례입니다. 수학이 더 궁금하다면 [0막](../../act0-math/README.md)(구성 예정)에서 이 강의에 나온 수식의 바탕을 다시 정리할 예정입니다.
+이 강의의 마지막 장입니다. 1.1에서 앞 단어 몇 개를 세던 n-gram이, 그림을 보고 소리를 듣고 글로 답하는 모델이 되기까지의 길을 함께 걸었습니다. 그 길의 모든 부품을 직접 만들어 보았으니, 이제 여러분의 문제에 트랜스포머를 적용해 볼 차례입니다. 수학이 더 궁금하다면 [0막](../../act0-math/README.md)에서 이 강의에 나온 수식의 바탕을 중학교 수학부터 그림으로 다시 볼 수 있습니다. 벡터와 내적, 행렬, 지수와 로그, 미분, 확률, 정보이론, 그리고 소리와 RoPE를 받친 삼각함수와 복소수까지 여덟 장입니다.
 
 → 처음으로: [강의 첫 화면](../../README.md)
