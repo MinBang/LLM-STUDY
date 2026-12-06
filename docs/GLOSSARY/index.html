@@ -429,6 +429,8 @@
       
         
       
+        
+      
     
     
     
@@ -1092,6 +1094,111 @@
     
   
     실습 01 · 던지고, 세고, 뽑고, 더하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../act0-math/ch07-information/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.7 놀람을 재는 법 — 정보이론
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    0.7 놀람을 재는 법 — 정보이론
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../act0-math/ch07-information/01_lab_information/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 비트로 재는 놀람, 헷갈림, 틀림
   
 
     
@@ -5531,6 +5638,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#07-놀람을-재는-법--정보이론" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.7 놀람을 재는 법 — 정보이론
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#11-자연어-처리의-긴-여정--규칙에서-통계까지" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5952,6 +6070,17 @@
     <span class="md-ellipsis">
       
         0.6 가능성을 세는 법 — 확률과 통계
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#07-놀람을-재는-법--정보이론" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.7 놀람을 재는 법 — 정보이론
       
     </span>
   </a>
@@ -6552,6 +6681,51 @@
 <td><strong>중심극한정리</strong></td>
 <td>Central Limit Theorem</td>
 <td>작은 무작위 값을 많이 더하면, 하나하나가 어떤 모양이든 그 합은 정규 분포에 가까워진다는 정리입니다. 갈톤 보드의 공이 종 모양으로 쌓이는 까닭입니다.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="07-놀람을-재는-법--정보이론">0.7 놀람을 재는 법 — 정보이론<a class="headerlink" href="#07-놀람을-재는-법--정보이론" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>퍼플렉서티는 1.1에, 교차 엔트로피는 1.3에, KL 발산은 2.10에 실려 있습니다.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>용어</th>
+<th>영어</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>비트</strong></td>
+<td>Bit</td>
+<td>정보의 가장 작은 단위입니다. 예/아니오 질문 한 번으로 얻는 정보이고, 0 또는 1 하나를 적는 칸입니다. 후보 N개 가운데 하나를 알려 주려면 <span class="arithmatex">\(\log_2 N\)</span>비트가 듭니다.</td>
+</tr>
+<tr>
+<td><strong>놀람</strong></td>
+<td>Surprisal, Self-information</td>
+<td>확률 p인 일이 일어났을 때 얻는 정보량 <span class="arithmatex">\(-\log_2 p\)</span>입니다. 드문 일일수록 크고, 확실한 일은 0입니다. 정보량이라고도 합니다.</td>
+</tr>
+<tr>
+<td><strong>나트</strong></td>
+<td>Nat</td>
+<td>밑을 자연상수 e로 해서 잰 정보의 단위입니다. 1나트는 약 1.443비트입니다. PyTorch의 손실은 자연로그를 쓰므로 나트 단위입니다.</td>
+</tr>
+<tr>
+<td><strong>엔트로피</strong></td>
+<td>Entropy</td>
+<td>놀람의 평균, 곧 결과를 모를 때의 헷갈림입니다. 모든 결과가 고를 때 가장 크고, 하나가 확실하면 0입니다. 데이터를 0과 1로 적을 때 평균 길이의 바닥이기도 합니다.</td>
+</tr>
+<tr>
+<td><strong>허프만 부호</strong></td>
+<td>Huffman Code</td>
+<td>가장 드문 두 기호를 하나로 묶기를 되풀이해, 자주 나오는 기호에 짧은 부호를 주는 방법입니다(1952). 평균 길이가 엔트로피에 아주 가깝습니다.</td>
+</tr>
+<tr>
+<td><strong>조건부 엔트로피</strong></td>
+<td>Conditional Entropy</td>
+<td>무엇인가(예: 앞 글자)를 알 때 남는 평균 놀람입니다. 조건을 알면 줄어들 수는 있어도 늘지는 않습니다. 영화 리뷰는 앞 글자를 알면 글자당 7.25비트가 4.93비트로 줄었습니다.</td>
 </tr>
 </tbody>
 </table>
