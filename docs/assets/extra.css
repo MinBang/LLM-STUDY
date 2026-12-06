@@ -1,0 +1,19 @@
+/* 한국어 본문: 낱말 중간에서 줄이 바뀌지 않게 */
+.md-typeset { word-break: keep-all; overflow-wrap: break-word; line-height: 1.75; }
+.md-typeset h1, .md-typeset h2, .md-typeset h3 { word-break: keep-all; }
+/* 그림은 가운데, 화면 폭에 맞게 */
+.md-typeset img { display: block; margin: 1.2em auto; max-width: 100%; height: auto; border-radius: 4px; }
+/* 표: 넓은 표는 가로로 밀어서 보기 */
+.md-typeset table:not([class]) { font-size: 0.78rem; }
+.md-typeset table:not([class]) td, .md-typeset table:not([class]) th { word-break: keep-all; }
+/* 수식이 길면 가로로 밀어서 보기 */
+.md-typeset .katex-display { overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
+/* 접힌 답 */
+.md-typeset details { border: 1px solid var(--md-default-fg-color--lightest); border-radius: 4px; padding: 0.4em 1em; }
+.md-typeset details > summary { cursor: pointer; font-weight: 600; }
+/* 인용 상자(상태, 잠깐) */
+.md-typeset blockquote { border-left: 4px solid #6a4ce2; color: var(--md-default-fg-color); background: var(--md-code-bg-color); padding: 0.4em 1em; }
+/* 노트북 페이지의 그림 */
+.jp-OutputArea-output img { max-width: 100%; height: auto; }
+/* 노트북 페이지 위의 링크 줄 */
+.md-typeset .nb-links { font-size: 0.75rem; padding: 0.5em 0.8em; border-radius: 4px; background: var(--md-code-bg-color); }

@@ -1,0 +1,5863 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="단어에서 트랜스포머까지, 그리고 그 너머 — 그림과 코드로 배우는 자연어 처리 강의">
+      
+      
+      
+        <link rel="canonical" href="https://minbang.github.io/LLM-STUDY/act2-transformer-everywhere/ch00-prologue-everything-is-a-token/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="01_lab_everything_is_a_token/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>2.0 프롤로그 — 모든 것은 토큰이다 - 딥러닝으로 배우는 자연어 처리</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#20-프롤로그--모든-것은-토큰이다" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../.." title="딥러닝으로 배우는 자연어 처리" class="md-header__button md-logo" aria-label="딥러닝으로 배우는 자연어 처리" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            딥러닝으로 배우는 자연어 처리
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2.0 프롤로그 — 모든 것은 토큰이다
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="deep-orange"  aria-label="어두운 화면으로"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="어두운 화면으로" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="deep-orange"  aria-label="밝은 화면으로"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="밝은 화면으로" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/MinBang/LLM-STUDY" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MinBang/LLM-STUDY
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  처음
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../act0-math/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  0막 · 수학
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../act1-nlp-to-transformer/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  1막 · 단어에서 트랜스포머까지
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  2막 · 트랜스포머, 언어를 넘어서
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../GLOSSARY/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  부록
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="딥러닝으로 배우는 자연어 처리" class="md-nav__button md-logo" aria-label="딥러닝으로 배우는 자연어 처리" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    딥러닝으로 배우는 자연어 처리
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/MinBang/LLM-STUDY" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    MinBang/LLM-STUDY
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    처음
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act0-math/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0막 · 수학
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    0막 · 수학
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act1-nlp-to-transformer/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1막 · 단어에서 트랜스포머까지
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1막 · 단어에서 트랜스포머까지
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act1-nlp-to-transformer/ch01-history-of-nlp/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1 자연어 처리의 긴 여정 — 규칙에서 통계까지
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.1 자연어 처리의 긴 여정 — 규칙에서 통계까지
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch01-history-of-nlp/01_build_ngram_lm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · n-gram 언어 모델 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch01-history-of-nlp/02_use_nlp_pipelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 사전학습 모델로 자연어 처리 맛보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act1-nlp-to-transformer/ch02-text-to-numbers/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2 텍스트를 숫자로 — 토큰화와 단어 표현
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.2 텍스트를 숫자로 — 토큰화와 단어 표현
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch02-text-to-numbers/01_build_bpe_and_tfidf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · BPE 토크나이저와 TF-IDF 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch02-text-to-numbers/02_use_pretrained_tokenizers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 사전학습 토크나이저 비교하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act1-nlp-to-transformer/ch03-neural-network-basics/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3 기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.3 기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch03-neural-network-basics/01_build_neural_net_numpy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · NumPy로 신경망과 역전파 구현하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch03-neural-network-basics/02_build_pytorch_basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · PyTorch 첫걸음
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch03-neural-network-basics/03_build_sentiment_mlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 03 · 영화 리뷰 감성 분류 (1막 관통 과제 1회차)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act1-nlp-to-transformer/ch04-word-embedding/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4 단어의 뜻을 벡터로 — 단어 임베딩
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.4 단어의 뜻을 벡터로 — 단어 임베딩
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch04-word-embedding/01_build_word2vec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · Word2Vec(Skip-gram) 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch04-word-embedding/02_use_pretrained_embeddings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 라이브러리와 사전학습 단어 벡터 써 보기: gensim, FastText, GloVe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act1-nlp-to-transformer/ch05-rnn/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.5 순서를 기억하는 신경망 — RNN
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.5 순서를 기억하는 신경망 — RNN
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch05-rnn/01_build_char_rnn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · RNN 직접 만들기와 글자 단위 언어 모델
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch05-rnn/02_lab_vanishing_gradient/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 기울기 소실을 눈으로 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act1-nlp-to-transformer/ch06-lstm-gru/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.6 오래 기억하는 법 — LSTM과 GRU
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.6 오래 기억하는 법 — LSTM과 GRU
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch06-lstm-gru/01_build_lstm_gru/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · LSTM과 GRU 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch06-lstm-gru/02_lab_char_lstm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 글자 언어 모델 재대결: RNN 대 LSTM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch06-lstm-gru/03_build_sentiment_lstm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 03 · LSTM 감성 분류 (관통 과제 2회차)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act1-nlp-to-transformer/ch07-seq2seq/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.7 문장을 문장으로 — Seq2Seq
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.7 문장을 문장으로 — Seq2Seq
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch07-seq2seq/01_build_seq2seq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · Seq2Seq 번역 모델 직접 만들기 (관통 과제 '한영 번역' 1회차)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch07-seq2seq/02_lab_bottleneck/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 고정 길이 벡터 병목 관찰하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act1-nlp-to-transformer/ch08-attention/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.8 어디를 볼 것인가 — 어텐션
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_9" id="__nav_3_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.8 어디를 볼 것인가 — 어텐션
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch08-attention/01_build_seq2seq_attention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 어텐션 붙인 번역 모델 만들기 (관통 과제 '한영 번역' 2회차)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch08-attention/02_lab_attention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 어텐션 번역기 들여다보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act1-nlp-to-transformer/ch09-self-attention/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.9 스스로를 바라보는 어텐션 — 셀프 어텐션과 멀티헤드 어텐션
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_10" id="__nav_3_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.9 스스로를 바라보는 어텐션 — 셀프 어텐션과 멀티헤드 어텐션
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch09-self-attention/01_build_self_attention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 셀프 어텐션과 멀티헤드 어텐션 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act1-nlp-to-transformer/ch10-transformer/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.10 어텐션만 있으면 된다 — 트랜스포머 조립하기
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_11" id="__nav_3_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.10 어텐션만 있으면 된다 — 트랜스포머 조립하기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch10-transformer/01_build_transformer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 트랜스포머 밑바닥부터 조립하기 (관통 과제 '한영 번역' 3회차)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch10-transformer/02_lab_transformer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 트랜스포머 뜯어보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch10-transformer/03_use_pretrained_translator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 03 · 사전학습 번역 모델 써 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_12" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../act1-nlp-to-transformer/ch11-pretrained-language-models/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.11 사전학습의 시대 — ELMo, GPT, BERT
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3_12" id="__nav_3_12_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1.11 사전학습의 시대 — ELMo, GPT, BERT
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch11-pretrained-language-models/01_build_mini_bert/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 미니 BERT 사전학습하고 미세조정하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch11-pretrained-language-models/02_lab_pretraining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 사전학습 뜯어보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../act1-nlp-to-transformer/ch11-pretrained-language-models/03_use_bert_finetuning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2막 · 트랜스포머, 언어를 넘어서
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2막 · 트랜스포머, 언어를 넘어서
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.0 프롤로그 — 모든 것은 토큰이다
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.0 프롤로그 — 모든 것은 토큰이다
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="01_lab_everything_is_a_token/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 무엇이든 토큰으로 바꿔 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="02_lab_scaling_law/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 스케일링 법칙 직접 그려 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part1-vision/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1부 이미지 — 트랜스포머, 눈을 뜨다
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    1부 이미지 — 트랜스포머, 눈을 뜨다
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part1-vision/ch01-images-as-numbers/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1 이미지를 숫자로 — 픽셀, 합성곱, ResNet
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3_2" id="__nav_4_3_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.1 이미지를 숫자로 — 픽셀, 합성곱, ResNet
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part1-vision/ch01-images-as-numbers/01_build_cnn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 합성곱 신경망 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part1-vision/ch01-images-as-numbers/02_lab_residual_depth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 깊게 쌓으면 왜 어려울까: 잔차 연결 실험
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part1-vision/ch01-images-as-numbers/03_use_pretrained_resnet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 03 · 사전학습 ResNet 써 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part1-vision/ch02-vision-transformer/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2 16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3_3" id="__nav_4_3_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.2 16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part1-vision/ch02-vision-transformer/01_build_vit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · ViT 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part1-vision/ch02-vision-transformer/02_lab_data_vs_bias/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 가정과 데이터의 줄다리기: ViT는 무엇이 있어야 CNN을 따라잡을까
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part1-vision/ch02-vision-transformer/03_use_pretrained_vit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 03 · 사전학습 ViT 써 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part1-vision/ch03-self-supervised-vision/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3 가려진 그림 맞히기 — 비전 자기지도 학습
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3_4" id="__nav_4_3_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.3 가려진 그림 맞히기 — 비전 자기지도 학습
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part1-vision/ch03-self-supervised-vision/01_build_mini_mae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 미니 MAE 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part1-vision/ch03-self-supervised-vision/02_lab_mask_ratio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 얼마나 가려야 할까: 마스킹 비율 실험
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part1-vision/ch03-self-supervised-vision/03_use_dinov2_features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 03 · DINOv2 특징 써 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part1-vision/ch04-clip/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4 그림과 말을 잇다 — CLIP
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_3_5" id="__nav_4_3_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.4 그림과 말을 잇다 — CLIP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part1-vision/ch04-clip/01_build_mini_clip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 미니 CLIP 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part1-vision/ch04-clip/02_lab_temperature/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 온도와 배치 크기: 대조 학습의 두 손잡이
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part1-vision/ch04-clip/03_use_pretrained_clip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 03 · 사전학습 CLIP 써 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part2-speech/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2부 음성 — 트랜스포머, 귀를 열고 입을 떼다
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2부 음성 — 트랜스포머, 귀를 열고 입을 떼다
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part2-speech/ch05-audio-as-numbers/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5 소리를 숫자로 — 디지털 오디오와 스펙트로그램
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_4_2" id="__nav_4_4_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.5 소리를 숫자로 — 디지털 오디오와 스펙트로그램
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part2-speech/ch05-audio-as-numbers/01_build_spectrogram/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 스펙트로그램 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part2-speech/ch05-audio-as-numbers/02_build_keyword_spotting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 말한 숫자 알아듣기 (관통 과제 '말한 숫자' 1회차)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part2-speech/ch05-audio-as-numbers/03_lab_audio_inputs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 03 · 무엇을 토큰으로 삼을까, 그리고 SpecAugment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part2-speech/ch05-audio-as-numbers/04_use_ast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 04 · 스펙트로그램을 그림처럼: 사전학습 AST 써 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part2-speech/ch06-speech-recognition/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6 듣는 트랜스포머 — 음성 인식(ASR)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_4_3" id="__nav_4_4_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.6 듣는 트랜스포머 — 음성 인식(ASR)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part2-speech/ch06-speech-recognition/01_build_ctc_asr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 트랜스포머 + CTC 받아쓰기 모델 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part2-speech/ch06-speech-recognition/02_lab_ctc_token_length/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 토큰 하나는 몇 ms여야 할까: CTC의 길이 조건
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part2-speech/ch06-speech-recognition/03_use_wav2vec2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 03 · 소리 버전의 BERT: 사전학습 wav2vec 2.0 써 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part2-speech/ch06-speech-recognition/04_use_whisper/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 04 · Whisper로 한국어 받아쓰기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part2-speech/ch07-speech-synthesis/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.7 말하는 트랜스포머 — 음성 합성(TTS)과 오디오 토큰
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_4_4" id="__nav_4_4_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.7 말하는 트랜스포머 — 음성 합성(TTS)과 오디오 토큰
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part2-speech/ch07-speech-synthesis/01_build_vector_quantization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 벡터 양자화와 RVQ 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part2-speech/ch07-speech-synthesis/02_build_codec_lm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 숫자를 말하는 미니 코덱 언어 모델
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part2-speech/ch07-speech-synthesis/03_use_tts_and_codec/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 03 · 사전학습 TTS와 오디오 코덱 써 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part3-generation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3부 생성 — 트랜스포머, 만들어 내다
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_5" id="__nav_4_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3부 생성 — 트랜스포머, 만들어 내다
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part3-generation/ch08-gpt/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.8 다음 토큰을 맞혀라 — GPT와 언어 생성
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_5_2" id="__nav_4_5_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.8 다음 토큰을 맞혀라 — GPT와 언어 생성
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part3-generation/ch08-gpt/01_build_mini_gpt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 미니 GPT 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part3-generation/ch08-gpt/02_lab_scaling_law/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 스케일링 법칙을 작게 그려 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part3-generation/ch08-gpt/03_use_pretrained_llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 03 · 공개 LLM으로 생성 실험하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part3-generation/ch09-modern-llm-architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.9 오늘날의 LLM은 어떻게 생겼나 — 현대 트랜스포머 해부
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_5_3" id="__nav_4_5_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.9 오늘날의 LLM은 어떻게 생겼나 — 현대 트랜스포머 해부
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part3-generation/ch09-modern-llm-architecture/01_build_modern_llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 미니 GPT를 현대식으로 업그레이드하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part3-generation/ch09-modern-llm-architecture/02_lab_parts_ablation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 부품을 하나씩 바꿔 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part3-generation/ch09-modern-llm-architecture/03_use_model_configs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 03 · 공개 LLM의 설정 파일 읽기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part3-generation/ch10-instruction-tuning-and-alignment/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_5_4" id="__nav_4_5_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_5_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part3-generation/ch10-instruction-tuning-and-alignment/01_build_sft_and_dpo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · SFT와 DPO 직접 구현하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part3-generation/ch10-instruction-tuning-and-alignment/02_use_trl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · TRL 라이브러리로 SFT와 DPO 하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part3-generation/ch11-lora-and-rag/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.11 적은 자원으로 고쳐 쓰기 — LoRA와 RAG
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_5_5" id="__nav_4_5_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_5_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.11 적은 자원으로 고쳐 쓰기 — LoRA와 RAG
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part3-generation/ch11-lora-and-rag/01_build_lora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · LoRA와 양자화 직접 구현하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part3-generation/ch11-lora-and-rag/02_use_peft_and_rag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · PEFT 미세조정과 RAG 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../part3-generation/ch12-image-generation/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.12 그림을 그리는 트랜스포머 — 확산 모델과 DiT
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_5_6" id="__nav_4_5_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_5_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.12 그림을 그리는 트랜스포머 — 확산 모델과 DiT
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part3-generation/ch12-image-generation/01_build_mini_dit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 미니 DiT 직접 만들기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part3-generation/ch12-image-generation/02_use_diffusers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 사전학습 확산 모델 써 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../ch13-epilogue-multimodal/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.13 에필로그 — 하나의 모델, 모든 감각: 멀티모달
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4_6" id="__nav_4_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.13 에필로그 — 하나의 모델, 모든 감각: 멀티모달
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13-epilogue-multimodal/01_build_mini_vlm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 미니 멀티모달 모델 조립하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch13-epilogue-multimodal/02_use_pretrained_vlm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 02 · 공개 비전-언어 모델 써 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    부록
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    부록
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../GLOSSARY/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    용어 사전
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../PAPERS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    논문 계보
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../STYLE_GUIDE/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    집필 가이드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#비유로-먼저-보기--만능-조립-공장" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        비유로 먼저 보기 — 만능 조립 공장
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#계보-속-위치" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        계보 속 위치
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#이-장에서-던지는-질문" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        이 장에서 던지는 질문
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#학습-목표" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        학습 목표
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#미리-알아-둘-것" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        미리 알아 둘 것
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-2017년-이후-트랜스포머가-번진-길" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 2017년 이후: 트랜스포머가 번진 길
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-하나의-7-세-가지-숫자-묶음" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 하나의 7, 세 가지 숫자 묶음
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-귀납-편향-모델이-미리-품은-가정" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 귀납 편향: 모델이 미리 품은 가정
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-무엇이든-토큰으로" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 무엇이든 토큰으로
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-같은-엔진-다른-입구와-출구" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 같은 엔진, 다른 입구와 출구
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-스케일링-법칙-키우면-꾸준히-좋아진다" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. 스케일링 법칙: 키우면 꾸준히 좋아진다
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-쓴-교훈-가정을-줄이고-계산을-키우다" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. 쓴 교훈: 가정을 줄이고 계산을 키우다
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-2막-지도" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. 2막 지도
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-7로-돌아가기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. 7로 돌아가기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#핵심-수식-한눈에-보기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 수식 한눈에 보기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#핵심-논문과-자료" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 논문과 자료
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#실습-노트북" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        실습 노트북
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#그림" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        그림
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#새로-나오는-용어" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        새로 나오는 용어
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#스스로-확인하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        스스로 확인하기
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#남은-문제-그리고-다음-장" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        남은 문제, 그리고 다음 장
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="20-프롤로그--모든-것은-토큰이다">2.0 프롤로그 — 모든 것은 토큰이다<a class="headerlink" href="#20-프롤로그--모든-것은-토큰이다" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>상태</strong>: 완성<br />
+<strong>위치</strong>: <a href="../">2막</a> › 2.0<br />
+이전: <a href="../../act1-nlp-to-transformer/ch11-pretrained-language-models/">1.11 사전학습의 시대 — ELMo, GPT, BERT</a> · 다음: <a href="../part1-vision/ch01-images-as-numbers/">2.1 이미지를 숫자로 — 픽셀, 합성곱, ResNet</a></p>
+</blockquote>
+<p><strong>한 줄 요약</strong> — 글을 위해 태어난 트랜스포머가 그림과 소리까지 다루게 된 이유를 '<strong>토큰</strong>'과 '<strong>귀납 편향</strong>'이라는 두 열쇠로 풀어 봅니다. 손으로 쓴 7, 소리 내어 말한 "seven", 글자 '7'을 각각 토큰의 줄로 바꿔 1.10의 트랜스포머 블록에 그대로 넣어 보고, 아무것도 미리 가정하지 않는 이 몸통이 왜 데이터가 많을수록 강해지는지 살펴봅니다. 크기가 다른 모델 여섯 개를 직접 학습해 스케일링 법칙의 직선도 그려 봅니다. 마지막으로 2막의 지도를 펼칩니다.</p>
+<h2 id="비유로-먼저-보기--만능-조립-공장">비유로 먼저 보기 — 만능 조립 공장<a class="headerlink" href="#비유로-먼저-보기--만능-조립-공장" title="Permanent link">&para;</a></h2>
+<p>어느 공장에 아주 성능 좋은 조립 라인이 하나 있습니다. 이 라인은 <strong>규격 상자</strong>만 받습니다. 상자 안에 무엇이 들었는지는 묻지 않습니다. 그래서 공장 앞에는 재료마다 다른 <strong>입구</strong>가 있습니다. 글은 낱말 조각으로, 그림은 작은 타일로, 소리는 짧은 시간 조각으로 잘라 규격 상자에 담습니다. 상자들이 줄지어 라인을 지나면, 라인 끝의 <strong>출구</strong>가 과제에 맞는 물건을 내놓습니다.</p>
+<p><img alt="만능 조립 공장 그림. 왼쪽 '재료' 열에 세 줄이 있다. 보라색 '글' 상자에는 &quot;손으로 쓴 7을 읽어 줘&quot;, 주황색 '그림' 상자에는 MNIST의 손글씨 7(28×28), 청록색 '소리' 상자에는 &quot;seven&quot;의 파형(1초 = 숫자 16,000개). 각 재료는 화살표를 따라 '입구 — 자르기(토큰화)' 열의 상자로 간다: 서브워드로 자르기(BPE, 1.2), 7×7픽셀 조각으로 자르기(패치, 2.2), 10ms씩 밀며 자르기(프레임, 2.5). 그다음 '규격 상자(토큰 벡터)의 줄' 열에 같은 높이의 색 막대가 늘어선다: 보라 막대 7개(▁손 / 으로 / ▁쓴 / ▁7 / 을 / ▁읽어 / ▁줘), 주황 막대 16개(4×4 조각), 청록 막대 98개(1초, 일부만 그리고 말줄임표). 세 줄은 모두 가운데의 큰 회색 '몸통' 상자 '트랜스포머 블록 ×N'(1.10의 그 블록, 셀프 어텐션 + 피드포워드)으로 들어가고, 오른쪽 '출구 — 헤드' 열에서 다음 토큰 맞히기(2.8 GPT), '7'로 분류(2.2 ViT), 글자로 받아쓰기(2.6 음성 인식)로 나온다. 아래에 '상자는 모두 같은 규격: 길이 d의 벡터 하나. 몸통은 상자에 무엇이 담겼는지 모릅니다.'" src="images/fig01_factory.png" /></p>
+<ul>
+<li><strong>규격 상자</strong>(토큰 벡터): 길이 <span class="arithmatex">\(d\)</span>짜리 벡터 하나입니다. 1막에서는 낱말 조각 하나를 상자 하나에 담았습니다.</li>
+<li><strong>입구</strong>(토크나이저와 임베딩): 재료를 잘라 상자에 담는 곳입니다. 재료마다 다릅니다.</li>
+<li><strong>조립 라인</strong>(몸통, 백본): 1.10에서 만든 트랜스포머 블록을 쌓은 것입니다. 재료가 무엇이든 같습니다.</li>
+<li><strong>출구</strong>(헤드): 몸통이 내놓은 상자의 줄로 과제의 답을 만듭니다. 1.11의 분류 헤드와 언어 모델 헤드가 그 예입니다.</li>
+</ul>
+<blockquote>
+<p><strong>비유가 맞지 않는 곳</strong>
+- 공장의 조립 라인은 상자를 하나씩 따로 처리하지만, 트랜스포머는 셀프 어텐션으로 줄 안의 모든 상자를 <strong>서로 견주어 보며</strong> 처리합니다. 상자 하나의 결과가 다른 상자들에 따라 달라집니다.
+- 실제 라인은 처음부터 할 일이 정해져 있지만, 트랜스포머 몸통은 학습 전에는 아무것도 할 줄 모릅니다. 재료가 바뀌면 몸통도 그 재료로 다시 학습해야 합니다. 같은 것은 몸통의 <strong>설계도</strong>입니다.</p>
+</blockquote>
+<h2 id="계보-속-위치">계보 속 위치<a class="headerlink" href="#계보-속-위치" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>계보 속 위치</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>시대·모델</td>
+<td>트랜스포머(2017) → BERT·GPT(2018) → <strong>ViT·wav2vec 2.0·GPT-3(2020)</strong> → CLIP·DALL·E(2021) → Whisper·ChatGPT(2022) → 글·그림·소리를 한 모델로(2023~)</td>
+</tr>
+<tr>
+<td>풀어낸 문제</td>
+<td>입구만 바꾸면 하나의 구조로 글, 그림, 소리를 모두 다룬다. 모델과 데이터를 키울수록 성능이 예측할 수 있게 꾸준히 오른다</td>
+</tr>
+<tr>
+<td>남긴 문제</td>
+<td>미리 품은 가정이 적은 만큼 데이터가 많이 든다. 토큰이 많아지면 어텐션 계산이 제곱으로 늘어난다. 같은 몸통을 지나도 그림의 7과 소리의 7은 아직 서로를 모른다</td>
+</tr>
+</tbody>
+</table>
+<p>1.11에서 사전학습한 트랜스포머는 글을 다루는 방식을 바꾸었습니다. 그런데 2020년 무렵부터 같은 일이 다른 분야에서도 일어났습니다. 사진을 조각내어 넣은 트랜스포머가 사진 분류의 최고 기록을 갈아 치웠고, 소리를 가리고 맞히는 트랜스포머가 음성 인식에 필요한 정답 데이터를 크게 줄였습니다. 몇 년 뒤에는 한 모델이 글을 읽고, 사진을 보고, 말을 알아듣게 되었습니다. 이 장은 그 까닭을 살펴보고, 2막 전체의 지도를 펼칩니다.</p>
+<h2 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h2>
+<ul>
+<li>글을 위해 만든 모델이 왜 그림과 소리에도 통할까요?</li>
+<li>그림과 소리에는 낱말이 없습니다. 무엇을 토큰으로 삼아야 할까요?</li>
+<li>CNN과 RNN은 데이터에 대해 무엇을 미리 가정하고, 트랜스포머는 무엇을 가정하지 않을까요? 가정이 없는 것은 장점일까요, 약점일까요?</li>
+<li>모델과 데이터를 키우면 성능은 어떻게 달라질까요?</li>
+</ul>
+<h2 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h2>
+<p>이 장을 마치면 다음을 할 수 있습니다.</p>
+<ul>
+<li>글, 그림, 소리를 각각 토큰의 줄로 바꾸는 방법을 설명하고, 토큰 수를 계산할 수 있습니다.</li>
+<li>입구(토크나이저) · 몸통(백본) · 출구(헤드)의 틀로 2막의 모델들을 나눠 볼 수 있습니다.</li>
+<li>CNN(지역성), RNN(순차성), 트랜스포머(가정이 거의 없음)의 귀납 편향을 비교하고, 데이터 양과의 관계를 설명할 수 있습니다.</li>
+<li>스케일링 법칙의 뜻을 설명하고, 로그-로그 그래프에서 기울기를 읽을 수 있습니다.</li>
+</ul>
+<h2 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>앞선 내용</strong>: <a href="../../act1-nlp-to-transformer/ch02-text-to-numbers/">1.2 텍스트를 숫자로</a>의 토큰화, <a href="../../act1-nlp-to-transformer/ch09-self-attention/">1.9 셀프 어텐션</a>의 '순서를 모르는 셀프 어텐션', <a href="../../act1-nlp-to-transformer/ch10-transformer/">1.10 트랜스포머</a>, <a href="../../act1-nlp-to-transformer/ch11-pretrained-language-models/">1.11 사전학습의 시대</a></li>
+<li><strong>수학</strong> (<a href="../../act0-math/">0막</a>, 구성 예정): 텐서와 shape, 지수와 로그(로그-로그 그래프)</li>
+</ul>
+<h2 id="1-2017년-이후-트랜스포머가-번진-길">1. 2017년 이후: 트랜스포머가 번진 길<a class="headerlink" href="#1-2017년-이후-트랜스포머가-번진-길" title="Permanent link">&para;</a></h2>
+<p>트랜스포머는 2017년에 번역 모델로 태어났습니다. 그 뒤 몇 년 사이에 언어의 거의 모든 과제로, 그리고 언어 밖으로 퍼져 나갔습니다.</p>
+<p><img alt="2017년부터 2024년까지의 연표. 가로축은 연도, 세로로 네 갈래(글, 그림, 소리, 생성·멀티모달)가 색 띠로 나뉘어 있다. 글 갈래(보라): 2017년 6월 트랜스포머(번역), 2018년 6월 GPT(다음 토큰), 2018년 10월 BERT(빈칸 채우기), 2020년 5월 GPT-3(1,750억 매개변수), 2022년 11월 ChatGPT(대화). 그림 갈래(주황): 2020년 5월 DETR(물체 찾기), 2020년 10월 ViT(그림 = 조각의 문장), 2021년 3월 Swin(창 나눠 보기), 2021년 11월 MAE(가린 조각 맞히기), 2023년 4월 SAM(무엇이든 분할). 소리 갈래(청록): 2020년 5월 Conformer(음성 인식), 2020년 6월 wav2vec 2.0(가린 소리 맞히기), 2022년 9월 Whisper(68만 시간 받아쓰기), 2023년 1월 VALL-E(소리 토큰으로 말하기). 생성·멀티모달 갈래(검정): 2021년 1월 CLIP·DALL·E(그림과 글을 잇다), 2022년 12월 DiT(확산 모델의 몸통), 2023년 4월 LLaVA(보고 답하는 LLM), 2024년 5월 GPT-4o(글·그림·소리 한 모델). 그림과 소리 갈래의 점은 모두 2020년 이후에 몰려 있다." src="images/fig05_timeline.png" /></p>
+<p>연표에서 눈에 띄는 것은 <strong>2020년</strong>입니다. 그해에 그림(ViT, DETR)과 소리(Conformer, wav2vec 2.0) 갈래가 한꺼번에 시작됩니다. 2018년의 BERT와 GPT가 '트랜스포머를 크게 사전학습하면 된다'는 것을 보인 뒤, 다른 분야의 연구자들이 같은 생각을 자기 데이터에 옮긴 결과입니다. 2021년부터는 갈래들이 서로 만나기 시작합니다. CLIP은 그림과 글을 한 공간에 놓았고, 2023~2024년에는 한 모델이 글과 그림과 소리를 함께 다루게 되었습니다.</p>
+<p>이 연표의 모델들은 모두 2막에서 다시 만납니다. 각자 무엇을 토큰으로 삼았고(입구), 무엇을 맞히게 했는지(목표)를 보면, 생각보다 서로 많이 닮았습니다.</p>
+<h2 id="2-하나의-7-세-가지-숫자-묶음">2. 하나의 7, 세 가지 숫자 묶음<a class="headerlink" href="#2-하나의-7-세-가지-숫자-묶음" title="Permanent link">&para;</a></h2>
+<p>1막에 두 문장이 있었다면, 2막에는 숫자 하나가 있습니다. 손으로 쓴 <strong>7</strong>, 누군가 소리 내어 말한 <strong>"seven"</strong>, 그리고 글자 <strong>'7'</strong>입니다. 사람은 셋이 같은 것이라는 것을 단번에 압니다. 컴퓨터가 받는 것은 어떨까요? 실습 01에서 세 가지 7을 불러와 나란히 그려 보았습니다.</p>
+<p><img alt="세 열, 두 줄로 된 그림. 위 줄 '사람이 보는 것': 왼쪽은 MNIST의 손글씨 7(가로획 부근에 주황 상자), 가운데는 &quot;seven&quot; 녹음의 1초 파형(청록, 앞 0.55초는 거의 조용하고 그 뒤 0.4초 동안 크게 출렁임, 0.72초 근처에 회색 세로선), 오른쪽은 문장 &quot;손으로 쓴 7을 읽어 줘&quot;. 아래 줄 '컴퓨터가 받는 것': 왼쪽은 주황 상자 안 8×8칸의 밝기 숫자(위 세 줄은 모두 0, 가로획을 지나는 두 줄은 198~254, 그 아래 줄은 0~67), 가운데는 회색 선 자리의 숫자 40개를 점으로 이은 그래프(-16,491부터 32,000 남짓까지 오르내림), 오른쪽은 토큰 일곱 칸(▁손, 으로, ▁쓴, ▁7, 을, ▁읽어, ▁줘)과 그 아래 번호(3150, 2609, 4362, 3054, 1744, 7103, 4692). '▁7' 칸만 진한 보라로 칠해져 있다." src="images/fig02_three_sevens.png" /></p>
+<ul>
+<li><strong>그림</strong>: 28×28칸의 격자에 밝기 숫자가 하나씩, 모두 <strong>784개</strong>가 놓여 있습니다. 0은 검은 바탕, 255는 가장 밝은 획입니다. 숫자 하나하나는 '이 칸이 얼마나 밝은가'일 뿐이고, 7이라는 모양은 숫자들이 놓인 <strong>자리의 관계</strong>에 있습니다.</li>
+<li><strong>소리</strong>: 1초 동안 공기의 떨림을 1/16,000초마다 잰 숫자 <strong>16,000개</strong>의 줄입니다. 값은 -32,768에서 32,767 사이를 오르내립니다. 숫자 하나는 너무 짧은 순간이라 그 자체로는 아무 소리도 아닙니다.</li>
+<li><strong>글</strong>: '손으로 쓴 7을 읽어 줘'는 1.2부터 써 온 BPE 토크나이저로 토큰 <strong>7개</strong>가 되고, 글자 '7'은 그중 토큰 '▁7' 하나, 어휘집의 <strong>3054번</strong>입니다. 숫자 3054에는 크기의 뜻이 없습니다. 이름표일 뿐입니다.</li>
+</ul>
+<p>모양도(격자, 줄, 번호), 길이도(784, 16,000, 7), 숫자가 뜻하는 것도(밝기, 떨림, 이름표) 다릅니다. 2막은 트랜스포머가 이 셋을 어떻게 받아들이고, 마침내 어떻게 하나로 잇는지를 세 가닥의 실로 따라갑니다.</p>
+<table>
+<thead>
+<tr>
+<th>실</th>
+<th>질문</th>
+<th>이 장에서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 토큰</td>
+<td>이 감각을 무엇으로 잘라 트랜스포머에 넣을까?</td>
+<td>4절: 글은 서브워드, 그림은 조각, 소리는 프레임</td>
+</tr>
+<tr>
+<td>② 목표</td>
+<td>무엇을 맞히게 할까?</td>
+<td>5절: 같은 몸통, 다른 출구</td>
+</tr>
+<tr>
+<td>③ 만남</td>
+<td>그림 7, 소리 "seven", 글자 '7'이 같은 것임을 알 수 있을까?</td>
+<td>9절: 아직은 모른다</td>
+</tr>
+</tbody>
+</table>
+<p>실이 장마다 어디로 이어지는지는 <a href="../#2막을-꿰는-숫자-하나--7">2막의 첫 페이지</a>에 정리해 두었습니다.</p>
+<h2 id="3-귀납-편향-모델이-미리-품은-가정">3. 귀납 편향: 모델이 미리 품은 가정<a class="headerlink" href="#3-귀납-편향-모델이-미리-품은-가정" title="Permanent link">&para;</a></h2>
+<p>같은 7이라도 그림의 숫자 784개와 소리의 숫자 16,000개는 구조가 다릅니다. 그림에서는 <strong>가까운 칸끼리</strong> 관련이 깊습니다. 획은 이웃한 칸들이 함께 밝아서 생기고, 7의 가로획은 그림의 위쪽에 있든 아래쪽에 있든 같은 모양입니다. 소리와 글에서는 <strong>차례</strong>가 중요합니다. "seven"을 거꾸로 틀면 다른 소리이고, '철수는 영희에게'를 뒤집으면 뜻이 바뀝니다(1막의 실 ③).</p>
+<p>딥러닝 모델들은 이런 구조를 저마다 다르게 <strong>미리 가정</strong>합니다. 모델이 데이터를 보기 전부터 구조에 품고 있는 가정을 <strong>귀납 편향</strong>(inductive bias)이라고 합니다. '귀납'은 사례에서 규칙을 끌어낸다는 뜻이고, '편향'은 여러 규칙 가운데 어떤 쪽을 먼저 믿는 성향이라는 뜻입니다.</p>
+<p><img alt="세 개의 연결 그림. 왼쪽 'CNN (2.1)': 6×6 회색 격자 위에 주황 3×3 창이 하나 놓여 있다. 아래에 '한 번에 이웃 3×3칸만 보고, 같은 필터로 그림 전체를 훑습니다', '가정: 가까운 픽셀끼리 관련이 깊다(지역성), 위치가 달라도 같은 모양은 같은 방법으로 알아본다(가중치 공유)'. 가운데 'RNN (1.5)': 보라색 원 1~6이 화살표로 차례로 이어진 사슬. 위에 1번에서 6번으로 가는 회색 점선 곡선과 '첫 토큰의 정보는 다섯 걸음을 건너야 마지막 토큰에 닿습니다'. 아래에 '토큰을 하나씩 차례대로 읽으며 메모를 다음 걸음으로 넘깁니다', '가정: 데이터는 차례가 있는 줄이고, 가까운 과거가 먼 과거보다 중요하다'. 오른쪽 '트랜스포머 (1.10)': 원 1~6이 육각형으로 놓이고 모든 쌍이 선으로 이어져 있다. 아래에 '모든 토큰이 모든 토큰을 한 걸음에 봅니다. 토큰에 무엇이 담겼는지는 묻지 않습니다', '가정이 거의 없다: 누가 누구와 관련 있는지, 순서와 거리가 중요한지는 데이터에서 배운다'. 맨 아래에 '가정이 많을수록 적은 데이터로도 빨리 배우고, 가정이 적을수록 데이터가 많을 때 더 멀리 갑니다.'" src="images/fig03_inductive_bias.png" /></p>
+<ul>
+<li><strong>CNN</strong>(합성곱 신경망, 2.1)은 작은 창으로 이웃한 칸만 함께 봅니다(<strong>지역성</strong>). 그리고 같은 창(필터)으로 그림 전체를 훑으므로, 7이 어디에 있든 같은 방법으로 알아봅니다(<strong>가중치 공유</strong>). 그림에 딱 맞는 가정입니다.</li>
+<li><strong>RNN</strong>(1.5)은 토큰을 차례대로 읽으며 메모를 넘깁니다(<strong>순차성</strong>). 가까운 과거는 메모에 또렷이 남고 먼 과거는 흐려집니다. 글과 소리에 맞는 가정이지만, 1.5~1.8에서 본 대로 멀리 있는 것을 잇기 어렵습니다.</li>
+<li><strong>트랜스포머</strong>(1.10)는 모든 토큰이 모든 토큰을 한 걸음에 봅니다. 이웃이 중요하다는 가정도, 차례가 중요하다는 가정도 없습니다. 1.9에서 본 대로 위치 정보를 더하지 않으면 순서조차 모릅니다.</li>
+</ul>
+<p>트랜스포머가 정말 아무것도 가정하지 않는지 실습 01에서 확인했습니다. 손글씨 7을 7×7 조각 16개로 자른 뒤 조각의 순서를 아무렇게나 섞어, 원래 그림과 함께 같은 몸통에 넣었습니다. 섞인 그림은 사람 눈에 7로 보이지 않습니다.</p>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>원래 7과 '조각을 섞은 7'의 요약 벡터가 다른 정도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>트랜스포머 (위치 정보 없음)</td>
+<td>0.000000</td>
+</tr>
+<tr>
+<td>트랜스포머 + 위치 임베딩</td>
+<td>0.058475</td>
+</tr>
+<tr>
+<td>작은 CNN (3×3 합성곱 두 층 + 전체 평균)</td>
+<td>0.016770</td>
+</tr>
+</tbody>
+</table>
+<p>요약 벡터는 토큰 16개의 출력을 평균한 것이고, '다른 정도'는 두 요약 벡터의 차이를 원래 벡터의 크기로 나눈 값입니다. 모두 학습하기 전의 모델이므로 숫자의 크기에는 뜻이 없고, 0인지 아닌지만 보면 됩니다.</p>
+<p>위치 정보가 없는 트랜스포머에게 7과 '조각을 섞은 7'은 <strong>똑같은 조각 주머니</strong>입니다. 토큰마다의 출력은 입력을 섞은 그대로 섞여 나오고(차이 <span class="arithmatex">\(1.2 \times 10^{-6}\)</span>, 컴퓨터의 반올림 오차 정도), 평균하면 완전히 같아집니다. 위치 임베딩을 더하면 비로소 구별합니다. 그런데 위치 임베딩은 '몇 번째 자리'라는 꼬리표일 뿐, 1번 조각과 2번 조각이 <strong>이웃</strong>이라는 것은 알려 주지 않습니다. 어떤 자리끼리 가까운지, 가까운 것이 중요한지는 데이터를 보며 배워야 합니다. CNN은 학습하기 전부터 구별합니다. 이웃한 칸을 함께 보는 구조라서, 조각을 섞어 이웃이 바뀌면 결과도 바뀝니다.</p>
+<p>가정은 양날의 칼입니다. 가정이 문제와 맞으면, 모델은 그 가정을 데이터에서 배울 필요가 없으므로 <strong>적은 데이터로도 빨리</strong> 배웁니다. 하지만 가정은 동시에 울타리이기도 해서, 가정 밖의 더 좋은 규칙은 찾지 못합니다. 가정이 거의 없는 트랜스포머는 처음에는 느리지만 <strong>데이터가 많아지면</strong> 울타리 없이 더 멀리 갑니다. 이 줄다리기는 2.2에서 CNN과 ViT를 같은 손글씨 숫자로 학습하며 직접 확인합니다.</p>
+<h2 id="4-무엇이든-토큰으로">4. 무엇이든 토큰으로<a class="headerlink" href="#4-무엇이든-토큰으로" title="Permanent link">&para;</a></h2>
+<p>트랜스포머의 입구에서 할 일은 하나입니다. 재료를 <strong>길이 <span class="arithmatex">\(d\)</span>짜리 벡터의 줄</strong>로 바꾸는 것입니다. 글은 1막에서 해 보았습니다. 서브워드로 자르고(1.2), 임베딩 표에서 토큰 번호마다 벡터를 꺼냅니다(1.4). 그림과 소리에는 낱말이 없으니, 잘라 낼 단위를 새로 정해야 합니다.</p>
+<p><strong>그림은 조각으로.</strong> ViT(2.2)는 그림을 같은 크기의 정사각형 조각, <strong>패치</strong>(patch)로 자르고 조각 하나를 낱말 하나처럼 다룹니다. 논문의 제목이 이 생각을 그대로 말합니다. "그림 한 장은 16×16 단어의 값어치가 있다(An Image is Worth 16x16 Words)."</p>
+<p><strong>핵심 수식 ① — 그림의 토큰 수</strong></p>
+<p><strong>① 수식</strong></p>
+<div class="arithmatex">\[
+N = \frac{H \times W}{P^2}
+\]</div>
+<p><strong>② 기호 풀이</strong></p>
+<ul>
+<li><span class="arithmatex">\(H, W\)</span>: 그림의 세로, 가로 픽셀 수</li>
+<li><span class="arithmatex">\(P\)</span>: 정사각형 조각 한 변의 픽셀 수(패치 크기)</li>
+<li><span class="arithmatex">\(N\)</span>: 조각의 수, 곧 토큰 수. 조각 하나에는 숫자가 <span class="arithmatex">\(P \times P \times C\)</span>개 들어 있습니다(<span class="arithmatex">\(C\)</span>는 색 채널 수. 흑백은 1, 컬러는 빨강·초록·파랑의 3)</li>
+</ul>
+<p><strong>③ 말로 읽기</strong> — "그림의 넓이를 조각 하나의 넓이로 나누면 조각의 수가 나온다." 가로세로가 <span class="arithmatex">\(P\)</span>로 나누어떨어지도록 그림의 크기를 맞춰 둡니다.</p>
+<p><strong>④ 숫자 예시</strong></p>
+<table>
+<thead>
+<tr>
+<th>그림</th>
+<th>조각 크기 <span class="arithmatex">\(P\)</span></th>
+<th>토큰 수 <span class="arithmatex">\(N\)</span></th>
+<th>토큰 하나에 든 숫자</th>
+<th>어텐션이 견줄 쌍 <span class="arithmatex">\(N^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MNIST 28×28 흑백</td>
+<td>7</td>
+<td><span class="arithmatex">\(28 \times 28 / 7^2 = 16\)</span></td>
+<td><span class="arithmatex">\(7 \times 7 = 49\)</span></td>
+<td>256</td>
+</tr>
+<tr>
+<td>MNIST 28×28 흑백</td>
+<td>4</td>
+<td><span class="arithmatex">\(28 \times 28 / 4^2 = 49\)</span></td>
+<td>16</td>
+<td>2,401</td>
+</tr>
+<tr>
+<td>사진 224×224 컬러</td>
+<td>16</td>
+<td><span class="arithmatex">\(224 \times 224 / 16^2 = 196\)</span></td>
+<td><span class="arithmatex">\(3 \times 16 \times 16 = 768\)</span></td>
+<td>38,416</td>
+</tr>
+<tr>
+<td>사진 224×224 컬러</td>
+<td>8</td>
+<td><span class="arithmatex">\(224 \times 224 / 8^2 = 784\)</span></td>
+<td>192</td>
+<td>614,656</td>
+</tr>
+</tbody>
+</table>
+<p>조각의 한 변을 반으로 줄이면 토큰은 4배가 되고, 셀프 어텐션이 견줄 쌍은 16배가 됩니다. 1.10의 끝에 남긴 숙제, '문장 길이의 제곱으로 늘어나는 계산량'이 그림에서는 더 무겁게 돌아옵니다. ViT가 16×16처럼 큰 조각을 쓰는 까닭입니다.</p>
+<p><strong>⑤ 코드 한 줄</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">patches</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">unfold</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">unfold</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">49</span><span class="p">)</span>    <span class="c1"># (28, 28) → (16, 49): 조각 16개, 조각마다 픽셀 49개</span>
+</code></pre></div>
+<p>조각 하나(숫자 49개)를 길이 <span class="arithmatex">\(d\)</span>의 상자에 담는 것은 선형 층 하나입니다. 이것을 <strong>패치 임베딩</strong>이라고 합니다. 실습 01에서 확인한 대로, 이 계산은 필터 크기와 이동 간격(스트라이드)이 모두 7인 합성곱과 결과가 똑같습니다(차이 0). 그래서 실제 ViT 코드는 패치 임베딩을 합성곱 층 하나로 짭니다.</p>
+<p><strong>소리는 짧은 시간 조각으로.</strong> 소리는 이미 줄이지만, 숫자 하나는 1/16,000초라는 너무 짧은 순간입니다. 그래서 짧은 시간 창으로 묶어 <strong>프레임</strong>(frame)을 만듭니다. 음성 처리에서는 흔히 25ms짜리 창을 10ms씩 밀면서 자릅니다. 창이 겹치므로 경계에 걸린 소리도 놓치지 않습니다.</p>
+<p><strong>핵심 수식 ② — 소리의 토큰 수</strong></p>
+<p><strong>① 수식</strong></p>
+<div class="arithmatex">\[
+\text{1초의 프레임 수} \approx \frac{f_s}{\text{hop}}, \qquad \text{정확한 프레임 수} = 1 + \left\lfloor \frac{L - \text{win}}{\text{hop}} \right\rfloor
+\]</div>
+<p><strong>② 기호 풀이</strong></p>
+<ul>
+<li><span class="arithmatex">\(f_s\)</span>: 샘플링 레이트(sampling rate). 1초에 몇 번 쟀는가. Speech Commands는 16,000(16kHz)</li>
+<li><span class="arithmatex">\(\text{win}\)</span>: 창의 길이(숫자 몇 개를 한 프레임으로 묶는가)</li>
+<li><span class="arithmatex">\(\text{hop}\)</span>: 창을 한 번에 미는 간격</li>
+<li><span class="arithmatex">\(L\)</span>: 녹음 전체의 숫자 개수. <span class="arithmatex">\(\lfloor \cdot \rfloor\)</span>는 소수점 아래를 버린다는 뜻입니다</li>
+</ul>
+<p><strong>③ 말로 읽기</strong> — "1초 동안 창을 몇 번 밀 수 있는가가 1초의 프레임 수다." 정확히는 마지막 창이 녹음 끝을 넘지 않아야 하므로 창 길이만큼을 빼고 셉니다.</p>
+<p><strong>④ 숫자 예시</strong> — 16kHz에서 25ms 창은 숫자 400개, 10ms 간격은 160개입니다. 1초는 대략 <span class="arithmatex">\(16000 / 160 = 100\)</span>프레임이고, 정확히는 <span class="arithmatex">\(1 + \lfloor (16000 - 400) / 160 \rfloor = 1 + 97 = 98\)</span>프레임입니다. 실습 01의 "seven"도 (98, 400)의 줄이 되었습니다. OpenAI의 Whisper(2.6)는 30초를 한 번에 듣습니다. 같은 간격이면 3,000프레임이고, Whisper는 이것을 합성곱으로 한 번 더 반으로 줄여 토큰 1,500개로 만듭니다.</p>
+<p><strong>⑤ 코드 한 줄</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">frames</span> <span class="o">=</span> <span class="n">s</span><span class="o">.</span><span class="n">unfold</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">160</span><span class="p">)</span>                 <span class="c1"># (16000,) → (98, 400): 25ms 창을 10ms씩 밀며</span>
+</code></pre></div>
+<p>2.5에서는 프레임의 숫자 400개를 그대로 쓰지 않고, 프레임마다 어떤 높낮이의 소리가 얼마나 섞였는지를 계산한 <strong>스펙트로그램</strong>으로 바꿉니다. 사람의 귀도 소리를 그렇게 듣습니다. 2.7에서는 한 걸음 더 나아가, 소리 조각마다 어휘집처럼 <strong>번호</strong>를 붙여 소리를 글과 똑같은 '번호의 줄'로 만듭니다.</p>
+<p>실습 01에서 세 가지 7을 토큰의 줄로 바꾼 모습입니다.</p>
+<p><img alt="세 줄, 두 열의 그림. 왼쪽 열 '입구 전': 글은 토큰 일곱 칸(▁손 3150, 으로 2609, ▁쓴 4362, ▁7 3054, 을 1744, ▁읽어 7103, ▁줘 4692), 그림은 가로축이 토큰 순서 1~16, 세로축이 토큰 안의 숫자 49개인 흑백 히트맵(획이 지나는 6, 7, 11, 14번 조각에 진한 무늬, 5, 8, 10, 15번에 옅은 무늬가 있고 나머지 여덟 조각은 비어 있음), 소리는 가로축이 토큰 순서 1~98, 세로축이 토큰 안의 숫자 400개인 히트맵(앞쪽 54개 프레임은 고르게 옅고, 55번째부터 촘촘한 잔무늬, 65번째부터 굵고 비스듬한 줄무늬가 반복됨). 오른쪽 열 '입구 뒤': 셋 모두 세로축이 길이 64인 보라색 히트맵으로 바뀌었고, 가로축의 토큰 수만 7개, 16개, 98개로 다르다. 소리의 히트맵은 앞쪽이 고르고 55번째 프레임쯤부터 무늬가 진해진다." src="images/fig04_three_sequences.png" /></p>
+<p>입구를 지나기 전(왼쪽)에는 셋의 모양이 제각각이지만, 입구를 지난 뒤(오른쪽)에는 <strong>토큰 수만 다를 뿐 모두 길이 64짜리 상자의 줄</strong>입니다. 오른쪽의 값은 아직 학습하지 않은 입구가 만든 것이라 뜻은 없습니다. 그래도 소리의 줄에는 'seven'의 첫소리 's'가 시작되는 자리(55번째 프레임 무렵)부터 무늬가 생겨, 상자 안에 원래 소리의 흔적이 남아 있음을 보여 줍니다.</p>
+<h2 id="5-같은-엔진-다른-입구와-출구">5. 같은 엔진, 다른 입구와 출구<a class="headerlink" href="#5-같은-엔진-다른-입구와-출구" title="Permanent link">&para;</a></h2>
+<p>세 줄을 1.10의 인코더 블록 두 개를 쌓은 몸통에 넣으면, 몸통은 <strong>코드 한 줄 고치지 않고</strong> 셋을 모두 받습니다. 길이 7, 16, 98의 줄이 들어가면 같은 길이의 줄이 나옵니다. 몸통의 매개변수는 100,096개로 셋이 함께 씁니다. 입구의 매개변수는 글 677,184개(어휘 10,581개마다 상자 하나), 그림 3,200개(선형 층 49 → 64), 소리 25,664개(선형 층 400 → 64)입니다.</p>
+<p>몸통이 같다면 모델들을 가르는 것은 무엇일까요? 입구와 출구, 그리고 <strong>무엇을 맞히게 하느냐</strong>(목표)입니다. 2막의 모델들을 이 틀로 미리 나눠 보면 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>장</th>
+<th>모델</th>
+<th>입구(토큰)</th>
+<th>몸통</th>
+<th>출구(헤드)와 목표</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.11</td>
+<td>BERT</td>
+<td>서브워드</td>
+<td>인코더</td>
+<td>가린 토큰 맞히기 → [CLS]로 분류</td>
+</tr>
+<tr>
+<td>2.2</td>
+<td>ViT</td>
+<td>그림 조각</td>
+<td>인코더</td>
+<td>[CLS]로 그림 분류</td>
+</tr>
+<tr>
+<td>2.3</td>
+<td>MAE</td>
+<td>그림 조각(4분의 1만)</td>
+<td>인코더 + 작은 디코더</td>
+<td>가린 조각의 픽셀 맞히기</td>
+</tr>
+<tr>
+<td>2.4</td>
+<td>CLIP</td>
+<td>그림 조각 / 서브워드</td>
+<td>인코더 두 개</td>
+<td>그림과 글의 짝 맞히기</td>
+</tr>
+<tr>
+<td>2.6</td>
+<td>음성 인식</td>
+<td>스펙트로그램 프레임</td>
+<td>인코더(+ 디코더)</td>
+<td>프레임마다 글자 맞히기 / 다음 글자 맞히기</td>
+</tr>
+<tr>
+<td>2.7</td>
+<td>음성 합성</td>
+<td>글자 → 소리 토큰</td>
+<td>디코더</td>
+<td>다음 소리 토큰 맞히기</td>
+</tr>
+<tr>
+<td>2.8</td>
+<td>GPT</td>
+<td>서브워드</td>
+<td>디코더(인과 마스크)</td>
+<td>다음 토큰 맞히기</td>
+</tr>
+<tr>
+<td>2.12</td>
+<td>DiT</td>
+<td>잡음 섞인 그림 조각 + 잡음 단계</td>
+<td>인코더 블록</td>
+<td>조각마다 섞인 잡음 맞히기</td>
+</tr>
+<tr>
+<td>2.13</td>
+<td>보고 답하는 모델</td>
+<td>그림 조각 + 서브워드</td>
+<td>디코더</td>
+<td>다음 글 토큰 맞히기</td>
+</tr>
+</tbody>
+</table>
+<p>몸통 열에는 '인코더'와 '디코더'가 되풀이될 뿐입니다. 2막의 새로운 이야기는 대부분 표의 왼쪽(입구)과 오른쪽(목표)에서 일어납니다. 1.11에서 배운 교훈, <strong>같은 몸통도 무엇을 맞히게 하느냐에 따라 다른 것을 배운다</strong>가 2막 내내 이어집니다.</p>
+<blockquote>
+<p><strong>잠깐, 몸통이 정말 '모든 것'을 받을까요?</strong>
+거의 그렇지만 공짜는 아닙니다. 첫째, 토큰 수가 너무 많으면 어텐션의 계산이 감당하기 어려워집니다(4절의 표). 그래서 큰 그림이나 긴 소리는 큰 조각으로 자르거나, 합성곱으로 먼저 줄이거나, Perceiver처럼 소수의 '요약 토큰'만 입력 전체를 보게 하는 구조를 씁니다. 둘째, 9절에서 보듯 몸통이 같다고 해서 감각들이 서로를 이해하는 것은 아닙니다.</p>
+</blockquote>
+<h2 id="6-스케일링-법칙-키우면-꾸준히-좋아진다">6. 스케일링 법칙: 키우면 꾸준히 좋아진다<a class="headerlink" href="#6-스케일링-법칙-키우면-꾸준히-좋아진다" title="Permanent link">&para;</a></h2>
+<p>가정이 적은 모델은 데이터가 많아야 합니다. 그렇다면 데이터와 모델을 얼마나 키워야 할까요? 키운 만큼 정말 좋아질까요? 2020년 OpenAI의 캐플런(Kaplan) 등은 몸통의 매개변수가 768개에서 15억 개까지 다른 언어 모델들을 학습해, 놀랍도록 단순한 규칙을 찾았습니다. 손실(1.1의 교차 엔트로피)이 매개변수 수, 데이터 양, 계산량의 <strong>거듭제곱</strong>을 따라 꾸준히 줄어든다는 것입니다. 이 규칙을 <strong>스케일링 법칙</strong>(scaling law)이라고 합니다.</p>
+<p><strong>핵심 수식 ③ — 스케일링 법칙</strong></p>
+<p><strong>① 수식</strong></p>
+<div class="arithmatex">\[
+L(N) \approx \left(\frac{N_c}{N}\right)^{\alpha_N}
+\qquad\Longleftrightarrow\qquad
+\log L \approx \alpha_N \log N_c - \alpha_N \log N
+\]</div>
+<p><strong>② 기호 풀이</strong></p>
+<ul>
+<li><span class="arithmatex">\(L\)</span>: 학습을 충분히 했을 때 검증 데이터에서 잰 손실(토큰 하나당 교차 엔트로피)</li>
+<li><span class="arithmatex">\(N\)</span>: 모델의 매개변수 수. 캐플런 등은 임베딩 표를 뺀 몸통의 매개변수만 셉니다</li>
+<li><span class="arithmatex">\(\alpha_N\)</span>: 지수. 매개변수를 늘릴 때 손실이 얼마나 빨리 줄어드는지를 정합니다</li>
+<li><span class="arithmatex">\(N_c\)</span>: 눈금을 맞추는 상수</li>
+</ul>
+<p><strong>③ 말로 읽기</strong> — "매개변수를 <span class="arithmatex">\(k\)</span>배로 늘리면 손실은 <span class="arithmatex">\(k^{-\alpha_N}\)</span>배가 된다." 오른쪽처럼 양변에 로그를 씌우면 <span class="arithmatex">\(\log L\)</span>이 <span class="arithmatex">\(\log N\)</span>의 일차식, 곧 <strong>로그-로그 그래프에서 기울기가 <span class="arithmatex">\(-\alpha_N\)</span>인 직선</strong>이 됩니다. 이 법칙은 데이터와 학습 시간이 모자라지 않을 때 성립합니다. 데이터가 모자라면 큰 모델도 더 내려가지 못하고 직선에서 벗어납니다.</p>
+<p><strong>④ 숫자 예시</strong> — 캐플런 등이 영어 웹 글로 잰 값은 <span class="arithmatex">\(\alpha_N \approx 0.076\)</span>, <span class="arithmatex">\(N_c \approx 8.8 \times 10^{13}\)</span>입니다.</p>
+<div class="arithmatex">\[
+L(10^8) \approx \left(\frac{8.8 \times 10^{13}}{10^8}\right)^{0.076} = (8.8 \times 10^{5})^{0.076} = e^{0.076 \times 13.69} = e^{1.040} \approx 2.83
+\]</div>
+<p>매개변수 1억 개짜리 모델의 손실은 2.83, 10억 개면 <span class="arithmatex">\((8.8 \times 10^{4})^{0.076} \approx 2.38\)</span>입니다. 10배 키울 때마다 손실은 <span class="arithmatex">\(10^{-0.076} \approx 0.84\)</span>배, 곧 16%씩 줄어듭니다. 16%는 작아 보이지만, 같은 비율이 10배, 100배, 1,000배로 키울 때마다 <strong>계속</strong> 반복된다는 것이 핵심입니다. 이 덕분에 큰 모델을 만들기 전에 작은 모델 몇 개로 성능을 미리 내다볼 수 있게 되었습니다.</p>
+<p><strong>⑤ 코드 한 줄</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">alpha</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">N</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">L</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span>     <span class="c1"># 로그-로그 직선 맞추기: log L = alpha·(-log N) + b</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">Nc</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">b</span> <span class="o">/</span> <span class="n">alpha</span><span class="p">)</span>                               <span class="c1"># b = alpha·log N_c 이므로</span>
+</code></pre></div>
+<p>정말 직선이 나오는지 실습 02에서 작게 확인했습니다. 1.11의 GPT식 모델(인과 마스크를 쓴 미니 BERT 몸통)을 크기만 바꿔 여섯 개 만들고, 1.5의 글자 단위 언어 모델 과제(영화 리뷰)에서 같은 토큰 수만큼 학습했습니다. 몸통의 매개변수는 3,280개부터 1,189,632개까지로, 가장 큰 모델이 가장 작은 모델의 약 360배입니다. 모든 모델이 같은 글자 820만 개를 읽었습니다.</p>
+<p><img alt="두 칸으로 된 그래프. 왼쪽은 가로축이 몸통의 매개변수 수(1천~100만, 로그 눈금), 세로축이 검증 손실(로그 눈금)인 점 여섯 개다. 몸통 3,280개는 3.800, 12,704개는 3.558, 56,544개는 3.262, 149,952개는 3.089, 447,360개는 2.969, 1,189,632개는 2.855이고, 점들은 회색 점선 직선 L = (N_c / N)^0.050을 거의 따라 놓여 있다. 오른쪽은 가로축이 학습에 쓴 계산량 C ≈ 6ND(약 2×10^9에서 6×10^13까지, 로그 눈금), 세로축이 검증 손실인 학습 곡선 여섯 개로, 큰 모델일수록 진한 보라색이다. 곡선마다 가파르게 내려가다 완만해지는데, 가장 작은 모델의 곡선은 일찍 평평해지고 가장 큰 모델의 곡선은 끝에서도 아직 내려간다. 계산량이 작은 곳에서는 작은 모델의 곡선이 아래에 있고, 계산량이 커질수록 더 큰 모델의 곡선이 아래로 내려온다." src="images/fig06_scaling_law.png" /></p>
+<p>왼쪽 그림에서 여섯 점은 거의 한 직선 위에 놓입니다. 맞춘 기울기는 <span class="arithmatex">\(\alpha_N \approx 0.050\)</span>이고, 직선이 점들의 오르내림을 99% 넘게 설명합니다(<span class="arithmatex">\(R^2 = 0.994\)</span>). 매개변수를 10배로 늘릴 때마다 손실이 <span class="arithmatex">\(10^{-0.050} \approx 0.89\)</span>배, 곧 11%쯤 줄었습니다. 캐플런 등의 0.076보다 완만한 것은, 모든 모델이 같은 양만 읽어서 큰 모델일수록 덜 배운 채 멈췄기 때문이기도 하고(가장 큰 모델의 학습 곡선은 끝에서도 아직 내려갑니다), 모델의 크기와 데이터가 전혀 다르기 때문이기도 합니다. 지수는 데이터와 과제에 따라 달라지지만, <strong>크기를 몇 배 키울 때마다 손실이 일정한 비율로 준다</strong>는 모양은 이 작은 실험에서도 그대로 나타납니다.</p>
+<p>오른쪽 그림은 같은 학습을 계산량으로 다시 그린 것입니다. 트랜스포머가 토큰 하나를 학습하는 데 드는 곱셈·덧셈은 대략 매개변수 수의 6배이므로(앞으로 한 번, 기울기를 구하며 뒤로 두 번), 계산량은 <span class="arithmatex">\(C \approx 6ND\)</span>입니다(<span class="arithmatex">\(D\)</span>는 읽은 토큰 수). 계산량이 적을 때는 작은 모델이 가장 낮은 손실을 내고(<span class="arithmatex">\(10^{11}\)</span>에서는 몸통 3,280개짜리), 계산량이 늘수록 더 큰 모델이 앞섭니다(<span class="arithmatex">\(10^{13}\)</span>에서는 447,360개짜리). 큰 모델은 한 걸음이 비싸서 계산이 적으면 몇 걸음 못 가고, 작은 모델은 금방 한계에 닿기 때문입니다. <strong>계산량이 정해지면 그에 알맞은 모델 크기가 있습니다.</strong></p>
+<p>캐플런 등의 결과는 이후 큰 모델을 만드는 방식을 바꾸었습니다. 2022년 딥마인드의 호프만(Hoffmann) 등은 계산량이 정해져 있다면 모델만 키울 것이 아니라 <strong>데이터도 같은 비율로</strong> 늘려야 가장 좋다는 것을 보였습니다. 매개변수 하나당 토큰 20개쯤이 알맞다는 이 계산대로 학습한 Chinchilla(매개변수 700억 개, 토큰 1조 4천억 개)는, 같은 계산량으로 네 배 큰 모델(2,800억 개, 토큰 3천억 개)을 이겼습니다. 2.9에서 오늘날의 LLM이 왜 그렇게 많은 글을 읽는지 다시 이야기합니다.</p>
+<h2 id="7-쓴-교훈-가정을-줄이고-계산을-키우다">7. 쓴 교훈: 가정을 줄이고 계산을 키우다<a class="headerlink" href="#7-쓴-교훈-가정을-줄이고-계산을-키우다" title="Permanent link">&para;</a></h2>
+<p>강화 학습의 개척자 리처드 서튼(Richard Sutton)은 2019년 짧은 에세이 〈쓴 교훈(The Bitter Lesson)〉을 썼습니다. AI 70년의 역사에서 거듭 확인된 교훈은, 사람이 아는 것을 모델에 심으려는 노력은 단기적으로는 도움이 되지만 결국에는 <strong>계산량을 잘 활용하는 일반적인 방법</strong>에 진다는 것입니다. 체스와 바둑에서, 음성 인식과 컴퓨터 비전에서 같은 일이 되풀이되었습니다. 연구자에게는 쓴 교훈입니다. 애써 넣은 지식이 결국 짐이 되기 때문입니다.</p>
+<p>트랜스포머가 2막의 분야들로 번진 것은 이 교훈의 한 사례입니다. ViT 논문은 이 줄다리기를 숫자로 보여 주었습니다.</p>
+<ul>
+<li>사진 130만 장(ImageNet)으로만 학습하면, 같은 크기의 CNN(ResNet)이 ViT보다 낫습니다. ViT에는 '가까운 픽셀끼리 관련이 깊다'는 가정이 없어서, 그것부터 데이터에서 배워야 하기 때문입니다.</li>
+<li>사진 3억 장(JFT-300M)으로 사전학습하면 ViT가 CNN을 앞섭니다. 데이터가 충분하면 가정은 더 이상 도움이 되지 않고, 오히려 울타리가 됩니다.</li>
+</ul>
+<p>그렇다고 귀납 편향이 쓸모없는 것은 아닙니다. 데이터가 적은 과제에서는 여전히 좋은 가정이 이깁니다. 2.2에서 보듯, ViT도 적은 데이터로 학습하기 위해 강한 데이터 증강이나 CNN 선생님(지식 증류)의 도움을 받고, Swin Transformer처럼 '이웃끼리 먼저 보기'라는 가정을 일부러 되돌려 넣기도 합니다. 2막에서 우리가 다룰 데이터는 대부분 작으므로, 이 줄다리기를 여러 번 직접 보게 될 것입니다.</p>
+<h2 id="8-2막-지도">8. 2막 지도<a class="headerlink" href="#8-2막-지도" title="Permanent link">&para;</a></h2>
+<p>2막은 프롤로그(2.0)에서 세 노선으로 갈라졌다가, 에필로그(2.13)에서 다시 만납니다.</p>
+<p><img alt="지하철 노선도 모양의 2막 지도. 왼쪽 '2.0 프롤로그 — 모든 것은 토큰' 역에서 세 노선이 갈라져 오른쪽 '2.13 에필로그 — 보고·듣고·답하기' 역에서 다시 만난다. 위쪽 주황 노선 '1부 그림': 2.1 CNN(픽셀 격자), 2.2 ViT(그림 → 조각의 문장), 2.3 MAE(가린 조각 맞히기), 2.4 CLIP(그림과 글의 짝). 가운데 청록 노선 '2부 소리': 2.5 스펙트로그램(소리 → 프레임), 2.6 음성 인식(소리 → 글), 2.7 음성 합성(글 → 소리 토큰). 아래쪽 보라 노선 '3부 생성': 2.8 GPT(다음 토큰), 2.9 현대 LLM(부품 개량), 2.10 AI 정렬(사람이 고른 답), 2.11 LoRA·RAG(가볍게 고쳐 쓰기), 2.12 확산·DiT(잡음 맞히며 그리기, 이 역만 주황 테두리). 맨 위에 '1.10의 트랜스포머 블록 하나가 세 노선을 모두 달립니다. 노선마다 다른 것은 입구(토큰)와 목표(무엇을 맞히게 하나)입니다.'" src="images/fig07_act2_map.png" /></p>
+<ul>
+<li><strong>1부 그림</strong>(2.1~2.4): 트랜스포머 이전의 왕좌였던 CNN에서 출발해, 그림을 조각의 문장으로 읽는 ViT, 조각을 가리고 맞히며 정답 없이 배우는 MAE, 그림과 글을 한 공간에 놓는 CLIP으로 갑니다. 관통 과제는 손글씨 숫자 알아보기입니다.</li>
+<li><strong>2부 소리</strong>(2.5~2.7): 소리를 스펙트로그램으로 바꾸는 법을 배우고, 소리를 글로 옮기는 음성 인식과 글을 소리로 바꾸는 음성 합성을 만듭니다. 관통 과제는 말한 숫자 알아듣기입니다.</li>
+<li><strong>3부 생성</strong>(2.8~2.12): 다음 토큰 맞히기를 키운 GPT를 직접 만들어 1막의 관통 과제 '언어 모델'의 3회차를 치르고, 오늘날의 LLM이 어떻게 생겼는지, 어떻게 사람의 뜻을 따르게 하는지, 적은 자원으로 어떻게 고쳐 쓰는지 살펴봅니다. 마지막으로 트랜스포머로 그림을 그립니다.</li>
+<li><strong>에필로그</strong>(2.13): 지금까지 만든 부품을 모아, 그림을 보고 글로 답하는 작은 모델을 만듭니다.</li>
+</ul>
+<h2 id="9-7로-돌아가기">9. 7로 돌아가기<a class="headerlink" href="#9-7로-돌아가기" title="Permanent link">&para;</a></h2>
+<p>세 가지 7은 같은 몸통을 지났습니다. 그러면 몸통은 셋이 같은 것이라는 것을 알까요? 실습 01에서 세 출력을 평균해 요약 벡터를 만들고 코사인 유사도를 재 보았습니다. 무작위 시작값(시드)만 바꿔 다섯 번 되풀이한 결과입니다.</p>
+<table>
+<thead>
+<tr>
+<th>시드</th>
+<th>그림 7 · 소리 seven</th>
+<th>그림 7 · 글 '7'</th>
+<th>소리 seven · 글 '7'</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>+0.742</td>
+<td>+0.202</td>
+<td>+0.261</td>
+</tr>
+<tr>
+<td>1</td>
+<td>+0.235</td>
+<td>-0.142</td>
+<td>+0.124</td>
+</tr>
+<tr>
+<td>2</td>
+<td>+0.249</td>
+<td>-0.015</td>
+<td>+0.330</td>
+</tr>
+<tr>
+<td>3</td>
+<td>+0.120</td>
+<td>-0.210</td>
+<td>+0.033</td>
+</tr>
+<tr>
+<td>4</td>
+<td>+0.458</td>
+<td>+0.097</td>
+<td>-0.012</td>
+</tr>
+</tbody>
+</table>
+<p>같은 데이터인데도 값이 시작값에 따라 제멋대로 오르내립니다. 입구 세 개가 저마다 무작위로 시작했고 몸통도 아무것도 배우지 않았으니, 이 값에는 뜻이 없습니다. <strong>몸통이 같다고 해서 셋이 같은 것이라는 것을 알게 되지는 않습니다.</strong></p>
+<p>그림의 7과 소리의 7과 글의 7을 같은 자리로 모으려면, 그렇게 하라고 가르치는 <strong>목표</strong>가 따로 필요합니다(실 ②와 ③이 만나는 곳). 2.4의 CLIP은 그림과 글의 짝을 맞히게 해서 둘을 한 공간에 놓고, 2.6과 2.7은 소리와 글을 서로 옮기며, 2.13에서는 하나의 모델이 그림을 보고 글로 답합니다. 그 전에 먼저, 그림 하나라도 제대로 알아보는 법부터 배웁니다.</p>
+<hr />
+<h2 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>수식</th>
+<th>한 줄 뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>①</td>
+<td><span class="arithmatex">\(N = HW / P^2\)</span></td>
+<td>그림을 <span class="arithmatex">\(P \times P\)</span> 조각으로 자르면 토큰이 <span class="arithmatex">\(N\)</span>개(224×224, <span class="arithmatex">\(P = 16\)</span>이면 196개)</td>
+</tr>
+<tr>
+<td>②</td>
+<td><span class="arithmatex">\(\text{프레임 수} = 1 + \lfloor (L - \text{win}) / \text{hop} \rfloor \approx f_s / \text{hop}\)</span></td>
+<td>소리를 창으로 밀며 자르면 1초에 대략 <span class="arithmatex">\(f_s / \text{hop}\)</span>개(16kHz, 10ms 간격이면 100개)</td>
+</tr>
+<tr>
+<td>③</td>
+<td><span class="arithmatex">\(L(N) \approx (N_c / N)^{\alpha_N}\)</span></td>
+<td>매개변수를 <span class="arithmatex">\(k\)</span>배 늘리면 손실은 <span class="arithmatex">\(k^{-\alpha_N}\)</span>배. 로그-로그 그래프에서 직선</td>
+</tr>
+</tbody>
+</table>
+<h2 id="핵심-논문과-자료">핵심 논문과 자료<a class="headerlink" href="#핵심-논문과-자료" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Vaswani et al. (2017)</strong>. <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>. <em>NeurIPS 2017</em>. — 순환 없이 어텐션만으로 만든 트랜스포머</li>
+<li><strong>Sutton (2019)</strong>. <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson</a>. <em>에세이 (개인 웹사이트)</em>. — 결국 이기는 것은 사람의 지식을 심는 방법이 아니라 계산량을 잘 활용하는 일반적인 방법이라는 주장</li>
+<li><strong>Kaplan et al. (2020)</strong>. <a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models</a>. <em>arXiv</em>. — 모델 크기·데이터·계산량과 손실 사이의 거듭제곱 법칙</li>
+<li><strong>Dosovitskiy et al. (2020)</strong>. <a href="https://arxiv.org/abs/2010.11929">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</a>. <em>ICLR 2021</em>. — ViT. 그림 조각을 토큰으로 삼은 순수 트랜스포머. 데이터가 많을 때 CNN을 넘는다</li>
+<li><strong>Jaegle et al. (2021)</strong>. <a href="https://arxiv.org/abs/2103.03206">Perceiver: General Perception with Iterative Attention</a>. <em>ICML 2021</em>. — 소수의 요약 토큰이 입력 전체를 보게 해, 감각에 상관없이 쓰는 범용 어텐션 구조</li>
+<li><strong>Hoffmann et al. (2022)</strong>. <a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models</a>. <em>NeurIPS 2022</em>. — Chinchilla. 계산량이 정해져 있으면 모델과 데이터를 같은 비율로 키워야 한다</li>
+</ul>
+<blockquote>
+<p>전체 논문을 연도순으로 보려면 <a href="../../PAPERS/">논문 계보</a>를 참고하세요.</p>
+</blockquote>
+<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>노트북</th>
+<th>종류</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01_lab_everything_is_a_token/">01_lab_everything_is_a_token.ipynb</a></td>
+<td>실험</td>
+<td><strong>무엇이든 토큰으로 바꿔 보기</strong> — 하나의 7, 세 가지 숫자 묶음 / 글을 서브워드 토큰으로 / 그림을 7×7 조각으로(패치 임베딩 = 합성곱 확인, 224×224 사진은 196조각) / 소리를 25ms 프레임으로 / 세 줄을 1.10의 같은 인코더에 넣기 / 조각의 순서를 섞으면(트랜스포머·위치 임베딩·CNN 비교) / 같은 몸통을 지난 세 가지 7</td>
+</tr>
+<tr>
+<td><a href="02_lab_scaling_law/">02_lab_scaling_law.ipynb</a></td>
+<td>실험</td>
+<td><strong>스케일링 법칙 직접 그려 보기</strong> — 크기가 다른 GPT식 언어 모델 여섯 개 / 같은 토큰 수만큼 학습 / 로그-로그 그래프와 직선 맞추기 / 학습 곡선: 큰 모델이 같은 토큰에서 더 많이 배운다</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
+<p>01은 CPU에서 1분 안팎이 걸립니다. 처음 실행하면 MNIST(12MB)와 Speech Commands(2.4GB)를 내려받고, Speech Commands는 숫자 낱말만 풀어 저장합니다(1~3분). 02는 모델 여섯 개를 차례로 학습하므로 CPU에서 20분 남짓 걸립니다.</p>
+</blockquote>
+<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
+<p>이 장의 그림 1, 3, 5, 7은 <a href="https://github.com/MinBang/LLM-STUDY/blob/ccr-8d3e9f7e-6zg2qs/act2-transformer-everywhere/ch00-prologue-everything-is-a-token/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 2와 4는 노트북 01이, 그림 6은 노트북 02가 그립니다.</p>
+<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
+<p>모달리티(Modality) · 백본(Backbone) · 귀납 편향(Inductive Bias) · 지역성(Locality) · 패치(Patch) · 패치 임베딩(Patch Embedding) · 프레임(Frame) · 샘플링 레이트(Sampling Rate) · 스케일링 법칙(Scaling Law) · 로그-로그 그래프(Log-log Plot)</p>
+<blockquote>
+<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
+</blockquote>
+<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
+<ol>
+<li>컬러 사진 384×384를 16×16 조각으로 자르면 토큰은 몇 개이고, 토큰 하나에는 숫자가 몇 개 들어 있나요? 224×224일 때와 비교해 셀프 어텐션이 견줄 쌍은 몇 배가 되나요?</li>
+<li>8kHz로 녹음한 2초짜리 소리를 25ms 창, 10ms 간격으로 자르면 프레임은 몇 개이고, 프레임 하나에는 숫자가 몇 개 들어 있나요?</li>
+<li>실습 01에서 위치 정보가 없는 트랜스포머는 '조각을 섞은 7'과 원래 7의 요약 벡터를 구별하지 못했습니다. 요약 벡터를 평균 대신 <strong>첫 번째 토큰의 출력</strong>으로 바꾸면 어떻게 될까요?</li>
+<li>데이터가 1,000장뿐인 그림 분류 과제와 10억 장인 과제가 있습니다. 각각 CNN과 ViT 가운데 무엇을 먼저 시도하겠습니까? 그 까닭은요?</li>
+<li>스케일링 법칙에서 <span class="arithmatex">\(\alpha_N = 0.076\)</span>이라면, 손실을 절반으로 줄이려면 매개변수를 몇 배로 늘려야 할까요? 이 계산이 현실과 맞지 않는 까닭은 무엇일까요?</li>
+</ol>
+<details>
+<summary>답 보기</summary>
+<ol>
+<li><span class="arithmatex">\(384 \times 384 / 16^2 = 24 \times 24 = 576\)</span>개이고, 토큰 하나에는 <span class="arithmatex">\(3 \times 16 \times 16 = 768\)</span>개가 들어 있습니다. 토큰이 <span class="arithmatex">\(576 / 196 \approx 2.94\)</span>배이므로 견줄 쌍은 그 제곱인 <span class="arithmatex">\(576^2 / 196^2 = 331{,}776 / 38{,}416 \approx 8.6\)</span>배입니다. 그림을 키우면 어텐션의 계산이 빠르게 무거워집니다.</li>
+<li>8kHz에서 25ms는 숫자 200개, 10ms는 80개입니다. 2초는 숫자 16,000개이므로 프레임은 <span class="arithmatex">\(1 + \lfloor (16000 - 200) / 80 \rfloor = 1 + 197 = 198\)</span>개, 프레임 하나에 숫자 200개입니다. 1초에 대략 <span class="arithmatex">\(8000 / 80 = 100\)</span>프레임이라는 것은 16kHz일 때와 같습니다. 프레임 수는 샘플링 레이트가 아니라 <strong>창을 미는 시간 간격</strong>이 정합니다.</li>
+<li>섞으면 첫 번째 자리에 다른 조각이 오므로, 첫 번째 토큰의 출력은 대개 달라집니다. 하지만 이것은 순서를 이해해서가 아닙니다. 섞은 뒤 첫 자리에 온 조각의 출력은 섞기 전 그 조각의 출력과 똑같습니다(토큰마다의 출력이 입력을 섞은 그대로 섞여 나오므로). 모델은 여전히 '이 조각이 어디에 있었는지'를 모르고, 그저 다른 조각 하나를 골라 보고 있을 뿐입니다. 위치를 알려 주려면 위치 정보를 더해야 합니다. BERT와 ViT가 맨 앞의 [CLS] 토큰을 쓸 수 있는 것도 위치 임베딩이 함께 있기 때문입니다.</li>
+<li>1,000장이면 CNN을 먼저 시도하는 것이 좋습니다. '가까운 픽셀끼리 관련이 깊다'는 가정이 그림에 잘 맞으므로, 적은 데이터로도 그 가정 덕을 봅니다. ViT를 쓰고 싶다면 큰 데이터로 사전학습한 ViT를 가져와 미세조정하는 편이 낫습니다(1.11의 교훈, 2.2의 실습 03). 10억 장이면 ViT가 유리합니다. 데이터가 가정을 대신 가르쳐 줄 만큼 많고, 가정이 없는 모델이 더 멀리 갈 수 있기 때문입니다(7절의 ViT 논문 결과).</li>
+<li><span class="arithmatex">\(k^{-0.076} = 1/2\)</span>이 되려면 <span class="arithmatex">\(k = 2^{1/0.076} = 2^{13.2} \approx 9{,}000\)</span>배입니다. 손실을 절반으로 줄이려면 매개변수를 9천 배 남짓 키워야 한다는 뜻입니다. 이 계산은 두 가지 이유로 현실과 맞지 않습니다. 첫째, 이 법칙은 데이터와 계산이 충분할 때의 이야기입니다. 모델만 키우고 데이터를 그대로 두면 손실은 더 내려가지 못합니다(6절의 Chinchilla). 둘째, 글 자체에 들어 있는 예측할 수 없는 부분(같은 앞 문맥 뒤에 여러 말이 올 수 있음) 때문에 손실은 0이 될 수 없고 어떤 바닥보다 아래로 내려가지 않습니다. 그래서 손실이 바닥에 가까워지면 거듭제곱 직선에서 벗어나 휘게 됩니다. 실제로 호프만 등은 손실에 '줄일 수 없는 바닥' 항을 더한 식을 썼습니다.</li>
+</ol>
+</details>
+<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
+<p>이 장에서 우리는 트랜스포머가 무엇이든 받는다는 것을 확인했습니다. 대신 트랜스포머는 아무것도 미리 가정하지 않으므로, 그림에 대해 알아야 할 것을 모두 데이터에서 배워야 합니다.</p>
+<p>그렇다면 그림에 딱 맞는 가정을 품은 모델은 어떻게 생겼을까요? 2012년부터 2020년까지 그림을 다루는 분야의 왕좌는 <strong>합성곱 신경망</strong>(CNN)의 차지였습니다. ViT가 무엇을 바꾸었는지 알려면 먼저 CNN이 무엇을 잘했는지 알아야 합니다. 다음 장에서는 그림을 숫자 격자로 다루는 법부터 시작해, 작은 창으로 그림을 훑는 합성곱을 손으로 계산하고, 2막 1부의 관통 과제 '손글씨 숫자 알아보기'의 1회차를 치릅니다.</p>
+<p>→ 다음: <a href="../part1-vision/ch01-images-as-numbers/">2.1 이미지를 숫자로 — 픽셀, 합성곱, ResNet</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="하단/푸터" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="이전: 2막. 트랜스포머, 언어를 넘어서">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                이전
+              </span>
+              <div class="md-ellipsis">
+                2막. 트랜스포머, 언어를 넘어서
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="01_lab_everything_is_a_token/" class="md-footer__link md-footer__link--next" aria-label="다음: 실습 01 · 무엇이든 토큰으로 바꿔 보기">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                다음
+              </span>
+              <div class="md-ellipsis">
+                실습 01 · 무엇이든 토큰으로 바꿔 보기
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/katex/katex.min.js"></script>
+      
+        <script src="../../assets/katex/contrib/auto-render.min.js"></script>
+      
+        <script src="../../assets/katex-init.js"></script>
+      
+    
+  <script data-mkdocs-jupyter-mathjax="{&quot;url&quot;: &quot;https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-mml-chtml.js&quot;, &quot;version&quot;: 4}">
+/* Shared by full pages and Material's instant navigation. */
+(() => {
+  const config = JSON.parse(document.currentScript.dataset.mkdocsJupyterMathjax);
+  if (window.mkdocsJupyterMathJax) return;
+
+  let loading;
+  let queue = Promise.resolve();
+  let previous = [];
+
+  const ready = async () => {
+    if (!loading) {
+      loading = (async () => {
+        let math = window.MathJax;
+        if (!math?.typesetPromise) {
+          const url = new URL(config.url, document.baseURI).href;
+          const existing = Array.from(document.scripts).find(script =>
+            script.src && (script.src === url || script.id === 'MathJax-script' ||
+              (/mathjax/i.test(script.src) &&
+               /\/(?:MathJax|latest|(?:tex|mml)(?:-mml)?-(?:chtml|svg))\.js(?:[?#]|$)/i.test(script.src))));
+          if (existing) {
+            if (!math?.startup?.promise) {
+              await new Promise((resolve, reject) => {
+                existing.addEventListener('load', resolve, { once: true });
+                existing.addEventListener('error', reject, { once: true });
+              });
+            }
+          } else {
+            // Keep site macros, delimiters and startup hooks when supplied.
+            const options = math || {};
+            window.MathJax = {
+              ...options,
+              loader: {
+                ...options.loader,
+                load: Array.from(new Set(['ui/safe', ...(options.loader?.load || [])]))
+              },
+              startup: { typeset: false, ...options.startup },
+              tex: {
+                tags: 'ams',
+                useLabelIds: true,
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true,
+                ...options.tex
+              }
+            };
+            await new Promise((resolve, reject) => {
+              const script = document.createElement('script');
+              script.src = config.url;
+              script.id = 'MathJax-script';
+              script.async = true;
+              script.onload = resolve;
+              script.onerror = reject;
+              document.head.appendChild(script);
+            });
+          }
+        }
+        math = window.MathJax;
+        await math.startup.promise;
+        return math;
+      })();
+    }
+    const math = await loading;
+    // A site owner can extend the v3 queue again on each navigation.
+    await math.startup.promise;
+    return math;
+  };
+
+  const unrendered = node => {
+    if (node.matches('mjx-container')) return [];
+    if (!node.querySelector('mjx-container')) return [node];
+    // In v3, scanning generated assistive MathML again produces nested output.
+    return Array.from(node.children).flatMap(unrendered);
+  };
+
+  const refresh = () => {
+    // A separate chain also serializes v3, without changing v4's startup promise.
+    queue = queue.then(async () => {
+      const notebooks = Array.from(document.querySelectorAll('.jupyter-wrapper'));
+      if (!notebooks.length && !previous.length) return;
+      if (notebooks.length === previous.length &&
+          notebooks.every((node, index) => node === previous[index])) return;
+      const math = await ready();
+      if (previous.length) {
+        math.typesetClear(previous);
+        math.texReset();
+      }
+      previous = notebooks.filter(node => node.isConnected);
+      const pending = previous.flatMap(unrendered);
+      if (pending.length) await math.typesetPromise(pending);
+    }).catch(error => console.error('mkdocs-jupyter: MathJax rendering failed', error));
+    return queue;
+  };
+
+  window.mkdocsJupyterMathJax = { refresh };
+  const start = () => {
+    if (typeof document$ !== 'undefined') document$.subscribe(refresh);
+    else refresh();
+  };
+  // Theme bundles and user-provided MathJax scripts can follow notebook content.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else start();
+})();
+
+</script>
+</body>
+</html>
