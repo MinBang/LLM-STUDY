@@ -53,7 +53,8 @@ flowchart TD
 | 0.1 | [숫자 목록을 화살표로 — 벡터](act0-math/ch01-vectors/README.md) | [01_lab_vectors.ipynb](act0-math/ch01-vectors/01_lab_vectors.ipynb) |
 | 0.2 | [얼마나 닮았나 — 내적과 코사인 유사도](act0-math/ch02-dot-product/README.md) | [01_lab_dot_product.ipynb](act0-math/ch02-dot-product/01_lab_dot_product.ipynb) |
 | 0.3 | [공간을 바꾸는 기계 — 행렬](act0-math/ch03-matrices/README.md) | [01_lab_matrices.ipynb](act0-math/ch03-matrices/01_lab_matrices.ipynb) |
-| 0.4~0.8 | 지수와 로그, 미분, 확률과 통계, 정보이론, 삼각함수와 푸리에 변환 | 집필 중 |
+| 0.4 | [곱셈을 세는 법 — 지수와 로그](act0-math/ch04-exponents-and-logs/README.md) | [01_lab_exp_log.ipynb](act0-math/ch04-exponents-and-logs/01_lab_exp_log.ipynb) |
+| 0.5~0.8 | 미분, 확률과 통계, 정보이론, 삼각함수와 푸리에 변환 | 집필 중 |
 
 ## 1막. 단어에서 트랜스포머까지 — [자세히](act1-nlp-to-transformer/README.md)
 
@@ -164,7 +165,7 @@ LLM-STUDY/
 - [x] 1막·2막 장 구성 설계 (학습 목표, 목차, 핵심 수식, 논문, 실습 계획)
 - [x] 용어 사전, 논문 계보, 집필 가이드 초안
 - [x] 0막 구성 확정 (중학교 수학에서 출발하는 8장)
-- [ ] 0막 집필 (3/8: 0.1~0.3 완성)
+- [ ] 0막 집필 (4/8: 0.1~0.4 완성)
 - [x] 견본 장 완성: [1.9 셀프 어텐션](act1-nlp-to-transformer/ch09-self-attention/README.md) (본문, 그림, 노트북, `llmstudy.attention`)
 - [x] 장별 본문 집필과 그림 제작 (25/25: 1막 1.1~1.11, 2막 2.0~2.13 완성)
 - [x] 장별 노트북 구현과 실행 검증 (64/64: 1막, 2막 2.0~2.13 완성). 사전학습 모델을 내려받는 '가져다 쓰기' 노트북까지 모두 실제 가중치로 실행해 확인했습니다. GPU가 있어야 도는 일부 셀(정답 전부로 BERT 미세조정 등)은 CPU 집필 환경에서 건너뛰었습니다.
