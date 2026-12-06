@@ -16,7 +16,7 @@
         <link rel="prev" href="..">
       
       
-        <link rel="next" href="../act1-nlp-to-transformer/">
+        <link rel="next" href="ch01-vectors/">
       
       
         
@@ -419,6 +419,8 @@
           
         
       
+        
+      
     
     
     
@@ -456,6 +458,11 @@
 
             </a>
             
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
           </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
@@ -469,6 +476,114 @@
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
             
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="ch01-vectors/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.1 숫자 목록을 화살표로 — 벡터
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    0.1 숫자 목록을 화살표로 — 벡터
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ch01-vectors/01_lab_vectors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 벡터를 만들고, 더하고, 재 보기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
               
             
           </ul>
@@ -4891,10 +5006,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#집필-원칙초안" class="md-nav__link">
+  <a href="#이렇게-읽으세요" class="md-nav__link">
     <span class="md-ellipsis">
       
-        집필 원칙(초안)
+        이렇게 읽으세요
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#장-구성" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        장 구성
       
     </span>
   </a>
@@ -4984,17 +5110,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#장-구성-후보-논의용-초안-확정-아님" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        장 구성 후보 (논의용 초안, 확정 아님)
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -5017,17 +5132,91 @@
 
 <h1 id="0막-그림으로-이해하는-자연어-처리를-위한-수학">0막. 그림으로 이해하는 자연어 처리를 위한 수학<a class="headerlink" href="#0막-그림으로-이해하는-자연어-처리를-위한-수학" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>상태</strong>: 구성 예정 — 1막과 2막의 설계를 마쳤으므로, 아래의 '필요한 수학 목록'을 바탕으로 0막의 장을 정합니다.</p>
+<p><strong>상태</strong>: 집필 중 — 장 구성을 정했고, 0.1부터 차례로 씁니다.<br />
+<strong>위치</strong>: 0막 · 다음: <a href="../act1-nlp-to-transformer/">1막. 단어에서 트랜스포머까지</a></p>
 </blockquote>
 <h2 id="0막의-목표">0막의 목표<a class="headerlink" href="#0막의-목표" title="Permanent link">&para;</a></h2>
 <p>1막과 2막에서 만나는 수식이 '외워야 할 기호'가 아니라 '머릿속에 그림으로 떠오르는 장면'이 되게 하는 것이 목표입니다. 수학 교과서처럼 증명을 쌓아 가기보다, 1·2막에서 실제로 쓰는 개념만 골라 그림과 코드로 직관을 만듭니다.</p>
-<h2 id="집필-원칙초안">집필 원칙(초안)<a class="headerlink" href="#집필-원칙초안" title="Permanent link">&para;</a></h2>
+<p>0막은 <strong>중학교 수학을 마친 사람</strong>이 혼자 읽을 수 있게 씁니다. 좌표평면, 일차함수의 기울기, 피타고라스 정리, 삼각비, 거듭제곱, 경우의 수와 확률, 평균과 분산까지가 출발점입니다. 그 너머(벡터, 행렬, 로그, 미분, 조건부 확률, 정규 분포, 복소수)는 이 막에서 처음부터 그림으로 만들어 갑니다.</p>
+<h2 id="이렇게-읽으세요">이렇게 읽으세요<a class="headerlink" href="#이렇게-읽으세요" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>그림 먼저</strong>: 모든 개념은 그림 한 장으로 시작합니다. 벡터는 화살표, 내적은 그림자, 미분은 접선, 확률은 막대그래프로 봅니다.</li>
-<li><strong>자연어 처리의 예로</strong>: 벡터는 '단어 벡터'로, 조건부 확률은 '다음 단어 확률'로, 로그는 '퍼플렉서티'로 설명합니다.</li>
-<li><strong>직접 그려 보기</strong>: 모든 그림은 NumPy와 matplotlib 코드로 함께 제공해, 숫자를 바꿔 가며 직접 확인할 수 있게 합니다.</li>
+<li><strong>그림 먼저</strong>: 모든 개념은 그림 한 장으로 시작합니다. 벡터는 화살표, 내적은 그림자, 행렬은 모눈종이를 비트는 기계, 미분은 비탈의 기울기, 확률은 넓이, 로그는 '곱셈을 몇 번 했나'입니다.</li>
+<li><strong>공간에서 보기</strong>: 2차원 평면과 3차원 공간에서 먼저 눈으로 보고, 그다음 '숫자가 768개인 공간'처럼 눈으로 볼 수 없는 공간으로 넓힙니다. 2차원에서 성립하는 그림이 고차원에서도 그대로 쓰입니다.</li>
+<li><strong>자연어 처리의 예로</strong>: 벡터는 '단어 벡터'로, 조건부 확률은 '다음 단어 확률'로, 로그는 '퍼플렉서티'로 설명합니다. 장마다 '1·2막에서는 여기에 씁니다'를 붙입니다.</li>
+<li><strong>손으로, 그리고 코드로</strong>: 작은 정수로 손으로 계산해 보는 예시를 먼저 두고, 같은 계산을 NumPy 한 줄로 보여 줍니다. 장마다 숫자를 바꿔 가며 그림이 어떻게 달라지는지 직접 보는 실험 노트북이 있습니다.</li>
 <li><strong>필요한 만큼만, 그러나 정확하게</strong>: 증명은 줄이되, 1·2막에서 쓰는 성질은 빠짐없이 정확하게 다룹니다.</li>
 </ol>
+<h2 id="장-구성">장 구성<a class="headerlink" href="#장-구성" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>장</th>
+<th>제목</th>
+<th>중학교에서 출발하는 곳</th>
+<th>담는 개념</th>
+<th>1·2막에서 쓰는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td><a href="ch01-vectors/">숫자 목록을 화살표로 — 벡터</a></td>
+<td>좌표평면, 피타고라스 정리</td>
+<td>벡터, 덧셈과 실수배, 길이(노름), 거리, 단위 벡터, 고차원, 원-핫 벡터</td>
+<td>단어 벡터(1.2, 1.4), 그림과 소리를 숫자 목록으로(2.0)</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>얼마나 닮았나 — 내적과 코사인 유사도</td>
+<td>삼각비(cos)</td>
+<td>내적, 그림자(투영), 각도, 코사인 유사도, 직교, 가중합, 미끄러지는 내적(합성곱)</td>
+<td>유사도(1.4), 어텐션 점수(1.8~1.9), CLIP(2.4), RAG(2.11)</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>공간을 바꾸는 기계 — 행렬</td>
+<td>연립일차방정식</td>
+<td>행렬, 선형 변환, 행렬 곱, shape와 텐서, 전치, 회전, 랭크, 거듭 곱하기</td>
+<td>신경망 층(1.3), 어텐션(1.9), RoPE(2.9), LoRA(2.11)</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>곱셈을 세는 법 — 지수와 로그</td>
+<td>거듭제곱, 제곱근</td>
+<td>지수 함수, 로그, 로그 눈금, e, 시그모이드, 소프트맥스, 2진수와 부동소수점</td>
+<td>소프트맥스(1.3), 퍼플렉서티(1.1), 스케일링 법칙(2.0), 양자화(2.11)</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>언덕을 내려가는 법 — 미분과 경사 하강법</td>
+<td>일차함수의 기울기, 이차함수</td>
+<td>변화율, 접선, 미분, 편미분, 기울기 벡터, 연쇄 법칙, 경사 하강법</td>
+<td>학습 전부(1.3), 역전파(1.3), 기울기 소실(1.5)</td>
+</tr>
+<tr>
+<td>0.6</td>
+<td>가능성을 세는 법 — 확률과 통계</td>
+<td>경우의 수, 확률, 평균과 분산</td>
+<td>조건부 확률, 확률의 연쇄 법칙, 기댓값, 분산, 정규 분포, 샘플링, 최대우도, 가중 평균</td>
+<td>언어 모델(1.1), 생성(2.8), 확산 모델(2.12)</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>놀람을 재는 법 — 정보이론</td>
+<td>확률, 로그(0.4)</td>
+<td>놀람, 엔트로피, 교차 엔트로피, KL 발산, 퍼플렉서티</td>
+<td>손실 함수(1.3), 언어 모델 평가(1.1, 2.8), 정렬(2.10)</td>
+</tr>
+<tr>
+<td>0.8</td>
+<td>돌고 도는 수 — 삼각함수, 복소수, 푸리에 변환</td>
+<td>삼각비, 좌표평면</td>
+<td>원 위의 점, 사인과 코사인, 파동과 주파수, 파동 더하기와 나누기(푸리에), 복소수와 회전</td>
+<td>위치 인코딩(1.10), 스펙트로그램(2.5), RoPE(2.9)</td>
+</tr>
+</tbody>
+</table>
+<p>0.1부터 차례로 읽는 것을 권하지만, 1·2막을 읽다가 막힌 곳만 찾아 읽어도 됩니다. 각 장의 '미리 알아 둘 것'에 필요한 0막의 장을 적어 두었습니다.</p>
 <h2 id="1막2막에서-필요한-수학">1막·2막에서 필요한 수학<a class="headerlink" href="#1막2막에서-필요한-수학" title="Permanent link">&para;</a></h2>
 <p>각 장의 README에 적은 '미리 알아 둘 수학'을 영역별로 모았습니다. 0막의 장을 정할 때 이 표가 체크리스트가 됩니다.</p>
 <h3 id="선형대수">선형대수<a class="headerlink" href="#선형대수" title="Permanent link">&para;</a></h3>
@@ -5324,49 +5513,9 @@
 </tr>
 </tbody>
 </table>
-<h2 id="장-구성-후보-논의용-초안-확정-아님">장 구성 후보 (논의용 초안, 확정 아님)<a class="headerlink" href="#장-구성-후보-논의용-초안-확정-아님" title="Permanent link">&para;</a></h2>
-<p>위 영역을 바탕으로 다음과 같이 묶어 볼 수 있습니다. 실제 구성은 다음 단계에서 함께 정합니다.</p>
-<table>
-<thead>
-<tr>
-<th>후보</th>
-<th>주제</th>
-<th>담을 개념</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0.1</td>
-<td>숫자 목록에 뜻을 담다 — 벡터와 행렬</td>
-<td>벡터, 내적, 노름, 행렬 곱, 텐서와 shape, 선형 변환</td>
-</tr>
-<tr>
-<td>0.2</td>
-<td>변화를 읽는 법 — 미분과 경사 하강법</td>
-<td>함수, 지수와 로그, 미분, 기울기, 연쇄 법칙, 경사 하강법</td>
-</tr>
-<tr>
-<td>0.3</td>
-<td>불확실성을 다루는 법 — 확률과 통계</td>
-<td>조건부 확률, 확률의 연쇄 법칙, 최대우도, 기댓값과 분산, 정규 분포, 샘플링</td>
-</tr>
-<tr>
-<td>0.4</td>
-<td>놀람을 재는 법 — 정보이론</td>
-<td>엔트로피, 교차 엔트로피, KL 발산, 퍼플렉서티</td>
-</tr>
-<tr>
-<td>0.5</td>
-<td>파동과 회전 — 삼각함수, 복소수, 푸리에 변환</td>
-<td>삼각함수, 회전 행렬, 오일러 공식, 푸리에 변환</td>
-</tr>
-<tr>
-<td>0.6</td>
-<td>더 깊이 — 행렬의 구조와 컴퓨터 속의 수</td>
-<td>고윳값 직관, 랭크와 저랭크 분해, 부동소수점</td>
-</tr>
-</tbody>
-</table>
+<blockquote>
+<p>표의 '처음 쓰이는 장'과 '쓰이는 장'은 1·2막 각 장의 README에 적은 '미리 알아 둘 수학'을 모은 것입니다. 0막의 장 구성은 이 표를 빠짐없이 덮도록 정했습니다. 선형대수는 0.1~0.3, 지수와 로그·부동소수점은 0.4, 미적분과 최적화는 0.5, 확률과 통계·동적 계획법은 0.6, 정보이론은 0.7, 신호와 주기는 0.8에서 다룹니다.</p>
+</blockquote>
 
 
 
@@ -5419,13 +5568,13 @@
         
         
           
-          <a href="../act1-nlp-to-transformer/" class="md-footer__link md-footer__link--next" aria-label="다음: 1막. 단어에서 트랜스포머까지 — 자연어 처리의 계보">
+          <a href="ch01-vectors/" class="md-footer__link md-footer__link--next" aria-label="다음: 0.1 숫자 목록을 화살표로 — 벡터">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 다음
               </span>
               <div class="md-ellipsis">
-                1막. 단어에서 트랜스포머까지 — 자연어 처리의 계보
+                0.1 숫자 목록을 화살표로 — 벡터
               </div>
             </div>
             <div class="md-footer__button md-icon">
