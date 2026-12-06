@@ -427,6 +427,8 @@
       
         
       
+        
+      
     
     
     
@@ -985,6 +987,111 @@
     
   
     실습 01 · 기울기를 재고, 언덕을 내려가기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../act0-math/ch06-probability/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    0.6 가능성을 세는 법 — 확률과 통계
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    0.6 가능성을 세는 법 — 확률과 통계
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../act0-math/ch06-probability/01_lab_probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    실습 01 · 던지고, 세고, 뽑고, 더하기
   
 
     
@@ -5413,6 +5520,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#06-가능성을-세는-법--확률과-통계" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6 가능성을 세는 법 — 확률과 통계
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#11-자연어-처리의-긴-여정--규칙에서-통계까지" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5823,6 +5941,17 @@
     <span class="md-ellipsis">
       
         0.5 언덕을 내려가는 법 — 미분과 경사 하강법
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#06-가능성을-세는-법--확률과-통계" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        0.6 가능성을 세는 법 — 확률과 통계
       
     </span>
   </a>
@@ -6358,6 +6487,71 @@
 <td><strong>등고선</strong></td>
 <td>Contour Line</td>
 <td>지도에서 높이가 같은 곳을 이은 선입니다. 손실의 언덕을 위에서 볼 때 쓰고, 기울기 벡터는 언제나 등고선에 수직입니다.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="06-가능성을-세는-법--확률과-통계">0.6 가능성을 세는 법 — 확률과 통계<a class="headerlink" href="#06-가능성을-세는-법--확률과-통계" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>조건부 확률, 확률의 연쇄 법칙, 우도, 최대우도 추정은 1.1에, 가중평균은 1.8에, 지수 이동 평균은 2.3에, 동적 계획법은 2.6에, 샘플링(분포)은 2.12에 실려 있습니다.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>용어</th>
+<th>영어</th>
+<th>쉬운 설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>확률</strong></td>
+<td>Probability</td>
+<td>어떤 일이 일어날 가능성을 0(절대 안 일어남)과 1(반드시 일어남) 사이의 수로 나타낸 것입니다. 주사위에서 1이 나올 확률은 1/6입니다.</td>
+</tr>
+<tr>
+<td><strong>큰 수의 법칙</strong></td>
+<td>Law of Large Numbers</td>
+<td>같은 시행을 많이 되풀이할수록, 일이 일어난 비율이 그 확률에 다가간다는 법칙입니다. 동전을 1만 번 던지면 앞면 비율이 0.5에 아주 가깝습니다.</td>
+</tr>
+<tr>
+<td><strong>확률 분포</strong></td>
+<td>Probability Distribution</td>
+<td>일어날 수 있는 모든 경우와 그 확률을 늘어놓은 것입니다. 확률은 모두 0 이상이고 합은 1입니다. 언어 모델은 다음 단어의 확률 분포를 냅니다.</td>
+</tr>
+<tr>
+<td><strong>독립</strong></td>
+<td>Independence</td>
+<td>한 일이 일어났는지가 다른 일의 확률을 바꾸지 않는 관계입니다. 독립인 두 일이 함께 일어날 확률은 두 확률의 곱입니다.</td>
+</tr>
+<tr>
+<td><strong>기댓값</strong></td>
+<td>Expected Value</td>
+<td>나올 수 있는 값마다 확률을 곱해 더한 것, 곧 확률을 무게로 한 가중평균입니다. 주사위 한 번의 기댓값은 3.5입니다.</td>
+</tr>
+<tr>
+<td><strong>분산</strong></td>
+<td>Variance</td>
+<td>값들이 평균에서 얼마나 퍼져 있는지를, 평균에서 떨어진 거리의 제곱을 평균 내어 잰 것입니다. 서로 독립인 값을 더하면 분산도 더해집니다.</td>
+</tr>
+<tr>
+<td><strong>표준편차</strong></td>
+<td>Standard Deviation</td>
+<td>분산의 제곱근입니다. 원래 값과 단위가 같아서, 값들이 평균에서 '보통 이만큼' 떨어져 있다고 읽을 수 있습니다.</td>
+</tr>
+<tr>
+<td><strong>표준화</strong></td>
+<td>Standardization</td>
+<td>평균을 빼고 표준편차로 나눠, 값들을 평균 0, 표준편차 1로 맞추는 것입니다. 층 정규화가 토큰 벡터마다 이 일을 합니다.</td>
+</tr>
+<tr>
+<td><strong>정규 분포</strong></td>
+<td>Normal Distribution, Gaussian</td>
+<td>평균을 꼭대기로 좌우가 같은 종 모양 분포입니다. 평균 ± 표준편차 1개 안에 약 68%, 2개 안에 약 95%가 들어갑니다. 확산 모델의 노이즈가 이 분포를 따릅니다.</td>
+</tr>
+<tr>
+<td><strong>중심극한정리</strong></td>
+<td>Central Limit Theorem</td>
+<td>작은 무작위 값을 많이 더하면, 하나하나가 어떤 모양이든 그 합은 정규 분포에 가까워진다는 정리입니다. 갈톤 보드의 공이 종 모양으로 쌓이는 까닭입니다.</td>
 </tr>
 </tbody>
 </table>
