@@ -29,4 +29,5 @@
     llmstudy.align        채팅 템플릿과 손실 마스킹 SFT, 보상 모델(브래들리-테리), DPO, 감정 판정기 (2.10)
     llmstudy.lora         학습 메모리 계산, LoRA 층, absmax 양자화, RAG용 문서 쪼개기와 문장 임베딩 검색 (2.11)
     llmstudy.diffusion    노이즈 스케줄과 순방향 과정, 미니 DiT(adaLN-Zero), 노이즈·원본 예측 학습, DDPM·DDIM 샘플링과 분류기 없는 가이던스 (2.12)
+    llmstudy.vlm          숫자 세상의 글, 글자 토크나이저, 프로젝터, 그림·소리를 미니 GPT에 잇는 미니 멀티모달 모델과 두 단계 학습 (2.13)
 """

@@ -16,8 +16,8 @@
 
 | 실 | 질문 | 따라가는 장 |
 |---|---|---|
-| ① 토큰 | 이 감각을 무엇으로 잘라 트랜스포머에 넣을까? | [2.0](ch00-prologue-everything-is-a-token/README.md) 글은 서브워드로, 그림은 조각으로, 소리는 짧은 시간 조각으로 → [2.2](part1-vision/ch02-vision-transformer/README.md) 손글씨 7을 픽셀 조각 16개의 '문장'으로 → [2.5](part2-speech/ch05-audio-as-numbers/README.md) "seven"을 10ms 간격의 프레임 약 100개로 → [2.7](part2-speech/ch07-speech-synthesis/README.md) 소리를 낱말처럼 번호가 붙은 토큰으로 → [2.12](part3-generation/ch12-image-generation/README.md) 그림을 그리는 모델도 조각 단위로 |
-| ② 목표 | 무엇을 맞히게 할까? | 1.11에서 본 대로, 같은 몸통도 무엇을 맞히게 하느냐에 따라 다른 것을 배웁니다. [2.1](part1-vision/ch01-images-as-numbers/README.md)·[2.2](part1-vision/ch02-vision-transformer/README.md) 사람이 단 정답 → [2.3](part1-vision/ch03-self-supervised-vision/README.md) 가린 조각 맞히기(그림판 BERT) → [2.4](part1-vision/ch04-clip/README.md) 그림과 글의 짝 맞히기 → [2.6](part2-speech/ch06-speech-recognition/README.md) 소리에 맞는 글자 맞히기 → [2.8](part3-generation/ch08-gpt/README.md) 다음 토큰 맞히기 → [2.10](part3-generation/ch10-instruction-tuning-and-alignment/README.md) 사람이 더 좋아한 답 맞히기 → [2.12](part3-generation/ch12-image-generation/README.md) 그림에 섞인 노이즈 맞히기(같은 정보라도 원본을 맞히게 하면 작은 모델이 훨씬 잘 배운다) |
+| ① 토큰 | 이 감각을 무엇으로 잘라 트랜스포머에 넣을까? | [2.0](ch00-prologue-everything-is-a-token/README.md) 글은 서브워드로, 그림은 조각으로, 소리는 짧은 시간 조각으로 → [2.2](part1-vision/ch02-vision-transformer/README.md) 손글씨 7을 픽셀 조각 16개의 '문장'으로 → [2.5](part2-speech/ch05-audio-as-numbers/README.md) "seven"을 10ms 간격의 프레임 약 100개로 → [2.7](part2-speech/ch07-speech-synthesis/README.md) 소리를 낱말처럼 번호가 붙은 토큰으로 → [2.12](part3-generation/ch12-image-generation/README.md) 그림을 그리는 모델도 조각 단위로 → [2.13](ch13-epilogue-multimodal/README.md) 그림·소리·글 토큰이 한 줄에 |
+| ② 목표 | 무엇을 맞히게 할까? | 1.11에서 본 대로, 같은 몸통도 무엇을 맞히게 하느냐에 따라 다른 것을 배웁니다. [2.1](part1-vision/ch01-images-as-numbers/README.md)·[2.2](part1-vision/ch02-vision-transformer/README.md) 사람이 단 정답 → [2.3](part1-vision/ch03-self-supervised-vision/README.md) 가린 조각 맞히기(그림판 BERT) → [2.4](part1-vision/ch04-clip/README.md) 그림과 글의 짝 맞히기 → [2.6](part2-speech/ch06-speech-recognition/README.md) 소리에 맞는 글자 맞히기 → [2.8](part3-generation/ch08-gpt/README.md) 다음 토큰 맞히기 → [2.10](part3-generation/ch10-instruction-tuning-and-alignment/README.md) 사람이 더 좋아한 답 맞히기 → [2.12](part3-generation/ch12-image-generation/README.md) 그림에 섞인 노이즈 맞히기(같은 정보라도 원본을 맞히게 하면 작은 모델이 훨씬 잘 배운다) → [2.13](ch13-epilogue-multimodal/README.md) 그림과 소리 뒤에 오는 답 맞히기 |
 | ③ 만남 | 그림 7, 소리 "seven", 글자 '7'이 같은 것임을 알 수 있을까? | [2.4](part1-vision/ch04-clip/README.md) 그림과 글을 한 공간에 놓기 → [2.6](part2-speech/ch06-speech-recognition/README.md) 소리를 글로 → [2.7](part2-speech/ch07-speech-synthesis/README.md) 글을 소리로 → [2.12](part3-generation/ch12-image-generation/README.md) 글로 그림을 → [2.13](ch13-epilogue-multimodal/README.md) 하나의 모델이 보고, 듣고, 답하기 |
 
 장마다 끝부분의 '7로 돌아가기'에서 그 장의 모델이 7을 어떻게 다루는지 확인합니다. 1막처럼, 이야기와 맞지 않는 장(현대 LLM의 구조를 뜯어보는 2.9 등)에서는 억지로 끼워 넣지 않고 건너뜁니다.
@@ -47,7 +47,7 @@
 | 2.10 | [사람의 뜻에 맞추기 — 지시 학습과 AI 정렬](part3-generation/ch10-instruction-tuning-and-alignment/README.md) | [01_build_sft_and_dpo.ipynb](part3-generation/ch10-instruction-tuning-and-alignment/01_build_sft_and_dpo.ipynb)<br>[02_use_trl.ipynb](part3-generation/ch10-instruction-tuning-and-alignment/02_use_trl.ipynb) | 미세조정(1.11), 교차 엔트로피(1.3), 미니 GPT(2.8) |
 | 2.11 | [적은 자원으로 고쳐 쓰기 — LoRA와 RAG](part3-generation/ch11-lora-and-rag/README.md) | [01_build_lora.ipynb](part3-generation/ch11-lora-and-rag/01_build_lora.ipynb)<br>[02_use_peft_and_rag.ipynb](part3-generation/ch11-lora-and-rag/02_use_peft_and_rag.ipynb) | 행렬 곱(1.3), 임베딩과 코사인 유사도(1.4), 대조 학습(2.4), 미니 GPT(2.8) |
 | 2.12 | [그림을 그리는 트랜스포머 — 확산 모델과 DiT](part3-generation/ch12-image-generation/README.md) | [01_build_mini_dit.ipynb](part3-generation/ch12-image-generation/01_build_mini_dit.ipynb)<br>[02_use_diffusers.ipynb](part3-generation/ch12-image-generation/02_use_diffusers.ipynb) | ViT(2.2), CLIP(2.4), 층 정규화(1.10), 크로스 어텐션(1.10) |
-| 2.13 | [에필로그 — 하나의 모델, 모든 감각: 멀티모달](ch13-epilogue-multimodal/README.md) | [01_build_mini_vlm.ipynb](ch13-epilogue-multimodal/01_build_mini_vlm.ipynb)<br>[02_use_pretrained_vlm.ipynb](ch13-epilogue-multimodal/02_use_pretrained_vlm.ipynb) | 강의 전체: 토큰(1.2), 트랜스포머(1.10), ViT(2.2), CLIP(2.4), GPT(2.8), AI 정렬(2.10) |
+| 2.13 | [에필로그 — 하나의 모델, 모든 감각: 멀티모달](ch13-epilogue-multimodal/README.md) | [01_build_mini_vlm.ipynb](ch13-epilogue-multimodal/01_build_mini_vlm.ipynb)<br>[02_use_pretrained_vlm.ipynb](ch13-epilogue-multimodal/02_use_pretrained_vlm.ipynb) | 강의 전체: 토큰(1.2), 트랜스포머(1.10), ViT(2.2), CLIP(2.4), 소리 트랜스포머(2.5), GPT(2.8), 지시 학습(2.10) |
 
 ## 관통 과제: 같은 문제를 다른 도구로 다시 풀기
 
@@ -91,11 +91,11 @@
 | 트랜스포머 인코더 | [1.10](../act1-nlp-to-transformer/ch10-transformer/README.md) | [2.0](ch00-prologue-everything-is-a-token/README.md), [2.2](part1-vision/ch02-vision-transformer/README.md), [2.5](part2-speech/ch05-audio-as-numbers/README.md), [2.6](part2-speech/ch06-speech-recognition/README.md) |
 | 트랜스포머 디코더 블록 | [1.10](../act1-nlp-to-transformer/ch10-transformer/README.md) | [2.8](part3-generation/ch08-gpt/README.md) |
 | ViT, 어텐션 롤아웃(`llmstudy.vit`) | [2.2](part1-vision/ch02-vision-transformer/README.md) | [2.3](part1-vision/ch03-self-supervised-vision/README.md), [2.4](part1-vision/ch04-clip/README.md), [2.12](part3-generation/ch12-image-generation/README.md)(조각 토큰 구조를 미니 DiT로) |
-| 미니 CLIP(`llmstudy.clip`) | [2.4](part1-vision/ch04-clip/README.md) | [2.13](ch13-epilogue-multimodal/README.md) |
-| 로그 멜 스펙트로그램, 시간 조각 트랜스포머(`llmstudy.audio`) | [2.5](part2-speech/ch05-audio-as-numbers/README.md) | [2.6](part2-speech/ch06-speech-recognition/README.md), [2.7](part2-speech/ch07-speech-synthesis/README.md) |
+| 미니 CLIP(`llmstudy.clip`) | [2.4](part1-vision/ch04-clip/README.md) | [2.13](ch13-epilogue-multimodal/README.md)(미니 멀티모달 모델의 눈) |
+| 로그 멜 스펙트로그램, 시간 조각 트랜스포머(`llmstudy.audio`) | [2.5](part2-speech/ch05-audio-as-numbers/README.md) | [2.6](part2-speech/ch06-speech-recognition/README.md), [2.7](part2-speech/ch07-speech-synthesis/README.md), [2.13](ch13-epilogue-multimodal/README.md)(미니 멀티모달 모델의 귀) |
 | 숫자를 이어 말한 소리, CTC 받아쓰기 모델, CER과 WER(`llmstudy.asr`) | [2.6](part2-speech/ch06-speech-recognition/README.md) | [2.7](part2-speech/ch07-speech-synthesis/README.md)(만든 소리를 받아써 CER로 확인하기) |
-| 벡터 양자화와 RVQ, 미니 코덱 언어 모델(`llmstudy.codec`) | [2.7](part2-speech/ch07-speech-synthesis/README.md) | [2.13](ch13-epilogue-multimodal/README.md)(소리 토큰과 글 토큰을 한 모델에) |
-| 미니 GPT | [2.8](part3-generation/ch08-gpt/README.md) | [2.9](part3-generation/ch09-modern-llm-architecture/README.md), [2.11](part3-generation/ch11-lora-and-rag/README.md), [2.13](ch13-epilogue-multimodal/README.md) |
+| 벡터 양자화와 RVQ, 미니 코덱 언어 모델(`llmstudy.codec`) | [2.7](part2-speech/ch07-speech-synthesis/README.md) | [2.13](ch13-epilogue-multimodal/README.md) 5절(소리를 토큰으로 읽고 쓰는 네이티브 멀티모달, 개념으로) |
+| 미니 GPT | [2.8](part3-generation/ch08-gpt/README.md) | [2.9](part3-generation/ch09-modern-llm-architecture/README.md), [2.11](part3-generation/ch11-lora-and-rag/README.md), [2.13](ch13-epilogue-multimodal/README.md)(미니 멀티모달 모델의 뇌) |
 
 ## 실행 환경 안내
 
