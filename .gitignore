@@ -15,6 +15,7 @@ data/
 checkpoints/
 runs/
 wandb/
+trl_out/
 *.pt
 *.pth
 *.ckpt
