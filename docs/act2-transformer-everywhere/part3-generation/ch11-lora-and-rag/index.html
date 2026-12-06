@@ -6403,7 +6403,7 @@ x_q = \mathrm{round}\left(\frac{127}{\max_i |x_i|} \cdot x\right), \qquad \hat{x
 <p>CPU에서 01은 16분 남짓(사전학습 8분), 02는 16분 남짓(LoRA 학습 3분, 문서 임베딩 1분 반, 1.5B 모델의 RAG 4분) 걸립니다. 01은 NSMC(20MB 남짓)와 1.7의 한국어-영어 뉴스 말뭉치를 처음 한 번 내려받습니다. 02는 <code>trl</code>과 <code>peft</code> 패키지가 필요하고, Qwen2.5-0.5B·Qwen2.5-0.5B-Instruct(각각 1GB 남짓), Qwen2.5-1.5B-Instruct(3GB 남짓), multilingual-e5-small(470MB 남짓)을 처음 한 번 내려받습니다. 02의 RAG는 저장소 안의 README 파일을 읽으므로 저장소를 내려받은 채로 실행해야 합니다. 만든 함수는 <code>llmstudy/lora.py</code>에 담아 두었습니다.</p>
 </blockquote>
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~4는 <a href="https://github.com/MinBang/LLM-STUDY/blob/ccr-8d3e9f7e-6zg2qs/act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6과 7은 노트북 01이 그립니다. 그림 1의 숫자는 LLaMA 7B의 층 모양으로 계산했고 활성값은 뺐습니다.</p>
+<p>이 장의 그림 1~4는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6과 7은 노트북 01이 그립니다. 그림 1의 숫자는 LLaMA 7B의 층 모양으로 계산했고 활성값은 뺐습니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
 <p>파라미터 효율적 미세조정(Parameter-Efficient Fine-Tuning, PEFT) · 어댑터(Adapter) · 프롬프트 튜닝(Prompt Tuning) · LoRA(Low-Rank Adaptation) · 랭크(Rank) · 특잇값 분해(Singular Value Decomposition, SVD) · 양자화(Quantization) · absmax 양자화(Absmax Quantization) · 이상값(Outlier) · 혼합 정밀도(Mixed Precision) · QLoRA(Quantized LoRA) · 검색 증강 생성(Retrieval-Augmented Generation, RAG) · 문장 임베딩(Sentence Embedding) · 벡터 데이터베이스(Vector Database) · 청크(Chunk)</p>
 <blockquote>

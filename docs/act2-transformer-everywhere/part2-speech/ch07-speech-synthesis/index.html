@@ -6324,7 +6324,7 @@ P(\mathbf{a}_{1:T} \mid \text{text}, \text{prompt}) = \prod_{t=1}^{T} P(\mathbf{
 <p>CPU에서 01은 6분 남짓, 02는 29분 남짓(토큰 만들기 7분, 학습 15분), 03은 8분 남짓 걸립니다. 01과 02는 Speech Commands(2.4GB)를 처음 한 번 내려받아 숫자 낱말만 풀어 둔 것을 씁니다(앞 장에서 이미 했다면 건너뜁니다). 02와 03은 EnCodec(90MB 남짓)과 AST(350MB 남짓)를, 03은 MMS-TTS 두 벌(각각 145MB 남짓)과 Whisper small(970MB 남짓)을 처음 한 번 내려받습니다. 03은 <code>uroman</code> 패키지가 필요합니다. 만든 함수와 모델은 <code>llmstudy/codec.py</code>에 담아 두었습니다.</p>
 </blockquote>
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~5는 <a href="https://github.com/MinBang/LLM-STUDY/blob/ccr-8d3e9f7e-6zg2qs/act2-transformer-everywhere/part2-speech/ch07-speech-synthesis/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6~8은 노트북 01이, 그림 9는 노트북 02가, 그림 10과 11은 노트북 03이 그립니다.</p>
+<p>이 장의 그림 1~5는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/part2-speech/ch07-speech-synthesis/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6~8은 노트북 01이, 그림 9는 노트북 02가, 그림 10과 11은 노트북 03이 그립니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
 <p>음성 합성(Text-to-Speech, TTS) · 음향 모델(Acoustic Model) · 보코더(Vocoder) · 단위 선택(Unit Selection) · 텍스트 정규화(Text Normalization) · 발음 변환(Grapheme-to-Phoneme, G2P) · 자기회귀(Autoregressive) · 비자기회귀(Non-autoregressive) · 길이 예측기(Duration Predictor) · 오디오 코덱(Audio Codec) · k-평균(k-means) · 잔차 벡터 양자화(Residual Vector Quantization, RVQ) · 코덱 언어 모델(Codec Language Model) · MOS(Mean Opinion Score) · 음성 복제(Voice Cloning) · 딥페이크(Deepfake)</p>
 <blockquote>

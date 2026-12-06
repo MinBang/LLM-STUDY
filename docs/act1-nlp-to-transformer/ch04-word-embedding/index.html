@@ -6717,10 +6717,10 @@ J = \sum_{i,j} g(X_{ij}) \left(\mathbf{w}_i^{\top}\tilde{\mathbf{w}}_j + b_i + \
 </table>
 <blockquote>
 <p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>두 노트북 모두 CPU에서 몇 분 안에 끝까지 실행됩니다. 01은 형태소 분석기 Kiwi와 <a href="https://github.com/MinBang/LLM-STUDY/blob/ccr-8d3e9f7e-6zg2qs/llmstudy/embedding.py"><code>llmstudy</code></a> 패키지를, 02는 gensim을 씁니다(저장소 최상위 폴더에서 <code>pip install -e .</code>와 <code>pip install -r requirements.txt</code>, Colab에서는 노트북 첫머리의 설치 명령). 02는 01이 저장한 단어 벡터를 불러오고, 처음 한 번 GloVe 벡터(약 130MB)를 내려받습니다. 학습 데이터는 두 노트북 모두 NSMC의 <strong>학습용 리뷰만</strong> 씁니다. 시험 리뷰로 단어 벡터를 배우면 1.6에서 매길 성적에 데이터 누수가 생기기 때문입니다.</p>
+<p>두 노트북 모두 CPU에서 몇 분 안에 끝까지 실행됩니다. 01은 형태소 분석기 Kiwi와 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/llmstudy/embedding.py"><code>llmstudy</code></a> 패키지를, 02는 gensim을 씁니다(저장소 최상위 폴더에서 <code>pip install -e .</code>와 <code>pip install -r requirements.txt</code>, Colab에서는 노트북 첫머리의 설치 명령). 02는 01이 저장한 단어 벡터를 불러오고, 처음 한 번 GloVe 벡터(약 130MB)를 내려받습니다. 학습 데이터는 두 노트북 모두 NSMC의 <strong>학습용 리뷰만</strong> 씁니다. 시험 리뷰로 단어 벡터를 배우면 1.6에서 매길 성적에 데이터 누수가 생기기 때문입니다.</p>
 </blockquote>
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 2~6, 8은 <a href="https://github.com/MinBang/LLM-STUDY/blob/ccr-8d3e9f7e-6zg2qs/act1-nlp-to-transformer/ch04-word-embedding/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 1과 7은 노트북 01이, 그림 9는 노트북 02가 그립니다.</p>
+<p>이 장의 그림 2~6, 8은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act1-nlp-to-transformer/ch04-word-embedding/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 1과 7은 노트북 01이, 그림 9는 노트북 02가 그립니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
 <p>임베딩(Embedding) · 분포 가설(Distributional Hypothesis) · 희소 벡터(Sparse Vector) · 밀집 벡터(Dense Vector) · 분산 표현(Distributed Representation) · 신경망 언어 모델(Neural Network Language Model, NNLM) · 임베딩 층(Embedding Layer) · Word2Vec · CBOW(Continuous Bag of Words) · Skip-gram · 문맥 창(Context Window) · 네거티브 샘플링(Negative Sampling) · 서브샘플링(Subsampling) · 유추(Analogy) · 주성분 분석(Principal Component Analysis, PCA) · 동시 등장 행렬(Co-occurrence Matrix) · GloVe(Global Vectors) · FastText · 글자 n-gram(Character n-gram) · 사전학습 임베딩(Pre-trained Embedding) · 정적 임베딩(Static Embedding) · 동음이의어(Homonym) · 다의어(Polysemy)</p>
 <blockquote>

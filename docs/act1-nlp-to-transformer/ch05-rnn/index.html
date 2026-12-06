@@ -6584,10 +6584,10 @@ p_i = \frac{\exp(z_i / T)}{\sum_{j} \exp(z_j / T)}
 </table>
 <blockquote>
 <p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>01은 CPU에서 15분 안팎(학습 10분 정도), 02는 5분 안팎으로 끝까지 실행됩니다. 02는 01이 저장한 모델을 불러오므로 01을 먼저 실행하세요. 01에서 만든 부품은 같은 코드에 LSTM·GRU 선택지를 더해 <a href="https://github.com/MinBang/LLM-STUDY/blob/ccr-8d3e9f7e-6zg2qs/llmstudy/charlm.py"><code>llmstudy.charlm</code></a>에 모아 두었고, 1.6에서 이것을 다시 씁니다.</p>
+<p>01은 CPU에서 15분 안팎(학습 10분 정도), 02는 5분 안팎으로 끝까지 실행됩니다. 02는 01이 저장한 모델을 불러오므로 01을 먼저 실행하세요. 01에서 만든 부품은 같은 코드에 LSTM·GRU 선택지를 더해 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/llmstudy/charlm.py"><code>llmstudy.charlm</code></a>에 모아 두었고, 1.6에서 이것을 다시 씁니다.</p>
 </blockquote>
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1, 2, 4, 7, 12는 <a href="https://github.com/MinBang/LLM-STUDY/blob/ccr-8d3e9f7e-6zg2qs/act1-nlp-to-transformer/ch05-rnn/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 3, 5, 6은 노트북 01이, 그림 8~11은 노트북 02가 그립니다.</p>
+<p>이 장의 그림 1, 2, 4, 7, 12는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act1-nlp-to-transformer/ch05-rnn/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 3, 5, 6은 노트북 01이, 그림 8~11은 노트북 02가 그립니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
 <p>순환 신경망(Recurrent Neural Network, RNN) · 시퀀스(Sequence) · 은닉 상태(Hidden State) · 가중치 공유(Weight Sharing) · 엘먼 네트워크(Elman Network) · 글자 단위 언어 모델(Character-level Language Model) · 시간 펼침 역전파(Backpropagation Through Time, BPTT) · 잘린 BPTT(Truncated BPTT) · 온도(Temperature) · 야코비 행렬(Jacobian) · 고유벡터(Eigenvector) · 고윳값(Eigenvalue) · 스펙트럼 반지름(Spectral Radius) · 포화(Saturation) · 기울기 소실(Vanishing Gradient) · 기울기 폭주(Exploding Gradient) · 장기 의존성(Long-term Dependency) · 기울기 클리핑(Gradient Clipping) · 다대일(Many-to-one) · 다대다(Many-to-many) · 일대다(One-to-many)</p>
 <blockquote>

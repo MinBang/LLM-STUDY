@@ -6644,10 +6644,10 @@ q_i, k_i \overset{\text{iid}}{\sim} (0, 1) \;\Rightarrow\; \mathrm{Var}(\mathbf{
 </table>
 <blockquote>
 <p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>CPU만으로 1분 안쪽에 끝까지 실행됩니다. 여기서 완성한 멀티헤드 어텐션은 <a href="https://github.com/MinBang/LLM-STUDY/blob/ccr-8d3e9f7e-6zg2qs/llmstudy/attention.py"><code>llmstudy/attention.py</code></a>에 정리해 두었고, 1.10 트랜스포머와 2막의 ViT, 미니 GPT에서 불러다 씁니다.</p>
+<p>CPU만으로 1분 안쪽에 끝까지 실행됩니다. 여기서 완성한 멀티헤드 어텐션은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/llmstudy/attention.py"><code>llmstudy/attention.py</code></a>에 정리해 두었고, 1.10 트랜스포머와 2막의 ViT, 미니 GPT에서 불러다 씁니다.</p>
 </blockquote>
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~7은 <a href="https://github.com/MinBang/LLM-STUDY/blob/ccr-8d3e9f7e-6zg2qs/act1-nlp-to-transformer/ch09-self-attention/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 8~9는 노트북의 7~8절이 그립니다. 코드를 실행하면 누구나 같은 그림을 다시 그릴 수 있습니다.</p>
+<p>이 장의 그림 1~7은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act1-nlp-to-transformer/ch09-self-attention/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 8~9는 노트북의 7~8절이 그립니다. 코드를 실행하면 누구나 같은 그림을 다시 그릴 수 있습니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
 <p>셀프 어텐션(Self-Attention) · 스케일드 닷-프로덕트 어텐션(Scaled Dot-Product Attention) · 멀티헤드 어텐션(Multi-Head Attention) · 헤드(Head) · 선형 변환(Linear Transformation, Projection) · 소프트맥스 포화(Softmax Saturation) · 패딩 마스크(Padding Mask) · 인과 마스크(Causal Mask) · 위치 임베딩(Position Embedding)</p>
 <blockquote>

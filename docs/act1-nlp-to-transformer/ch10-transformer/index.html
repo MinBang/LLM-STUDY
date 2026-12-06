@@ -6852,7 +6852,7 @@ PE_{pos} \cdot PE_{pos+k} = \sum_{i=0}^{d_{\text{model}}/2-1} \cos\left(\frac{k}
 <p>01은 CPU에서 20~25분(학습 15분 남짓), 02는 30분 남짓(위치 인코딩을 뺀 번역기 학습 15분, 블록 6개짜리 번역기의 짧은 학습 네 번)으로 끝까지 실행됩니다. 두 노트북 모두 1.7의 <a href="../ch07-seq2seq/01_build_seq2seq/">01_build_seq2seq.ipynb</a>가 저장한 토크나이저와, 1.7과 1.8의 01 노트북이 저장한 번역기를 불러오므로 그 노트북들을 먼저 실행하세요. 02는 01이 저장한 트랜스포머도 불러옵니다. 03은 Hugging Face에서 사전학습 번역 모델(300MB 안팎)을 내려받고, CPU에서 1분 안팎 걸립니다.</p>
 </blockquote>
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~7은 <a href="https://github.com/MinBang/LLM-STUDY/blob/ccr-8d3e9f7e-6zg2qs/act1-nlp-to-transformer/ch10-transformer/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 8~10은 노트북 01이, 그림 11~13은 노트북 02가 그립니다.</p>
+<p>이 장의 그림 1~7은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act1-nlp-to-transformer/ch10-transformer/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 8~10은 노트북 01이, 그림 11~13은 노트북 02가 그립니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
 <p>트랜스포머(Transformer) · 위치 인코딩(Positional Encoding) · 피드포워드 신경망(Feed-Forward Network, FFN) · 잔차 연결(Residual Connection) · 층 정규화(Layer Normalization) · Post-LN · Pre-LN · 인코더 블록(Encoder Block) · 디코더 블록(Decoder Block) · 메모리(Memory) · 마스크드 셀프 어텐션(Masked Self-Attention) · 크로스 어텐션(Cross-Attention) · 임베딩 가중치 공유(Weight Tying) · 워밍업(Warmup) · 레이블 스무딩(Label Smoothing)</p>
 <blockquote>

@@ -6473,7 +6473,7 @@ L = \mathbb{E}_{t,\, \mathbf{x}_0,\, \boldsymbol{\epsilon}}\left[\lVert \boldsym
 <p>CPU에서 01은 25분 남짓(학습 두 번에 10분씩), 02는 5분 남짓(DiT-XL/2 3분 반, SD-Turbo 1분 반) 걸립니다. 01은 2.1부터 써 온 MNIST를 씁니다. 처음 설계에서는 Fashion-MNIST를 쓰려 했지만, 2막에서 따라온 7을 직접 그리려고 손글씨 숫자로 바꿨습니다. 02는 <code>diffusers</code> 패키지가 필요하고, DiT-XL/2(3.2GB 남짓)와 SD-Turbo(fp16, 2.5GB 남짓)를 처음 한 번 내려받습니다. GPU가 있으면 훨씬 빠릅니다. 만든 함수는 <code>llmstudy/diffusion.py</code>에 담아 두었습니다.</p>
 </blockquote>
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~5는 <a href="https://github.com/MinBang/LLM-STUDY/blob/ccr-8d3e9f7e-6zg2qs/act2-transformer-everywhere/part3-generation/ch12-image-generation/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6~9는 노트북 01이, 그림 10~12는 노트북 02가 그립니다. 그림 5는 개념을 보여 주는 장난감 예로, 실제로 잰 길이 아닙니다.</p>
+<p>이 장의 그림 1~5는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/part3-generation/ch12-image-generation/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6~9는 노트북 01이, 그림 10~12는 노트북 02가 그립니다. 그림 5는 개념을 보여 주는 장난감 예로, 실제로 잰 길이 아닙니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
 <p>생성 모델(Generative Model) · 데이터 분포(Data Distribution) · 샘플링(Sampling) · 잠재 공간(Latent Space) · VAE(Variational Autoencoder) · GAN(Generative Adversarial Network) · 확산 모델(Diffusion Model) · 노이즈 스케줄(Noise Schedule) · DDPM(Denoising Diffusion Probabilistic Models) · DDIM(Denoising Diffusion Implicit Models) · U-Net · 잠재 확산(Latent Diffusion) · 분류기 없는 가이던스(Classifier-Free Guidance, CFG) · DiT(Diffusion Transformer) · adaLN-Zero · FID(Fréchet Inception Distance) · 플로 매칭(Flow Matching) · 증류(Distillation)</p>
 <blockquote>

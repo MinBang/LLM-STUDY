@@ -6443,7 +6443,7 @@
 <p>CPU에서 01은 22분 남짓(학습 21분), 02는 35분 남짓(모델 7개를 5분 남짓씩 학습), 03은 3분 남짓(가중치를 처음 내려받는 시간은 빼고) 걸립니다. 01과 02는 NSMC(20MB 남짓)를 처음 한 번 내려받습니다(앞 장에서 이미 했다면 건너뜁니다). 03은 설정 파일 10개(모델마다 수 KB)와 Qwen2.5-0.5B의 가중치(1GB 남짓)를 처음 한 번 내려받습니다. 만든 부품과 모델은 <code>llmstudy/modern.py</code>에 담아 두었습니다.</p>
 </blockquote>
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~6은 <a href="https://github.com/MinBang/LLM-STUDY/blob/ccr-8d3e9f7e-6zg2qs/act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 7은 노트북 01이, 그림 8은 노트북 02가, 그림 9와 10은 노트북 03이 그립니다.</p>
+<p>이 장의 그림 1~6은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 7은 노트북 01이, 그림 8은 노트북 02가, 그림 9와 10은 노트북 03이 그립니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
 <p>RMSNorm(Root Mean Square Normalization) · RoPE(Rotary Position Embedding) · SiLU(Sigmoid Linear Unit) · SwiGLU(Swish-Gated Linear Unit) · KV 캐시(Key-Value Cache) · 멀티쿼리 어텐션(Multi-Query Attention, MQA) · 그룹쿼리 어텐션(Grouped-Query Attention, GQA) · FlashAttention(FlashAttention) · 전문가 혼합(Mixture of Experts, MoE) · 라우터(Router) · 부하 균형 손실(Load Balancing Loss)</p>
 <blockquote>

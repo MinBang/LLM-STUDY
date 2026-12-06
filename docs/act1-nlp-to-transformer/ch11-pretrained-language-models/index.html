@@ -6728,7 +6728,7 @@ L_{\text{MLM}} = -\frac{1}{|\mathcal{M}|}\sum_{i \in \mathcal{M}} \log P(x_i \mi
 <p>01은 CPU에서 25분 안팎(사전학습 14분, 미세조정 6분), 02는 20~25분(정답 수를 바꾼 미세조정 10분, 처음부터 학습 6분, GPT식과 BERT식 학습 4분)이 걸립니다. 02는 01이 저장한 미니 BERT와, 1.7의 <a href="../ch07-seq2seq/01_build_seq2seq/">01_build_seq2seq.ipynb</a>가 저장한 토크나이저, 1.10의 <a href="../ch10-transformer/01_build_transformer/">01_build_transformer.ipynb</a>가 저장한 번역기를 불러오므로 그 노트북들을 먼저 실행하세요. 03은 Hugging Face에서 <code>klue/bert-base</code>(400MB 남짓)를 내려받고 CPU에서 8분 안팎 걸립니다. 6절(정답 전부로 미세조정)은 GPU가 있을 때만 실행됩니다.</p>
 </blockquote>
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~5는 <a href="https://github.com/MinBang/LLM-STUDY/blob/ccr-8d3e9f7e-6zg2qs/act1-nlp-to-transformer/ch11-pretrained-language-models/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6은 노트북 01이, 그림 7과 8은 노트북 02가 그립니다.</p>
+<p>이 장의 그림 1~5는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act1-nlp-to-transformer/ch11-pretrained-language-models/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6은 노트북 01이, 그림 7과 8은 노트북 02가 그립니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
 <p>전이 학습(Transfer Learning) · 사전학습(Pre-training) · 미세조정(Fine-tuning) · 자기지도 학습(Self-supervised Learning) · 레이블(Label) · 문맥 임베딩(Contextual Embedding) · 특징 기반 방법(Feature-based Approach) · 인과 언어 모델링(Causal Language Modeling) · 디코더 전용(Decoder-only) · 마스크 언어 모델링(Masked Language Modeling, MLM) · 인코더 전용(Encoder-only) · 다음 문장 예측(Next Sentence Prediction, NSP) · [SEP] 토큰(Separator Token) · [CLS] 토큰(Classification Token) · GELU(Gaussian Error Linear Unit) · 과제 헤드(Task Head) · 벤치마크(Benchmark)</p>
 <blockquote>
