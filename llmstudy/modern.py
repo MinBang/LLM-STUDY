@@ -21,7 +21,7 @@ __all__ = ["RMSNorm", "rope_angles", "apply_rope", "Attention", "MLP", "SwiGLU",
 
 
 class RMSNorm(nn.Module):
-    """RMSNorm(x) = x / sqrt(mean(x²) + eps) ⊙ g. 층 정규화에서 평균 빼기와 치우침(β)을 뺀 것."""
+    """RMSNorm(x) = x / sqrt(mean(x²) + eps) ⊙ g. 층 정규화에서 평균 빼기와 편향(β)을 뺀 것."""
 
     def __init__(self, d, eps=1e-6):
         super().__init__()
@@ -155,7 +155,7 @@ class ModernBlock(nn.Module):
     def __init__(self, d_model, n_heads, d_ff, norm="rms", ffn="swiglu", n_kv_heads=None, rope=True,
                  n_experts=0, top_k=2):
         super().__init__()
-        bias = norm == "ln"                                  # GPT-2식은 치우침이 있고, LLaMA식은 없다
+        bias = norm == "ln"                                  # GPT-2식은 편향이 있고, LLaMA식은 없다
         make_norm = (lambda: nn.LayerNorm(d_model)) if norm == "ln" else (lambda: RMSNorm(d_model))
         self.norm1, self.norm2 = make_norm(), make_norm()
         self.attn = Attention(d_model, n_heads, n_kv_heads, rope=rope, bias=bias)
@@ -174,7 +174,7 @@ class ModernBlock(nn.Module):
 class ModernGPT(nn.Module):
     """부품을 골라 끼우는 미니 GPT.
 
-    norm: "ln"(층 정규화, 치우침 있음) 또는 "rms"(RMSNorm, 치우침 없음)
+    norm: "ln"(층 정규화, 편향 있음) 또는 "rms"(RMSNorm, 편향 없음)
     pos: "learned"(학습하는 위치 임베딩을 더함) 또는 "rope"(쿼리·키를 회전)
     ffn: "relu", "gelu"(4d짜리 MLP) 또는 "swiglu"(2/3 × 4d짜리 SwiGLU)
     n_kv_heads: 키·값 헤드 수(None이면 n_heads와 같음 = 보통의 멀티헤드 어텐션)

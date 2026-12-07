@@ -78,9 +78,9 @@
 memory_bytes = 16 * n_params        # 활성값은 따로
 ```
 
-## 2. 파라미터 효율적 미세조정(PEFT)의 계보
+## 2. 매개변수 효율적 미세조정(PEFT)의 계보
 
-해결책은 **학습하는 매개변수를 줄이는 것**입니다. 대부분을 얼려 두면 그 몫의 기울기와 Adam 상태가 필요 없습니다. 이런 방법들을 **파라미터 효율적 미세조정**(Parameter-Efficient Fine-Tuning, PEFT)이라고 합니다. 2.10의 실습 02에서 위쪽 8층만 학습한 것도 가장 단순한 PEFT입니다.
+해결책은 **학습하는 매개변수를 줄이는 것**입니다. 대부분을 얼려 두면 그 몫의 기울기와 Adam 상태가 필요 없습니다. 이런 방법들을 **매개변수 효율적 미세조정**(Parameter-Efficient Fine-Tuning, PEFT)이라고 합니다. 2.10의 실습 02에서 위쪽 8층만 학습한 것도 가장 단순한 PEFT입니다.
 
 - **어댑터**(adapter, 2019): 층 사이에 작은 병목 신경망을 끼워 넣고 그것만 학습합니다. 추론할 때도 끼운 층만큼 계산이 늡니다.
 - **프롬프트 튜닝**(prompt tuning, 2021): 입력 앞에 붙이는 '가짜 토큰'의 임베딩 몇 개만 학습합니다. 매개변수는 아주 적지만, 모델이 작으면 성능이 떨어집니다.
@@ -252,6 +252,9 @@ RAG가 틀렸을 때는 검색과 읽기 가운데 어디서 틀렸는지부터 
 2.0부터 따라온 7을, 이 장에서는 두 가지로 다시 만났습니다.
 
 - **4비트의 가장 큰 눈금(실습 01)**: 4비트 absmax 양자화의 정수는 −7부터 7까지 15개뿐이고, 7은 가장 큰 절댓값의 자리입니다. 미니 GPT의 1층 쿼리 행렬 첫 행(값 128개)을 4비트로 바꾸자, 7에 놓인 값은 최댓값(0.2585)을 포함해 2개뿐이었고(−7에는 0개) 128개 가운데 102개가 −3~3에 몰렸습니다. 큰 값 몇 개가 눈금을 정하고, 나머지는 좁은 눈금에 몰립니다. 이상값이 4비트 양자화를 어렵게 만드는 까닭이 이 숫자 하나에 담겨 있습니다.
+
+![4비트 정수 눈금별 값의 개수를 그린 막대그래프. 제목은 '4비트 absmax: 가장 큰 절댓값이 7에, 나머지는 0 근처에 몰린다'. 가로축은 4비트 정수 눈금 −7부터 7까지, 세로축은 값의 개수이다. 보라 막대는 −7이 0개, −6이 2개, −5가 5개, −4가 7개, −3이 14개, −2가 13개, −1이 14개, 0이 15개, 1이 21개(가장 높음), 2가 13개, 3이 12개, 4가 6개, 5와 6이 2개씩이고, 맨 오른쪽 7의 막대 2개만 주황이다. 값 128개 가운데 102개가 −3~3에 몰려 있다.](images/fig07_int4_levels.png)
+
 - **오픈북으로 찾은 7(실습 02)**: '2.0장에서 seven이라고 말한 1초짜리 소리는 숫자 몇 개의 줄인가요?'라고 묻자, 질문만으로는 '7개의 줄로 표현할 수 있습니다'처럼 지어냈습니다. RAG로는 2.5장의 '7로 돌아가기' 절에서 '2.0에서 seven은 숫자 16,000개의 줄이었고…'라는 청크를 찾아(유사도 0.882) '숫자 16,000개의 줄입니다'라고 답했습니다. 이 강의가 7을 따라온 기록이, 그대로 모델의 오픈북이 되었습니다.
 
 2막의 세 실로 이 장을 돌아보면 이렇습니다.
@@ -305,7 +308,7 @@ RAG가 틀렸을 때는 검색과 읽기 가운데 어디서 틀렸는지부터 
 
 ## 새로 나오는 용어
 
-파라미터 효율적 미세조정(Parameter-Efficient Fine-Tuning, PEFT) · 어댑터(Adapter) · 프롬프트 튜닝(Prompt Tuning) · LoRA(Low-Rank Adaptation) · 랭크(Rank) · 특잇값 분해(Singular Value Decomposition, SVD) · 양자화(Quantization) · absmax 양자화(Absmax Quantization) · 이상값(Outlier) · 혼합 정밀도(Mixed Precision) · QLoRA(Quantized LoRA) · 검색 증강 생성(Retrieval-Augmented Generation, RAG) · 문장 임베딩(Sentence Embedding) · 벡터 데이터베이스(Vector Database) · 청크(Chunk)
+매개변수 효율적 미세조정(Parameter-Efficient Fine-Tuning, PEFT) · 어댑터(Adapter) · 프롬프트 튜닝(Prompt Tuning) · LoRA(Low-Rank Adaptation) · 랭크(Rank) · 특잇값 분해(Singular Value Decomposition, SVD) · 양자화(Quantization) · absmax 양자화(Absmax Quantization) · 이상값(Outlier) · 혼합 정밀도(Mixed Precision) · QLoRA(Quantized LoRA) · 검색 증강 생성(Retrieval-Augmented Generation, RAG) · 문장 임베딩(Sentence Embedding) · 벡터 데이터베이스(Vector Database) · 청크(Chunk)
 
 > 쉬운 설명은 [용어 사전](../../../GLOSSARY.md)에 있습니다.
 
