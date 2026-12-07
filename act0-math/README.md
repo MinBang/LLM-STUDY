@@ -33,7 +33,7 @@
 
 ## 1막·2막에서 필요한 수학
 
-각 장의 README에 적은 '미리 알아 둘 수학'을 영역별로 모았습니다. 0막의 장을 정할 때 이 표가 체크리스트가 됩니다.
+1·2막 각 장의 README에 적은 '미리 알아 둘 수학'을 영역별로 모았습니다. 어느 장에서 어떤 수학이 쓰이는지 한눈에 볼 수 있습니다.
 
 ### 선형대수
 
@@ -101,4 +101,4 @@
 | 부동소수점과 수의 표현 | [2.11 적은 자원으로 고쳐 쓰기 — LoRA와 RAG](../act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/README.md) | [2.11](../act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/README.md) | 혼합 정밀도 학습, 양자화 |
 | 동적 계획법 | [2.6 듣는 트랜스포머 — 음성 인식(ASR)](../act2-transformer-everywhere/part2-speech/ch06-speech-recognition/README.md) | [2.6](../act2-transformer-everywhere/part2-speech/ch06-speech-recognition/README.md) | CTC 손실 계산 |
 
-> 표의 '처음 쓰이는 장'과 '쓰이는 장'은 1·2막 각 장의 README에 적은 '미리 알아 둘 수학'을 모은 것입니다. 0막의 장 구성은 이 표를 빠짐없이 덮도록 정했습니다. 선형대수는 0.1~0.3, 지수와 로그·부동소수점은 0.4, 미적분과 최적화는 0.5, 확률과 통계·동적 계획법은 0.6, 정보이론은 0.7, 신호와 주기는 0.8에서 다룹니다.
+> 0막은 이 표의 개념을 빠짐없이 다룹니다. 선형대수는 0.1~0.3, 지수와 로그·부동소수점은 0.4, 미적분과 최적화는 0.5, 확률과 통계·동적 계획법은 0.6, 정보이론은 0.7, 신호와 주기는 0.8에서 다룹니다.
