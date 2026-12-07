@@ -64,6 +64,7 @@ function footer(text) {
     await page.addStyleTag({ content: fontCSS(job.base) });
     await page.evaluate(([base, site]) => {
       document.querySelectorAll("details").forEach((d) => { d.open = true; });           // 접어 둔 답도 PDF에 싣는다
+      if (window.markLabels) window.markLabels();                                          // 이름표 문단은 뒤 내용과 붙인다(print.js)
       document.querySelectorAll("a[href]").forEach((a) => {                                // 링크는 실제 사이트 주소로
         if (a.href.startsWith(base)) a.href = site + a.href.slice(base.length);
       });
@@ -73,18 +74,9 @@ function footer(text) {
       let last = -1;
       hs.forEach((h, i) => { if (/^\d+\.\s/.test(h.textContent.trim())) { h.style.breakBefore = "page"; last = i; } });
       if (last >= 0 && hs[last + 1]) hs[last + 1].style.breakBefore = "page";
-      // 새 쪽에서 시작하는 절 바로 앞의 문단은 통째로 옮겨, 두세 줄만 빈 쪽에 남지 않게 한다
-      hs.forEach((h) => {
-        const prev = h.previousElementSibling;
-        if (h.style.breakBefore === "page" && prev && prev.matches("p")) prev.style.breakInside = "avoid";
-      });
-      // 장 끝의 '→ 다음: …' 줄은 앞 문단과 함께 둔다(그 문단도 쪼개지 않는다)
+      // 장 끝의 '→ 다음: …' 줄은 앞 문단과 함께 둔다(앞 문단의 마지막 몇 줄이 함께 넘어간다)
       document.querySelectorAll("article p").forEach((p) => {
-        if (/^→\s*(다음|처음으로)/.test(p.textContent.trim())) {
-          p.style.breakBefore = "avoid-page";
-          const prev = p.previousElementSibling;
-          if (prev && prev.matches("p")) prev.style.breakInside = "avoid";
-        }
+        if (/^→\s*(다음|처음으로)/.test(p.textContent.trim())) p.style.breakBefore = "avoid-page";
       });
       // 제목 바로 뒤에 그림이 오면 제목과 그림을 한 덩어리로 묶는다(그림만 다음 쪽으로 넘어가 제목이 홀로 남지 않게)
       document.querySelectorAll("article h2, article h3, article h4").forEach((h) => {

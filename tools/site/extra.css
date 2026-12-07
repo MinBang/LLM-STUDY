@@ -56,6 +56,8 @@
 @media print {
   .hl-ui, .nav-toggle, .toc-toggle, .md-content__button, .md-clipboard, .nb-links { display: none !important; }
   .md-typeset img { break-inside: avoid; }
+  /* 세로로 아주 긴 그림은 쪽 높이의 60% 남짓까지만 키워, 쪽 아래 남은 자리에 들어가지 못해 큰 빈칸을 남기는 일을 줄인다 */
+  .md-typeset p > img { max-height: 700px; width: auto; }
   /* 종이에서는 본문이 쪽 폭을 다 쓰게 하고, 표는 쪽 폭에 맞춰 넓힌다(화면처럼 내용 폭으로 줄어들면 칸이 좁아져 글이 잘게 꺾인다) */
   .md-grid, .md-main__inner, .md-content { max-width: none !important; margin: 0 !important; }
   .md-content__inner { margin: 0 !important; padding: 0 !important; }
@@ -63,20 +65,23 @@
   .md-typeset table:not([class]) { display: table !important; width: 100% !important; font-size: 0.7rem; }
   .md-typeset table:not([class]) th, .md-typeset table:not([class]) td { padding: 0.45em 0.65em; word-break: keep-all; overflow-wrap: anywhere; }
   .md-typeset table:not([class]) tr { break-inside: avoid; }
-  /* 쪽 나눔: 제목과 이름표('① 수식' 같은 굵은 글 한 줄), 표·수식·코드·목록을 여는 문장은 뒤의 내용과 같은 쪽에 둔다 */
+  /* 쪽 나눔: 제목과 이름표('① 수식'처럼 굵은 글만 있는 문단, print.js가 keep-next를 단다), 표·수식·코드·목록을 여는 문장은
+     뒤의 내용과 같은 쪽에 둔다 */
   .md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4, .md-typeset h5, .md-typeset h6 { break-after: avoid-page; break-inside: avoid; }
-  .md-typeset p:has(> strong:only-child), .md-typeset p:has(+ .md-typeset__scrollwrap), .md-typeset p:has(+ .arithmatex),
+  .md-typeset p.keep-next, .md-typeset p:has(+ .md-typeset__scrollwrap), .md-typeset p:has(+ .arithmatex),
   .md-typeset p:has(+ .highlight), .md-typeset p:has(+ pre), .md-typeset p:has(+ ul), .md-typeset p:has(+ ol),
   .md-typeset p:has(+ blockquote) { break-after: avoid-page; }
   .md-typeset p { orphans: 3; widows: 3; }
-  /* 수식, 코드, '잠깐' 상자, 그림, 목록 항목은 쪽을 가로질러 쪼개지 않는다. 표는 머리글 바로 뒤에서 끊지 않는다 */
-  .md-typeset .arithmatex, .md-typeset .katex-display, .md-typeset .highlight, .md-typeset pre, .md-typeset blockquote,
+  /* 수식, 코드, 그림, 목록 항목, 표의 행은 쪽을 가로질러 쪼개지 않는다 */
+  .md-typeset .arithmatex, .md-typeset .katex-display, .md-typeset .highlight, .md-typeset pre,
   .md-typeset li, .md-typeset p:has(> img) { break-inside: avoid; }
+  /* 목록·표·상자는 통째로 옮기지 않고(아래에 큰 빈칸이 생기므로) 나뉠 수 있게 하되, 첫 항목과 마지막 항목은
+     이웃 항목과 붙여 한 항목만 홀로 넘어가지 않게 한다. 표는 머리글이 다음 쪽에도 다시 나온다 */
+  .md-typeset ul > li:first-child, .md-typeset ol > li:first-child { break-after: avoid-page; }
+  .md-typeset ul > li:last-child:not(:first-child), .md-typeset ol > li:last-child:not(:first-child) { break-before: avoid-page; }
   .md-typeset table:not([class]) thead { display: table-header-group; }
   .md-typeset table:not([class]) tbody tr:first-child { break-before: avoid-page; }
-  /* 짧은 목록(8항목 이하)과 짧은 표(6행 이하)는 통째로 한 쪽에 둔다(마지막 한두 항목만 다음 쪽으로 넘어가지 않게) */
-  .md-typeset ul:has(> li:nth-child(-n+8):last-child), .md-typeset ol:has(> li:nth-child(-n+8):last-child),
-  .md-typeset__scrollwrap:has(tbody tr:nth-child(-n+6):last-child) { break-inside: avoid; }
+  .md-typeset table:not([class]) tbody tr:last-child:not(:first-child) { break-before: avoid-page; }
 }
 /* 장·막 제목 옆의 'PDF' 내려받기 버튼(build_site.py가 단다) */
 .md-typeset .md-content__button.pdf-download { display: inline-flex; align-items: center; gap: 0.15rem; width: auto;
