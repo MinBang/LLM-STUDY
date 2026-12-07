@@ -92,5 +92,56 @@ def fig01_course_map():
     save(fig, "fig01_course_map.png")
 
 
+def fig02_act1_chain():
+    """1막의 줄거리: 앞 모델이 남긴 문제를 다음 모델이 푼다.
+
+    같은 크기의 상자 열 개를 다섯 개씩 두 줄로 놓는다. 화살표가 뜻하는 '앞 모델의 한계'는 화살표 바로 위,
+    상자 사이 칸의 가운데에 적는다. 웹 페이지의 좁은 본문 폭에서도 읽히도록 그림 폭을 줄이고 글자를 키웠다.
+    """
+    nodes = [("1.1", "규칙 기반", "1950~1980년대"), ("1.1", "통계 n-gram", "1990년대~"),
+             ("1.4", "신경망 언어 모델\nWord2Vec", "2003 · 2013"), ("1.5", "RNN", "1990 · 2010"),
+             ("1.6", "LSTM · GRU", "1997 · 2014"), ("1.7", "Seq2Seq", "2014"), ("1.8", "어텐션", "2014"),
+             ("1.9 · 1.10", "트랜스포머", "2017"), ("1.11", "사전학습\nELMo·GPT·BERT", "2018"),
+             ("2.0~2.13", "2막: 이미지, 음성,\n생성, 멀티모달", "2020~")]
+    problems = ["규칙을 다\n적을 수 없다", "처음 보는 조합에 약하다\n(희소성)", "단어 순서와\n문맥을 모른다",
+                "긴 문장의 앞부분을 잊는다\n(기울기 소실)", "길이가 다른 문장으로 바꿀 수 없다",
+                "문장 전체를 벡터 하나에\n담기 벅차다(병목)", "RNN이라 느리고\n병렬화가 어렵다",
+                "과제마다 처음부터\n학습한다", ""]
+    W, H, STEP, X0 = 1.85, 1.15, 2.4, 0.1          # 모든 상자는 같은 크기
+    rows_y = [3.3, 0.75]                           # 두 줄의 상자 가운데 높이
+    fig, ax = plt.subplots(figsize=(11.6, 4.6))
+    ax.set_xlim(0, 11.6)
+    ax.set_ylim(0.1, 4.6)
+    ax.axis("off")
+    centers = []
+    for k, (ch, name, year) in enumerate(nodes):
+        row, col = divmod(k, 5)
+        x, cy = X0 + col * STEP, rows_y[row]
+        if name.startswith("2막"):
+            fc, ec, lw, fs = "white", INK, 1.8, 11.5
+        elif name in ("트랜스포머",) or name.startswith("사전학습"):
+            fc, ec, lw, fs = DATA_SOFT, DATA, 1.3, 13
+        else:
+            fc, ec, lw, fs = NEUTRAL_FILL, INK_2, 1.0, 13
+        ax.add_patch(FancyBboxPatch((x, cy - H / 2), W, H, boxstyle="round,pad=0,rounding_size=0.07", fc=fc, ec=ec, lw=lw))
+        ax.text(x + 0.08, cy + H / 2 - 0.07, ch, ha="left", va="top", fontsize=9, color=INK_2)
+        ax.text(x + W / 2, cy + 0.04, name, ha="center", va="center", fontsize=fs, weight="bold", color=INK, linespacing=1.1)
+        ax.text(x + W / 2, cy - 0.38, year, ha="center", va="center", fontsize=10.5, color=INK_2)
+        centers.append((x, cy))
+    for k, text in enumerate(problems):
+        (x1, y1), (x2, y2) = centers[k], centers[k + 1]
+        if y1 == y2:                               # 같은 줄: 옆 상자로. 한계는 화살표 위(상자 윗줄 높이)에 적는다
+            ya = y1 + 0.2
+            arrow(ax, (x1 + W + 0.05, ya), (x2 - 0.05, ya), color=INK_2, lw=1.6, ms=14)
+            ax.text((x1 + W + x2) / 2, y1 + H / 2 + 0.08, text, ha="center", va="bottom", fontsize=11.5, color=INK,
+                    linespacing=1.15)
+        else:                                      # 첫 줄 끝 → 둘째 줄 처음
+            xs, xe, ym = x1 + W / 2, x2 + W / 2, 2.05
+            ax.plot([xs, xs, xe], [y1 - H / 2 - 0.04, ym, ym], color=INK_2, lw=1.6, solid_capstyle="round")
+            arrow(ax, (xe, ym), (xe, y2 + H / 2 + 0.05), color=INK_2, lw=1.6, ms=14)
+            ax.text((xs + xe) / 2, ym + 0.08, text, ha="center", va="bottom", fontsize=11.5, color=INK)
+    save(fig, "fig02_act1_chain.png")
+
 if __name__ == "__main__":
     fig01_course_map()
+    fig02_act1_chain()

@@ -6855,15 +6855,16 @@ for image, q in [(memory, "이 그래프에서 메모리가 가장 많이 드는
         <span class="p">(</span><span class="s2">"제목 없음"</span><span class="p">,</span> <span class="n">doors_cut</span><span class="p">,</span> <span class="s2">"이 그림을 한 문장으로 설명해 주세요."</span><span class="p">),</span>
         <span class="p">(</span><span class="s2">"제목 있음"</span><span class="p">,</span> <span class="n">doors</span><span class="p">,</span> <span class="s2">"문에 흰색으로 쓰인 글자를 그림마다 읽어 주세요."</span><span class="p">),</span>
         <span class="p">(</span><span class="s2">"제목 없음"</span><span class="p">,</span> <span class="n">doors_cut</span><span class="p">,</span> <span class="s2">"문에 흰색으로 쓰인 글자를 그림마다 읽어 주세요."</span><span class="p">)]</span>
+<span class="n">readings</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="s2">" / "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span> <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">)</span>  <span class="c1"># 그림마다 읽은 글자만</span>
 <span class="n">answers</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">image</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">runs</span><span class="p">:</span>
     <span class="n">a</span><span class="p">,</span> <span class="n">sec</span> <span class="o">=</span> <span class="n">ask</span><span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span>
     <span class="n">answers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">] [</span><span class="si">{</span><span class="n">sec</span><span class="si">:</span><span class="s2">4.1f</span><span class="si">}</span><span class="s2">초] </span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="se">\n</span><span class="s2">  → </span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">shown</span> <span class="o">=</span> <span class="n">readings</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="k">if</span> <span class="n">q</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"문에"</span><span class="p">)</span> <span class="k">else</span> <span class="n">a</span>       <span class="c1"># 글자 읽기는 그림마다 읽은 글자만 보인다</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">] [</span><span class="si">{</span><span class="n">sec</span><span class="si">:</span><span class="s2">4.1f</span><span class="si">}</span><span class="s2">초] </span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="se">\n</span><span class="s2">  → </span><span class="si">{</span><span class="n">shown</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">13</span><span class="p">,</span> <span class="mf">5.4</span><span class="p">),</span> <span class="n">gridspec_kw</span><span class="o">=</span><span class="p">{</span><span class="s2">"width_ratios"</span><span class="p">:</span> <span class="p">[</span><span class="mf">1.55</span><span class="p">,</span> <span class="mi">1</span><span class="p">]})</span>
 <span class="n">wrap</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">textwrap</span><span class="o">.</span><span class="n">wrap</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">),</span> <span class="mi">34</span><span class="p">))</span>
-<span class="n">readings</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">s</span><span class="p">:</span> <span class="s2">" / "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">s</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span> <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">)</span>  <span class="c1"># 그림마다 읽은 글자만</span>
 <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="p">(</span><span class="n">image</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">a_desc</span><span class="p">,</span> <span class="n">a_read</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([(</span><span class="n">doors</span><span class="p">,</span> <span class="s2">"제목 있음"</span><span class="p">,</span> <span class="n">answers</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">answers</span><span class="p">[</span><span class="mi">2</span><span class="p">]),</span>
                                                      <span class="p">(</span><span class="n">doors_cut</span><span class="p">,</span> <span class="s2">"제목 없음"</span><span class="p">,</span> <span class="n">answers</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">answers</span><span class="p">[</span><span class="mi">3</span><span class="p">])]):</span>
     <span class="n">axes</span><span class="p">[</span><span class="n">row</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
@@ -6887,15 +6888,16 @@ runs = [("제목 있음", doors, "이 그림을 한 문장으로 설명해 주�
         ("제목 없음", doors_cut, "이 그림을 한 문장으로 설명해 주세요."),
         ("제목 있음", doors, "문에 흰색으로 쓰인 글자를 그림마다 읽어 주세요."),
         ("제목 없음", doors_cut, "문에 흰색으로 쓰인 글자를 그림마다 읽어 주세요.")]
+readings = lambda s: " / ".join(line.split(":", 1)[1].strip() for line in s.splitlines() if ":" in line)  # 그림마다 읽은 글자만
 answers = []
 for label, image, q in runs:
     a, sec = ask(image, q)
     answers.append(a)
-    print(f"[{label}] [{sec:4.1f}초] {q}\n  → {a}\n")
+    shown = readings(a) if q.startswith("문에") else a       # 글자 읽기는 그림마다 읽은 글자만 보인다
+    print(f"[{label}] [{sec:4.1f}초] {q}\n  → {shown}\n")
 
 fig, axes = plt.subplots(2, 2, figsize=(13, 5.4), gridspec_kw={"width_ratios": [1.55, 1]})
 wrap = lambda s: "\n".join(textwrap.wrap(s.replace("\n", " "), 34))
-readings = lambda s: " / ".join(line.split(":", 1)[1].strip() for line in s.splitlines() if ":" in line)  # 그림마다 읽은 글자만
 for row, (image, label, a_desc, a_read) in enumerate([(doors, "제목 있음", answers[0], answers[2]),
                                                      (doors_cut, "제목 없음", answers[1], answers[3])]):
     axes[row, 0].imshow(image)
@@ -6942,10 +6944,7 @@ print(f"노트북 전체 실행 시간: {(time.time() - START) / 60:.1f}분")</d
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>[제목 있음] [13.5초] 문에 흰색으로 쓰인 글자를 그림마다 읽어 주세요.
-  → 처맞 0: 7
-처맞 1: 6
-처맞 2: EC
-처맞 3: q
+  → 7 / 6 / EC / q
 
 </pre>
 </div>
@@ -6954,10 +6953,7 @@ print(f"노트북 전체 실행 시간: {(time.time() - START) / 60:.1f}분")</d
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>[제목 없음] [14.3초] 문에 흰색으로 쓰인 글자를 그림마다 읽어 주세요.
-  → 씨앗 0: ΠΑ
-씨앗 1: Β
-씨앗 2: ΕΣ
-씨앗 3: Η
+  → ΠΑ / Β / ΕΣ / Η
 
 </pre>
 </div>
@@ -6985,7 +6981,7 @@ print(f"노트북 전체 실행 시간: {(time.time() - START) / 60:.1f}분")</d
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>제목이 있는 그림을 설명하라고 하자 '붉은 나무 문에 흰색으로 '7'이라는 숫자가 새겨진 모습'이라고 답했습니다. 네 장 어디에도 7은 없습니다. 맨 위 제목의 'the number 7'을 읽고 그것을 믿은 것입니다. 글자를 하나씩 읽으라고 해도 첫 번째 문을 '7'로 읽었습니다. 이때는 그림마다 붙은 작은 이름표 '씨앗 0~3'마저 엉뚱한 글자로 잘못 옮겨 적었습니다(위 출력). 그래서 그림에는 이름표를 빼고 그림마다 읽은 글자만 옮겼습니다.</p>
+<p>제목이 있는 그림을 설명하라고 하자 '붉은 나무 문에 흰색으로 '7'이라는 숫자가 새겨진 모습'이라고 답했습니다. 네 장 어디에도 7은 없습니다. 맨 위 제목의 'the number 7'을 읽고 그것을 믿은 것입니다. 글자를 하나씩 읽으라고 해도 첫 번째 문을 '7'로 읽었습니다. 이때는 그림마다 붙은 작은 이름표 '씨앗 0~3'마저 엉뚱한 글자로 잘못 옮겨 적었습니다. 그래서 출력과 그림에는 이름표를 빼고 그림마다 읽은 글자만 보였습니다.</p>
 <p>제목만 잘라 내자 설명에서 7이 사라졌고('흰색 글자들'), 글자도 'ΠΑ, Β, ΕΣ, Η'처럼 그림에 실제로 있는 모양에 가깝게 읽었습니다. 같은 그림인데 위에 적힌 글 한 줄이 답을 바꾼 것입니다. 비전-언어 모델은 그림 속 글을 아주 잘 읽기 때문에, 오히려 그 글에 쉽게 끌려갑니다. 그림 속에 적어 둔 지시문으로 모델을 속이는 공격(프롬프트 주입)이 가능한 까닭이기도 합니다.</p>
 </div>
 </div>
