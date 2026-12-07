@@ -202,7 +202,7 @@ def fig02_bert_vs_mae():
             ax.add_patch(Rectangle((xx, y - 0.55 - s), s, s, fill=False, ec=IMAGE_C, lw=0.9))
     ax.text(16 * (s + gap) + 0.3, y + s / 2, "맞힐 것: 가린 조각의 픽셀\n(조각마다 숫자 49개)", fontsize=10.5,
             color=INK_2, va="center", linespacing=1.4)
-    ax.text(0.0, -0.45, "픽셀은 이웃과 거의 같습니다. 조금만 가리면 옆 조각을 이어 붙여 쉽게 메꾸므로, 많이 가려야 '그림 전체'를 "
+    ax.text(0.0, -0.45, "픽셀은 이웃과 거의 같습니다. 조금만 가리면 옆 조각을 이어 붙여 쉽게 메우므로, 많이 가려야 '그림 전체'를 "
             "이해해야 풀리는 문제가 됩니다.", fontsize=10.5, color=INK_2)
     save(fig, "fig02_bert_vs_mae.png")
 

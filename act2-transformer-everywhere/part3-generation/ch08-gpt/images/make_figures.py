@@ -178,18 +178,20 @@ def fig04_topk_topp():
 
 def fig05_tokens_vs_params():
     """모델 크기와 학습 토큰 수: 친칠라의 D ≈ 20N 선과 실제 모델들."""
-    models = [("GPT-3", 175e9, 300e9, (-150, -30)), ("Gopher", 280e9, 300e9, (10, -30)),
-              ("Chinchilla", 70e9, 1.4e12, (-150, 8)), ("LLaMA 65B", 65e9, 1.4e12, (10, -28)),
-              ("Llama 3 8B", 8e9, 15e12, (10, -8)), ("Qwen2.5-0.5B", 0.5e9, 18e12, (10, -8))]
+    # (이름, N, D, 글자 위치(점에서 떨어진 거리, 포인트), 글자 정렬). 점이 겹치는 Chinchilla와 LLaMA 65B는 선으로 잇는다.
+    models = [("GPT-3", 175e9, 300e9, (-25, -42), "right"), ("Gopher", 280e9, 300e9, (15, -42), "left"),
+              ("LLaMA 65B", 65e9, 1.4e12, (-30, 34), "right"), ("Chinchilla", 70e9, 1.4e12, (34, -14), "left"),
+              ("Llama 3 8B", 8e9, 15e12, (14, -2), "left"), ("Qwen2.5-0.5B", 0.5e9, 18e12, (-6, 24), "left")]
     fig, ax = plt.subplots(figsize=(9, 5.2))
     n = np.geomspace(1e8, 1e12, 50)
     ax.loglog(n, 20 * n, "--", color=INK_2, lw=1.2)
     ax.text(3e9, 1.4e10, "친칠라의 컴퓨트 최적: D ≈ 20N", fontsize=10, color=INK_2)
-    for name, N, D, off in models:
+    for name, N, D, off, ha in models:
         color = ACCENT if D < 20 * N else (DATA if D < 100 * N else SOUND_C)
-        ax.loglog(N, D, "o", ms=10, color=color)
+        ax.loglog(N, D, "o", ms=10, color=color, mec="white", mew=1.2)
         ax.annotate(f"{name}\n(매개변수 하나에 토큰 {D / N:,.0f}개)", (N, D), textcoords="offset points", xytext=off,
-                    fontsize=9, color=INK)
+                    ha=ha, va="center", fontsize=9, color=INK,
+                    arrowprops=dict(arrowstyle="-", color=FADED, lw=0.8, shrinkA=2, shrinkB=6))
     ax.set_xlim(1e8, 2e12)
     ax.set_ylim(1e10, 1e14)
     ax.set_xlabel("매개변수 수 N (로그 눈금)")

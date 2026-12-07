@@ -222,11 +222,11 @@ def seesaw(ax, xs, ws, colors, title, xlim=(0, 10)):
 
 
 def fig05_seesaw():
-    """평균 = 시소의 받침점. 가중 평균 = 무게가 다른 공들의 받침점."""
+    """평균 = 시소의 받침점. 가중평균 = 무게가 다른 공들의 받침점."""
     fig, axes = plt.subplots(1, 2, figsize=(13.5, 3.8))
     m = seesaw(axes[0], [2, 3, 5, 6, 9], [1] * 5, [DATA] * 5, "평균: 같은 무게의 공 2, 3, 5, 6, 9 → 받침점 5에서 수평")
     axes[0].text(5, 2.6, "받침점에서 떨어진 거리 −3, −2, 0, +1, +4: 합이 0", ha="center", fontsize=10, color=INK_2)
-    seesaw(axes[1], [1, 4, 9], [0.2, 0.5, 0.3], [DATA, ACCENT, GOOD], "가중 평균: 무게 0.2, 0.5, 0.3 → 무거운 쪽으로 받침점이 옮겨 간다")
+    seesaw(axes[1], [1, 4, 9], [0.2, 0.5, 0.3], [DATA, ACCENT, GOOD], "가중평균: 무게 0.2, 0.5, 0.3 → 무거운 쪽으로 받침점이 옮겨 간다")
     axes[1].text(5, 2.6, "0.2 × 1 + 0.5 × 4 + 0.3 × 9 = 4.9", ha="center", fontsize=10.5, color=INK)
     plt.tight_layout()
     save(fig, "fig05_seesaw.png")

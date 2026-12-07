@@ -253,7 +253,12 @@ def fig03_bahdanau_vs_luong():
 
 # ---------------------------------------------------------------------------
 def fig04_soft_search():
-    """쿼리·키·값: 하나를 골라 오는 검색과 잘 맞는 만큼 섞어 오는 어텐션."""
+    """쿼리·키·값: 하나를 골라 오는 검색과 잘 맞는 만큼 섞어 오는 어텐션.
+
+    쿼리·키·값은 1.9~1.10과 같은 색(파랑·주황·청록)으로 칠한다(집필 가이드 6절).
+    """
+    q_color, k_color, v_color = "#257de0", "#f47230", "#00b894"
+    vr, vg, vb, _ = to_rgba(v_color)
     fig, axes = plt.subplots(1, 2, figsize=(14, 4.9))
     for ax in axes:
         ax.set_xlim(0, 7.2)
@@ -264,20 +269,20 @@ def fig04_soft_search():
 
     def layout(ax, weights, title, result):
         ax.set_title(title, fontsize=12.5)
-        box(ax, 0.1, 2.05, 1.6, 0.9, "쿼리\n" + r"$\mathbf{s}_t$", fc=ACCENT, ec=ACCENT, color="white", fs=11.5,
+        box(ax, 0.1, 2.05, 1.6, 0.9, "쿼리\n" + r"$\mathbf{s}_t$", fc=q_color, ec=q_color, color="white", fs=11.5,
             weight="bold")
         ax.text(0.9, 1.7, "무엇을 찾나", ha="center", fontsize=9.5, color=INK_2)
         for i, (k, v, w) in enumerate(zip(keys, values, weights)):
             yy = 4.1 - 1.1 * i
-            box(ax, 2.5, yy, 1.5, 0.62, "키 " + k, fc="white", ec=DATA_COLOR, fs=10.5)
-            box(ax, 4.5, yy, 0.9, 0.62, v, fc=highlight(w), ec=DATA_COLOR, fs=11)
+            box(ax, 2.5, yy, 1.5, 0.62, "키 " + k, fc="white", ec=k_color, fs=10.5, lw=1.6)
+            box(ax, 4.5, yy, 0.9, 0.62, v, fc=(vr, vg, vb, 0.08 + 0.6 * w), ec=v_color, fs=11, lw=1.6)
             ax.text(4.95, yy - 0.18, "값", ha="center", fontsize=8.5, color=INK_2)
             ax.plot([1.7, 2.5], [2.5, yy + 0.31], color=FADED, lw=0.9)
             ax.text(4.25, yy + 0.31, f"{w:.2f}" if 0 < w < 1 else f"{w:.0f}", ha="center", va="center", fontsize=10,
-                    color=ACCENT, weight="bold" if w > 0.5 else "normal")
+                    color=INK, weight="bold" if w > 0.5 else "normal")
             if w > 0:
-                ax.plot([5.4, 6.0], [yy + 0.31, 2.5], color=ACCENT, lw=0.6 + 4 * w, alpha=0.3 + 0.7 * w)
-        box(ax, 6.0, 2.1, 1.15, 0.8, result, fc="white", ec=ACCENT, color=ACCENT, fs=11.5)
+                ax.plot([5.4, 6.0], [yy + 0.31, 2.5], color=v_color, lw=0.6 + 4 * w, alpha=0.3 + 0.7 * w)
+        box(ax, 6.0, 2.1, 1.15, 0.8, result, fc="white", ec=v_color, color=INK, fs=11.5, lw=1.8)
 
     layout(axes[0], [0, 0, 1, 0], "보통 검색: 가장 잘 맞는 하나만 가져온다", r"$\mathbf{h}_3$")
     layout(axes[1], list(ALPHA), "어텐션(소프트 검색): 잘 맞는 만큼 섞어 가져온다", r"$\mathbf{c}_t$")

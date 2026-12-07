@@ -112,7 +112,7 @@ def fig02_unit_circle():
     ax.text(0.45, -0.14, "cos 30°", fontsize=9.5, color=DATA)
     ax.text(0.9, 0.22, "sin 30°", fontsize=9.5, color=DATA, rotation=90)
     ax.text(0, 1.38, "점 = (cos θ, sin θ): 가로가 cos, 세로가 sin", ha="center", fontsize=11)
-    ax.text(0, -1.33, "왼쪽이면 cos가 음수, 아래쪽이면 sin이 음수", ha="center", fontsize=10, color=INK_2)
+    ax.text(0, -1.33, "왼쪽이면 cos이 음수, 아래쪽이면 sin이 음수", ha="center", fontsize=10, color=INK_2)
     ax = axes[1]
     ax.set_xlim(-1.4, 1.5)
     ax.set_ylim(-1.35, 1.45)
@@ -276,7 +276,7 @@ def fig07_clocks():
             if r == 0:
                 ax.set_title(f"자리 {pos}", fontsize=11)
         axes[r, 0].text(-1.6, 0, f"바늘 {r + 1}\n자리마다\n{w:g}라디안", ha="right", va="center", fontsize=10, color=[DATA, ACCENT, GOOD, INK_2][r])
-    fig.suptitle("위치 인코딩(1.10): 빠른 바늘은 가까운 자리를, 느린 바늘은 먼 자리를 가린다. 자리 = 바늘들의 (sin, cos)를 늘어놓은 벡터",
+    fig.suptitle("위치 인코딩(1.10): 빠른 바늘은 가까운 자리를, 느린 바늘은 먼 자리를 가린다. 자리 = 바늘들의 (sin, cos)을 늘어놓은 벡터",
                  fontsize=12, y=1.0)
     plt.tight_layout()
     save(fig, "fig07_clocks.png")

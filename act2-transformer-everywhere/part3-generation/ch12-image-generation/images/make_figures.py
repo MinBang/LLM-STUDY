@@ -175,13 +175,13 @@ def fig05_flow():
                 path = path + np.sin(np.pi * s)[:, None] * np.array([0.0, 1.6]) * np.sign(b[1] - 0.5 + 1e-9)
                 path = path + rng.normal(scale=0.06, size=path.shape) * np.sin(np.pi * s)[:, None]
             ax.plot(path[:, 0], path[:, 1], color=DATA if not curved else ACCENT, lw=1, alpha=0.7)
-        ax.scatter(noise[:, 0], noise[:, 1], color=FADED, s=25, zorder=3, label="노이즈 x0 ~ N(0, I)")
-        ax.scatter(data[:, 0], data[:, 1], color=INK, s=25, zorder=3, label="데이터 x1")
+        ax.scatter(noise[:, 0], noise[:, 1], color=FADED, s=25, zorder=3, label="노이즈 ~ N(0, I)")
+        ax.scatter(data[:, 0], data[:, 1], color=INK, s=25, zorder=3, label="데이터(그림)")
         ax.set_title(title, fontsize=11)
         ax.set_aspect("equal")
         ax.axis("off")
         ax.legend(frameon=False, fontsize=9, loc="lower right")
-    fig.text(0.5, 0.02, "개념 그림(2차원 장난감 예, 실측 아님). 플로 매칭: x_t = (1 − t)·x0 + t·x1 위에서 속도 v ≈ x1 − x0를 학습",
+    fig.text(0.5, 0.02, "개념 그림(2차원 장난감 예, 실측 아님). 플로 매칭은 x0을 노이즈, x1을 데이터로 두고, x_t = (1 − t)·x0 + t·x1 위에서 속도 v ≈ x1 − x0을 학습",
              ha="center", fontsize=9.5, color=INK_2)
     save(fig, "fig05_flow.png")
 

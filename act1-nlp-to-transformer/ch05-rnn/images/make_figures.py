@@ -220,7 +220,7 @@ def fig04_temperature():
     axes[0].set_ylabel("확률")
     axes[0].text(1.5, 0.93, "낮은 온도: 1등에 몰림", ha="center", fontsize=10, color=INK_2)
     axes[2].text(1.5, 0.93, "높은 온도: 고르게 퍼짐", ha="center", fontsize=10, color=INK_2)
-    fig.text(0.5, -0.04, "점수(로짓) 2.0, 1.0, 0.5, -1.0을 온도 T로 나눈 뒤 소프트맥스에 넣은 결과",
+    fig.text(0.5, -0.04, "점수(로짓) 2.0, 1.0, 0.5, −1.0을 온도 T로 나눈 뒤 소프트맥스에 넣은 결과",
              ha="center", fontsize=10, color=INK_2)
     fig.tight_layout()
     save(fig, "fig04_temperature.png")

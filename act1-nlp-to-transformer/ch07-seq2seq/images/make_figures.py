@@ -54,7 +54,7 @@ def box(ax, x, y, w, h, text="", fc="white", ec=INK_2, color=INK, fs=11, lw=1.2,
 def fig01_three_shapes():
     """지금까지 본 두 가지 입출력 모양과 번역의 모양."""
     fig, axes = plt.subplots(1, 3, figsize=(16, 3.9), gridspec_kw={"width_ratios": [1, 1, 1.75]})
-    titles = ["문장 하나 → 답 하나\n(1.3·1.6 감성 분류)", "토큰마다 → 다음 토큰\n(1.5·1.6 언어 모델)",
+    titles = ["문장 하나 → 답 하나\n(1.6 감성 분류)", "토큰마다 → 다음 토큰\n(1.5·1.6 언어 모델)",
               "문장 → 길이가 다른 문장\n(1.7 번역)"]
     for ax, t in zip(axes, titles):
         ax.set_xlim(-0.2, 4.4)
@@ -233,7 +233,7 @@ def fig04_beam_search():
     ax.text(X[4] + 0.95, 3.0, "빔 서치\n0.308", fontsize=10, color=DATA_COLOR, va="center", weight="bold")
     ax.text(-0.4, 0.55, "그리디(주황): 매 걸음 1등만 따라간다. 2걸음째 handed(0.45)가 apologized(0.40)보다 조금 높아 그쪽으로 갔다.",
             fontsize=10, color=ACCENT)
-    ax.text(-0.4, 0.05, "빔 서치(보라, 빔 2): 매 걸음 누적 확률 상위 2개를 남긴다. 2등이던 apologized가 살아남아, 끝까지 가면 더 높은 문장이 된다.",
+    ax.text(-0.4, 0.05, "빔 서치(보라, 빔 2): 매 걸음 누적 확률 상위 2개를 남긴다. 2등이던 apologized가 살아남아, 끝까지 가면 누적 확률이 더 높은 문장이 된다.",
             fontsize=10, color=DATA_COLOR)
     ax.text(-0.4, -0.45, "회색: 버려진 후보(younghee 뒤의 후보는 생략). 확률은 설명을 위해 지어낸 값이고, 원문은 '철수는 영희에게 사과를 했다'.",
             fontsize=9.5, color=INK_2)

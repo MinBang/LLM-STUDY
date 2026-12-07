@@ -5,7 +5,7 @@
     python act1-nlp-to-transformer/ch04-word-embedding/images/make_figures.py
 
 이 스크립트는 개념 그림(fig02, fig03, fig04, fig05, fig06, fig08)을 그립니다.
-학습 결과 그림(fig01 단어의 지도, fig07 유추 평행사변형)은 01 노트북이 그립니다.
+학습 결과 그림(fig01 단어의 지도, fig07 유추 화살표)은 01 노트북이 그립니다.
 색은 STYLE_GUIDE.md 6절의 색표를 따릅니다.
 """
 from pathlib import Path
