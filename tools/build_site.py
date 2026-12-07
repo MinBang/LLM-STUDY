@@ -101,6 +101,7 @@ def copy_tree(ref):
     (SRC / "assets").mkdir(exist_ok=True)
     shutil.copy2(ROOT / "tools" / "site" / "extra.css", SRC / "assets" / "extra.css")
     shutil.copy2(ROOT / "tools" / "site" / "katex-init.js", SRC / "assets" / "katex-init.js")
+    shutil.copy2(ROOT / "tools" / "site" / "nav-toggle.js", SRC / "assets" / "nav-toggle.js")   # 왼쪽 메뉴 접기 버튼
     shutil.copytree(ROOT / "tools" / "site" / "katex", SRC / "assets" / "katex")   # KaTeX 0.16(MIT)를 사이트 안에 함께 둔다
 
 
@@ -196,7 +197,8 @@ def write_config(ref):
             {"mkdocs-jupyter": {"include": ["*.ipynb"], "execute": False, "include_source": False,
                                 "ignore_h1_titles": True, "remove_tag_config": {}}},
         ],
-        "extra_javascript": ["assets/katex/katex.min.js", "assets/katex/contrib/auto-render.min.js", "assets/katex-init.js"],
+        "extra_javascript": ["assets/katex/katex.min.js", "assets/katex/contrib/auto-render.min.js", "assets/katex-init.js",
+                             "assets/nav-toggle.js"],
         "extra_css": ["assets/katex/katex.min.css", "assets/extra.css"],
         "nav": build_nav(),
         "not_in_nav": "/act0-math/*.md\n",

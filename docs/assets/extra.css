@@ -22,8 +22,16 @@
 .md-typeset table:not([class]) td { vertical-align: top; }
 /* 머리글 칸이 모두 비어 있는 표(그림 둘러보기)는 머리글 줄을 감춘다 */
 .md-typeset table:not([class]) thead tr:not(:has(th:not(:empty))) { display: none; }
-/* 넓은 화면에서 본문이 가운데에 몰리지 않도록 페이지 최대 폭을 넓힌다(기본 61rem ≈ 1,220px → 96rem ≈ 1,920px) */
-.md-grid { max-width: 96rem; }
+/* 페이지 최대 폭: 기본(61rem)보다 넓히되, 아주 넓은 화면에서도 본문이 가운데에 모이게 76rem에서 멈춘다 */
+.md-grid { max-width: 76rem; }
+/* 왼쪽 메뉴 접기 버튼(nav-toggle.js): 왼쪽 메뉴가 붙박이로 보이는 넓은 화면에서만 쓴다 */
+.md-header .md-header__button.nav-toggle { display: none; }
+@media screen and (min-width: 76.25em) {
+  .md-header .md-header__button.nav-toggle { display: inline-block; background: none; border: 0; color: inherit; cursor: pointer; }
+  body.nav-collapsed .md-sidebar--primary { display: none; }
+  /* 메뉴를 접어도 본문 폭은 그대로 두고, 빈 자리의 가운데로 옮긴다 */
+  body.nav-collapsed .md-content { max-width: 52rem; margin-left: auto; margin-right: auto; }
+}
 /* 본문이 넓어져도 그림은 한눈에 들어오는 크기까지만 키운다 */
 .md-typeset img { max-width: min(100%, 48rem); }
 .md-typeset table:not([class]) td img { max-width: 24rem; }
