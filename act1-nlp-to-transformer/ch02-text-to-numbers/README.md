@@ -31,6 +31,17 @@
 
 1.1의 언어 모델은 단어를 서로 무관한 기호로 다뤘습니다. 이 장은 그 기호를 **숫자와 벡터**로 바꾸는 장입니다. 1막과 2막의 언어 모델은 모두 이 장의 '토큰 → 번호' 방식으로 글을 받아들입니다. 사전학습 모델은 저마다 자기 토크나이저를 쓰지만, 문장을 토큰으로 자르고 번호로 바꾸는 흐름은 같습니다.
 
+### 토크나이저 다음의 두 갈래
+
+![토크나이저 다음의 두 갈래를 그린 그림. 왼쪽에서 '글' → '토크나이저(1.2)' → '토큰 번호(원-핫)'로 이어진 뒤 두 갈래로 나뉜다. 위 보라 갈래는 '언어 모델 — 토큰의 줄 → 다음 토큰의 확률 · 글 생성, 번역'이고 1.1 n-gram → 1.4 신경망 언어 모델 → 1.5 RNN → 1.7 Seq2Seq → 1.10 트랜스포머 → 2.8 GPT로 이어진다. 아래 초록 갈래는 '문서 표현 — 문서 하나 → 벡터 하나 · 감성 분류, 검색'이고 1.2 BoW·TF-IDF → 1.3 감성 분류 → 1.6 LSTM의 마지막 상태 → 1.11 BERT의 [CLS] 벡터로 이어진다. 위 갈래의 1.10 트랜스포머에서 아래 갈래의 1.11 BERT로 점선 화살표가 내려오고, '1.11에서 만난다: 잘 학습한 언어 모델의 벡터가 가장 좋은 문서 표현이 된다'라고 적혀 있다.](images/fig08_two_branches.png)
+
+1.1은 단어를 세어 확률을 구했지만, 무엇을 '한 단어'로 볼지는 묻지 않았습니다. 그리고 1.3부터 만날 신경망은 숫자로 된 벡터만 받습니다. 그래서 이 장은 두 가지를 정합니다. 글을 어떤 조각으로 자를지(**토크나이저**), 그리고 조각을 어떤 숫자로 바꿀지(번호와 원-핫 벡터)입니다. 이렇게 만든 숫자는 두 갈래로 쓰입니다.
+
+- **언어 모델**: 토큰의 줄을 받아 **다음 토큰의 확률**을 매기는 모델입니다. 글을 쓰고(글 생성) 옮기는(번역) 일이 이 갈래입니다. 1.1의 n-gram이 첫걸음이고, 1.4의 신경망 언어 모델과 1.5의 RNN을 거쳐 2.8의 GPT까지 이어집니다.
+- **문서 표현**: 길이가 제각각인 문서 하나를 **정해진 길이의 벡터 하나**로 바꾼 것입니다. 분류기나 검색이 이 벡터를 입력으로 받습니다. 리뷰가 긍정인지 부정인지 맞히는 감성 분류가 이 갈래입니다. 이 장의 BoW와 TF-IDF가 첫걸음이고, 1.3에서 이 벡터로 첫 분류기를 만듭니다.
+
+두 갈래는 1.11에서 만납니다. 많은 글로 잘 학습한 언어 모델 안의 벡터가 가장 좋은 문서 표현이 되기 때문입니다. 1막의 관통 과제도 이 두 갈래를 따릅니다. '언어 모델과 글 생성'과 '한영 번역'은 언어 모델 갈래이고, '감성 분류'는 문서 표현 갈래입니다.
+
 ## 이 장에서 던지는 질문
 
 - 컴퓨터 안에서 글자는 이미 숫자인데, 왜 따로 번호를 붙여야 할까요?
@@ -429,11 +440,11 @@ TF-IDF는 흔한 '▁정말'(idf 2.86)보다 드문 '▁배우들의'(5.56)와 '
 
 ## 그림
 
-이 장의 그림 1, 2, 3, 6, 7은 [`images/make_figures.py`](images/make_figures.py)가, 그림 4는 노트북 01이, 그림 5는 노트북 02가 그립니다. 그림 1, 2의 토큰과 번호는 노트북 01에서 만든 BPE로 자른 결과입니다.
+이 장의 그림 1, 2, 3, 6, 7, 8은 [`images/make_figures.py`](images/make_figures.py)가, 그림 4는 노트북 01이, 그림 5는 노트북 02가 그립니다. 그림 1, 2의 토큰과 번호는 노트북 01에서 만든 BPE로 자른 결과입니다.
 
 ## 새로 나오는 용어
 
-토큰(Token) · 토큰화(Tokenization) · 유니코드(Unicode) · UTF-8 · 정수 인코딩(Integer Encoding) · 어절 · 교착어(Agglutinative Language) · 형태소(Morpheme) · 형태소 분석기(Morphological Analyzer) · 서브워드(Subword) · BPE(Byte Pair Encoding) · WordPiece · 유니그램 언어 모델(Unigram Language Model) · SentencePiece · 바이트 폴백(Byte Fallback) · OOV(Out-Of-Vocabulary) · 특수 토큰(Special Token) · 원-핫 벡터(One-hot Vector) · 내적(Dot Product) · 직교(Orthogonal) · BoW(Bag of Words) · TF-IDF(Term Frequency-Inverse Document Frequency) · 노름(Norm) · 코사인 유사도(Cosine Similarity)
+토큰(Token) · 토큰화(Tokenization) · 유니코드(Unicode) · UTF-8 · 정수 인코딩(Integer Encoding) · 어절 · 교착어(Agglutinative Language) · 형태소(Morpheme) · 형태소 분석기(Morphological Analyzer) · 서브워드(Subword) · BPE(Byte Pair Encoding) · WordPiece · 유니그램 언어 모델(Unigram Language Model) · SentencePiece · 바이트 폴백(Byte Fallback) · OOV(Out-Of-Vocabulary) · 특수 토큰(Special Token) · 원-핫 벡터(One-hot Vector) · 내적(Dot Product) · 직교(Orthogonal) · 문서 표현(Document Representation) · BoW(Bag of Words) · TF-IDF(Term Frequency-Inverse Document Frequency) · 노름(Norm) · 코사인 유사도(Cosine Similarity)
 
 > 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
 

@@ -304,9 +304,57 @@ def fig07_tfidf():
     save(fig, "fig07_tfidf.png")
 
 
+def fig08_two_branches():
+    """토크나이저 다음의 두 갈래: 언어 모델(다음 토큰의 확률)과 문서 표현(문서 하나 → 벡터 하나), 그리고 1.11에서의 만남."""
+    LM, LM_SOFT = DATA_COLOR, "#e4ddfb"
+    DOC, DOC_SOFT = "#00b894", "#d4f3ec"
+    fig, ax = plt.subplots(figsize=(13.5, 5.0))
+    ax.set_xlim(0, 14.6)
+    ax.set_ylim(-0.2, 4.9)
+    ax.axis("off")
+
+    def box(x, y, w, h, text, fc, ec, fs=10.5, weight="normal", color=INK):
+        ax.add_patch(FancyBboxPatch((x, y - h / 2), w, h, boxstyle="round,pad=0,rounding_size=0.08", fc=fc, ec=ec, lw=1.3))
+        ax.text(x + w / 2, y, text, ha="center", va="center", fontsize=fs, weight=weight, color=color, linespacing=1.25)
+
+    def arrow(p, q, color=INK_2, ls="-", rad=0.0):
+        ax.add_patch(FancyArrowPatch(p, q, arrowstyle="-|>", mutation_scale=12, color=color, lw=1.4, ls=ls,
+                                     connectionstyle=f"arc3,rad={rad}", shrinkA=2, shrinkB=2))
+
+    mid = 2.1
+    box(0.1, mid, 0.9, 0.75, "글", NEUTRAL_FILL, INK_2, fs=12)
+    box(1.45, mid, 1.45, 0.95, "토크나이저\n(1.2)", "white", INK, fs=11, weight="bold")
+    box(3.35, mid, 1.45, 0.95, "토큰 번호\n(원-핫)", "white", INK_2, fs=11)
+    arrow((1.0, mid), (1.45, mid))
+    arrow((2.9, mid), (3.35, mid))
+
+    lanes = [
+        (3.55, LM, LM_SOFT, "언어 모델", "토큰의 줄 → 다음 토큰의 확률  ·  글 생성, 번역",
+         ["1.1\nn-gram", "1.4 신경망\n언어 모델", "1.5\nRNN", "1.7\nSeq2Seq", "1.10\n트랜스포머", "2.8\nGPT"]),
+        (0.65, DOC, DOC_SOFT, "문서 표현", "문서 하나 → 벡터 하나  ·  감성 분류, 검색",
+         ["1.2\nBoW·TF-IDF", "1.3\n감성 분류", "1.6 LSTM의\n마지막 상태", "1.11 BERT의\n[CLS] 벡터"]),
+    ]
+    x0, step, w, h = 5.35, 1.55, 1.38, 0.8
+    for y, ec, fc, name, desc, chips in lanes:
+        ax.text(x0, y + 0.75, name, ha="left", va="bottom", fontsize=12.5, weight="bold", color=ec)
+        ax.text(x0 + 1.25, y + 0.77, desc, ha="left", va="bottom", fontsize=10.5, color=INK_2)
+        for i, c in enumerate(chips):
+            box(x0 + i * step, y, w, h, c, fc, ec, fs=9.8)
+            if i:
+                arrow((x0 + i * step - (step - w), y), (x0 + i * step, y))
+        arrow((4.8, mid + (0.25 if y > mid else -0.25)), (x0, y), color=ec, rad=-0.18 if y > mid else 0.18)
+    # 1.11에서 두 갈래가 만난다
+    tx = x0 + 4 * step + w / 2
+    arrow((tx, 3.55 - h / 2), (x0 + 3 * step + w + 0.03, 0.65), color=INK_2, ls="--", rad=-0.25)
+    ax.text(tx + 0.28, 2.1, "1.11에서 만난다: 잘 학습한 언어 모델의\n벡터가 가장 좋은 문서 표현이 된다",
+            ha="left", va="center", fontsize=10, color=INK)
+    save(fig, "fig08_two_branches.png")
+
+
 if __name__ == "__main__":
     fig01_lego()
     fig02_pipeline()
     fig03_bpe_toy()
     fig06_onehot()
     fig07_tfidf()
+    fig08_two_branches()
