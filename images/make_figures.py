@@ -43,15 +43,15 @@ def fig01_course_map():
     ax.set_xlim(0, 15)
     ax.set_ylim(0, 10.2)
     ax.axis("off")
-    ax.text(0.2, 9.8, "강의 전체 지도: 중학교 수학에서 멀티모달까지", fontsize=16, weight="bold")
+    ax.text(0.2, 9.8, "강의 전체 지도: 0막에서 2막까지", fontsize=16, weight="bold")
 
-    # 0막: 수학 도구 상자
+    # 0막: 1·2막의 바탕이 되는 수학
     act0 = [("0.1", "벡터"), ("0.2", "내적"), ("0.3", "행렬"), ("0.4", "지수·로그"), ("0.5", "미분"), ("0.6", "확률"), ("0.7", "정보이론"),
             ("0.8", "파동·회전")]
     ax.text(0.2, 9.15, "0막. 그림으로 이해하는 수학", fontsize=12, weight="bold", color=INK_2)
     for i, (n, t) in enumerate(act0):
         box(ax, 0.2 + i * 1.83, 8.2, 1.68, 0.7, f"{n}\n{t}", "white", INK_2, fs=9.5, ls="--")
-    ax.text(0.2, 7.85, "중학교 수학(좌표평면, 기울기, 삼각비, 확률)에서 출발해, 1·2막의 수식을 그림과 공간 감각으로 미리 만나는 도구 상자", fontsize=9.8,
+    ax.text(0.2, 7.85, "1·2막에 나오는 수학을 그림과 공간 감각으로 먼저 익힌다: 벡터는 화살표, 미분은 언덕의 경사, 확률은 넓이, 정보는 스무고개의 질문 수", fontsize=9.8,
             color=INK_2)
     arrow(ax, (7.5, 7.7), (7.5, 7.32), color=INK_2, lw=1.2, ms=10, ls="--")
 
@@ -65,8 +65,9 @@ def fig01_course_map():
         box(ax, x, 6.05, 1.2, 0.7, f"{n}\n{t}", DATA_SOFT if hi else NEUTRAL_FILL, DATA if hi else INK_2, fs=8.8)
         if i:
             arrow(ax, (x - 0.13, 6.4), (x, 6.4), ms=8, lw=1.0)
-    ax.text(0.2, 5.65, "글을 숫자로 바꾸고(토큰·임베딩), 순서를 기억하다(RNN) 어디를 볼지 배운 끝에(어텐션) 트랜스포머에 이른다. "
-            "감성 분류·번역·글 생성을 장마다 새 도구로 다시 푼다", fontsize=9.5, color=INK_2)
+    ax.text(0.2, 5.68, "글을 숫자로 바꾸는 법(토큰·임베딩)에서 출발해, 순서를 기억하는 RNN과 어디를 볼지 고르는 어텐션을 거쳐 트랜스포머에 이른다.",
+            fontsize=9.5, color=INK_2)
+    ax.text(0.2, 5.36, "감성 분류·번역·글 생성은 장마다 새 도구로 다시 풀며 점수를 비교한다.", fontsize=9.5, color=INK_2)
 
     # 2막
     arrow(ax, (13.9, 6.05), (9.4, 4.72), color=DATA, lw=1.6, connectionstyle="arc3,rad=-0.15")

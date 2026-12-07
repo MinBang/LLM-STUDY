@@ -6055,7 +6055,7 @@
 <h2 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>앞선 내용</strong>: <a href="../ch01-vectors/">0.1 숫자 목록을 화살표로 — 벡터</a> (벡터, 길이, 단위 벡터)</li>
-<li><strong>중학교 수학</strong>: 삼각비의 코사인(직각삼각형에서 밑변 ÷ 빗변, 중3)</li>
+<li><strong>기초 수학</strong>: 삼각비의 코사인(직각삼각형에서 밑변 ÷ 빗변)</li>
 </ul>
 <h2 id="1-같은-자리끼리-곱해서-더하기">1. 같은 자리끼리 곱해서 더하기<a class="headerlink" href="#1-같은-자리끼리-곱해서-더하기" title="Permanent link">&para;</a></h2>
 <p>사과 3개, 배 2개, 귤 5개를 샀고, 한 개 값이 500원, 1,000원, 200원이면 모두 얼마일까요? 같은 자리끼리 곱해 더하면 됩니다. <span class="arithmatex">\(3 \times 500 + 2 \times 1{,}000 + 5 \times 200 = 4{,}500\)</span>원. 산 개수를 벡터 <span class="arithmatex">\(\mathbf{a} = (3, 2, 5)\)</span>, 한 개 값을 벡터 <span class="arithmatex">\(\mathbf{b} = (500, 1{,}000, 200)\)</span>으로 쓰면, 이 합계가 두 벡터의 <strong>내적</strong>(dot product)입니다. 점 하나(<span class="arithmatex">\(\cdot\)</span>)로 써서 <span class="arithmatex">\(\mathbf{a} \cdot \mathbf{b}\)</span>라고 합니다.</p>
@@ -6081,7 +6081,7 @@
 <p><strong>잠깐, 곱하기만 하고 더하지 않으면?</strong> 같은 자리끼리 곱한 결과를 더하지 않고 그대로 늘어놓으면 벡터가 하나 나옵니다. 장보기라면 <span class="arithmatex">\((3, 2, 5)\)</span>와 <span class="arithmatex">\((500, 1000, 200)\)</span>에서 과일별 금액 <span class="arithmatex">\((1500, 2000, 1000)\)</span>입니다. 이것을 1.6의 <strong>원소별 곱</strong>(element-wise product, 아다마르 곱)이라 하고 <span class="arithmatex">\(\mathbf{a} \odot \mathbf{b}\)</span>로 씁니다. 코드로는 <code>a * b</code>이고, 내적은 원소별 곱을 모두 더한 것(<code>(a * b).sum()</code>)입니다. 1.6의 LSTM은 0~1 사이 값의 벡터를 원소별로 곱해 '칸마다 얼마나 통과시킬지'를 정하고(게이트), 2.9의 SwiGLU도 두 벡터를 원소별로 곱합니다.</p>
 </blockquote>
 <h2 id="2-그림으로-보기-그림자">2. 그림으로 보기: 그림자<a class="headerlink" href="#2-그림으로-보기-그림자" title="Permanent link">&para;</a></h2>
-<p>1절의 계산을 화살표 그림으로 보면 놀라운 일이 일어납니다. 내적이 <strong>그림자의 길이 × 바닥의 길이</strong>와 같습니다. 화살표 <span class="arithmatex">\(\mathbf{a}\)</span>를 화살표 <span class="arithmatex">\(\mathbf{b}\)</span> 위에 수직으로 떨어뜨린 그림자의 길이는, 중학교 삼각비로 <span class="arithmatex">\(\lVert\mathbf{a}\rVert \cos\theta\)</span>입니다(빗변이 <span class="arithmatex">\(\lVert\mathbf{a}\rVert\)</span>, 밑변이 그림자인 직각삼각형). 여기에 <span class="arithmatex">\(\mathbf{b}\)</span>의 길이를 곱한 것이 내적입니다.</p>
+<p>1절의 계산을 화살표 그림으로 보면 놀라운 일이 일어납니다. 내적이 <strong>그림자의 길이 × 바닥의 길이</strong>와 같습니다. 화살표 <span class="arithmatex">\(\mathbf{a}\)</span>를 화살표 <span class="arithmatex">\(\mathbf{b}\)</span> 위에 수직으로 떨어뜨린 그림자의 길이는, 삼각비로 <span class="arithmatex">\(\lVert\mathbf{a}\rVert \cos\theta\)</span>입니다(빗변이 <span class="arithmatex">\(\lVert\mathbf{a}\rVert\)</span>, 밑변이 그림자인 직각삼각형). 여기에 <span class="arithmatex">\(\mathbf{b}\)</span>의 길이를 곱한 것이 내적입니다.</p>
 <p><strong>핵심 수식 ② — 내적과 각도</strong></p>
 <p><strong>① 수식</strong></p>
 <div class="arithmatex">\[
@@ -6103,8 +6103,8 @@
 <p>가로 방향 벡터 <span class="arithmatex">\(\mathbf{b} = (b, 0)\)</span>로 생각하면 쉽습니다. 같은 자리끼리 곱해 더하면 <span class="arithmatex">\(a_1 b + a_2 \times 0 = a_1 b\)</span>입니다. 그런데 <span class="arithmatex">\(a_1\)</span>은 <span class="arithmatex">\(\mathbf{a}\)</span>를 가로축에 떨어뜨린 그림자의 길이, 곧 <span class="arithmatex">\(\lVert\mathbf{a}\rVert\cos\theta\)</span>입니다. 그래서 둘이 같습니다. <span class="arithmatex">\(\mathbf{b}\)</span>가 다른 방향을 가리키면, 두 화살표를 함께 돌려 <span class="arithmatex">\(\mathbf{b}\)</span>가 가로 방향이 되게 하면 됩니다. 함께 돌려도 길이와 사이각은 그대로이고, 내적도 그대로입니다(0.3에서 회전을 배우면 이것을 확인할 수 있습니다).</p>
 </blockquote>
 <h2 id="3-각도에-따라-부호가-바뀐다">3. 각도에 따라 부호가 바뀐다<a class="headerlink" href="#3-각도에-따라-부호가-바뀐다" title="Permanent link">&para;</a></h2>
-<p>그림자 그림에서 바로 알 수 있습니다. 두 화살표가 예각(90°보다 작게)을 이루면 그림자가 <span class="arithmatex">\(\mathbf{b}\)</span> 쪽에 떨어져 내적이 양수, 직각이면 그림자가 점 하나로 사라져 내적이 0, 둔각이면 그림자가 <span class="arithmatex">\(\mathbf{b}\)</span>의 반대쪽에 떨어져 내적이 음수입니다. 중학교에서 배운 코사인은 90°까지였지만, 그림자 그림으로 90° 너머까지 넓히면 코사인은 1에서 −1까지 매끄럽게 내려갑니다.</p>
-<p><img alt="각도에 따른 내적 그림. 위에 세 칸이 있다. '같은 쪽(예각)': θ = 35°, a · b = +3.28, 보라 화살표 a가 주황 화살표 b와 예각을 이루고 그림자(초록 막대)가 b 쪽에 놓여 '그림자가 b 쪽에 → 양수'. '직각': θ = 90°, a · b = 0, a가 위로 똑바로 서 있어 '그림자가 없다 → 0'. '반대쪽(둔각)': θ = 145°, a · b = −3.28, a가 왼쪽 위로 기울어 그림자(주황 막대)가 b의 반대쪽에 놓여 '그림자가 b의 반대쪽에 → 음수'. 아래는 'cos θ: 같은 방향이면 1, 직각이면 0, 정반대면 −1 (중학교 삼각비의 cos를 90° 너머로 넓힌 것)' 그래프로, 가로축 0°~180°에서 보라 곡선이 1에서 −1로 내려간다. 0°~90° 아래는 연초록, 90°~180° 위는 연주황으로 칠해져 있고, 35°, 90°, 145°에 점이 찍혀 있다." src="images/fig03_angles.png" /></p>
+<p>그림자 그림에서 바로 알 수 있습니다. 두 화살표가 예각(90°보다 작게)을 이루면 그림자가 <span class="arithmatex">\(\mathbf{b}\)</span> 쪽에 떨어져 내적이 양수, 직각이면 그림자가 점 하나로 사라져 내적이 0, 둔각이면 그림자가 <span class="arithmatex">\(\mathbf{b}\)</span>의 반대쪽에 떨어져 내적이 음수입니다. 직각삼각형에서 배운 코사인은 90°까지였지만, 그림자 그림으로 90° 너머까지 넓히면 코사인은 1에서 −1까지 매끄럽게 내려갑니다.</p>
+<p><img alt="각도에 따른 내적 그림. 위에 세 칸이 있다. '같은 쪽(예각)': θ = 35°, a · b = +3.28, 보라 화살표 a가 주황 화살표 b와 예각을 이루고 그림자(초록 막대)가 b 쪽에 놓여 '그림자가 b 쪽에 → 양수'. '직각': θ = 90°, a · b = 0, a가 위로 똑바로 서 있어 '그림자가 없다 → 0'. '반대쪽(둔각)': θ = 145°, a · b = −3.28, a가 왼쪽 위로 기울어 그림자(주황 막대)가 b의 반대쪽에 놓여 '그림자가 b의 반대쪽에 → 음수'. 아래는 'cos θ: 같은 방향이면 1, 직각이면 0, 정반대면 −1 (직각삼각형의 cos를 90° 너머로 넓힌 것)' 그래프로, 가로축 0°~180°에서 보라 곡선이 1에서 −1로 내려간다. 0°~90° 아래는 연초록, 90°~180° 위는 연주황으로 칠해져 있고, 35°, 90°, 145°에 점이 찍혀 있다." src="images/fig03_angles.png" /></p>
 <p>내적이 0인 두 벡터를 <strong>직교</strong>(orthogonal)한다고 합니다. 직각이라는 뜻입니다. 0.1의 원-핫 벡터는 모든 단어가 서로 직교합니다. 고양이 (1, 0, 0)과 강아지 (0, 1, 0)의 내적은 <span class="arithmatex">\(0 + 0 + 0 = 0\)</span>입니다. 내적으로 보면 '서로 아무 관계가 없다'는 뜻이라, 원-핫 벡터로는 단어의 닮음을 잴 수 없습니다.</p>
 <h2 id="4-코사인-유사도-길이는-빼고-방향만">4. 코사인 유사도: 길이는 빼고 방향만<a class="headerlink" href="#4-코사인-유사도-길이는-빼고-방향만" title="Permanent link">&para;</a></h2>
 <p>내적에는 한 가지 문제가 있습니다. 길이가 길수록 커집니다. 글의 주제를 '골', '안타'가 나온 횟수로 나타낸다고 해 봅시다. 짧은 축구 기사는 (4, 1), 같은 내용을 세 배로 늘린 긴 축구 기사는 (12, 3), 야구 기사는 (3, 8)입니다. 야구 기사와의 내적은 긴 축구 기사가 60, 짧은 축구 기사가 20입니다. 주제가 똑같은 두 축구 기사인데 긴 쪽이 야구와 세 배 닮아 보입니다.</p>

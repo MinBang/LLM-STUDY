@@ -146,7 +146,7 @@ def fig03_angles():
     ax.text(92, 0.12, "직각: 0", fontsize=10, color=INK_2)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
-    ax.set_title("cos θ: 같은 방향이면 1, 직각이면 0, 정반대면 −1 (중학교 삼각비의 cos를 90° 너머로 넓힌 것)", fontsize=11)
+    ax.set_title("cos θ: 같은 방향이면 1, 직각이면 0, 정반대면 −1 (직각삼각형의 cos를 90° 너머로 넓힌 것)", fontsize=11)
     plt.tight_layout()
     save(fig, "fig03_angles.png")
 

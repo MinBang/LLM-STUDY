@@ -7,6 +7,7 @@ name = "llmstudy"
 version = "0.0.1"
 description = "딥러닝으로 배우는 자연어 처리: 장마다 완성한 부품을 모아 두는 패키지"
 requires-python = ">=3.10"
+license = { text = "MIT" }   # 코드는 MIT, 글과 그림은 CC BY 4.0 (README.md의 '공개와 라이선스')
 
 [tool.setuptools]
 packages = ["llmstudy"]
