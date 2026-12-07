@@ -82,6 +82,9 @@
   .md-typeset table:not([class]) thead { display: table-header-group; }
   .md-typeset table:not([class]) tbody tr:first-child { break-before: avoid-page; }
   .md-typeset table:not([class]) tbody tr:last-child:not(:first-child) { break-before: avoid-page; }
+  /* 테마는 접는 상자(답 보기)를 통째로 옮기지만, 답은 길어서 큰 빈칸이 생긴다. 쪽을 넘어 이어지게 하고 제목 줄만 내용과 붙인다 */
+  .md-typeset details { break-inside: auto !important; page-break-inside: auto !important; }
+  .md-typeset details > summary { break-after: avoid-page; }
 }
 /* 장·막 제목 옆의 'PDF' 내려받기 버튼(build_site.py가 단다) */
 .md-typeset .md-content__button.pdf-download { display: inline-flex; align-items: center; gap: 0.15rem; width: auto;

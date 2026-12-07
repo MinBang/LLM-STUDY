@@ -18,6 +18,7 @@ import argparse
 import datetime
 import functools
 import hashlib
+import html
 import http.server
 import json
 import re
@@ -177,6 +178,37 @@ def pages(path):
     return len(PdfReader(str(path)).pages)
 
 
+def squash(text):
+    """제목을 견주기 위해 빈칸과 ¶를 지운다(웹 페이지의 제목과 PDF에서 뽑은 줄을 같은 꼴로)."""
+    return re.sub(r"[\s¶]", "", text)
+
+
+def h2_titles(rel_dir):
+    """웹 페이지 본문의 절 제목(h2)."""
+    page = SITE_DIR / rel_dir / "index.html" if rel_dir else SITE_DIR / "index.html"
+    t = page.read_text(encoding="utf-8")
+    art = t[t.find("<article"):t.find("</article>")]
+    return [squash(html.unescape(re.sub(r"<[^>]+>|&para;", "", m))) for m in re.findall(r"<h2[^>]*>(.*?)</h2>", art, re.S)]
+
+
+def low_headings(pdf, titles, limit=0.8):
+    """PDF에서 쪽 아래 20%(본문 영역 기준) 안에서 시작하는 절 제목을, 문서에 나오는 차례대로 찾는다."""
+    out = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"], capture_output=True, text=True).stdout
+    found = []
+    for pg in re.finditer(r'<page width="[\d.]+" height="([\d.]+)">(.*?)</page>', out, re.S):
+        height = float(pg.group(1))
+        top, bottom = height * 16 / 297, height * (297 - 16) / 297          # 위·아래 여백 16mm
+        line_limit = top + limit * (bottom - top)
+        for ln in re.finditer(r'<line xMin="[\d.]+" yMin="([\d.]+)"[^>]*>(.*?)</line>', pg.group(2), re.S):
+            if float(ln.group(1)) < line_limit:
+                continue
+            text = squash(html.unescape("".join(re.findall(r">([^<]*)</word>", ln.group(2)))))
+            for t in titles:
+                if len(text) >= 4 and t.startswith(text) and t not in found:
+                    found.append(t)
+    return found
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--node", default="node")
@@ -194,7 +226,8 @@ def main():
     # 1) 본문 페이지: 장마다 PDF로(장은 pdf/에 그대로 남기고, 막·부 소개와 첫 화면, 부록은 합칠 때만 쓴다)
     jobs, manifest, books = [], {}, []
     def content(rel_dir, title, out):
-        jobs.append({"url": base + (rel_dir + "/" if rel_dir else ""), "out": str(out), "footer": f"{BOOK} · {title}"})
+        jobs.append({"url": base + (rel_dir + "/" if rel_dir else ""), "out": str(out), "footer": f"{BOOK} · {title}",
+                     "rel": rel_dir, "breakBefore": []})
         return out
     front = content("", "강의 소개", tmp / "front.pdf")
     glossary = content("GLOSSARY", "용어 사전", tmp / "glossary.pdf")
@@ -215,6 +248,24 @@ def main():
         books.append({"dir": act_dir, "title": act_title, "parts": parts, "date": last_change(ROOT / act_dir)})
     print(f"페이지 {len(jobs)}개를 PDF로 인쇄합니다", end="", flush=True)
     render.run(jobs)
+    # 장은 늘 새 쪽에서 시작한다(장마다 따로 인쇄하므로). 절은 이어서 흐르게 두되, 절 제목이 쪽 아래 20% 안에서
+    # 시작하면 그 절만 새 쪽으로 넘긴다. 앞 절을 넘기면 뒤가 밀리므로 더 찾을 것이 없을 때까지 되풀이한다.
+    # 앞 절을 넘기면 뒤의 절들이 모두 밀리므로, 한 번에 하나씩(문서에서 가장 앞에 있는 것부터) 넘기고 다시 인쇄해 확인한다.
+    titles = {j["out"]: h2_titles(j["rel"]) for j in jobs}
+    todo = list(jobs)
+    for round_ in range(40):
+        redo = []
+        for j in todo:
+            low = [t for t in low_headings(j["out"], titles[j["out"]]) if t not in j["breakBefore"]]
+            if low:
+                j["breakBefore"].append(low[0])
+                redo.append(j)
+        if not redo:
+            break
+        print(f"{round_ + 1}회: 절 {len(redo)}개를 새 쪽으로 넘겨 다시 인쇄합니다", end="", flush=True)
+        render.run(redo)
+        todo = redo
+    print(f"새 쪽에서 시작하게 된 절: 모두 {sum(len(j['breakBefore']) for j in jobs)}개")
     for b in books:                                    # 장 PDF마다 날짜와 ID를 내용에 맞게 정리
         for p in b["parts"]:
             if p["file"].parent == PDF_DIR:

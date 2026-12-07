@@ -62,18 +62,18 @@ function footer(text) {
     }
     await page.emulateMedia({ media: "print" });
     await page.addStyleTag({ content: fontCSS(job.base) });
-    await page.evaluate(([base, site]) => {
+    await page.evaluate(([base, site, brk]) => {
       document.querySelectorAll("details").forEach((d) => { d.open = true; });           // 접어 둔 답도 PDF에 싣는다
       if (window.markLabels) window.markLabels();                                          // 이름표 문단은 뒤 내용과 붙인다(print.js)
       document.querySelectorAll("a[href]").forEach((a) => {                                // 링크는 실제 사이트 주소로
         if (a.href.startsWith(base)) a.href = site + a.href.slice(base.length);
       });
       document.querySelectorAll("img[loading=lazy]").forEach((img) => { img.loading = "eager"; });
-      // 장 안의 번호 붙은 절(1., 2., …)과, 본문이 끝난 뒤의 정리 부분(핵심 수식 한눈에 보기 등)은 새 쪽에서 시작한다
-      const hs = [...document.querySelectorAll("article h2")];
-      let last = -1;
-      hs.forEach((h, i) => { if (/^\d+\.\s/.test(h.textContent.trim())) { h.style.breakBefore = "page"; last = i; } });
-      if (last >= 0 && hs[last + 1]) hs[last + 1].style.breakBefore = "page";
+      // 절(h2)은 이어서 흐르게 두고, build_pdf.py가 앞선 인쇄에서 '쪽 아래 20% 안에서 시작한다'고 찾아낸 절만 새 쪽에서 시작한다
+      const want = new Set(brk || []);
+      document.querySelectorAll("article h2").forEach((h) => {
+        if (want.has(h.textContent.replace(/[\s¶]/g, ""))) h.style.breakBefore = "page";
+      });
       // 장 끝의 '→ 다음: …' 줄은 앞 문단과 함께 둔다(앞 문단의 마지막 몇 줄이 함께 넘어간다)
       document.querySelectorAll("article p").forEach((p) => {
         if (/^→\s*(다음|처음으로)/.test(p.textContent.trim())) p.style.breakBefore = "avoid-page";
@@ -89,7 +89,7 @@ function footer(text) {
           box.appendChild(next);
         }
       });
-    }, [job.base, job.site]);
+    }, [job.base, job.site, j.breakBefore || []]);
     const failed = await page.evaluate(async () => {
       const bad = [];
       for (const f of ["16px PDFKR", "bold 16px PDFKR", "300 16px PDFKR", "16px PDFMono", "16px PDFSerif", "bold 16px PDFSerif", "800 16px PDFSerif"]) {
