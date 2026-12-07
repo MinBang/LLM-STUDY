@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6320,8 +6320,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 9절, 10절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU 약 16분. 처음에는 Whisper 세 벌(150MB, 290MB, 970MB 남짓)과 Zeroth-Korean 시험 데이터(60MB 남짓)를 내려받는 시간이 더 듭니다.</td>
+<td>실행 시간</td>
+<td>CPU 약 16분. 처음에는 Whisper 세 벌(150MB, 290MB, 970MB 남짓)과 Zeroth-Korean 시험 데이터(60MB 남짓)를 내려받는 시간이 더 듭니다.</td>
 </tr>
 </tbody>
 </table>
@@ -7306,7 +7306,7 @@ print(f"\n이 {len(bad)}개를 빼고 잰 나머지 {len(keep)}개: CER {error_r
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>1,000개 가운데 10개에서 디코더가 같은 토큰을 끝없이 되풀이했습니다. 'four three'를 '4, 3, 4, 4, 4, …'로, 'seven seven eight seven six'를 'Set, set, set, …'로 받아쓰며, 생성 길이의 한도(222낱말)에 닿을 때까지 멈추지 않았습니다. 이 10개에서 끼어든 낱말이 2,184개로, 낱말 오류 전체(2,314개)의 94%를 차지합니다. 이 10개를 빼면 나머지 990개의 CER은 2.72%, WER은 3.43%로 노트북 01의 미니 모델(CER 2.61%, WER 6.29%)과 비슷하거나 낫습니다.</p>
+<p>1,000개 가운데 10개에서 디코더가 같은 토큰을 끝없이 되풀이했습니다. 'four three'를 '4, 3, 4, 4, 4, …'로, 'seven seven eight seven six'를 'Set, set, set, …'로 받아쓰며, 생성 길이의 한도(222낱말)에 닿을 때까지 멈추지 않았습니다. 이 10개에서 끼어든 낱말이 2,184개로, 낱말 오류 전체(2,314개)의 94%를 차지합니다. 이 10개를 빼면 나머지 990개의 CER은 2.72%, WER은 3.43%로 노트북 01의 미니 모델(CER 2.61%, WER 6.29%)와 비슷하거나 낫습니다.</p>
 <p>앞에 쓴 토큰을 보며 다음 토큰을 쓰는 디코더는 글의 문맥을 쓸 수 있습니다. 노트북 03의 wav2vec 2.0(CTC)이 16번 적은 'for'를 Whisper는 3번만 적었습니다. 하지만 한번 엇나가면 스스로 쓴 것을 따라 같은 말을 되풀이하기도 합니다. 2.8 이후의 언어 모델에서 다시 만날 환각과 반복의 문제입니다. 실제로 쓸 때는 생성 길이를 소리 길이에 맞춰 제한하거나, 같은 토큰이 되풀이되면 다시 받아쓰게 하는 등의 장치를 덧붙입니다.</p>
 </div>
 </div>

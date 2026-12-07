@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6320,8 +6320,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 3~5절, 8~9절, 12절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU 약 25분(대부분 두 번의 학습, 10분 남짓씩)</td>
+<td>실행 시간</td>
+<td>CPU 약 25분(대부분 두 번의 학습, 10분 남짓씩)</td>
 </tr>
 </tbody>
 </table>
@@ -6895,7 +6895,7 @@ with torch.no_grad():
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="4">4. 원본을 맞히게 하면<a class="anchor-link" href="#4">¶</a></h2><p>노이즈 <span class="arithmatex">\(\boldsymbol{\epsilon}\)</span>을 맞히든 원본 <span class="arithmatex">\(\mathbf{x}_0\)</span>를 맞히든, 정보는 같습니다. <span class="arithmatex">\(\mathbf{x}_t\)</span>를 알면 한쪽에서 다른 쪽을 계산할 수 있습니다.</p>
 <p><div class="arithmatex">\[\hat{\boldsymbol{\epsilon}} = \frac{\mathbf{x}_t - \sqrt{\bar{\alpha}_t}\,\hat{\mathbf{x}}_0}{\sqrt{1 - \bar{\alpha}_t}}\]</div></p>
-<p>그래서 같은 미니 DiT를 같은 조건(같은 처음 가중치, 4,000걸음)으로, 이번에는 원본 <span class="arithmatex">\(\mathbf{x}_0\)</span>를 맞히게 학습합니다. 그림을 그릴 때는 예측한 <span class="arithmatex">\(\hat{\mathbf{x}}_0\)</span>을 위 식으로 <span class="arithmatex">\(\hat{\boldsymbol{\epsilon}}\)</span>으로 바꿔 같은 샘플러에 넣습니다.</p>
+<p>그래서 같은 미니 DiT를 같은 조건(같은 처음 가중치, 4,000걸음)으로, 이번에는 원본 <span class="arithmatex">\(\mathbf{x}_0\)</span>를 맞히게 학습합니다. 그림을 그릴 때는 예측한 <span class="arithmatex">\(\hat{\mathbf{x}}_0\)</span>를 위 식으로 <span class="arithmatex">\(\hat{\boldsymbol{\epsilon}}\)</span>으로 바꿔 같은 샘플러에 넣습니다.</p>
 <p><div class="arithmatex">\[L_{\mathbf{x}_0} = \mathbb{E}_{t,\, \mathbf{x}_0,\, \boldsymbol{\epsilon}}\left[\lVert \mathbf{x}_0 - \hat{\mathbf{x}}_\theta(\mathbf{x}_t, t, y) \rVert^2\right]\]</div></p>
 </div>
 </div>
@@ -7002,7 +7002,7 @@ plt.show()</div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>같은 모델, 같은 처음 가중치, 같은 4,000걸음인데 원본을 맞히게 하자 99%가 되었습니다(노이즈 목표는 25%). 손실의 크기(0.128 대 0.038)는 맞히는 대상이 달라 견줄 수 없습니다. 노이즈가 짙은 걸음에서 원본을 맞히기는 어렵지만, 그때 모델이 내놓는 흐릿한 평균 숫자는 방향이 맞아서 샘플러를 올바른 쪽으로 이끕니다.</p>
-<p>큰 모델을 오래 학습하면 노이즈 예측도 잘 됩니다(DDPM, DiT-XL/2). 하지만 작은 모델을 짧게 학습할 때는 무엇을 맞히게 하느냐가 결과를 가릅니다. 2025년 리(Li)와 허(He)도 같은 이유로 '원본을 맞히자'고 다시 제안했습니다. 이제부터는 원본을 맞히는 모델을 씁니다.</p>
+<p>큰 모델을 오래 학습하면 노이즈 예측도 잘됩니다(DDPM, DiT-XL/2). 하지만 작은 모델을 짧게 학습할 때는 무엇을 맞히게 하느냐가 결과를 가릅니다. 2025년 리(Li)와 허(He)도 같은 이유로 '원본을 맞히자'고 다시 제안했습니다.</p>
 </div>
 </div>
 </div>
@@ -7387,7 +7387,7 @@ plt.show()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="7-7">7. 7로 돌아가기<a class="anchor-link" href="#7-7">¶</a></h2><p>2.0부터 따라온 7을 이번에는 직접 그렸습니다. 5절의 그림처럼, 7은 노이즈 속에서 언제 '7'이 될까요? 원본을 맞히는 모델로 7을 요청한 그림 20장을 DDPM 1,000걸음으로 그리며, 걸음마다 모델이 짐작한 완성 그림 <span class="arithmatex">\(\hat{\mathbf{x}}_0\)</span>를 심사위원 CNN에게 보여 '7'의 확률을 잽니다.</p>
+<h2 id="7-7">7. 7로 돌아가기<a class="anchor-link" href="#7-7">¶</a></h2><p>2.0부터 따라온 7을 이번에는 직접 그렸습니다. 5절의 그림에서 7은 노이즈 속에서 언제 '7'이 되었을까요? 원본을 맞히는 모델로 7을 요청한 그림 20장을 DDPM 1,000걸음으로 그리며, 걸음마다 모델이 짐작한 완성 그림 <span class="arithmatex">\(\hat{\mathbf{x}}_0\)</span>를 심사위원 CNN에게 보여 '7'의 확률을 잽니다.</p>
 <p>조건 없이(<span class="arithmatex">\(w = 0\)</span>) 그리면 무슨 숫자가 될지 아무도 정해 주지 않습니다. 그렇다면 '무슨 숫자'는 언제 정해질까요? 조건 없이 100장을 DDPM으로 그리며, 걸음마다 짐작한 그림의 숫자가 마지막에 완성된 숫자와 같은 비율을 잽니다. 6절에서 조건 없이 그린 200장 가운데 7은 몇 장인지도 셉니다.</p>
 </div>
 </div>

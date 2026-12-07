@@ -3179,7 +3179,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6314,8 +6314,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a></td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU에서 30초 안쪽으로 끝까지 실행됩니다.</td>
+<td>실행 시간</td>
+<td>CPU에서 30초 안쪽으로 끝까지 실행됩니다.</td>
 </tr>
 </tbody>
 </table>
@@ -6909,7 +6909,7 @@ W2의 기울기 (자동 미분):
 <span class="n">model</span> <span class="o">=</span> <span class="n">XORNet</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="p">)</span>
 <span class="n">n_params</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"학습할 숫자(파라미터) 개수: </span><span class="si">{</span><span class="n">n_params</span><span class="si">}</span><span class="s2">  (2×4 + 4 + 4×2 + 2)"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"학습할 숫자(매개변수) 개수: </span><span class="si">{</span><span class="n">n_params</span><span class="si">}</span><span class="s2">  (2×4 + 4 + 4×2 + 2)"</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-8">class XORNet(nn.Module):
     def __init__(self, hidden=4):
@@ -6925,7 +6925,7 @@ W2의 기울기 (자동 미분):
 model = XORNet()
 print(model)
 n_params = sum(p.numel() for p in model.parameters())
-print(f"학습할 숫자(파라미터) 개수: {n_params}  (2×4 + 4 + 4×2 + 2)")</div>
+print(f"학습할 숫자(매개변수) 개수: {n_params}  (2×4 + 4 + 4×2 + 2)")</div>
 </div>
 </div>
 </div>
@@ -6941,7 +6941,7 @@ print(f"학습할 숫자(파라미터) 개수: {n_params}  (2×4 + 4 + 4×2 + 2)
   (layer1): Linear(in_features=2, out_features=4, bias=True)
   (layer2): Linear(in_features=4, out_features=2, bias=True)
 )
-학습할 숫자(파라미터) 개수: 22  (2×4 + 4 + 4×2 + 2)
+학습할 숫자(매개변수) 개수: 22  (2×4 + 4 + 4×2 + 2)
 </pre>
 </div>
 </div>
@@ -6955,7 +6955,7 @@ print(f"학습할 숫자(파라미터) 개수: {n_params}  (2×4 + 4 + 4×2 + 2)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>가중치와 편향처럼 학습으로 바뀌는 숫자를 통틀어 <strong>파라미터</strong>(parameter)라고 합니다. 이 작은 신경망의 파라미터는 22개이고, 오늘날의 대형 언어 모델은 수십억~수천억 개입니다. 하는 일은 같습니다.</p>
+<p>가중치와 편향처럼 학습으로 바뀌는 숫자를 통틀어 <strong>매개변수</strong>(parameter)라고 합니다. 이 작은 신경망의 매개변수는 22개이고, 오늘날의 대형 언어 모델은 수십억~수천억 개입니다. 하는 일은 같습니다.</p>
 <h2 id="5-sgd-adam">5. 옵티마이저: SGD와 Adam<a class="anchor-link" href="#5-sgd-adam">¶</a></h2><p>01 노트북에서는 <code>params[name] -= lr * grads[name]</code>으로 가중치를 직접 고쳤습니다. PyTorch에서는 이 일을 <strong>옵티마이저</strong>(optimizer)가 합니다. 학습 한 걸음은 언제나 다음 네 줄입니다.</p>
 <div class="highlight"><pre><span></span><span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                 <span class="c1"># ① 순전파</span>
 <span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>         <span class="c1"># ② 손실 계산</span>
@@ -6963,7 +6963,7 @@ print(f"학습할 숫자(파라미터) 개수: {n_params}  (2×4 + 4 + 4×2 + 2)
 <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>                   <span class="c1"># ③ 역전파</span>
 <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>                  <span class="c1"># ④ 갱신: θ ← θ - η∇L</span>
 </pre></div>
-<p>가장 기본인 <strong>SGD</strong>(확률적 경사 하강법, stochastic gradient descent)와, 오늘날 가장 널리 쓰는 <strong>Adam</strong>을 비교합니다. Adam은 파라미터마다 지금까지의 기울기를 기억해 두고 걸음의 크기를 스스로 조절합니다.</p>
+<p>가장 기본인 <strong>SGD</strong>(확률적 경사 하강법, stochastic gradient descent)와, 오늘날 가장 널리 쓰는 <strong>Adam</strong>을 비교합니다. Adam은 매개변수마다 지금까지의 기울기를 기억해 두고 걸음의 크기를 스스로 조절합니다.</p>
 <p>두 옵티마이저는 같은 시작값에서 출발합니다. 다만 이 시작값은 01 노트북의 것이 아니라 PyTorch의 <code>nn.Linear</code>가 정하는 기본값이라, 01 노트북과 손실 숫자가 다릅니다. 학습률도 옵티마이저마다 잘 맞는 값이 달라 SGD는 0.5, Adam은 0.05로 두었습니다. 그리고 XOR은 데이터가 네 개뿐이라 걸음마다 네 개를 모두 넣으므로, 여기서 SGD는 사실상 01 노트북과 같은 (전체 데이터) 경사 하강법입니다. '확률적'의 뜻은 6절의 미니배치에서 봅니다.</p>
 </div>
 </div>
@@ -7089,7 +7089,7 @@ Adam 학습률 0.05 | 100걸음 뒤 손실 0.0014 | 300걸음 뒤 손실 0.0004 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>같은 신경망, 같은 시작값이라도 옵티마이저(와 그에 맞춘 학습률)에 따라 손실이 줄어드는 속도가 다릅니다. 어느 쪽이 늘 낫다고 말할 수는 없지만, Adam은 학습률을 덜 신경 써도 잘 되는 편이라 처음 시도할 때 기본값으로 많이 씁니다.</p>
+<p>같은 신경망, 같은 시작값이라도 옵티마이저(와 그에 맞춘 학습률)에 따라 손실이 줄어드는 속도가 다릅니다. 어느 쪽이 늘 낫다고 말할 수는 없지만, Adam은 학습률을 덜 신경 써도 잘되는 편이라 처음 시도할 때 기본값으로 많이 씁니다.</p>
 <h2 id="6-dataset-dataloader">6. Dataset, DataLoader와 학습 루프의 표준 형태<a class="anchor-link" href="#6-dataset-dataloader">¶</a></h2><p>XOR은 데이터가 네 개뿐이라 매번 전부 넣었습니다. 데이터가 수만~수백만 개면 한 번에 넣을 수 없으므로 조금씩 나눠 넣습니다. 이 조각을 <strong>미니배치</strong>(mini-batch)라고 하고, 데이터 전체를 한 바퀴 다 보는 것을 <strong>에포크</strong>(epoch)라고 합니다. PyTorch에서는 두 가지 도구를 씁니다.</p>
 <ul>
 <li><strong><code>Dataset</code></strong>: '몇 번째 데이터를 달라'고 하면 하나를 돌려주는 상자. <code>__len__</code>과 <code>__getitem__</code> 두 메서드만 있으면 됩니다.</li>

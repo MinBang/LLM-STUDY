@@ -3179,7 +3179,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6314,8 +6314,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 2~6절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU에서 12분 안팎</td>
+<td>실행 시간</td>
+<td>CPU에서 12분 안팎</td>
 </tr>
 </tbody>
 </table>
@@ -6562,7 +6562,7 @@ h_t = 0.7 × tanh(0.62) = 0.7 × 0.5511 = 0.3858
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">MyLSTM</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
-    <span class="c1"># 한 층짜리 LSTM. 파라미터 이름과 모양을 nn.LSTM(batch_first=True)과 맞췄습니다.</span>
+    <span class="c1"># 한 층짜리 LSTM. 매개변수 이름과 모양을 nn.LSTM(batch_first=True)과 맞췄습니다.</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">input_size</span><span class="p">,</span> <span class="n">hidden_size</span><span class="p">):</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
         <span class="n">H</span> <span class="o">=</span> <span class="n">hidden_size</span>
@@ -6595,7 +6595,7 @@ h_t = 0.7 × tanh(0.62) = 0.7 × 0.5511 = 0.3858
 
 
 class MyLSTM(nn.Module):
-    # 한 층짜리 LSTM. 파라미터 이름과 모양을 nn.LSTM(batch_first=True)과 맞췄습니다.
+    # 한 층짜리 LSTM. 매개변수 이름과 모양을 nn.LSTM(batch_first=True)과 맞췄습니다.
     def __init__(self, input_size, hidden_size):
         super().__init__()
         H = hidden_size
@@ -6662,7 +6662,7 @@ class MyLSTM(nn.Module):
 <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
     <span class="n">y_ref</span><span class="p">,</span> <span class="p">(</span><span class="n">h_ref</span><span class="p">,</span> <span class="n">c_ref</span><span class="p">)</span> <span class="o">=</span> <span class="n">ref</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
     <span class="n">y_mine</span><span class="p">,</span> <span class="p">(</span><span class="n">h_mine</span><span class="p">,</span> <span class="n">c_mine</span><span class="p">)</span> <span class="o">=</span> <span class="n">mine</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"파라미터 이름:"</span><span class="p">,</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">ref</span><span class="o">.</span><span class="n">named_parameters</span><span class="p">()])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"매개변수 이름:"</span><span class="p">,</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">ref</span><span class="o">.</span><span class="n">named_parameters</span><span class="p">()])</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"출력 최대 차이 </span><span class="si">{</span><span class="p">(</span><span class="n">y_ref</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">y_mine</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2"> · 마지막 셀 상태 최대 차이 </span><span class="si">{</span><span class="p">(</span><span class="n">c_ref</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">c_mine</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="si">:</span><span class="s2">.1e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-4">I, H = 5, 8
@@ -6674,7 +6674,7 @@ x = torch.randn(3, 7, I)                            # 문장 3개, 길이 7, 입
 with torch.no_grad():
     y_ref, (h_ref, c_ref) = ref(x)
     y_mine, (h_mine, c_mine) = mine(x)
-print("파라미터 이름:", [name for name, _ in ref.named_parameters()])
+print("매개변수 이름:", [name for name, _ in ref.named_parameters()])
 print(f"출력 최대 차이 {(y_ref - y_mine).abs().max():.1e} · 마지막 셀 상태 최대 차이 {(c_ref[0] - c_mine).abs().max():.1e}")</div>
 </div>
 </div>
@@ -6687,7 +6687,7 @@ print(f"출력 최대 차이 {(y_ref - y_mine).abs().max():.1e} · 마지막 셀
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>파라미터 이름: ['weight_ih_l0', 'weight_hh_l0', 'bias_ih_l0', 'bias_hh_l0']
+<pre>매개변수 이름: ['weight_ih_l0', 'weight_hh_l0', 'bias_ih_l0', 'bias_hh_l0']
 출력 최대 차이 7.5e-08 · 마지막 셀 상태 최대 차이 8.9e-08
 </pre>
 </div>
@@ -6703,7 +6703,7 @@ print(f"출력 최대 차이 {(y_ref - y_mine).abs().max():.1e} · 마지막 셀
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>차이가 <span class="arithmatex">\(10^{-7}\)</span> 정도로, 컴퓨터가 소수를 다룰 때 생기는 반올림 수준입니다. 우리가 만든 LSTM은 <code>nn.LSTM</code>과 같은 계산을 합니다. 이 계산을 시점마다의 셀 상태와 게이트 값까지 돌려주도록 정리한 함수가 <code>llmstudy.charlm.lstm_states</code>입니다. <code>nn.LSTM</code>은 마지막 셀 상태만 돌려주므로, <a href="../02_lab_char_lstm/">02 노트북</a>에서 게이트를 들여다볼 때 이 함수를 씁니다.</p>
-<p>파라미터 수도 세어 봅시다. 같은 크기의 RNN과 비교하면 LSTM은 게이트 셋과 후보 하나, 즉 RNN 셀 네 개 몫의 가중치를 들고 있습니다.</p>
+<p>매개변수 수도 세어 봅시다. 같은 크기의 RNN과 비교하면 LSTM은 게이트 셋과 후보 하나, 즉 RNN 셀 네 개 몫의 가중치를 들고 있습니다.</p>
 </div>
 </div>
 </div>
@@ -6957,7 +6957,7 @@ print(f"출력 최대 차이 {(y_ref - y_mine).abs().max():.1e}")</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>GRU도 <code>nn.GRU</code>와 같은 답을 냅니다. 2절의 파라미터 수에서 보았듯이 같은 크기 LSTM의 4분의 3 크기입니다.</p>
+<p>GRU도 <code>nn.GRU</code>와 같은 답을 냅니다. 2절의 매개변수 수에서 보았듯이 같은 크기 LSTM의 4분의 3 크기입니다.</p>
 </div>
 </div>
 </div>
@@ -8049,7 +8049,7 @@ plt.show()</div>
 <tr>
 <td>2</td>
 <td>LSTM 층 직접 구현</td>
-<td><code>nn.LSTM</code>과 같은 계산. 파라미터는 RNN 셀 네 개 몫</td>
+<td><code>nn.LSTM</code>과 같은 계산. 매개변수는 RNN 셀 네 개 몫</td>
 </tr>
 <tr>
 <td>3</td>

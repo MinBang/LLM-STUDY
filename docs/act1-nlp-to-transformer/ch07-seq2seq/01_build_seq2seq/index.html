@@ -3245,7 +3245,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6443,11 +6443,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </tr>
 <tr>
 <td>짝이 되는 설명</td>
-<td><a href="../">README.md</a> 2~8절</td>
+<td><a href="../">README.md</a> 2~8절, 10절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU에서 15분 안팎(학습 10분 정도)</td>
+<td>실행 시간</td>
+<td>CPU에서 12~15분(학습 10분 정도)</td>
 </tr>
 </tbody>
 </table>
@@ -6857,7 +6857,7 @@ for name, counts in (("한국어 어절", ko_words), ("영어 단어", en_words)
 <li><strong>시제와 일치</strong>: '-고' 앞 동사의 시제는 문장 끝 동사가 정하고, 영어 현재형은 주어에 따라 -s가 붙음</li>
 <li><strong>같은 말, 다른 뜻</strong>: '사과를 먹었다'(apple)와 '사과를 했다'(apologized), '배를 먹었다'(pear)와 '배를 탔다'(boat)</li>
 </ul>
-<p>절(clause)의 수로 문장 길이를 조절할 수 있습니다. 시험 데이터는 절 1~4개짜리 문장을 같은 비율로 담아, 문장이 길어질 때 번역이 어떻게 되는지 재기 좋게 했습니다.</p>
+<p>절(clause)의 수로 문장 길이를 조절할 수 있습니다. 시험 데이터는 절 1~4개짜리 문장을 거의 같은 비율로 담아, 문장이 길어질 때 번역이 어떻게 되는지 재기 좋게 했습니다.</p>
 </div>
 </div>
 </div>
@@ -7550,7 +7550,7 @@ for name, p in model.named_parameters():
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6">6. 학습: 티처 포싱<a class="anchor-link" href="#6">¶</a></h2><p>손실은 1.5의 언어 모델과 같은 교차 엔트로피입니다. 정답 번역문의 토큰마다 '정답 토큰에 준 확률'의 로그를 더해 음수를 취합니다. [PAD] 자리는 <code>ignore_index</code>로 셈에서 뺍니다.</p>
+<h2 id="6">6. 학습: 티처 포싱<a class="anchor-link" href="#6">¶</a></h2><p>손실은 1.5의 언어 모델과 같은 교차 엔트로피입니다. 정답 번역문의 토큰마다 '정답 토큰에 준 확률'의 로그를 평균해 음수를 취합니다. [PAD] 자리는 <code>ignore_index</code>로 셈에서 뺍니다.</p>
 <p>디코더에 넣는 앞 토큰은 모델이 직접 쓴 토큰이 아니라 <strong>정답</strong> 토큰(<code>Y_in</code>)입니다. 이것이 <strong>티처 포싱</strong>(teacher forcing)입니다. 앞에서 틀려도 다음 시점에는 정답을 받으므로 학습이 빠르고 안정적이고, 모든 시점을 한 번에 계산할 수 있습니다.</p>
 <p>한 epoch마다 검증 데이터로 손실과 BLEU(10절에서 직접 만듭니다. 여기서는 <code>llmstudy.seq2seq</code>의 것을 잠시 빌려 씁니다)를 재고, 검증 손실이 가장 낮았던 가중치를 남깁니다.</p>
 </div>
@@ -7587,7 +7587,7 @@ for name, p in model.named_parameters():
         <span class="n">loss</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">cross_entropy</span><span class="p">(</span><span class="n">logits</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">logits</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)),</span> <span class="n">Y_out</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">ignore_index</span><span class="o">=</span><span class="n">PAD</span><span class="p">)</span>
         <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
         <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
-        <span class="n">nn</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">clip_grad_norm_</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">clip</span><span class="p">)</span>         <span class="c1"># 1.5의 기울기 자르기</span>
+        <span class="n">nn</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">clip_grad_norm_</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">clip</span><span class="p">)</span>         <span class="c1"># 1.5의 기울기 클리핑</span>
         <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
         <span class="n">n</span> <span class="o">=</span> <span class="p">(</span><span class="n">Y_out</span> <span class="o">!=</span> <span class="n">PAD</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
         <span class="n">total</span><span class="p">,</span> <span class="n">count</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span> <span class="n">count</span> <span class="o">+</span> <span class="n">n</span>
@@ -7627,7 +7627,7 @@ def train_epoch(model, items, optimizer, batch_size=64, clip=1.0, rng=None):
         loss = F.cross_entropy(logits.reshape(-1, logits.size(-1)), Y_out.reshape(-1), ignore_index=PAD)
         optimizer.zero_grad()
         loss.backward()
-        nn.utils.clip_grad_norm_(model.parameters(), clip)         # 1.5의 기울기 자르기
+        nn.utils.clip_grad_norm_(model.parameters(), clip)         # 1.5의 기울기 클리핑
         optimizer.step()
         n = (Y_out != PAD).sum().item()
         total, count = total + loss.item() * n, count + n
@@ -8492,7 +8492,7 @@ for score, toks, logp in beam_search(model, ko_tok.encode(sentence), beam_size=5
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>그리디 번역은 세 번째 후보와 같고, 로그 확률의 합은 −3.200입니다. 빔 서치는 합이 −2.801인 문장을 찾아냈습니다. 모델이 보기에 그리디 번역보다 더 그럴듯한 문장입니다. 그리디 디코딩이 한 시점의 1등만 따라가다 놓친 길입니다.</p>
-<p>그런데 정답과 견주면 이 문장이 더 나은 번역은 아닙니다. 다섯 후보 모두 'sujin meets the children'으로 시작하고, me를 because 절로 옮겼습니다. 빔 서치는 <strong>모델이 보기에</strong> 더 좋은 문장을 찾을 뿐, 모델이 잘못 기억한 원문 내용을 바로잡지는 못합니다.</p>
+<p>그런데 정답과 견주면 이 문장이 더 나은 번역은 아닙니다. 다섯 후보 모두 '수진은 아이들과 함께 나를 만난다'를 'sujin meets the children'으로 옮겼고, me는 because 절에 넣었습니다. 빔 서치는 <strong>모델이 보기에</strong> 더 좋은 문장을 찾을 뿐, 모델이 잘못 기억한 원문 내용을 바로잡지는 못합니다.</p>
 <p>시험 데이터 전체에서 그리디 디코딩과 빔 서치를 비교합니다. 빔 크기 5에 길이 보정이 없을 때(<span class="arithmatex">\(\alpha=0\)</span>)와 있을 때(<span class="arithmatex">\(\alpha=1\)</span>)를 함께 봅니다. BLEU는 10절에서 직접 만들고, 여기서는 빌려 온 것을 씁니다.</p>
 </div>
 </div>
@@ -8987,7 +8987,7 @@ for i in long_wrong[:4]:
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="12">12. 두 문장으로 돌아가기<a class="anchor-link" href="#12">¶</a></h2><p>1막을 여는 두 문장의 첫 문장을 번역해 봅니다. '사과를'까지는 두 문장이 똑같고, 마지막 동사에서 갈립니다. 번역기는 apple과 apology 가운데 하나를 골라야 합니다. 이름의 자리를 바꾼 문장(실 ③)과 '배'의 두 뜻도 함께 봅니다.</p>
+<h2 id="12">12. 두 문장으로 돌아가기<a class="anchor-link" href="#12">¶</a></h2><p>1막을 여는 두 문장 A와 B에서 앞 문장을 하나씩 번역해 봅니다. '사과를'까지는 두 문장이 똑같고, 마지막 동사에서 갈립니다. 번역기는 apple과 apology 가운데 하나를 골라야 합니다. 이름의 자리를 바꾼 문장(실 ③)과 '배'의 두 뜻도 함께 봅니다.</p>
 </div>
 </div>
 </div>

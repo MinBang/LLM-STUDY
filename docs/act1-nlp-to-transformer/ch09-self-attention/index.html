@@ -3016,7 +3016,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6028,8 +6028,7 @@
 
 <h1 id="19-스스로를-바라보는-어텐션--셀프-어텐션과-멀티헤드-어텐션">1.9 스스로를 바라보는 어텐션 — 셀프 어텐션과 멀티헤드 어텐션<a class="headerlink" href="#19-스스로를-바라보는-어텐션--셀프-어텐션과-멀티헤드-어텐션" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>상태</strong>: 완성 (견본 장: 다른 장도 이 장의 형식을 따릅니다)<br />
-<strong>위치</strong>: <a href="../">1막</a> › 1.9<br />
+<p><strong>위치</strong>: <a href="../">1막</a> › 1.9<br />
 이전: <a href="../ch08-attention/">1.8 어디를 볼 것인가 — 어텐션</a> · 다음: <a href="../ch10-transformer/">1.10 어텐션만 있으면 된다 — 트랜스포머 조립하기</a></p>
 </blockquote>
 <p><strong>한 줄 요약</strong> — 문장 속 단어들이 서로를 바라보며 문맥을 주고받는 셀프 어텐션(self-attention)을 행렬 연산 하나하나까지 뜯어보고, 여러 관점으로 동시에 보는 멀티헤드 어텐션(multi-head attention)을 만듭니다.</p>
@@ -6095,7 +6094,7 @@
 <li><strong>앞선 내용</strong>: <a href="../ch08-attention/">1.8 어디를 볼 것인가 — 어텐션</a></li>
 <li><strong>수학</strong> (<a href="../../act0-math/">0막</a> <a href="../../act0-math/ch03-matrices/">0.3</a>, <a href="../../act0-math/ch04-exponents-and-logs/">0.4</a>, <a href="../../act0-math/ch06-probability/">0.6</a>): 행렬과 행렬 곱, 전치, 텐서와 shape, 선형 변환(투영), 기댓값과 분산, 소프트맥스</li>
 </ul>
-<p>0막이 준비되기 전까지는 이 장에 필요한 수학을 '잠깐, 수학' 상자에서 짧게 짚고 넘어갑니다. 그리고 이 장에서는 토큰(1.2)을 편의상 '단어'라고 부릅니다.</p>
+<p>이 장에 필요한 수학은 본문의 '잠깐, 수학' 상자에서 짧게 짚고 넘어갑니다. 그리고 이 장에서는 토큰(1.2)을 편의상 '단어'라고 부릅니다.</p>
 <hr />
 <h2 id="1-어텐션을-자기-자신에게-셀프-어텐션의-발상">1. 어텐션을 자기 자신에게: 셀프 어텐션의 발상<a class="headerlink" href="#1-어텐션을-자기-자신에게-셀프-어텐션의-발상" title="Permanent link">&para;</a></h2>
 <p>첫 질문으로 돌아가 봅시다. "그녀는 그것을 맛있게 먹었다"에서 '그것을'의 뜻을 알려면 앞 문장의 '사과를'을 봐야 합니다. '그녀'를 이해하려면 '영희에게'를 봐야 하고요. 단어의 뜻은 단어 혼자서는 정해지지 않고, <strong>같은 문장(또는 문단)의 다른 단어와의 관계</strong> 속에서 정해집니다.</p>
@@ -6348,7 +6347,7 @@ q_i, k_i \overset{\text{iid}}{\sim} (0, 1) \;\Rightarrow\; \mathrm{Var}(\mathbf{
 </table>
 <p><img alt="나누기 전후의 소프트맥스" src="images/fig05_softmax_saturation.png" /></p>
 <p>나누기 전에는 가중치가 거의 전부 한 키에 몰립니다. 이런 상태를 <strong>소프트맥스 포화</strong>(softmax saturation)라고 합니다. 포화가 문제인 이유는 기울기입니다. 소프트맥스 출력 <span class="arithmatex">\(p\)</span>를 그 점수로 미분하면 <span class="arithmatex">\(p(1-p)\)</span>인데, <span class="arithmatex">\(p\)</span>가 1이나 0에 붙으면 이 값이 0에 가까워집니다. 표에서 보듯 나누지 않으면 소프트맥스의 기울기가 0.22에서 0.0003으로, 600배 넘게 작아집니다.</p>
-<p><span class="arithmatex">\(W^{Q}\)</span>와 <span class="arithmatex">\(W^{K}\)</span>까지 전해지는 기울기로 따지면, 나눈 쪽에는 <span class="arithmatex">\(1/\sqrt{64} = 1/8\)</span>이 한 번 더 곱해져 0.028이 됩니다. 그래도 나누지 않은 쪽(0.0003)보다 80배 넘게 큽니다. 기울기가 거의 0이면 <span class="arithmatex">\(W^{Q}\)</span>, <span class="arithmatex">\(W^{K}\)</span> 같은 파라미터가 거의 바뀌지 않으므로, 1.5에서 본 기울기 소실처럼 학습이 멈춥니다. 노트북 3절에서는 무작위 쿼리와 키로 이 현상을 직접 셉니다. <span class="arithmatex">\(d_k = 512\)</span>일 때 나누지 않으면 내적까지 전해지는 기울기의 97%가 거의 0이었고, 나누면 27%였습니다.</p>
+<p><span class="arithmatex">\(W^{Q}\)</span>와 <span class="arithmatex">\(W^{K}\)</span>까지 전해지는 기울기로 따지면, 나눈 쪽에는 <span class="arithmatex">\(1/\sqrt{64} = 1/8\)</span>이 한 번 더 곱해져 0.028이 됩니다. 그래도 나누지 않은 쪽(0.0003)보다 80배 넘게 큽니다. 기울기가 거의 0이면 <span class="arithmatex">\(W^{Q}\)</span>, <span class="arithmatex">\(W^{K}\)</span> 같은 매개변수가 거의 바뀌지 않으므로, 1.5에서 본 기울기 소실처럼 학습이 멈춥니다. 노트북 3절에서는 무작위 쿼리와 키로 이 현상을 직접 셉니다. <span class="arithmatex">\(d_k = 512\)</span>일 때 나누지 않으면 내적까지 전해지는 기울기의 97%가 거의 0이었고, 나누면 27%였습니다.</p>
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">scores</span> <span class="o">=</span> <span class="n">Q</span> <span class="o">@</span> <span class="n">K</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">d_k</span><span class="p">)</span>  <span class="c1"># 분산을 d_k에서 1로 되돌린다</span>
 </code></pre></div>
@@ -6356,7 +6355,7 @@ q_i, k_i \overset{\text{iid}}{\sim} (0, 1) \;\Rightarrow\; \mathrm{Var}(\mathbf{
 <p>실제 신경망의 쿼리와 키 원소가 정확히 '독립, 평균 0, 분산 1'일 리는 없습니다. 이 가정은 '벡터가 길어지면 점수가 퍼지는 폭(표준편차)이 <span class="arithmatex">\(\sqrt{d_k}\)</span>에 비례해 커진다'는 경향을 보여 주는 이상화입니다. 가중치 초기화와 1.10의 층 정규화가 값의 크기를 이 근처로 맞춰 주므로, 실제로도 <span class="arithmatex">\(\sqrt{d_k}\)</span>로 나누는 것이 잘 들어맞습니다.</p>
 </blockquote>
 <h2 id="5-멀티헤드-어텐션-여러-관점에서-동시에-보기">5. 멀티헤드 어텐션: 여러 관점에서 동시에 보기<a class="headerlink" href="#5-멀티헤드-어텐션-여러-관점에서-동시에-보기" title="Permanent link">&para;</a></h2>
-<p>"고양이가 생선을 먹었다"에서 '먹었다'는 사실 두 가지가 궁금합니다. <strong>누가</strong> 먹었는지('고양이가'), <strong>무엇을</strong> 먹었는지('생선을'). 그런데 어텐션 하나는 소프트맥스로 비율을 한 번만 나눕니다. 두 질문을 한꺼번에 하면 가중치가 두 단어 사이에서 어중간하게 갈리고, 두 단어의 정보가 한 노트에 뒤섞입니다.</p>
+<p>"고양이가 생선을 먹었다"에서 '먹었다'는 두 가지가 궁금합니다. <strong>누가</strong> 먹었는지('고양이가'), <strong>무엇을</strong> 먹었는지('생선을'). 그런데 어텐션 하나는 소프트맥스로 비율을 한 번만 나눕니다. 두 질문을 한꺼번에 하면 가중치가 두 단어 사이에서 어중간하게 갈리고, 두 단어의 정보가 한 노트에 뒤섞입니다.</p>
 <p>해결책은 간단합니다. 회의를 여러 개 엽니다. '누가?'를 묻는 회의(헤드, head)와 '무엇을?'을 묻는 회의를 따로 열면, 헤드마다 자기 질문에만 집중할 수 있습니다. 회의가 끝나면 노트들을 이어 붙이고 한 번 섞어서 정리합니다.</p>
 <p><strong>① 수식</strong></p>
 <div class="arithmatex">\[
@@ -6451,14 +6450,14 @@ q_i, k_i \overset{\text{iid}}{\sim} (0, 1) \;\Rightarrow\; \mathrm{Var}(\mathbf{
 </tbody>
 </table>
 <p><img alt="멀티헤드 어텐션: 나누고, 따로 보고, 다시 합치기" src="images/fig06_multihead.png" /></p>
-<p>여기서 재미있는 사실이 하나 있습니다. 헤드를 8개로 늘려도 <strong>파라미터 수는 헤드 하나일 때와 똑같습니다.</strong> 헤드 8개의 <span class="arithmatex">\(W_i^{Q}\)</span>(각각 <span class="arithmatex">\(512 \times 64\)</span>)를 옆으로 붙이면 <span class="arithmatex">\(512 \times 512\)</span> 행렬 하나가 되기 때문입니다. 큰 어텐션 하나를 작은 어텐션 여러 개로 <strong>쪼갠</strong> 것이지, 여러 벌을 <strong>더 만든</strong> 것이 아닙니다. <span class="arithmatex">\(W^{Q}, W^{K}, W^{V}, W^{O}\)</span> 네 행렬과 편향을 모두 세면 다음과 같습니다.</p>
+<p>여기서 재미있는 사실이 하나 있습니다. 헤드를 8개로 늘려도 <strong>매개변수 수는 헤드 하나일 때와 똑같습니다.</strong> 헤드 8개의 <span class="arithmatex">\(W_i^{Q}\)</span>(각각 <span class="arithmatex">\(512 \times 64\)</span>)를 옆으로 붙이면 <span class="arithmatex">\(512 \times 512\)</span> 행렬 하나가 되기 때문입니다. 큰 어텐션 하나를 작은 어텐션 여러 개로 <strong>쪼갠</strong> 것이지, 여러 벌을 <strong>더 만든</strong> 것이 아닙니다. <span class="arithmatex">\(W^{Q}, W^{K}, W^{V}, W^{O}\)</span> 네 행렬과 편향을 모두 세면 다음과 같습니다.</p>
 <div class="arithmatex">\[
 4 \times (512 \times 512 + 512) = 1{,}050{,}624
 \]</div>
 <p><strong>⑤ 코드 한 줄</strong> — 헤드 나누기의 핵심은 <code>view</code>와 <code>transpose</code>입니다.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">q</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">w_q</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">n_heads</span><span class="p">,</span> <span class="n">d_k</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>  <span class="c1"># (batch, n, d_model) → (batch, n_heads, n, d_k)</span>
 </code></pre></div>
-<p>헤드들이 정말 서로 다른 관계를 볼까요? 학습된 BERT(1.11에서 만날 사전학습 모델)의 헤드를 분석한 연구(Clark et al., 2019)는 뚜렷한 역할을 하는 헤드를 찾아냈습니다. 동사의 목적어를 따라가는 헤드, 대명사가 가리키는 대상을 찾아가는 헤드 등입니다. 첫 질문의 '그녀'와 '그것'처럼 대명사가 가리키는 대상을 찾는 일을 맡는 헤드가, 아무도 가르쳐 주지 않았는데 학습만으로 생겨날 수 있다는 뜻입니다. 하지만 모든 헤드가 이렇게 깔끔하지는 않습니다. 학습이 끝난 모델에서 헤드 상당수를 지워도 성능이 거의 떨어지지 않는다는 연구(Michel et al., 2019)도 있습니다. '헤드마다 하나의 문법 역할'이라고 단정하기보다는, <strong>여러 헤드가 각자 다른 관점을 배울 수 있는 여지를 준다</strong>고 이해하는 편이 정확합니다.</p>
+<p>헤드들이 정말 서로 다른 관계를 볼까요? 학습된 BERT(1.11에서 만날 사전학습 모델)의 헤드를 분석한 연구(Clark 등, 2019)는 뚜렷한 역할을 하는 헤드를 찾아냈습니다. 동사의 목적어를 따라가는 헤드, 대명사가 가리키는 대상을 찾아가는 헤드 등입니다. 첫 질문의 '그녀'와 '그것'처럼 대명사가 가리키는 대상을 찾는 일을 맡는 헤드가, 아무도 가르쳐 주지 않았는데 학습만으로 생겨날 수 있다는 뜻입니다. 하지만 모든 헤드가 이렇게 깔끔하지는 않습니다. 학습이 끝난 모델에서 헤드 상당수를 지워도 성능이 거의 떨어지지 않는다는 연구(Michel 등, 2019)도 있습니다. '헤드마다 하나의 문법 역할'이라고 단정하기보다는, <strong>여러 헤드가 각자 다른 관점을 배울 수 있는 여지를 준다</strong>고 이해하는 편이 정확합니다.</p>
 <h2 id="6-마스킹-패딩-마스크와-인과-마스크">6. 마스킹: 패딩 마스크와 인과 마스크<a class="headerlink" href="#6-마스킹-패딩-마스크와-인과-마스크" title="Permanent link">&para;</a></h2>
 <p>지금까지는 모든 단어가 모든 단어를 보았습니다. 그런데 때로는 <strong>보면 안 되는 자리</strong>가 있습니다.</p>
 <ul>
@@ -6565,7 +6564,7 @@ q_i, k_i \overset{\text{iid}}{\sim} (0, 1) \;\Rightarrow\; \mathrm{Var}(\mathbf{
 <p><strong>과제 1. 카드 짝 찾기</strong> — 각 카드 자리에서 같은 색 짝 카드의 숫자를 맞힙니다. 짝이 어디에 있든 상관없으므로 순서를 몰라도 풀 수 있습니다. '그녀'가 문장 속에서 '영희'를 찾아가는 것과 닮은 과제입니다. 결과는 정확도 100%였고, 어텐션 가중치를 그려 보면 각 카드가 같은 색 짝을 0.8~1.0의 비율로 보고 있습니다. 누구를 볼지 아무도 알려 주지 않았는데, 모델이 스스로 '짝을 찾아가라'는 질문과 명찰을 배운 것입니다.</p>
 <p><img alt="학습한 셀프 어텐션이 같은 색 짝 카드를 본다" src="images/fig08_card_attention.png" /></p>
 <p><strong>과제 2. 바로 앞 카드 맞히기</strong> — 각 자리에서 바로 앞 카드의 숫자를 맞힙니다. '바로 앞'은 순서가 있어야만 뜻이 있는 말입니다. 결과는 정확도 32%에서 더 오르지 않았습니다. 순서를 모르는 모델이 할 수 있는 최선은 '나를 뺀 나머지 카드 중 가장 흔한 숫자 찍기'입니다. 이 전략의 정확도는 31.7%로, 모델의 성적과 거의 같습니다. 모델이 게을러서가 아니라, 정보가 없어서 못 푸는 것입니다.</p>
-<p>이번에는 자리마다 '나는 몇 번째'라는 벡터를 하나씩 두고 학습시키는 위치 임베딩(position embedding)을 카드 벡터에 더해 주었더니, 같은 모델이 정확도 100%로 과제를 풀었습니다. 오른쪽 그림처럼 각 카드가 바로 앞 칸을 보도록 배웠습니다(앞 카드가 없는 첫 카드는 채점하지 않으므로 아무 곳이나 봅니다).</p>
+<p>이번에는 자리마다 '나는 몇 번째'라는 벡터를 하나씩 두고 학습시키는 위치 임베딩(position embedding)을 카드 벡터에 더해 주었더니, 같은 모델이 정확도 100%로 과제를 풀었습니다. 아래 그림의 오른쪽처럼 각 카드가 바로 앞 칸을 보도록 배웠습니다(앞 카드가 없는 첫 카드는 채점하지 않으므로 아무 곳이나 봅니다).</p>
 <p><img alt="순서 정보가 있어야 풀리는 과제" src="images/fig09_order_matters.png" /></p>
 <p>순서 정보를 단어 벡터에 넣어 주는 일은 다음 장에서 본격적으로 다룹니다. 1.10에서는 학습하는 위치 임베딩 대신, 사인·코사인 함수로 위치마다 정해진 벡터를 만드는 <strong>위치 인코딩</strong>(positional encoding)으로 같은 일을 합니다. 학습하는 위치 임베딩은 2.2의 ViT에서 다시 만납니다.</p>
 <h2 id="9-두-문장으로-돌아가기">9. 두 문장으로 돌아가기<a class="headerlink" href="#9-두-문장으로-돌아가기" title="Permanent link">&para;</a></h2>
@@ -6658,16 +6657,16 @@ q_i, k_i \overset{\text{iid}}{\sim} (0, 1) \;\Rightarrow\; \mathrm{Var}(\mathbf{
 <li>셀프 어텐션의 출력은 입력과 shape가 같습니다. 이 성질이 왜 중요할까요?</li>
 <li>쿼리와 키를 따로 만들지 않고 <span class="arithmatex">\(Q = K = X\)</span>로 쓰면 어떤 문제가 생길까요?</li>
 <li><span class="arithmatex">\(d_k = 256\)</span>일 때 내적의 표준편차는 대략 얼마이고, 무엇으로 나눠야 할까요?</li>
-<li><span class="arithmatex">\(d_{model} = 768\)</span>, 헤드 12개인 멀티헤드 어텐션에서 헤드 하나의 <span class="arithmatex">\(d_k\)</span>는 얼마일까요? 헤드를 24개로 늘리면 파라미터 수는 어떻게 바뀔까요?</li>
+<li><span class="arithmatex">\(d_{model} = 768\)</span>, 헤드 12개인 멀티헤드 어텐션에서 헤드 하나의 <span class="arithmatex">\(d_k\)</span>는 얼마일까요? 헤드를 24개로 늘리면 매개변수 수는 어떻게 바뀔까요?</li>
 <li>패딩 마스크를 빠뜨리면 같은 문장이라도 결과가 어떻게 달라질까요?</li>
 </ol>
 <details>
 <summary>답 보기</summary>
 <ol>
-<li>입력과 출력의 shape가 같아야 같은 층을 여러 번 쌓을 수 있습니다. 1.10의 트랜스포머는 이런 층을 6번 쌓고, 1.11의 BERT-base는 12번(BERT-large는 24번) 쌓습니다.</li>
+<li>입력과 출력의 shape가 같아야 같은 층을 여러 번 쌓을 수 있습니다. 1.10에서 볼 트랜스포머 논문의 기본 모델은 이런 층을 6번 쌓고, 1.11의 BERT-base는 12번(BERT-large는 24번) 쌓습니다.</li>
 <li>점수표가 <span class="arithmatex">\(XX^{\top}\)</span>가 되어 언제나 대칭입니다. 'A가 B를 보는 정도'와 'B가 A를 보는 정도'가 같아집니다. 하지만 두 정도는 다를 수 있어야 합니다. 3절 예시에서도 '고양이가'는 '먹었다'를 0.50으로 보지만, '먹었다'는 '고양이가'를 0.25로 봅니다. 또 대개 자기 자신과의 내적이 가장 커서 자기만 보게 되기 쉽습니다.</li>
 <li>표준편차는 <span class="arithmatex">\(\sqrt{256} = 16\)</span>이고, <span class="arithmatex">\(\sqrt{256} = 16\)</span>으로 나눕니다.</li>
-<li><span class="arithmatex">\(768 / 12 = 64\)</span>입니다. 헤드를 24개로 늘리면 <span class="arithmatex">\(d_k\)</span>가 32로 줄어들 뿐, 파라미터 수는 그대로입니다(<span class="arithmatex">\(4 \times (768 \times 768 + 768)\)</span>).</li>
+<li><span class="arithmatex">\(768 / 12 = 64\)</span>입니다. 헤드를 24개로 늘리면 <span class="arithmatex">\(d_k\)</span>가 32로 줄어들 뿐, 매개변수 수는 그대로입니다(<span class="arithmatex">\(4 \times (768 \times 768 + 768)\)</span>).</li>
 <li>빈칸 <code>[PAD]</code>도 소프트맥스의 비율을 나눠 가지므로, 같은 문장이 배치 안의 다른 문장 길이에 따라 다른 결과를 냅니다. 의미 없는 빈칸의 값이 섞여 들어가는 것도 문제입니다.</li>
 </ol>
 </details>

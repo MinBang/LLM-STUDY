@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6276,8 +6276,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 6절, 9절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU 약 4분</td>
+<td>실행 시간</td>
+<td>CPU 약 4분</td>
 </tr>
 </tbody>
 </table>
@@ -6775,8 +6775,10 @@ plt.show()</div>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 
 <span class="n">pairs</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(((</span><span class="n">off</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">],</span> <span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="k">if</span> <span class="n">off</span><span class="p">[</span><span class="n">r</span><span class="p">,</span> <span class="n">c</span><span class="p">]),</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)[:</span><span class="mi">5</span><span class="p">]</span>
+<span class="n">BATCHIM</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"one"</span><span class="p">,</span> <span class="s2">"seven"</span><span class="p">,</span> <span class="s2">"nine"</span><span class="p">}</span>                     <span class="c1"># 한글로 읽으면 받침으로 끝나는 낱말(원, 세븐, 나인)</span>
 <span class="k">for</span> <span class="n">v</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">DIGIT_WORDS</span><span class="p">[</span><span class="n">r</span><span class="p">]</span><span class="si">}</span><span class="s2">'를 '</span><span class="si">{</span><span class="n">DIGIT_WORDS</span><span class="p">[</span><span class="n">c</span><span class="p">]</span><span class="si">}</span><span class="s2">'로: </span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">번"</span><span class="p">)</span>
+    <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">DIGIT_WORDS</span><span class="p">[</span><span class="n">r</span><span class="p">],</span> <span class="n">DIGIT_WORDS</span><span class="p">[</span><span class="n">c</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2">'</span><span class="si">{</span><span class="s1">'을'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">BATCHIM</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'를'</span><span class="si">}</span><span class="s2"> '</span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">'</span><span class="si">{</span><span class="s1">'으로'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">BATCHIM</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'로'</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">번"</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-5">with torch.no_grad():
     model.eval()
@@ -6807,8 +6809,10 @@ plt.savefig("images/fig08_confusion.png", dpi=200, bbox_inches="tight", facecolo
 plt.show()
 
 pairs = sorted(((off[r, c], r, c) for r in range(10) for c in range(10) if off[r, c]), reverse=True)[:5]
+BATCHIM = {"one", "seven", "nine"}                     # 한글로 읽으면 받침으로 끝나는 낱말(원, 세븐, 나인)
 for v, r, c in pairs:
-    print(f"'{DIGIT_WORDS[r]}'를 '{DIGIT_WORDS[c]}'로: {v}번")</div>
+    a, b = DIGIT_WORDS[r], DIGIT_WORDS[c]
+    print(f"'{a}'{'을' if a in BATCHIM else '를'} '{b}'{'으로' if b in BATCHIM else '로'}: {v}번")</div>
 </div>
 </div>
 </div>
@@ -6827,9 +6831,9 @@ for v, r, c in pairs:
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>'three'를 'eight'로: 7번
-'eight'를 'nine'로: 6번
-'one'를 'nine'로: 6번
-'nine'를 'five'로: 5번
+'eight'를 'nine'으로: 6번
+'one'을 'nine'으로: 6번
+'nine'을 'five'로: 5번
 'eight'를 'three'로: 5번
 </pre>
 </div>
@@ -6948,7 +6952,7 @@ print(f"노트북 전체 실행 시간: {(time.time() - START) / 60:.1f}분")</d
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>2.0부터 써 온 'seven'은 0.999의 확률로 seven입니다. 시험 데이터의 'seven' 406개 가운데 13개를 틀렸는데, 'six'와 'nine'으로 4개씩, 'zero'로 3개를 들었습니다. 'six'는 'seven'처럼 [s]로, 'zero'는 비슷한 [z]로 시작하고, 'nine'은 'seven'처럼 [n]으로 끝납니다. 노트북 01의 세 낱말 그림에서 본 생김새가 닮은 낱말들입니다.</p>
+<p>2.0부터 써 온 'seven'은 0.999의 확률로 seven입니다. 시험 데이터의 'seven' 406개 가운데 13개를 틀렸는데, 'six'와 'nine'으로 4개씩, 'zero'로 3개를 들었습니다. 'six'는 'seven'처럼 [s]로, 'zero'는 비슷한 [z]로 시작하고, 'nine'은 'seven'처럼 [n]으로 끝납니다. 스펙트로그램에서 닮은 곳이 있는 낱말들입니다.</p>
 </div>
 </div>
 </div>

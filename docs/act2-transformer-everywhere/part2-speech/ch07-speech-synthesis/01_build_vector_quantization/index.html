@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6295,11 +6295,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </tr>
 <tr>
 <td>짝이 되는 설명</td>
-<td><a href="../">README.md</a> 6절, 7절</td>
+<td><a href="../">README.md</a> 7절, 10절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU 약 6분</td>
+<td>실행 시간</td>
+<td>CPU 약 6분</td>
 </tr>
 </tbody>
 </table>
@@ -6403,7 +6403,7 @@ START = time.time()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1-2">1. 2차원 점으로 보는 벡터 양자화<a class="anchor-link" href="#1-2">¶</a></h2><p><strong>벡터 양자화</strong>(vector quantization)는 연속적인 벡터를 정해 둔 대표 벡터 몇 개 가운데 가장 가까운 것으로 바꾸는 일입니다. 대표 벡터의 목록을 <strong>코드북</strong>(codebook)이라 하고, 벡터 대신 그 번호만 적으면 됩니다. 2.5의 양자화(소리)가 숫자 하나를 눈금에 맞췄다면, 벡터 양자화는 벡터 통째로를 대표에 맞춥니다.</p>
+<h2 id="1-2">1. 2차원 점으로 보는 벡터 양자화<a class="anchor-link" href="#1-2">¶</a></h2><p><strong>벡터 양자화</strong>(vector quantization)는 연속적인 벡터를 정해 둔 대표 벡터 몇 개 가운데 가장 가까운 것으로 바꾸는 일입니다. 대표 벡터의 목록을 <strong>코드북</strong>(codebook)이라 하고, 벡터 대신 그 번호만 적으면 됩니다. 2.5의 양자화(소리)가 숫자 하나를 눈금에 맞췄다면, 벡터 양자화는 벡터를 통째로 대표에 맞춥니다.</p>
 <p><div class="arithmatex">\[q(\mathbf{z}) = \mathbf{e}_k, \qquad k = \arg\min_{j} \lVert \mathbf{z} - \mathbf{e}_j \rVert\]</div></p>
 <p>눈으로 볼 수 있도록 2차원 점 20,000개로 시작합니다. 반지름 2인 고리에 절반, 가운데 덩어리에 절반을 뿌렸습니다.</p>
 </div>

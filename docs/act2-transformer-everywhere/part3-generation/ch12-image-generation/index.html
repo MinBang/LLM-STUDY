@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6062,8 +6062,7 @@
 
 <h1 id="212-그림을-그리는-트랜스포머--확산-모델과-dit">2.12 그림을 그리는 트랜스포머 — 확산 모델과 DiT<a class="headerlink" href="#212-그림을-그리는-트랜스포머--확산-모델과-dit" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>상태</strong>: 완성<br />
-<strong>위치</strong>: <a href="../../">2막</a> › <a href="../">3부 생성</a> › 2.12<br />
+<p><strong>위치</strong>: <a href="../../">2막</a> › <a href="../">3부 생성</a> › 2.12<br />
 이전: <a href="../ch11-lora-and-rag/">2.11 적은 자원으로 고쳐 쓰기 — LoRA와 RAG</a> · 다음: <a href="../../ch13-epilogue-multimodal/">2.13 에필로그 — 하나의 모델, 모든 감각: 멀티모달</a></p>
 </blockquote>
 <p><strong>한 줄 요약</strong> — 노이즈에서 출발해 조금씩 노이즈를 걷어 내며 그림을 완성하는 확산 모델을 배우고, 그 몸통을 U-Net에서 트랜스포머로 바꾼 DiT를 직접 만들어 손글씨 숫자를 그립니다. 실습에서는 같은 미니 DiT라도 '무엇을 맞히게 하느냐'에 따라 결과가 크게 갈리는 것을 보고, 사전학습한 DiT-XL/2와 SD-Turbo로 그림을 그려 봅니다.</p>
@@ -6096,7 +6095,7 @@
 </tr>
 <tr>
 <td>풀어낸 문제</td>
-<td>노이즈를 걷어 내는 법만 배워서 노이즈에서 새 그림을 지어내고, 클래스나 문장 같은 조건을 가이던스로 강하게 따르게 하며, 작은 잠재 공간에서 그려 계산을 줄였다. 그 몸통을 U-Net에서 트랜스포머로 바꿔, 크게 만들수록 좋아지는 규모의 법칙을 그림 생성에도 가져왔다</td>
+<td>노이즈를 걷어 내는 법만 배워서 노이즈에서 새 그림을 지어내고, 클래스나 문장 같은 조건을 가이던스로 강하게 따르게 하며, 작은 잠재 공간에서 그려 계산을 줄였다. 그 몸통을 U-Net에서 트랜스포머로 바꿔, 크게 만들수록 좋아지는 스케일링 법칙을 그림 생성에도 가져왔다</td>
 </tr>
 <tr>
 <td>남은 문제</td>
@@ -6130,7 +6129,7 @@
 <h2 id="1-생성-모델이란-데이터-분포에서-뽑기">1. 생성 모델이란: 데이터 분포에서 뽑기<a class="headerlink" href="#1-생성-모델이란-데이터-분포에서-뽑기" title="Permanent link">&para;</a></h2>
 <p>MNIST 그림 한 장은 <span class="arithmatex">\(28 \times 28 = 784\)</span>개의 밝기입니다. 784개의 수를 아무렇게나 고르면 거의 언제나 TV 화면의 지지직거림처럼 보이고, 손글씨 숫자처럼 보일 확률은 사실상 0입니다. 손글씨 숫자는 784차원 공간의 아주 좁은 곳에 모여 있습니다. 그 '모여 있는 모양과 확률'이 <strong>데이터 분포</strong>(data distribution) <span class="arithmatex">\(p(\mathbf{x})\)</span>입니다.</p>
 <p><strong>생성 모델</strong>(generative model)은 이 분포를 배워서, 거기서 새 그림을 <strong>샘플링</strong>(sampling)하는 모델입니다. 학습 데이터를 그대로 꺼내 오는 것이 아니라, 학습 데이터와 같은 분포에서 나왔을 법한 새 그림을 만듭니다. '7을 그려 줘'처럼 조건이 붙으면 조건부 분포 <span class="arithmatex">\(p(\mathbf{x} \mid y)\)</span>에서 뽑습니다.</p>
-<p>사실 우리는 이미 생성 모델을 만들었습니다. 2.8의 GPT는 <span class="arithmatex">\(p(\text{다음 토큰} \mid \text{앞 토큰들})\)</span>을 배워 글을 한 토큰씩 뽑았습니다. 그림도 같은 방법으로 그릴 수 있을까요? 그림 784개 픽셀을 한 개씩 이어 그리는 것도 가능하지만, 오늘날 그림을 그리는 모델 대부분은 다른 길을 택했습니다.</p>
+<p>사실 우리는 이미 생성 모델을 만들었습니다. 2.8의 GPT는 <span class="arithmatex">\(p(\text{다음 토큰} \mid \text{앞 토큰들})\)</span>을 배워 글을 한 토큰씩 뽑았습니다. 그림도 같은 방법으로 그릴 수 있을까요? 784개 픽셀을 하나씩 이어 그릴 수도 있지만, 오늘날 그림을 그리는 모델 대부분은 다른 길을 택했습니다.</p>
 <h2 id="2-생성-모델의-네-갈래">2. 생성 모델의 네 갈래<a class="headerlink" href="#2-생성-모델의-네-갈래" title="Permanent link">&para;</a></h2>
 <p><img alt="생성 모델 네 갈래 비교도. 네 칸이 가로로 놓여 있다. 'VAE (2013)': 그림 → 보라 상자 '잠재 공간 z ~ N(0, I)' → 그림. 설명 '인코더로 누르고 디코더로 되살린다. 생성: z를 뽑아 디코더에 넣는다', 주황 글씨 '빠르지만 그림이 흐릿하기 쉽다'. 'GAN (2014)': 보라 상자 '생성자 노이즈 → 그림' → 주황 상자 '판별자 진짜? 가짜?'. 설명 '가짜를 만드는 쪽과 가려내는 쪽이 겨루며 함께 배운다', '선명하지만 학습이 불안정하다'. '자기회귀 (DALL·E, 2021)': 보라 사각형 넷 다음에 물음표 칸과 빈칸. 설명 '그림을 토큰(VQ-VAE)으로 바꾸고 GPT처럼 하나씩 이어 쓴다(2.8)', '글과 한 몸이 되기 쉽지만 느리다'. '확산 (2015 → DDPM 2020)': 깨끗한 사선 그림 하나와 노이즈 그림 셋, 그 아래 오른쪽에서 왼쪽으로 가는 보라 화살표. 설명 '노이즈에서 시작해 조금씩 노이즈를 걷어 낸다(그 반대 과정을 배워서)', '선명하고 다양하지만 단계가 많다'." src="images/fig01_families.png" /></p>
 <ul>
@@ -6154,14 +6153,14 @@
 <li><span class="arithmatex">\(\bar{\alpha}_t\)</span>: 처음부터 <span class="arithmatex">\(t\)</span>걸음까지 <span class="arithmatex">\(1 - \beta_s\)</span>를 모두 곱한 값. 원본이 얼마나 남았는지를 나타냅니다(실습 코드에서는 걸음을 0부터 999까지 셉니다)</li>
 </ul>
 <p><strong>③ 말로 읽기</strong> — "한 걸음마다 그림을 조금 줄이고 노이즈를 조금 섞는다. 이것을 <span class="arithmatex">\(t\)</span>번 되풀이한 결과는, 원본에 <span class="arithmatex">\(\sqrt{\bar{\alpha}_t}\)</span>를 곱하고 노이즈에 <span class="arithmatex">\(\sqrt{1 - \bar{\alpha}_t}\)</span>를 곱해 더한 것과 같다. 그래서 <span class="arithmatex">\(t\)</span>번째 그림을 한 번에 만들 수 있다."</p>
-<p><strong>④ 숫자 예시</strong> — 실습의 선형 스케줄에서 <span class="arithmatex">\(t = 250\)</span>이면 <span class="arithmatex">\(\bar{\alpha}_t = 0.5214\)</span>라서 원본의 비율이 <span class="arithmatex">\(\sqrt{0.5214} = 0.722\)</span>, 노이즈의 비율이 0.692로 거의 반반입니다. 흰 획의 픽셀(1)에 노이즈 0.5가 뽑히면 <span class="arithmatex">\(0.722 \times 1 + 0.692 \times 0.5 = 1.068\)</span>, 검은 바탕(−1)에 노이즈 −1.2가 뽑히면 <span class="arithmatex">\(-0.722 - 0.830 = -1.552\)</span>이 됩니다. <span class="arithmatex">\(t = 500\)</span>이면 원본의 비율이 0.279, <span class="arithmatex">\(t = 999\)</span>이면 0.006으로 원본이 거의 사라집니다(그림 6). 두 비율의 제곱을 더하면 언제나 1이라, 노이즈를 아무리 더해도 값이 한없이 커지지 않고 비슷한 범위에 머뭅니다.</p>
+<p><strong>④ 숫자 예시</strong> — 실습의 선형 스케줄에서 <span class="arithmatex">\(t = 250\)</span>이면 <span class="arithmatex">\(\bar{\alpha}_t = 0.5214\)</span>라서 원본의 비율이 <span class="arithmatex">\(\sqrt{0.5214} = 0.722\)</span>, 노이즈의 비율이 0.692로 거의 반반입니다. 흰 획의 픽셀(1)에 노이즈 0.5가 뽑히면 <span class="arithmatex">\(0.722 \times 1 + 0.692 \times 0.5 = 1.068\)</span>, 검은 바탕(−1)에 노이즈 −1.2가 뽑히면 <span class="arithmatex">\(-0.722 - 0.830 = -1.552\)</span>가 됩니다. <span class="arithmatex">\(t = 500\)</span>이면 원본의 비율이 0.279, <span class="arithmatex">\(t = 999\)</span>이면 0.006으로 원본이 거의 사라집니다(그림 6). 두 비율의 제곱을 더하면 언제나 1이라, 노이즈를 아무리 더해도 값이 한없이 커지지 않고 비슷한 범위에 머뭅니다.</p>
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">xt</span> <span class="o">=</span> <span class="n">alpha_bar</span><span class="p">[</span><span class="n">t</span><span class="p">]</span><span class="o">.</span><span class="n">sqrt</span><span class="p">()</span> <span class="o">*</span> <span class="n">x0</span> <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">alpha_bar</span><span class="p">[</span><span class="n">t</span><span class="p">])</span><span class="o">.</span><span class="n">sqrt</span><span class="p">()</span> <span class="o">*</span> <span class="n">eps</span>
 </code></pre></div>
 <p><img alt="순방향 과정 그림. 제목은 '순방향 과정: 손글씨 7에 노이즈를 더하면 (같은 노이즈 ε로, 걸음 t만 바꿔서)'. 손글씨 7 한 장에 t = 0, 50, 100, 250, 500, 750, 999의 노이즈를 더한 그림 일곱 장이 가로로 놓여 있다. 칸마다 √ᾱ와 심사위원 CNN이 본 P(7)이 적혀 있다. t = 0은 깨끗한 7(√ᾱ = 1.00, P(7) = 1.00), t = 50은 잔잔한 노이즈 속 7(0.98, 0.84), t = 100은 노이즈가 조금 더 낀 7이 여전히 또렷한데 P(7) = 0.00, t = 250은 노이즈 속에 7의 윤곽이 겨우 보이고(0.72, 0.00), t = 500, 750, 999는 7이 보이지 않는 흑백 노이즈다(0.28, 0.06, 0.01, 모두 P(7) = 0.00)." src="images/fig06_forward.png" /></p>
 <p>그림 6에서 사람 눈에는 <span class="arithmatex">\(t = 100\)</span>에도 7이 또렷한데, 깨끗한 그림으로만 학습한 CNN은 이미 7을 알아보지 못합니다(P(7) = 0.00). 그래서 실습에서는 이 CNN을 '심사위원'으로 쓰되, 모델이 다 그린 깨끗한 그림만 보여 줍니다.</p>
 <h2 id="4-역방향-과정-무엇을-맞히게-할까">4. 역방향 과정: 무엇을 맞히게 할까<a class="headerlink" href="#4-역방향-과정-무엇을-맞히게-할까" title="Permanent link">&para;</a></h2>
-<p>순방향 과정을 거꾸로 되돌릴 수 있다면, 순수한 노이즈에서 출발해 그림에 도착할 수 있습니다. 거꾸로 가는 한 걸음은 '이 노이즈 낀 그림에 섞인 노이즈가 무엇이었는지' 알면 계산할 수 있습니다. 그래서 신경망에게 그것을 맞히게 합니다. 2020년 호(Ho) 등의 <strong>DDPM</strong>(Denoising Diffusion Probabilistic Models)이 보인 것처럼, 확산 모델의 학습은 놀랍도록 단순한 회귀 문제가 됩니다.</p>
+<p>순방향 과정을 거꾸로 되돌릴 수 있다면, 순수한 노이즈에서 출발해 그림에 도착할 수 있습니다. 거꾸로 가는 한 걸음은 '이 노이즈 낀 그림에 섞인 노이즈가 무엇이었는지' 알면 계산할 수 있습니다. 그래서 신경망에게 그 노이즈를 맞히게 합니다. 2020년 호(Ho) 등의 <strong>DDPM</strong>(Denoising Diffusion Probabilistic Models)이 보인 것처럼, 확산 모델의 학습은 놀랍도록 단순한 회귀 문제가 됩니다.</p>
 <p><strong>핵심 수식 ② — 노이즈 예측 손실</strong></p>
 <p><strong>① 수식</strong></p>
 <div class="arithmatex">\[
@@ -6185,11 +6184,11 @@ L = \mathbb{E}_{t,\, \mathbf{x}_0,\, \boldsymbol{\epsilon}}\left[\lVert \boldsym
 \hat{\mathbf{x}}_0 = \frac{\mathbf{x}_t - \sqrt{1 - \bar{\alpha}_t}\,\hat{\boldsymbol{\epsilon}}}{\sqrt{\bar{\alpha}_t}}
 \]</div>
 <p>그런데 노이즈를 짐작한 오차는 원본으로 바꾸는 순간 <span class="arithmatex">\(\sqrt{1 - \bar{\alpha}_t} / \sqrt{\bar{\alpha}_t}\)</span>배가 됩니다. 이 배율은 <span class="arithmatex">\(t = 400\)</span>에서 2.0, 600에서 6.2, 750에서 17, 999에서 157입니다. 노이즈가 짙은 걸음에서 노이즈를 맞히기는 쉽습니다. <span class="arithmatex">\(\mathbf{x}_t\)</span>가 거의 노이즈 그 자체라 그대로 베끼면 되니까요. 그래서 손실은 작지만, 그림의 큰 틀을 정하는 바로 그 걸음들에서 작은 오차가 수십 배로 부풀어 원본의 짐작이 흔들립니다. 실습에서 진짜 시험 그림에 노이즈를 더해 한 번에 원본을 짐작하게 하자, 그 오차(평균 제곱)가 <span class="arithmatex">\(t = 50\)</span>에서 0.003, 200에서 0.038, 400에서 0.146, 600에서 0.223으로 커졌습니다.</p>
-<p>그래서 같은 미니 DiT를 같은 처음 가중치와 같은 4,000걸음으로, 이번에는 원본 <span class="arithmatex">\(\mathbf{x}_0\)</span>를 맞히게 학습했습니다. 그림을 그릴 때는 짐작한 <span class="arithmatex">\(\hat{\mathbf{x}}_0\)</span>을 위 식을 거꾸로 써서 노이즈로 바꿔, 같은 샘플러에 넣습니다. 결과는 99%였습니다(그림 7 오른쪽).</p>
+<p>그래서 같은 미니 DiT를 같은 처음 가중치와 같은 4,000걸음으로, 이번에는 원본 <span class="arithmatex">\(\mathbf{x}_0\)</span>를 맞히게 학습했습니다. 그림을 그릴 때는 짐작한 <span class="arithmatex">\(\hat{\mathbf{x}}_0\)</span>를 위 식을 거꾸로 써서 노이즈로 바꿔, 같은 샘플러에 넣습니다. 결과는 99%였습니다(그림 7 오른쪽).</p>
 <p><img alt="노이즈 예측과 원본 예측 비교. 제목은 '같은 미니 DiT, 같은 4,000걸음, 맞히게 한 것만 다르게 (DDIM 50걸음, w = 2)'. 왼쪽 '노이즈 ε를 맞히게 학습 → 25%'는 y = 0~9 줄마다 여섯 장씩, 흰 얼룩과 점이 덩어리진 알아보기 힘든 그림이다. y = 1 줄만 가는 세로 획이 띄엄띄엄 보이고, 나머지는 숫자 모양을 거의 알 수 없다. 오른쪽 '원본 x0를 맞히게 학습 → 99%'는 같은 자리에 0부터 9까지 또렷한 손글씨 숫자가 줄마다 여섯 장씩, 굵기와 기울기가 저마다 다르게 그려져 있다." src="images/fig07_eps_vs_x0.png" /></p>
 <blockquote>
 <p><strong>잠깐, 그럼 노이즈를 맞히는 방법은 틀린 걸까요?</strong></p>
-<p>아닙니다. DDPM과 DiT-XL/2, 그리고 실습 02의 SD-Turbo는 모두 노이즈를 맞히게 학습해 훌륭한 그림을 그립니다. 다만 큰 신경망을 수십만 걸음 넘게 학습해, 노이즈가 짙은 걸음에서도 아주 정확해질 때까지 가르쳤습니다. 작은 모델을 짧게 학습하는 실습에서는 그 정밀함이 모자랐습니다. 원본은 그렇지 않습니다. 노이즈가 짙은 걸음에서는 원본을 맞히기 어렵지만, 그때 모델이 내놓는 '흐릿한 평균 7'(앞 그림의 아래 줄)은 방향이 맞아서 해가 되지 않습니다. 2025년 리(Li)와 허(He)는 노이즈는 넓은 공간 전체에 흩어져 있지만 깨끗한 그림은 좁은 곳에 모여 있으니, 신경망에게는 원본을 맞히게 하는 쪽이 훨씬 쉽다며 '원본을 맞히자'고 다시 제안했습니다. 노이즈와 원본을 섞은 '속도' <span class="arithmatex">\(\mathbf{v}\)</span>를 맞히는 방법도 있고, 10절의 플로 매칭이 맞히는 것도 속도입니다. 같은 정보라도 무엇을 목표로 주느냐가 학습을 바꿉니다.</p>
+<p>아닙니다. DDPM과 DiT-XL/2, 그리고 실습 02의 SD-Turbo는 모두 노이즈를 맞히게 학습해 훌륭한 그림을 그립니다. 다만 큰 신경망을 수십만 걸음 넘게 학습해, 노이즈가 짙은 걸음에서도 아주 정확해질 때까지 가르쳤습니다. 작은 모델을 짧게 학습하는 실습에서는 그 정밀함이 모자랐습니다. 원본을 맞히게 하면 사정이 다릅니다. 노이즈가 짙은 걸음에서는 원본을 맞히기 어렵지만, 그때 모델이 내놓는 '흐릿한 평균 7'(앞 그림의 아래 줄)은 방향이 맞아서 해가 되지 않습니다. 2025년 리(Li)와 허(He)는 '원본을 맞히자'고 다시 제안했습니다. 노이즈는 넓은 공간 전체에 흩어져 있지만 깨끗한 그림은 좁은 곳에 모여 있으니, 신경망에게는 원본을 맞히게 하는 쪽이 훨씬 쉽다는 것입니다. 노이즈와 원본을 섞은 '속도' <span class="arithmatex">\(\mathbf{v}\)</span>를 맞히는 방법도 있고, 10절의 플로 매칭이 맞히는 것도 속도입니다. 같은 정보라도 무엇을 목표로 주느냐가 학습을 바꿉니다.</p>
 </blockquote>
 <h2 id="5-그림-그리기-ddpm과-ddim">5. 그림 그리기: DDPM과 DDIM<a class="headerlink" href="#5-그림-그리기-ddpm과-ddim" title="Permanent link">&para;</a></h2>
 <p>학습한 모델로 그림을 그리는 과정이 역방향 과정, 곧 샘플링입니다. <strong>DDPM 샘플링</strong>은 순수한 노이즈 <span class="arithmatex">\(\mathbf{x}_T\)</span>에서 출발해, 걸음마다 짐작한 노이즈를 조금 빼고 작은 노이즈를 새로 섞으며 1,000걸음을 내려옵니다.</p>
@@ -6338,7 +6337,7 @@ L = \mathbb{E}_{t,\, \mathbf{x}_0,\, \boldsymbol{\epsilon}}\left[\lVert \boldsym
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">h</span> <span class="o">=</span> <span class="n">h</span> <span class="o">+</span> <span class="n">gate</span> <span class="o">*</span> <span class="n">attn</span><span class="p">(</span><span class="n">norm</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">scale</span><span class="p">)</span> <span class="o">+</span> <span class="n">shift</span><span class="p">)</span>    <span class="c1"># γ = 1 + scale, β = shift, α = gate</span>
 </code></pre></div>
-<p>DiT의 가장 큰 발견은 규모입니다. 블록을 키우거나 조각을 잘게 잘라 토큰을 늘려 계산량이 늘수록 그림의 품질이 꾸준히 좋아졌습니다. 2.9의 LLM에서 본 규모의 법칙이 그림 생성에도 통한 것입니다. 가장 큰 DiT-XL/2(매개변수 6억 7,500만 개, 256×256 그림을 32×32×4 잠재로 눌러 2×2 조각 256개)는 ImageNet 256×256에서 FID 2.27로, 당시 가장 좋은 점수를 냈습니다. <strong>FID</strong>(Fréchet Inception Distance)는 생성한 그림들과 진짜 그림들을 이미지 분류 신경망에 넣어 얻은 특징의 분포가 얼마나 다른지를 재는 점수로, 낮을수록 좋습니다. 이후 Stable Diffusion 3, FLUX, 그리고 동영상을 만드는 모델들까지 트랜스포머가 확산 모델의 표준 몸통이 되었습니다.</p>
+<p>DiT의 가장 큰 발견은 규모입니다. 블록을 키우거나 조각을 잘게 잘라 토큰을 늘려 계산량이 늘수록 그림의 품질이 꾸준히 좋아졌습니다. 2.0과 2.8에서 본 스케일링 법칙이 그림 생성에도 통한 것입니다. 가장 큰 DiT-XL/2(매개변수 6억 7,500만 개, 256×256 그림을 32×32×4 잠재로 눌러 2×2 조각 256개)는 ImageNet 256×256에서 FID 2.27로, 당시 가장 좋은 점수를 냈습니다. <strong>FID</strong>(Fréchet Inception Distance)는 생성한 그림들과 진짜 그림들을 이미지 분류 신경망에 넣어 얻은 특징의 분포가 얼마나 다른지를 재는 점수로, 낮을수록 좋습니다. 이후 Stable Diffusion 3, FLUX, 그리고 동영상을 만드는 모델들까지 트랜스포머가 확산 모델의 표준 몸통이 되었습니다.</p>
 <h2 id="10-플로-매칭과-최신-흐름">10. 플로 매칭과 최신 흐름<a class="headerlink" href="#10-플로-매칭과-최신-흐름" title="Permanent link">&para;</a></h2>
 <p>확산 모델의 역방향 길은 구불구불해서 걸음이 많이 듭니다. 2022년 립먼(Lipman) 등의 <strong>플로 매칭</strong>(flow matching)은 길을 처음부터 곧게 정합니다. 노이즈 한 점과 데이터 한 점을 직선으로 잇고, 그 직선 위의 아무 곳에서나 '어느 방향으로 얼마나 빨리 가야 하는지', 곧 속도를 맞히게 합니다.</p>
 <p><strong>핵심 수식 ⑥ — 플로 매칭(직선 경로)</strong></p>
@@ -6357,14 +6356,14 @@ L = \mathbb{E}_{t,\, \mathbf{x}_0,\, \boldsymbol{\epsilon}}\left[\lVert \boldsym
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">loss</span> <span class="o">=</span> <span class="p">(((</span><span class="n">x1</span> <span class="o">-</span> <span class="n">x0</span><span class="p">)</span> <span class="o">-</span> <span class="n">model</span><span class="p">((</span><span class="mi">1</span> <span class="o">-</span> <span class="n">t</span><span class="p">)</span> <span class="o">*</span> <span class="n">x0</span> <span class="o">+</span> <span class="n">t</span> <span class="o">*</span> <span class="n">x1</span><span class="p">,</span> <span class="n">t</span><span class="p">))</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
 </code></pre></div>
-<p><img alt="확산과 플로 매칭의 길 비교. 개념 그림(2차원 장난감 예, 실측 아님). 왼쪽 '확산(DDPM): 노이즈를 조금씩 걷어 내는 굽은 길 — 단계가 많이 필요하다'는 회색 노이즈 점들에서 검은 데이터 점들까지 주황 선이 구불구불 흔들리며 이어진다. 오른쪽 '플로 매칭: 노이즈에서 데이터로 곧게 가는 길의 속도를 배운다 — 적은 단계로 간다'는 회색 점과 검은 점이 보라 직선으로 이어져 있다. 아래에 '플로 매칭: x_t = (1 − t)·x0 + t·x1 위에서 속도 v ≈ x1 − x0를 학습'이라고 적혀 있다." src="images/fig05_flow.png" /></p>
+<p><img alt="확산과 플로 매칭의 길 비교. 개념 그림(2차원 장난감 예, 실측 아님). 왼쪽 '확산(DDPM): 노이즈를 조금씩 걷어 내는 굽은 길 — 단계가 많이 필요하다'는 회색 노이즈 점들에서 검은 데이터 점들까지 주황 선이 구불구불 흔들리며 이어진다. 오른쪽 '플로 매칭: 노이즈에서 데이터로 곧게 가는 길의 속도를 배운다 — 적은 단계로 간다'는 회색 점과 검은 점이 보라 직선으로 이어져 있다. 아래에 '플로 매칭은 x0을 노이즈, x1을 데이터로 두고, x_t = (1 − t)·x0 + t·x1 위에서 속도 v ≈ x1 − x0을 학습'이라고 적혀 있다." src="images/fig05_flow.png" /></p>
 <p>2024년의 Stable Diffusion 3는 이 플로 매칭(정류 흐름, rectified flow)과 트랜스포머를 합쳤습니다. 글 토큰과 그림 토큰을 한 어텐션에 함께 넣는 MM-DiT로, 크로스 어텐션 대신 셀프 어텐션 안에서 글과 그림이 서로를 읽습니다.</p>
 <p>걸음을 더 줄이는 또 하나의 길은 <strong>증류</strong>(distillation)입니다. 수십 걸음으로 그리는 모델(선생님)의 결과를 1~4걸음 만에 흉내 내도록 새 모델(학생)을 학습합니다. 2023년의 적대적 확산 증류(ADD)는 여기에 GAN의 판별자까지 더해, Stable Diffusion 2.1을 1~4걸음 만에 그리는 SD-Turbo로 만들었습니다. GAN과 확산, 두 갈래가 다시 만난 셈입니다.</p>
 <h2 id="11-실전-사전학습한-확산-모델-써-보기">11. 실전: 사전학습한 확산 모델 써 보기<a class="headerlink" href="#11-실전-사전학습한-확산-모델-써-보기" title="Permanent link">&para;</a></h2>
 <p>실습 02에서는 허깅페이스의 <code>diffusers</code> 라이브러리로 진짜 모델 둘을 CPU에서 돌렸습니다.</p>
 <p><strong>DiT-XL/2: 클래스를 주고 그리기</strong>. 9절의 DiT-XL/2는 블록 28개, 1,152차원, 토큰 256개로, 실습 01의 미니 DiT(블록 4개, 96차원, 토큰 49개)를 그대로 키운 모양입니다. diffusers는 시간·클래스 임베딩을 블록마다 한 벌씩 들고 있어 매개변수를 7억 4,983만 개로 세지만, 한 벌만 세면 논문과 같은 6억 7,483만 개입니다. ImageNet 클래스 네 가지를 주고 DPM-Solver 25걸음으로 그리자, CPU에서 네 장에 <span class="arithmatex">\(w = 1\)</span>은 1분 남짓, <span class="arithmatex">\(w = 4\)</span>는 그 두 배쯤 걸렸습니다(가이던스는 계산이 두 배). 같은 씨앗인데 <span class="arithmatex">\(w = 1\)</span>의 골든 리트리버는 몸이 녹아내린 듯 뒤엉켰고, <span class="arithmatex">\(w = 4\)</span>에서는 또렷한 개가 되었습니다(그림 10).</p>
 <p><img alt="DiT-XL/2가 그린 그림. 제목은 'DiT-XL/2(매개변수 6억 7,500만 개)가 그린 그림: 같은 씨앗, 가이던스만 다르게 (DPM-Solver 25걸음)'. 2줄 4칸으로, 위 줄은 w = 1, 아래 줄은 w = 4이고 칸마다 golden retriever, macaw, volcano, espresso다. w = 1의 골든 리트리버는 털 뭉치가 녹아내린 듯 몸이 뒤엉킨 이상한 모양이고, 금강앵무는 나뭇가지에 앉아 있으며, 화산은 붉은 용암을 뿜고, 에스프레소 잔은 거품이 흐릿하다. w = 4에서는 아스팔트 위에 선 또렷한 골든 리트리버, 파랑과 노랑 깃털이 선명한 금강앵무, 보랏빛 하늘 아래 노란 불을 뿜는 화산, 거품이 고운 에스프레소 잔이 화면 가운데 놓여 있다." src="images/fig10_dit_xl.jpg" /></p>
-<p><strong>SD-Turbo: 글을 주고 그리기</strong>. SD-Turbo는 U-Net 8억 6,591만 개, 텍스트 인코더(OpenCLIP) 3억 4,039만 개, VAE 8,365만 개로 이루어진 잠재 확산 모델입니다. 512×512 그림 한 장에 1걸음은 10초 안팎, 4걸음은 20초 안팎이 걸렸고, 1걸음만으로도 글에 맞는 그림이 나왔습니다(그림 11). 수십 걸음짜리 확산을 1~4걸음으로 증류한 덕입니다. 4걸음은 세부가 더 많지만 색과 대비가 강해져, 수채화가 판화처럼 보이기도 합니다. SD-Turbo는 가이던스 없이 쓰도록 만들어져, 한 걸음에 모델을 한 번만 돌립니다.</p>
+<p><strong>SD-Turbo: 글을 주고 그리기</strong>. SD-Turbo는 U-Net 8억 6,591만 개, 텍스트 인코더(OpenCLIP) 3억 4,039만 개, VAE 8,365만 개로 이루어진 잠재 확산 모델입니다. 512×512 그림 한 장에 1걸음은 10초 안팎, 4걸음은 16~18초가 걸렸고, 1걸음만으로도 글에 맞는 그림이 나왔습니다(그림 11). 수십 걸음짜리 확산을 1~4걸음으로 증류한 덕입니다. 4걸음은 세부가 더 많지만 색과 대비가 강해져, 수채화가 판화처럼 보이기도 합니다. SD-Turbo는 가이던스 없이 쓰도록 만들어져, 한 걸음에 모델을 한 번만 돌립니다.</p>
 <p><img alt="SD-Turbo가 그린 그림. 제목은 'SD-Turbo: 글을 주고 그린 512×512 그림 (같은 씨앗)'. 2줄 2칸으로, 위 줄은 'a cat wearing a spacesuit, digital art', 아래 줄은 'a watercolor painting of a lighthouse at sunset'이고 왼쪽은 1걸음, 오른쪽은 4걸음이다. 1걸음의 고양이는 은색 우주 헬멧을 쓴 줄무늬 고양이가 별이 뜬 우주와 행성을 배경으로 정면을 본다. 4걸음의 고양이는 같은 구도에 털과 헬멧의 세부가 더 많고 배경의 별이 더 촘촘하다. 1걸음의 등대는 노을 진 바닷가 언덕 위의 흰 등대를 부드러운 수채화로 그렸고, 4걸음은 같은 등대를 붉고 보랏빛 줄무늬 하늘과 강한 대비로 그려 판화처럼 보인다." src="images/fig11_sd_turbo.jpg" /></p>
 <h2 id="12-7로-돌아가기">12. 7로 돌아가기<a class="headerlink" href="#12-7로-돌아가기" title="Permanent link">&para;</a></h2>
 <p>2.0부터 따라온 7을, 이 장에서는 처음으로 직접 그렸습니다.</p>
@@ -6470,7 +6469,7 @@ L = \mathbb{E}_{t,\, \mathbf{x}_0,\, \boldsymbol{\epsilon}}\left[\lVert \boldsym
 </table>
 <blockquote>
 <p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>CPU에서 01은 25분 남짓(학습 두 번에 10분씩), 02는 5분 남짓(DiT-XL/2 3분 반, SD-Turbo 1분 반) 걸립니다. 01은 2.1부터 써 온 MNIST를 씁니다. 처음 설계에서는 Fashion-MNIST를 쓰려 했지만, 2막에서 따라온 7을 직접 그리려고 손글씨 숫자로 바꿨습니다. 02는 <code>diffusers</code> 패키지가 필요하고, DiT-XL/2(3.2GB 남짓)와 SD-Turbo(fp16, 2.5GB 남짓)를 처음 한 번 내려받습니다. GPU가 있으면 훨씬 빠릅니다. 만든 함수는 <code>llmstudy/diffusion.py</code>에 담아 두었습니다.</p>
+<p>CPU에서 01은 25분 남짓(학습 두 번에 10분씩), 02는 5분 남짓(DiT-XL/2 3분 반, SD-Turbo 1분 반) 걸립니다. 01은 2막에서 따라온 7을 직접 그리려고 2.1부터 써 온 MNIST를 씁니다. 02는 <code>diffusers</code> 패키지가 필요하고, DiT-XL/2(3.2GB 남짓)와 SD-Turbo(fp16, 2.5GB 남짓)를 처음 한 번 내려받습니다. GPU가 있으면 훨씬 빠릅니다. 만든 함수는 <code>llmstudy/diffusion.py</code>에 담아 두었습니다.</p>
 </blockquote>
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
 <p>이 장의 그림 1~5는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/part3-generation/ch12-image-generation/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6~9는 노트북 01이, 그림 10~12는 노트북 02가 그립니다. 그림 5는 개념을 보여 주는 장난감 예로, 실제로 잰 길이 아닙니다.</p>

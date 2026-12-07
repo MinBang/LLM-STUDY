@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6276,8 +6276,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 1~2절, 6절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU 약 15분. 처음에는 Qwen2.5-0.5B-Instruct의 가중치(1GB 남짓)를 내려받는 시간이 더 듭니다.</td>
+<td>실행 시간</td>
+<td>CPU 약 15분. 처음에는 Qwen2.5-0.5B-Instruct의 가중치(1GB 남짓)를 내려받는 시간이 더 듭니다.</td>
 </tr>
 </tbody>
 </table>
@@ -6650,7 +6650,7 @@ You are a helpful assistant.&lt;|im_end|&gt;
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3-trl-sft">3. TRL로 SFT 하기<a class="anchor-link" href="#3-trl-sft">¶</a></h2><p>2.8에서 Qwen2.5-0.5B 기본 모델은 예시를 보여 줘도 NSMC 리뷰의 감정을 60~68%만 맞혔고, 대부분 '나쁨'이라고 답했습니다. 이번에는 정답이 달린 리뷰 400개로 SFT를 합니다. TRL의 <code>SFTTrainer</code>에 '질문(prompt)과 답(completion)'의 짝으로 데이터를 주면, 채팅 템플릿을 씌우고 <strong>답 부분만</strong> 손실에 넣는 일(손실 마스킹)을 알아서 합니다.</p>
-<p>모델은 시험 리뷰 200개(긍정 100, 부정 100)로 잽니다. 답의 첫 토큰 '긍'과 '부' 가운데 확률이 높은 쪽을 답으로 칩니다('긍정'과 '부정'은 둘 다 토큰 2개라 공정합니다). 학습은 예시 8개씩 @SFT_STEPS@걸음입니다. 매개변수 4억 9,400만 개를 모두 학습하면 AdamW가 매개변수마다 값을 둘씩 더 들고 있어야 해서 CPU 메모리(16GB)가 모자랍니다. 그래서 아래 16층과 임베딩은 얼리고 위쪽 8층만 학습합니다. 적은 자원으로 고쳐 쓰는 더 나은 방법은 2.11에서 배웁니다.</p>
+<p>모델은 시험 리뷰 200개(긍정 100, 부정 100)로 잽니다. 답의 첫 토큰 '긍'과 '부' 가운데 확률이 높은 쪽을 답으로 칩니다('긍정'과 '부정'은 둘 다 토큰 2개라 공정합니다). 학습은 예시 8개씩 40걸음입니다. 매개변수 4억 9,400만 개를 모두 학습하면 AdamW가 매개변수마다 값을 둘씩 더 들고 있어야 해서 CPU 메모리(16GB)가 모자랍니다. 그래서 아래 16층과 임베딩은 얼리고 위쪽 8층만 학습합니다. 적은 자원으로 고쳐 쓰는 더 나은 방법은 2.11에서 배웁니다.</p>
 </div>
 </div>
 </div>
@@ -6995,7 +6995,7 @@ SFT 3.0분 · 손실 5.423 → 2.271
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4-trl-dpo">4. TRL로 DPO 하기<a class="anchor-link" href="#4-trl-dpo">¶</a></h2><p>이번에는 SFT 없이, 기본 모델에서 바로 DPO를 합니다. 같은 리뷰 400개로 '정답 라벨을 고른 답, 틀린 라벨을 버린 답'으로 삼은 선호 데이터를 만듭니다. <code>DPOTrainer</code>는 기준 모델(학습 전 모델의 복사본)을 알아서 만들고, 걸음마다 암묵적 보상(<code>rewards/chosen</code>, <code>rewards/rejected</code>)과, 고른 답의 암묵적 보상이 더 큰 쌍의 비율(<code>rewards/accuracies</code>)을 기록합니다. 쌍 8개씩 @DPO_STEPS@걸음, β = 0.1입니다.</p>
+<h2 id="4-trl-dpo">4. TRL로 DPO 하기<a class="anchor-link" href="#4-trl-dpo">¶</a></h2><p>이번에는 SFT 없이, 기본 모델에서 바로 DPO를 합니다. 같은 리뷰 400개로 '정답 레이블을 고른 답, 틀린 레이블을 버린 답'으로 삼은 선호 데이터를 만듭니다. <code>DPOTrainer</code>는 기준 모델(학습 전 모델의 복사본)을 알아서 만들고, 걸음마다 암묵적 보상(<code>rewards/chosen</code>, <code>rewards/rejected</code>)과, 고른 답의 암묵적 보상이 더 큰 쌍의 비율(<code>rewards/accuracies</code>)을 기록합니다. 쌍 8개씩 40걸음, β = 0.1입니다.</p>
 </div>
 </div>
 </div>
@@ -7366,7 +7366,7 @@ print(f"\n노트북 전체 실행 시간: {(time.time() - START) / 60:.1f}분")<
 <li>같은 모양의 Qwen2.5-0.5B라도 기본 모델은 질문을 이어 쓸 글로 보고, 채팅 템플릿을 씌워도 답을 끝내지 못했습니다. 대화용(Instruct) 모델은 답하고 멈추지만, 사실이 아닌 내용을 자신 있게 덧붙이기도 했습니다.</li>
 <li>채팅 템플릿은 <code>&lt;|im_start|&gt;</code>, <code>&lt;|im_end|&gt;</code> 같은 특수 토큰으로 역할을 나눕니다. 모델과 함께 공개된 템플릿을 써야 합니다.</li>
 <li>TRL의 <code>SFTTrainer</code>는 답 토큰만 손실에 넣어, 리뷰 400개로 감정 맞히기를 61.0%에서 73.5%로 올렸습니다(2.8의 퓨샷 60~68%).</li>
-<li><code>DPOTrainer</code>로 정답 라벨을 고른 답으로 둔 선호 쌍을 학습해도 74.5%가 되었습니다. DPO는 기준 모델의 계산 때문에 걸음마다 두 배 남짓 느립니다.</li>
+<li><code>DPOTrainer</code>로 정답 레이블을 고른 답으로 둔 선호 쌍을 학습해도 74.5%가 되었습니다. DPO는 기준 모델의 계산 때문에 걸음마다 두 배 남짓 느립니다.</li>
 <li>메모리가 모자라 위쪽 8층만 학습했습니다. 적은 자원으로 고쳐 쓰는 더 나은 방법은 2.11의 LoRA입니다.</li>
 </ul>
 </div>

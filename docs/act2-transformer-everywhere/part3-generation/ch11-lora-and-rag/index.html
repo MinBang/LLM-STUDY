@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -5826,10 +5826,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-파라미터-효율적-미세조정peft의-계보" class="md-nav__link">
+  <a href="#2-매개변수-효율적-미세조정peft의-계보" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. 파라미터 효율적 미세조정(PEFT)의 계보
+        2. 매개변수 효율적 미세조정(PEFT)의 계보
       
     </span>
   </a>
@@ -6023,8 +6023,7 @@
 
 <h1 id="211-적은-자원으로-고쳐-쓰기--lora와-rag">2.11 적은 자원으로 고쳐 쓰기 — LoRA와 RAG<a class="headerlink" href="#211-적은-자원으로-고쳐-쓰기--lora와-rag" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>상태</strong>: 완성<br />
-<strong>위치</strong>: <a href="../../">2막</a> › <a href="../">3부 생성</a> › 2.11<br />
+<p><strong>위치</strong>: <a href="../../">2막</a> › <a href="../">3부 생성</a> › 2.11<br />
 이전: <a href="../ch10-instruction-tuning-and-alignment/">2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬</a> · 다음: <a href="../ch12-image-generation/">2.12 그림을 그리는 트랜스포머 — 확산 모델과 DiT</a></p>
 </blockquote>
 <p><strong>한 줄 요약</strong> — 수십억 개 매개변수를 다 고치지 않고 얇은 행렬 두 개만 학습하는 LoRA, 모델을 더 적은 비트로 담는 양자화, 그리고 모델이 모르는 지식을 검색해서 넣어 주는 RAG로 'LLM을 내 문제에 맞춰 쓰는 법'을 배웁니다. 실습에서는 LoRA와 양자화를 직접 만들고, 이 강의의 앞선 장 README 22개를 문서 창고로 삼아 RAG를 만듭니다.</p>
@@ -6104,8 +6103,8 @@
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">memory_bytes</span> <span class="o">=</span> <span class="mi">16</span> <span class="o">*</span> <span class="n">n_params</span>        <span class="c1"># 활성값은 따로</span>
 </code></pre></div>
-<h2 id="2-파라미터-효율적-미세조정peft의-계보">2. 파라미터 효율적 미세조정(PEFT)의 계보<a class="headerlink" href="#2-파라미터-효율적-미세조정peft의-계보" title="Permanent link">&para;</a></h2>
-<p>해결책은 <strong>학습하는 매개변수를 줄이는 것</strong>입니다. 대부분을 얼려 두면 그 몫의 기울기와 Adam 상태가 필요 없습니다. 이런 방법들을 <strong>파라미터 효율적 미세조정</strong>(Parameter-Efficient Fine-Tuning, PEFT)이라고 합니다. 2.10의 실습 02에서 위쪽 8층만 학습한 것도 가장 단순한 PEFT입니다.</p>
+<h2 id="2-매개변수-효율적-미세조정peft의-계보">2. 매개변수 효율적 미세조정(PEFT)의 계보<a class="headerlink" href="#2-매개변수-효율적-미세조정peft의-계보" title="Permanent link">&para;</a></h2>
+<p>해결책은 <strong>학습하는 매개변수를 줄이는 것</strong>입니다. 대부분을 얼려 두면 그 몫의 기울기와 Adam 상태가 필요 없습니다. 이런 방법들을 <strong>매개변수 효율적 미세조정</strong>(Parameter-Efficient Fine-Tuning, PEFT)이라고 합니다. 2.10의 실습 02에서 위쪽 8층만 학습한 것도 가장 단순한 PEFT입니다.</p>
 <ul>
 <li><strong>어댑터</strong>(adapter, 2019): 층 사이에 작은 병목 신경망을 끼워 넣고 그것만 학습합니다. 추론할 때도 끼운 층만큼 계산이 늡니다.</li>
 <li><strong>프롬프트 튜닝</strong>(prompt tuning, 2021): 입력 앞에 붙이는 '가짜 토큰'의 임베딩 몇 개만 학습합니다. 매개변수는 아주 적지만, 모델이 작으면 성능이 떨어집니다.</li>
@@ -6124,7 +6123,7 @@
 <li><span class="arithmatex">\(A\)</span>: <span class="arithmatex">\(r \times k\)</span> 행렬. 작은 무작위 값에서 시작합니다</li>
 <li><span class="arithmatex">\(B\)</span>: <span class="arithmatex">\(d \times r\)</span> 행렬. 0에서 시작하므로 처음에는 <span class="arithmatex">\(\Delta W = 0\)</span>, 곧 원래 모델 그대로입니다</li>
 <li><span class="arithmatex">\(r\)</span>: 랭크. 1, 4, 8, 16처럼 아주 작게 잡습니다</li>
-<li><span class="arithmatex">\(\alpha\)</span>: 크기 조절 상수. <span class="arithmatex">\(\alpha / r\)</span>을 곱해 <span class="arithmatex">\(r\)</span>을 바꿔도 학습률을 다시 맞추지 않아도 되게 합니다</li>
+<li><span class="arithmatex">\(\alpha\)</span>: 크기 조절 상수. <span class="arithmatex">\(\alpha / r\)</span>을 곱해, <span class="arithmatex">\(r\)</span>을 바꿔도 학습률을 다시 맞출 필요가 없게 합니다</li>
 </ul>
 <p><strong>③ 말로 읽기</strong> — "원래 층의 출력에, 입력을 <span class="arithmatex">\(r\)</span>차원으로 눌렀다가(<span class="arithmatex">\(A\)</span>) 다시 펼친(<span class="arithmatex">\(B\)</span>) 작은 변화를 더한다. 학습하는 것은 이 두 얇은 행렬뿐이다."</p>
 <p><strong>④ 숫자 예시</strong> — <span class="arithmatex">\(d = k = 4096\)</span>이고 <span class="arithmatex">\(r = 8\)</span>이면, 원래 행렬은 <span class="arithmatex">\(4096 \times 4096 = 16{,}777{,}216\)</span>개인데 LoRA는 <span class="arithmatex">\(8 \times (4096 + 4096) = 65{,}536\)</span>개, 곧 256분의 1입니다. LLaMA 7B의 선형층 7종(층마다 쿼리·키·값·출력, 피드포워드 셋)에 모두 <span class="arithmatex">\(r = 8\)</span>을 붙여도 2,000만 개 남짓, 전체의 0.3%입니다. 이 몫의 학습 메모리는 0.32GB이고, 얼린 16비트 가중치 14GB만 더 있으면 됩니다(그림 1).</p>
@@ -6185,7 +6184,7 @@
 <p>LoRA는 랭크가 클수록 뉴스를 더 배웠고, 그만큼 리뷰를 더 잊었습니다. 그런데 이 작은 모델에서는 학습률을 낮춘 전체 미세조정이 가장 좋은 자리에 있었습니다. 뉴스를 가장 많이 배우면서도 리뷰는 LoRA r = 1과 비슷하게만 잊었습니다. 매개변수가 100만 개도 안 되는 모델은 어차피 전부 학습해도 메모리가 15MB뿐이고, 랭크의 제약이 오히려 걸림돌이 됩니다. LoRA의 이득은 품질이 아니라 <strong>자원</strong>에 있습니다. 학습하는 매개변수와 Adam 상태가 1~15%로 줄고, 저장할 것도 어댑터(LoRA r = 16이 578KB, 모델 전체는 3,752KB)뿐입니다. LoRA 논문은 매개변수 1,750억 개의 GPT-3에서 LoRA가 전체 미세조정과 비슷하거나 나은 성능을 냈다고 보고했습니다. 큰 모델일수록 '바꿀 방향이 몇 개 되지 않는다'는 가정이 잘 맞습니다.</p>
 <p>그 가정을 실습 01에서 직접 확인했습니다. 전체 미세조정이 만든 변화량 <span class="arithmatex">\(\Delta W\)</span>를 <strong>특잇값 분해</strong>(singular value decomposition, SVD)로 쪼개, 방향(특잇값)마다 변화의 크기를 쟀습니다. 128개 방향 가운데 위의 4개가 변화의 24.3%, 16개가 59.7%를 담았습니다. 같은 모양의 무작위 행렬은 11.0%와 36.7%입니다. 변화량이 무작위보다는 확실히 몇 방향에 몰려 있지만, 이 작은 모델에서는 아주 적은 방향만으로 담을 만큼은 아니었습니다.</p>
 <p>학습이 끝나면 <span class="arithmatex">\(\frac{\alpha}{r}BA\)</span>를 <span class="arithmatex">\(W_0\)</span>에 더해 넣을 수 있습니다. 실습에서 합친 모델은 합치기 전과 출력이 같았고(최대 차이 <span class="arithmatex">\(1.4 \times 10^{-5}\)</span>), 매개변수 수가 원래와 똑같아 추론할 때 추가 계산이 없습니다. 합치지 않고 두면, 원래 모델 하나에 과제마다 다른 어댑터를 바꿔 끼워 쓸 수 있습니다.</p>
-<p>실습 02에서는 허깅페이스의 PEFT 라이브러리로 Qwen2.5-0.5B의 선형층 168개(24층 × 7종)에 LoRA(<span class="arithmatex">\(r = 8\)</span>)를 붙여, 2.10과 같은 감정 맞히기를 가르쳤습니다. 학습하는 매개변수는 440만 개(0.88%), Adam 상태는 34MB로, 2.10에서 위쪽 8층(1억 1,930만 개)을 학습할 때의 910MB보다 27분의 1로 줄었습니다. 같은 데이터와 걸음 수로 정확도는 61.0%에서 70.5%로 올라, 위쪽 8층 학습(73.5%)에 조금 못 미쳤습니다. 저장한 어댑터는 16.8MB로 모델 전체(1.9GB)의 113분의 1입니다.</p>
+<p>실습 02에서는 허깅페이스의 PEFT 라이브러리로 Qwen2.5-0.5B의 선형층 168개(24층 × 7종)에 LoRA(<span class="arithmatex">\(r = 8\)</span>)를 붙여, 2.10과 같은 감정 맞히기를 가르쳤습니다. 학습하는 매개변수는 440만 개(0.88%), Adam 상태는 34MB로, 2.10에서 위쪽 8층(1억 1,930만 개)을 학습할 때(910MB)의 27분의 1입니다. 같은 데이터와 걸음 수로 정확도는 61.0%에서 70.5%로 올라, 위쪽 8층 학습(73.5%)에 조금 못 미쳤습니다. 저장한 어댑터는 16.8MB로 모델 전체(1.9GB)의 113분의 1입니다.</p>
 <h2 id="4-양자화-32비트--16비트--8비트--4비트">4. 양자화: 32비트 → 16비트 → 8비트 → 4비트<a class="headerlink" href="#4-양자화-32비트--16비트--8비트--4비트" title="Permanent link">&para;</a></h2>
 <p>메모리를 줄이는 또 하나의 길은 수 하나를 담는 비트를 줄이는 것입니다. 2.5에서 소리의 크기를 정해진 눈금에 맞춰 정수로 적은 것처럼, 모델의 가중치를 더 적은 비트의 정수로 바꾸는 것을 <strong>양자화</strong>(quantization)라고 합니다. 32비트를 8비트로 줄이면 4분의 1, 4비트면 8분의 1입니다. 가장 단순한 방법이 <strong>absmax 양자화</strong>입니다.</p>
 <p><strong>핵심 수식 ③ — absmax 양자화(8비트)</strong></p>
@@ -6244,9 +6243,9 @@ x_q = \mathrm{round}\left(\frac{127}{\max_i |x_i|} \cdot x\right), \qquad \hat{x
 </tr>
 </tbody>
 </table>
-<p>작은 미니 GPT는 4비트에서도 크게 흔들리지 않았지만, 진짜 LLM은 달랐습니다. 8비트는 거의 그대로(19.82 → 19.87)였는데, 4비트에서 눈금을 행렬마다 하나만 두자 퍼플렉서티가 346,343으로 모델이 완전히 망가졌습니다. 큰 LLM의 가중치에는 유난히 큰 이상값이 섞여 있어서, 그 하나에 맞춘 눈금이 나머지 값을 모두 0으로 뭉개기 때문입니다. 2022년 데트머스 등의 LLM.int8()이 바로 이 이상값 문제를 다뤘습니다. 눈금을 32개 묶음마다 두자 24.42로 쓸 만해졌습니다. 선형층의 크기는 32비트의 8분의 1이 됩니다. 실제로 쓰는 4비트 방법들은 묶음 눈금에 더해, 가중치의 분포에 맞춘 눈금(QLoRA의 NF4)이나 양자화 오차를 다른 가중치로 메우는 장치를 씁니다.</p>
+<p>작은 미니 GPT는 4비트에서도 크게 흔들리지 않았지만, 진짜 LLM은 달랐습니다. 8비트는 거의 그대로(19.82 → 19.87)였는데, 4비트에서 눈금을 행렬마다 하나만 두자 퍼플렉서티가 346,343으로 모델이 완전히 망가졌습니다. 큰 LLM의 가중치에는 유난히 큰 이상값이 섞여 있어서, 그 하나에 맞춘 눈금이 나머지 값을 모두 0으로 뭉개기 때문입니다. 2022년 데트머스(Dettmers) 등의 LLM.int8()이 바로 이 이상값 문제를 다뤘습니다. 눈금을 32개 묶음마다 두자 24.42로 쓸 만해졌습니다. 선형층의 크기는 32비트의 8분의 1이 됩니다. 실제로 쓰는 4비트 방법들은 묶음 눈금에 더해, 가중치의 분포에 맞춘 눈금(QLoRA의 NF4)이나 양자화 오차를 다른 가중치로 메우는 장치를 씁니다.</p>
 <h2 id="5-qlora-4비트-모델-위에서-lora-학습하기">5. QLoRA: 4비트 모델 위에서 LoRA 학습하기<a class="headerlink" href="#5-qlora-4비트-모델-위에서-lora-학습하기" title="Permanent link">&para;</a></h2>
-<p>LoRA로 학습하는 몫을 줄여도, 얼린 가중치는 여전히 16비트로 메모리에 있어야 합니다(70억 개면 14GB). 2023년 데트머스(Dettmers) 등의 <strong>QLoRA</strong>(Quantized LoRA)는 얼린 가중치를 4비트로 양자화해 두고, 그 위에 16비트 LoRA를 붙여 학습합니다. 계산할 때만 4비트 가중치를 16비트로 되돌려 쓰고, 기울기는 LoRA의 행렬로만 흐릅니다. 그러면 70억 개짜리 모델을 학습하는 데 가중치 3.5GB와 LoRA 몫 0.3GB 남짓이면 됩니다(그림 1, 활성값 제외). 논문은 이렇게 4비트 위에서 학습해도 16비트로 전체 미세조정한 것과 비슷한 성능을 얻었고, 매개변수 650억 개 모델을 GPU 하나(48GB)로 미세조정했다고 보고했습니다. QLoRA는 정규분포를 따르는 가중치에 맞춘 4비트 눈금(NF4)과, 눈금 자체를 다시 양자화하는 이중 양자화 같은 장치도 함께 씁니다. 다만 이런 4비트 커널은 GPU용이라, CPU로 하는 이 강의의 실습에서는 absmax 양자화의 오차를 재는 데까지만 합니다.</p>
+<p>LoRA로 학습하는 몫을 줄여도, 얼린 가중치는 여전히 16비트로 메모리에 있어야 합니다(70억 개면 14GB). 2023년 데트머스 등의 <strong>QLoRA</strong>(Quantized LoRA)는 얼린 가중치를 4비트로 양자화해 두고, 그 위에 16비트 LoRA를 붙여 학습합니다. 계산할 때만 4비트 가중치를 16비트로 되돌려 쓰고, 기울기는 LoRA의 행렬로만 흐릅니다. 그러면 70억 개짜리 모델을 학습하는 데 가중치 3.5GB와 LoRA 몫 0.3GB 남짓이면 됩니다(그림 1, 활성값 제외). 논문은 이렇게 4비트 위에서 학습해도 16비트로 전체 미세조정한 것과 비슷한 성능을 얻었고, 매개변수 650억 개 모델을 GPU 하나(48GB)로 미세조정했다고 보고했습니다. QLoRA는 정규분포를 따르는 가중치에 맞춘 4비트 눈금(NF4)과, 눈금 자체를 다시 양자화하는 이중 양자화 같은 장치도 함께 씁니다. 다만 이런 4비트 커널은 GPU용이라, CPU로 하는 이 강의의 실습에서는 absmax 양자화의 오차를 재는 데까지만 합니다.</p>
 <h2 id="6-rag-검색해서-넣어-주기">6. RAG: 검색해서 넣어 주기<a class="headerlink" href="#6-rag-검색해서-넣어-주기" title="Permanent link">&para;</a></h2>
 <p>LoRA로도 모델에게 새 지식을 넣을 수는 있습니다. 그러나 지식은 계속 바뀌고, 학습할 때마다 비용이 들고, 모델이 어디서 그 답을 얻었는지 알 수 없습니다. 2020년 루이스(Lewis) 등의 <strong>검색 증강 생성</strong>(Retrieval-Augmented Generation, RAG)은 다른 길을 갑니다. 질문과 관련된 문서를 검색해 질문과 함께 모델에 넣어 주는 것입니다. 모델의 가중치는 그대로이고, 2.8에서 본 문맥 내 학습처럼 문맥에 놓인 자료를 읽고 답합니다.</p>
 <p><strong>핵심 수식 ④ — RAG</strong></p>
@@ -6317,13 +6316,16 @@ x_q = \mathrm{round}\left(\frac{127}{\max_i |x_i|} \cdot x\right), \qquad \hat{x
 <p>2.0부터 따라온 7을, 이 장에서는 두 가지로 다시 만났습니다.</p>
 <ul>
 <li><strong>4비트의 가장 큰 눈금(실습 01)</strong>: 4비트 absmax 양자화의 정수는 −7부터 7까지 15개뿐이고, 7은 가장 큰 절댓값의 자리입니다. 미니 GPT의 1층 쿼리 행렬 첫 행(값 128개)을 4비트로 바꾸자, 7에 놓인 값은 최댓값(0.2585)을 포함해 2개뿐이었고(−7에는 0개) 128개 가운데 102개가 −3~3에 몰렸습니다. 큰 값 몇 개가 눈금을 정하고, 나머지는 좁은 눈금에 몰립니다. 이상값이 4비트 양자화를 어렵게 만드는 까닭이 이 숫자 하나에 담겨 있습니다.</li>
+</ul>
+<p><img alt="4비트 정수 눈금별 값의 개수를 그린 막대그래프. 제목은 '4비트 absmax: 가장 큰 절댓값이 7에, 나머지는 0 근처에 몰린다'. 가로축은 4비트 정수 눈금 −7부터 7까지, 세로축은 값의 개수이다. 보라 막대는 −7이 0개, −6이 2개, −5가 5개, −4가 7개, −3이 14개, −2가 13개, −1이 14개, 0이 15개, 1이 21개(가장 높음), 2가 13개, 3이 12개, 4가 6개, 5와 6이 2개씩이고, 맨 오른쪽 7의 막대 2개만 주황이다. 값 128개 가운데 102개가 −3~3에 몰려 있다." src="images/fig07_int4_levels.png" /></p>
+<ul>
 <li><strong>오픈북으로 찾은 7(실습 02)</strong>: '2.0장에서 seven이라고 말한 1초짜리 소리는 숫자 몇 개의 줄인가요?'라고 묻자, 질문만으로는 '7개의 줄로 표현할 수 있습니다'처럼 지어냈습니다. RAG로는 2.5장의 '7로 돌아가기' 절에서 '2.0에서 seven은 숫자 16,000개의 줄이었고…'라는 청크를 찾아(유사도 0.882) '숫자 16,000개의 줄입니다'라고 답했습니다. 이 강의가 7을 따라온 기록이, 그대로 모델의 오픈북이 되었습니다.</li>
 </ul>
 <p>2막의 세 실로 이 장을 돌아보면 이렇습니다.</p>
 <ul>
-<li><strong>① 토큰</strong>: RAG는 모델에게 넣는 토큰을 바꿉니다. 가중치에 없는 지식을, 검색한 청크의 토큰으로 문맥에 넣어 줍니다. 문서와 질문은 토큰의 줄이기 전에 먼저 임베딩 벡터 하나가 되어 서로를 찾습니다.</li>
+<li><strong>① 토큰</strong>: RAG는 모델에게 넣는 토큰을 바꿉니다. 가중치에 없는 지식을, 검색한 청크의 토큰으로 문맥에 넣어 줍니다. 문서와 질문은 토큰의 줄로 모델에 들어가기 전에, 먼저 임베딩 벡터 하나가 되어 서로를 찾습니다.</li>
 <li><strong>② 목표</strong>: 이 장은 목표를 바꾸지 않았습니다. 2.10의 SFT 손실 그대로, 고치는 매개변수만 1%로 줄였습니다(LoRA). 검색용 임베딩은 2.4의 CLIP처럼 짝을 가깝게 하는 대조 학습으로 배웁니다.</li>
-<li><strong>③ 만남</strong>: 검색 증강은 글에만 쓰이지 않습니다. 그림을 문장 임베딩과 같은 공간의 벡터로 바꾸면(2.4의 CLIP), 질문에 맞는 그림을 찾아 넣어 주는 멀티모달 RAG가 됩니다. 그림과 글을 함께 읽는 큰 모델도 LoRA로 고쳐 씁니다(2.13).</li>
+<li><strong>③ 만남</strong>: 검색 증강은 글에만 쓰이지 않습니다. 그림을 문장 임베딩과 같은 공간의 벡터로 바꾸면(2.4의 CLIP), 질문에 맞는 그림을 찾아 넣어 주는 멀티모달 RAG가 됩니다. 그림과 글을 함께 읽는 큰 모델(2.13)도 LoRA로 고쳐 씁니다.</li>
 </ul>
 <hr />
 <h2 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h2>
@@ -6405,7 +6407,7 @@ x_q = \mathrm{round}\left(\frac{127}{\max_i |x_i|} \cdot x\right), \qquad \hat{x
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
 <p>이 장의 그림 1~4는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6과 7은 노트북 01이 그립니다. 그림 1의 숫자는 LLaMA 7B의 층 모양으로 계산했고 활성값은 뺐습니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>파라미터 효율적 미세조정(Parameter-Efficient Fine-Tuning, PEFT) · 어댑터(Adapter) · 프롬프트 튜닝(Prompt Tuning) · LoRA(Low-Rank Adaptation) · 랭크(Rank) · 특잇값 분해(Singular Value Decomposition, SVD) · 양자화(Quantization) · absmax 양자화(Absmax Quantization) · 이상값(Outlier) · 혼합 정밀도(Mixed Precision) · QLoRA(Quantized LoRA) · 검색 증강 생성(Retrieval-Augmented Generation, RAG) · 문장 임베딩(Sentence Embedding) · 벡터 데이터베이스(Vector Database) · 청크(Chunk)</p>
+<p>매개변수 효율적 미세조정(Parameter-Efficient Fine-Tuning, PEFT) · 어댑터(Adapter) · 프롬프트 튜닝(Prompt Tuning) · LoRA(Low-Rank Adaptation) · 랭크(Rank) · 특잇값 분해(Singular Value Decomposition, SVD) · 양자화(Quantization) · absmax 양자화(Absmax Quantization) · 이상값(Outlier) · 혼합 정밀도(Mixed Precision) · QLoRA(Quantized LoRA) · 검색 증강 생성(Retrieval-Augmented Generation, RAG) · 문장 임베딩(Sentence Embedding) · 벡터 데이터베이스(Vector Database) · 청크(Chunk)</p>
 <blockquote>
 <p>쉬운 설명은 <a href="../../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
 </blockquote>

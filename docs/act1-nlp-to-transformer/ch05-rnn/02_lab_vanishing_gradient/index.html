@@ -3168,7 +3168,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6292,8 +6292,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 9~11절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU에서 5분 안팎. <a href="../01_build_char_rnn/">01 노트북</a>을 먼저 실행해 학습한 모델을 저장해 두어야 합니다.</td>
+<td>실행 시간</td>
+<td>CPU에서 5분 안팎. <a href="../01_build_char_rnn/">01 노트북</a>을 먼저 실행해 학습한 모델을 저장해 두어야 합니다.</td>
 </tr>
 </tbody>
 </table>
@@ -6499,7 +6499,7 @@ for k in (1, 10, 20, 50, 100):
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2">2. 행렬을 거듭 곱하면: 스펙트럼 반지름<a class="anchor-link" href="#2">¶</a></h2><p>실제 RNN에서 거듭 곱하는 것은 수가 아니라 행렬입니다. 행렬을 거듭 곱했을 때 커질지 줄어들지는 <strong>스펙트럼 반지름</strong> <span class="arithmatex">\(\rho(W)\)</span>가 정합니다. 고윳값들의 절댓값 가운데 가장 큰 값입니다(0막에서 자세히 다룹니다). 지금은 '행렬을 한 번 곱할 때 가장 오래 살아남는 방향이 몇 배씩 늘어나는가'로 이해하면 충분합니다.</p>
+<h2 id="2">2. 행렬을 거듭 곱하면: 스펙트럼 반지름<a class="anchor-link" href="#2">¶</a></h2><p>실제 RNN에서 거듭 곱하는 것은 수가 아니라 행렬입니다. 행렬을 거듭 곱했을 때 커질지 줄어들지는 <strong>스펙트럼 반지름</strong> <span class="arithmatex">\(\rho(W)\)</span>가 정합니다. 고윳값들의 절댓값 가운데 가장 큰 값입니다. 지금은 '행렬을 한 번 곱할 때 가장 오래 살아남는 방향이 몇 배씩 늘어나는가'로 이해하면 충분합니다(0.3의 9절에서 그림으로 볼 수 있습니다).</p>
 <p><div class="arithmatex">\[\lVert W^k \rVert \approx C \cdot \rho(W)^k\]</div></p>
 <p>앞의 상수 <span class="arithmatex">\(C\)</span>는 행렬마다 다르지만, <span class="arithmatex">\(k\)</span>가 커질수록 커지느냐 줄어드느냐는 <span class="arithmatex">\(\rho\)</span>가 1보다 큰지 작은지로 갈립니다.</p>
 <p>먼저 활성화 함수가 없는 <strong>선형 RNN</strong> <span class="arithmatex">\(\mathbf{h}_t = W\mathbf{h}_{t-1} + U\mathbf{x}_t\)</span>로 봅니다. 이때 한 걸음치 미분은 그냥 <span class="arithmatex">\(W\)</span>이고, <span class="arithmatex">\(k\)</span>걸음치는 <span class="arithmatex">\(W^k\)</span>입니다. 임의의 256×256 행렬을 만들어 <span class="arithmatex">\(\rho\)</span>가 0.9, 1.0, 1.1이 되도록 크기를 맞춥니다.</p>
@@ -7816,7 +7816,7 @@ for name, w_new in (("클리핑 없음", w_plain), ("클리핑 τ = 1", w_clip))
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>클리핑이 없으면 평소보다 천 배 넘게 큰 보폭으로 한 번에 튀어 나가, 여태 찾아 온 자리를 버리고 손실이 수만에 이르는 엉뚱한 곳에 떨어집니다. 클리핑을 하면 평소 보폭으로 한 걸음 나아가 절벽 아래 낮은 곳에 내려섭니다.</p>
-<p>실제 학습에서도 이런 일이 일어날까요? 01 노트북에서 문자 단위 RNN을 학습하며 <strong>줄이기 전의</strong> 기울기 길이를 걸음마다 기록해 두었습니다.</p>
+<p>실제 학습에서도 이런 일이 일어날까요? 01 노트북에서 글자 단위 RNN을 학습하며 <strong>줄이기 전의</strong> 기울기 길이를 걸음마다 기록해 두었습니다.</p>
 </div>
 </div>
 </div>
@@ -8029,7 +8029,7 @@ plt.show()</div>
 </tr>
 </tbody>
 </table>
-<p><strong>다음 장</strong>: <a href="../../ch06-lstm-gru/">1.6 오래 기억하는 법 — LSTM과 GRU</a>에서는 기울기가 깎이지 않고 흐르는 '고속도로'를 메모에 따로 놓아, 이 노트북의 기억 과제와 01 노트북의 언어 모델에서 RNN과 다시 겨룹니다.</p>
+<p><strong>다음 장</strong>: <a href="../../ch06-lstm-gru/">1.6 오래 기억하는 법 — LSTM과 GRU</a>에서는 기울기가 깎이지 않고 흐르는 '컨베이어 벨트'를 메모 옆에 따로 깔아, 이 노트북의 기억 과제와 01 노트북의 언어 모델에서 RNN과 다시 겨룹니다.</p>
 </div>
 </div>
 </div>

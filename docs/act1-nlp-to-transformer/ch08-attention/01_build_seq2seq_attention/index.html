@@ -3234,7 +3234,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6424,8 +6424,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 2~6절, 10절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU에서 15분 안팎(학습 10분 정도)</td>
+<td>실행 시간</td>
+<td>CPU에서 15분 안팎(학습 10분 정도)</td>
 </tr>
 </tbody>
 </table>
@@ -6866,7 +6866,7 @@ print("시점마다 가중치의 합:", weights.sum(-1)[0].tolist())</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3">3. 패딩은 보지 않기: 마스크<a class="anchor-link" href="#3">¶</a></h2><p>배치 안의 짧은 문장은 [PAD] 토큰(번호 0)으로 채워져 있습니다(1.7 4절). [PAD] 자리의 은닉 상태는 아무 의미가 없으니, 어텐션이 그곳에 가중치를 주면 안 됩니다. 그래서 소프트맥스를 하기 전에 [PAD] 자리의 점수를 <span class="arithmatex">\(-\infty\)</span>로 바꿉니다. <span class="arithmatex">\(e^{-\infty} = 0\)</span>이므로 그 자리의 가중치는 정확히 0이 됩니다.</p>
+<h2 id="3">3. 패딩은 보지 않기: 마스크<a class="anchor-link" href="#3">¶</a></h2><p>배치 안의 짧은 문장은 [PAD] 토큰(번호 0)으로 채워져 있습니다(1.6 9절). [PAD] 자리의 은닉 상태는 아무 의미가 없으니, 어텐션이 그곳에 가중치를 주면 안 됩니다. 그래서 소프트맥스를 하기 전에 [PAD] 자리의 점수를 <span class="arithmatex">\(-\infty\)</span>로 바꿉니다. <span class="arithmatex">\(e^{-\infty} = 0\)</span>이므로 그 자리의 가중치는 정확히 0이 됩니다.</p>
 </div>
 </div>
 </div>
@@ -7547,7 +7547,7 @@ for name, sec in timing.items():
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>점수 함수가 같아도(덧셈) 바다나우 방식이 루옹 방식보다 1.8배쯤 느리고, 내적을 쓰는 루옹 방식과 비교하면 2배가 넘습니다. 시간은 컴퓨터와 그때의 사정에 따라 조금씩 달라지지만, 이 차이는 구조에서 나옵니다. 루옹 방식에서는 GRU가 어텐션을 기다리지 않으므로, 학습할 때 번역문 전체를 <code>nn.GRU</code>에 한 번에 넣고 어텐션도 모든 시점을 행렬 곱 한 번으로 계산합니다. 바다나우 방식은 번역문의 토큰 수만큼 파이썬 <code>for</code> 문을 돌아야 합니다.</p>
-<p>'한꺼번에 계산할 수 있는가'는 이 장의 끝에서 다시 만날 질문입니다. 루옹 방식도 인코더와 디코더의 GRU 안에서는 여전히 한 토큰씩 차례로 계산합니다. 1.9와 1.10은 이 차례마저 없앱니다.</p>
+<p>'한꺼번에 계산할 수 있는가'는 1막의 남은 장을 이끄는 질문입니다. 루옹 방식도 인코더와 디코더의 GRU 안에서는 여전히 한 토큰씩 차례로 계산합니다. 1.9와 1.10은 이 차례마저 없앱니다.</p>
 <p>번역 성적은 어떨까요? 네 가지 변형을 똑같이 1 epoch씩 학습해 비교하는 실험은 <a href="../02_lab_attention/">02_lab_attention.ipynb</a>에 있습니다. 이 노트북은 가장 빠른 루옹 방식(내적)으로 학습합니다.</p>
 </div>
 </div>
@@ -7559,7 +7559,7 @@ for name, sec in timing.items():
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="7-2">7. 학습 (관통 과제 2회차)<a class="anchor-link" href="#7-2">¶</a></h2><p>1.7과 똑같은 조건으로 학습합니다. Adam(학습률 0.001), 배치 64, 기울기 자르기 1.0, 10 epoch, 같은 시드입니다. 매 epoch 검증 손실과 그리디 디코딩으로 잰 검증 BLEU를 기록하고, 검증 손실이 가장 낮았던 가중치를 씁니다.</p>
+<h2 id="7-2">7. 학습 (관통 과제 2회차)<a class="anchor-link" href="#7-2">¶</a></h2><p>1.7과 똑같은 조건으로 학습합니다. Adam(학습률 0.001), 배치 64, 기울기 클리핑 1.0, 10 epoch, 같은 시드입니다. 매 epoch 검증 손실과 그리디 디코딩으로 잰 검증 BLEU를 기록하고, 검증 손실이 가장 낮았던 가중치를 씁니다.</p>
 </div>
 </div>
 </div>
@@ -8469,7 +8469,7 @@ plt.show()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>ate와 took은 동사 자리를, pear와 boat는 '배를'을 봅니다. 그런데 '배를' 자리의 메모는 두 문장에서 같습니다. 그런데도 한쪽은 pear, 다른 쪽은 boat를 씁니다. '배를'을 보는 그 순간의 디코더 상태 <span class="arithmatex">\(\mathbf{s}_t\)</span>가 이미 앞에서 쓴 ate 또는 took을 알고 있고, 문맥 벡터와 디코더 상태를 함께 섞어(<span class="arithmatex">\(W_c[\mathbf{c}_t; \mathbf{s}_t]\)</span>) 다음 단어를 정하기 때문입니다. 어텐션 맵에는 '어디를 보았나'만 나올 뿐, 본 것과 이미 알던 것을 어떻게 섞었는지는 나오지 않습니다.</p>
+<p>ate와 took은 동사 자리를, pear와 boat는 '배를'을 봅니다. '배를' 자리의 메모는 두 문장에서 같은데도, 한쪽은 pear, 다른 쪽은 boat를 씁니다. '배를'을 보는 그 순간의 디코더 상태 <span class="arithmatex">\(\mathbf{s}_t\)</span>가 이미 앞에서 쓴 ate 또는 took을 알고 있고, 문맥 벡터와 디코더 상태를 함께 섞어(<span class="arithmatex">\(W_c[\mathbf{c}_t; \mathbf{s}_t]\)</span>) 다음 단어를 정하기 때문입니다. 어텐션 맵에는 '어디를 보았나'만 나올 뿐, 본 것과 이미 알던 것을 어떻게 섞었는지는 나오지 않습니다.</p>
 <p>그렇다면 apologized를 쓸 때 '했다'를 본 것은, '했다'까지 읽은 메모에 담긴 '사과를 했다'를 꺼내 쓴 것일까요? 그럴듯한 설명이지만 어텐션 맵만으로는 확인할 수 없습니다. <a href="../02_lab_attention/">02_lab_attention.ipynb</a>에서 원문 단어를 하나씩 지워 보며 확인하면 뜻밖의 답이 나옵니다.</p>
 </div>
 </div>

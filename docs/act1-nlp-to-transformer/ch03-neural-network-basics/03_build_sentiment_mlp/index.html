@@ -3240,7 +3240,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6436,8 +6436,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a></td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU에서 10분 안쪽으로 끝까지 실행됩니다.</td>
+<td>실행 시간</td>
+<td>CPU에서 10분 안쪽으로 끝까지 실행됩니다.</td>
 </tr>
 </tbody>
 </table>
@@ -7261,7 +7261,7 @@ linear_history, linear_best = train_model(linear, epochs=6, lr=1e-2)</div>
 
 
 <span class="n">mlp</span> <span class="o">=</span> <span class="n">SentimentMLP</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">hidden</span><span class="o">=</span><span class="mi">256</span><span class="p">,</span> <span class="n">dropout</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"파라미터 개수: </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">mlp</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"매개변수 개수: </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">mlp</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="n">mlp_history</span><span class="p">,</span> <span class="n">mlp_best</span> <span class="o">=</span> <span class="n">train_model</span><span class="p">(</span><span class="n">mlp</span><span class="p">,</span> <span class="n">epochs</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-8">class SentimentMLP(nn.Module):
@@ -7279,7 +7279,7 @@ linear_history, linear_best = train_model(linear, epochs=6, lr=1e-2)</div>
 
 
 mlp = SentimentMLP(V, hidden=256, dropout=0.0)
-print(f"파라미터 개수: {sum(p.numel() for p in mlp.parameters()):,}")
+print(f"매개변수 개수: {sum(p.numel() for p in mlp.parameters()):,}")
 mlp_history, mlp_best = train_model(mlp, epochs=10)</div>
 </div>
 </div>
@@ -7292,7 +7292,7 @@ mlp_history, mlp_best = train_model(mlp, epochs=10)</div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>파라미터 개수: 2,709,506
+<pre>매개변수 개수: 2,709,506
 </pre>
 </div>
 </div>
@@ -7376,7 +7376,7 @@ mlp_history, mlp_best = train_model(mlp, epochs=10)</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>파라미터가 270만 개를 넘습니다. 학습 리뷰 14만 개보다 훨씬 많습니다. 결과를 보면 이상한 일이 일어납니다.</p>
+<p>매개변수가 270만 개를 넘습니다. 학습 리뷰 14만 개보다 훨씬 많습니다. 결과를 보면 이상한 일이 일어납니다.</p>
 <ul>
 <li><strong>학습 손실</strong>은 에포크마다 꾸준히 내려갑니다.</li>
 <li><strong>검증 손실</strong>은 처음 한 에포크만 내려가다가 다시 <strong>올라갑니다</strong>.</li>
@@ -7794,7 +7794,7 @@ for name, (model, best) in candidates.items():
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>세 모델의 시험 정확도 차이가 아주 작습니다. 은닉층을 넣은 MLP가 층 하나짜리 선형 모델보다 거의 낫지 않은 것입니다. XOR처럼 휘어진 경계가 꼭 필요한 문제와 달리, TF-IDF 벡터로 긍정과 부정을 가르는 일은 '좋은 토큰이 많으면 긍정, 나쁜 토큰이 많으면 부정'이라는 거의 직선적인 규칙으로 대부분 풀리기 때문입니다. 나머지를 맞히려면 모델을 키우기보다 <strong>입력</strong>이 달라져야 합니다. TF-IDF는 순서와 뜻을 버린 벡터니까요. 7절에서 그 증거를 봅니다.</p>
-<h2 id="7">7. 모델이 배운 것과 틀린 것 들여다보기<a class="anchor-link" href="#7">¶</a></h2><h3 id="">선형 모델의 가중치 읽기<a class="anchor-link" href="#">¶</a></h3><p>선형 모델은 토큰마다 '긍정 쪽 가중치'와 '부정 쪽 가중치'를 하나씩 가집니다. 둘의 차이가 크면 그 토큰이 리뷰에 있을 때 긍정 쪽으로 기울고, 작으면(음수면) 부정 쪽으로 기웁니다. 다층 퍼셉트론은 은닉층을 거치므로 이렇게 바로 읽을 수 없습니다.</p>
+<h2 id="7">7. 모델이 배운 것과 틀린 것 들여다보기<a class="anchor-link" href="#7">¶</a></h2><h3 id="">선형 모델의 가중치 읽기<a class="anchor-link" href="#">¶</a></h3><p>선형 모델에는 토큰마다 '긍정 쪽 가중치'와 '부정 쪽 가중치'가 하나씩 있습니다. 둘의 차이가 크면 그 토큰이 리뷰에 있을 때 긍정 쪽으로 기울고, 작으면(음수면) 부정 쪽으로 기웁니다. 다층 퍼셉트론은 은닉층을 거치므로 이렇게 바로 읽을 수 없습니다.</p>
 </div>
 </div>
 </div>

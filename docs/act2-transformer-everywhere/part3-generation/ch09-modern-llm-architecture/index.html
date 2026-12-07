@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6023,13 +6023,12 @@
 
 <h1 id="29-오늘날의-llm은-어떻게-생겼나--현대-트랜스포머-해부">2.9 오늘날의 LLM은 어떻게 생겼나 — 현대 트랜스포머 해부<a class="headerlink" href="#29-오늘날의-llm은-어떻게-생겼나--현대-트랜스포머-해부" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>상태</strong>: 완성<br />
-<strong>위치</strong>: <a href="../../">2막</a> › <a href="../">3부 생성</a> › 2.9<br />
+<p><strong>위치</strong>: <a href="../../">2막</a> › <a href="../">3부 생성</a> › 2.9<br />
 이전: <a href="../ch08-gpt/">2.8 다음 토큰을 맞혀라 — GPT와 언어 생성</a> · 다음: <a href="../ch10-instruction-tuning-and-alignment/">2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬</a></p>
 </blockquote>
 <p><strong>한 줄 요약</strong> — 2017년의 트랜스포머와 오늘날의 LLM(LLaMA, Qwen 등)은 뼈대가 같고 부품이 다릅니다. RMSNorm, RoPE, SwiGLU, 그룹쿼리 어텐션, KV 캐시, 전문가 혼합(MoE)을 하나씩 직접 만들어 2.8의 미니 GPT에 끼우고, 같은 조건에서 무엇이 얼마나 달라지는지 잽니다(관통 과제 '언어 모델과 글 생성' 덤). 공개 모델의 설정 파일만 보고 매개변수 수와 메모리를 계산하는 법도 익힙니다.</p>
 <h2 id="비유로-먼저-보기--1886년의-자동차와-오늘의-자동차">비유로 먼저 보기 — 1886년의 자동차와 오늘의 자동차<a class="headerlink" href="#비유로-먼저-보기--1886년의-자동차와-오늘의-자동차" title="Permanent link">&para;</a></h2>
-<p>1886년 벤츠의 첫 자동차와 오늘의 자동차는 둘 다 '엔진이 바퀴를 굴리는' 같은 뼈대입니다. 그 사이 140년 동안 바뀐 것은 부품입니다. 점화 장치, 연료 분사, 변속기가 하나씩 더 효율적이고 튼튼한 것으로 바뀌었고, 그 덕분에 같은 연료로 더 멀리, 더 빨리 갑니다. 오늘날의 LLM도 그렇습니다. 1.10에서 조립한 트랜스포머의 뼈대(어텐션 → 피드포워드, 잔차 연결, 쌓기)는 그대로이고, 부품 몇 개가 바뀌었습니다.</p>
+<p>1886년 벤츠의 첫 자동차와 오늘의 자동차는 '엔진이 바퀴를 굴린다'는 뼈대가 같습니다. 그 사이 140년 동안 바뀐 것은 부품입니다. 점화 장치, 연료 분사, 변속기가 하나씩 더 효율적이고 튼튼한 것으로 바뀌었고, 그 덕분에 같은 연료로 더 멀리, 더 빨리 갑니다. 오늘날의 LLM도 그렇습니다. 1.10에서 조립한 트랜스포머의 뼈대(어텐션 → 피드포워드, 잔차 연결, 쌓기)는 그대로이고, 부품 몇 개가 바뀌었습니다.</p>
 <p><img alt="2017~2019년식(GPT-2) 블록과 오늘날(LLaMA식) 블록을 나란히 놓은 그림. 제목은 '뼈대는 그대로, 부품만 바뀌었다'. 두 열 모두 아래에서 위로 임베딩 → 점선 상자(× N층, 'Pre-LN + 잔차 연결') 안의 정규화 → 어텐션 → 정규화 → 피드포워드 → 마지막 정규화 → '다음 토큰 점수(가중치 묶기)' 순서다. 왼쪽 'GPT-2, 2.8의 미니 GPT'는 모두 회색 상자로 '토큰 임베딩 + 위치 임베딩(더하기)', '층 정규화', '멀티헤드 어텐션: 쿼리 헤드 4개 · 키·값 헤드 4개', '피드포워드: ReLU / GELU, 숨은 차원 4d'이다. 오른쪽 '오늘날(LLaMA식): LLaMA, Qwen2.5, Mistral …'은 바뀐 부품이 주황 상자로 '토큰 임베딩만(위치는 어텐션 안에서)', 'RMSNorm', '그룹쿼리 어텐션 + RoPE 회전: 쿼리 헤드 4개 · 키·값 헤드 2개', '피드포워드: SwiGLU, 행렬 3개, 숨은 차원 2/3 × 4d'이다. 맨 아래에 '주황: 바뀐 부품. 생성할 때는 KV 캐시를 쓰고, 큰 모델은 피드포워드 자리에 전문가 혼합(MoE)을 넣기도 한다'라고 적혀 있다." src="images/fig01_blocks.png" /></p>
 <ul>
 <li><strong>뼈대 = 트랜스포머 블록</strong>: 어텐션과 피드포워드를 잔차 연결로 쌓는 구조는 1.10 그대로입니다.</li>
@@ -6067,7 +6066,7 @@
 </tr>
 </tbody>
 </table>
-<p>2017년의 트랜스포머(1.10) 이후 부품은 대부분 2019~2021년에 여기저기서 따로 제안되었습니다. 이것들을 한데 모아 '오늘날 LLM의 표준 모양'으로 굳힌 것이 2023년 메타의 LLaMA입니다. LLaMA는 Pre-LN 자리에 RMSNorm을, 위치 임베딩 대신 RoPE를, ReLU 대신 SwiGLU를 쓰고 덧셈 치우침을 모두 뺐습니다. 같은 해 LLaMA 2의 큰 모델과 Mistral 7B가 그룹쿼리 어텐션을 더했고, 2024년의 Qwen2.5도 이 모양을 따릅니다. 2.8의 실습에서 쓴 Qwen2.5-0.5B가 바로 이 장의 부품들로 되어 있습니다.</p>
+<p>2017년의 트랜스포머(1.10) 이후 부품은 대부분 2019~2021년에 여기저기서 따로 제안되었습니다. 이것들을 한데 모아 '오늘날 LLM의 표준 모양'으로 굳힌 것이 2023년 메타의 LLaMA입니다. LLaMA는 Pre-LN 자리에 RMSNorm을, 위치 임베딩 대신 RoPE를, ReLU 대신 SwiGLU를 쓰고 편향을 모두 뺐습니다. 같은 해 LLaMA 2의 큰 모델과 Mistral 7B가 그룹쿼리 어텐션을 더했고, 2024년의 Qwen2.5도 이 모양을 따릅니다. 2.8의 실습에서 쓴 Qwen2.5-0.5B가 바로 이 장의 부품들로 되어 있습니다.</p>
 <h2 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h2>
 <ul>
 <li>위치 정보를 '더하는' 대신 '회전'으로 넣으면 무엇이 좋을까요?</li>
@@ -6137,7 +6136,7 @@
 <td>그룹쿼리</td>
 </tr>
 <tr>
-<td>덧셈 치우침</td>
+<td>편향</td>
 <td>있음</td>
 <td>있음</td>
 <td>없음</td>
@@ -6154,7 +6153,7 @@
 </table>
 <p>정규화를 부품 앞에 두는 Pre-LN은 1.10에서 이미 보았고, 2.8의 미니 GPT도 썼습니다. 이 장에서는 나머지 부품을 하나씩 만들어, 2.8의 미니 GPT를 같은 조건에서 LLaMA식으로 바꿉니다. 실습 01에서 부품을 골라 끼우는 <code>ModernGPT</code>를 GPT-2식 부품으로 조립하면 매개변수가 2.8의 미니 GPT와 똑같은 1,044,224개입니다.</p>
 <h2 id="2-정규화-post-ln--pre-ln--rmsnorm">2. 정규화: Post-LN → Pre-LN → RMSNorm<a class="headerlink" href="#2-정규화-post-ln--pre-ln--rmsnorm" title="Permanent link">&para;</a></h2>
-<p>1.10에서 본 대로, 원 논문의 Post-LN은 깊이 쌓으면 학습률 워밍업 없이는 학습이 잘 되지 않았고, 정규화를 부품 앞으로 옮긴 Pre-LN이 GPT-2 이후의 표준이 되었습니다. 그다음 바뀐 것은 정규화 그 자체입니다. 층 정규화는 토큰 벡터 하나의 값들에서 평균을 빼고 표준편차로 나눈 뒤 배율 <span class="arithmatex">\(\gamma\)</span>를 곱하고 위치 <span class="arithmatex">\(\beta\)</span>를 더합니다. 2019년 장(Zhang)과 젠리히(Sennrich)는 평균 빼기가 없어도 된다는 것을 보였습니다. 값들의 크기만 맞추면 충분하다는 것입니다. 이것이 <strong>RMSNorm</strong>(Root Mean Square Normalization)입니다.</p>
+<p>1.10에서 본 대로, 원 논문의 Post-LN은 깊이 쌓으면 학습률 워밍업 없이는 학습이 잘 되지 않았고, 정규화를 부품 앞으로 옮긴 Pre-LN이 GPT-2 이후의 표준이 되었습니다. 그다음 바뀐 것은 정규화 그 자체입니다. 층 정규화는 토큰 벡터 하나의 값들에서 평균을 빼고 표준편차로 나눈 뒤 배율 <span class="arithmatex">\(\gamma\)</span>를 곱하고 <span class="arithmatex">\(\beta\)</span>를 더해 옮깁니다. 2019년 장(Zhang)과 젠리히(Sennrich)는 평균 빼기가 없어도 된다는 것을 보였습니다. 값들의 크기만 맞추면 충분하다는 것입니다. 이것이 <strong>RMSNorm</strong>(Root Mean Square Normalization)입니다.</p>
 <p><strong>핵심 수식 ① — RMSNorm</strong></p>
 <p><strong>① 수식</strong></p>
 <div class="arithmatex">\[
@@ -6173,7 +6172,7 @@
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">y</span> <span class="o">=</span> <span class="n">x</span> <span class="o">/</span> <span class="n">x</span><span class="o">.</span><span class="n">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">eps</span><span class="p">)</span><span class="o">.</span><span class="n">sqrt</span><span class="p">()</span> <span class="o">*</span> <span class="n">g</span>
 </code></pre></div>
-<p>평균을 계산하고 빼는 단계가 사라진 만큼 계산이 줄어, RMSNorm 논문은 여러 모델에서 실행 시간이 7~64% 줄었다고 보고했습니다. 성능은 비슷했습니다. LLaMA는 치우침(bias)도 모두 뺐습니다. 실습에서는 이 둘을 한 단계로 묶어 바꿨습니다.</p>
+<p>평균을 계산하고 빼는 단계가 사라진 만큼 계산이 줄어, RMSNorm 논문은 여러 모델에서 실행 시간이 7~64% 줄었다고 보고했습니다. 성능은 비슷했습니다. LLaMA는 편향도 모두 뺐습니다. 실습에서는 이 둘을 한 단계로 묶어 바꿨습니다.</p>
 <h2 id="3-위치-사인파--학습-위치-임베딩--rope">3. 위치: 사인파 → 학습 위치 임베딩 → RoPE<a class="headerlink" href="#3-위치-사인파--학습-위치-임베딩--rope" title="Permanent link">&para;</a></h2>
 <p>트랜스포머의 어텐션은 순서를 모르므로 위치 정보를 따로 넣어야 합니다. 2017년에는 사인파 위치 인코딩을(1.10), GPT-2는 자리마다 학습하는 위치 벡터를(2.8) 토큰 임베딩에 <strong>더했습니다</strong>. 그런데 어텐션에서 중요한 것은 대개 '몇 번째 자리인가'보다 '얼마나 떨어져 있나'입니다. '7점'의 '점'에게 중요한 것은 바로 앞 글자가 '7'이라는 것이지, '7'이 리뷰의 몇 번째 글자인지가 아닙니다.</p>
 <p>2021년 쑤(Su) 등의 <strong>RoPE</strong>(Rotary Position Embedding)는 아무것도 더하지 않고, 어텐션 안에서 쿼리와 키 벡터를 자리에 비례한 각도만큼 <strong>돌립니다</strong>. 헤드 차원의 값들을 두 개씩 짝지어 평면 위의 화살표로 보고, 자리 <span class="arithmatex">\(m\)</span>에서 짝 <span class="arithmatex">\(i\)</span>를 각도 <span class="arithmatex">\(m\theta_i\)</span>만큼 돌립니다.</p>
@@ -6200,8 +6199,8 @@
 <p>RoPE의 좋은 점은 세 가지입니다. 첫째, 위의 식처럼 어텐션 점수가 상대 위치에만 달립니다. 둘째, 더하는 위치 벡터가 없으니 매개변수도 없고, 학습한 문맥 길이보다 긴 글도 넣을 수는 있습니다. 셋째, 거리가 멀수록 내적이 대체로 작아지는 성질(오른쪽 그림)이 있어 가까운 토큰을 조금 더 보게 됩니다. 다만 '넣을 수 있다'와 '잘 읽는다'는 다릅니다. 실습 02에서 문맥 길이 128로 학습한 LLaMA식 모델에게 더 긴 창으로 글을 읽히자, 64글자와 128글자 창에서 16.53, 16.54이던 퍼플렉서티가 256글자 창에서 24.35, 512글자 창에서 46.83으로 치솟았습니다. 학습 때 본 적 없는 먼 거리의 회전 각도를 만나자 어텐션이 흐트러진 것입니다. 학습 위치 임베딩을 쓰는 GPT-2식 모델은 자리 128 이후의 위치 벡터가 아예 없어서, 256글자를 넣자 오류가 났습니다.</p>
 <p>요즘 모델들은 문맥을 늘리려고 <span class="arithmatex">\(\theta_i\)</span>의 밑을 10000보다 크게 잡습니다(Qwen2.5는 100만). 밑이 크면 느린 짝이 더 느리게 돌아, 먼 거리까지 각도가 한 바퀴를 넘지 않고 구별됩니다. 학습한 뒤에 자리 번호를 줄여 넣는 위치 보간(position interpolation) 같은 방법으로 문맥을 늘리기도 합니다.</p>
 <blockquote>
-<p><strong>잠깐, RoPE를 복소수로 보면</strong>
-짝 <span class="arithmatex">\((x_{2i}, x_{2i+1})\)</span>을 복소수 <span class="arithmatex">\(x_{2i} + \mathrm{i}\,x_{2i+1}\)</span>로 보면, 각도 <span class="arithmatex">\(m\theta\)</span>만큼 돌리기는 <span class="arithmatex">\(e^{\mathrm{i} m\theta}\)</span>를 곱하는 것입니다(오일러 공식). 쿼리 <span class="arithmatex">\(q e^{\mathrm{i} m\theta}\)</span>와 키 <span class="arithmatex">\(k e^{\mathrm{i} n\theta}\)</span>의 내적은 <span class="arithmatex">\(q \bar{k} e^{\mathrm{i}(m-n)\theta}\)</span>의 실수부라서 <span class="arithmatex">\(m - n\)</span>만 남습니다. RoFormer 논문도 이렇게 유도합니다. 허깅페이스의 구현은 짝을 <span class="arithmatex">\((i, i + d_h/2)\)</span>처럼 앞쪽 절반과 뒤쪽 절반에서 하나씩 고르는데, 짝짓는 방식만 다를 뿐 같은 회전입니다.</p>
+<p><strong>잠깐, RoPE를 복소수로 보면</strong></p>
+<p>짝 <span class="arithmatex">\((x_{2i}, x_{2i+1})\)</span>을 복소수 <span class="arithmatex">\(x_{2i} + \mathrm{i}\,x_{2i+1}\)</span>로 보면, 각도 <span class="arithmatex">\(m\theta\)</span>만큼 돌리기는 <span class="arithmatex">\(e^{\mathrm{i} m\theta}\)</span>를 곱하는 것입니다(오일러 공식). 쿼리 <span class="arithmatex">\(q e^{\mathrm{i} m\theta}\)</span>와 키 <span class="arithmatex">\(k e^{\mathrm{i} n\theta}\)</span>의 내적은 <span class="arithmatex">\(q \bar{k} e^{\mathrm{i}(m-n)\theta}\)</span>의 실수부라서 <span class="arithmatex">\(m - n\)</span>만 남습니다. RoFormer 논문도 이렇게 유도합니다. 허깅페이스의 구현은 짝을 <span class="arithmatex">\((i, i + d_h/2)\)</span>처럼 앞쪽 절반과 뒤쪽 절반에서 하나씩 고르는데, 짝짓는 방식만 다를 뿐 같은 회전입니다.</p>
 </blockquote>
 <h2 id="4-피드포워드-relu--gelu--swiglu">4. 피드포워드: ReLU → GELU → SwiGLU<a class="headerlink" href="#4-피드포워드-relu--gelu--swiglu" title="Permanent link">&para;</a></h2>
 <p>피드포워드 신경망은 토큰마다 따로 '생각하는' 자리이고, 매개변수의 3분의 2 가까이가 여기 있습니다. 2017년에는 행렬 2개 사이에 ReLU를 두었고, BERT와 GPT-2는 0 근처에서 부드럽게 꺾이는 GELU(1.11)를 썼습니다. 2020년 셔지어(Shazeer)는 1.6 LSTM의 게이트처럼, 한 경로가 다른 경로의 '문'이 되는 GLU 계열을 시험했고, 그 가운데 <strong>SwiGLU</strong>(Swish-Gated Linear Unit)가 가장 좋았습니다. 문으로는 <strong>SiLU</strong>(Sigmoid Linear Unit, 스위시라고도 함) <span class="arithmatex">\(\mathrm{SiLU}(z) = z\,\sigma(z)\)</span>를 씁니다.</p>
@@ -6218,7 +6217,7 @@
 <li><span class="arithmatex">\(\odot\)</span>: 원소별 곱. 문 쪽 값이 0에 가까우면 그 칸을 닫고, 크면 엽니다</li>
 </ul>
 <p><strong>③ 말로 읽기</strong> — "입력을 두 갈래로 펼쳐, 한 갈래는 SiLU를 거쳐 문이 되고 다른 갈래의 값을 칸마다 얼마나 통과시킬지 정한다. 그 결과를 원래 차원으로 되돌린다."</p>
-<p><strong>④ 숫자 예시</strong> — SiLU는 <span class="arithmatex">\(z = 2\)</span>에서 1.762, <span class="arithmatex">\(z = 1\)</span>에서 0.731로 양수를 거의 그대로 통과시키고, <span class="arithmatex">\(z = -1\)</span>에서 −0.269, <span class="arithmatex">\(z = -4\)</span>에서 −0.072로 음수를 0 가까이 줄이되 0으로 자르지는 않습니다. 행렬이 3개라 매개변수를 맞추려면 숨은 차원을 <span class="arithmatex">\(4d\)</span>의 2/3로 줄입니다. <span class="arithmatex">\(d = 128\)</span>이면 <span class="arithmatex">\(2/3 \times 512 = 341.3\)</span>을 8의 배수로 올려 344이고, 매개변수는 <span class="arithmatex">\(3 \times 128 \times 344 = 132{,}096\)</span>개로 2017년식(치우침 포함 131,712개)과 거의 같습니다(실습 01).</p>
+<p><strong>④ 숫자 예시</strong> — SiLU는 <span class="arithmatex">\(z = 2\)</span>에서 1.762, <span class="arithmatex">\(z = 1\)</span>에서 0.731로 양수를 거의 그대로 통과시키고, <span class="arithmatex">\(z = -1\)</span>에서 −0.269, <span class="arithmatex">\(z = -4\)</span>에서 −0.072로 음수를 0 가까이 줄이되 0으로 자르지는 않습니다. 행렬이 3개라 매개변수를 맞추려면 숨은 차원을 <span class="arithmatex">\(4d\)</span>의 2/3로 줄입니다. <span class="arithmatex">\(d = 128\)</span>이면 <span class="arithmatex">\(2/3 \times 512 = 341.3\)</span>을 8의 배수로 올려 344이고, 매개변수는 <span class="arithmatex">\(3 \times 128 \times 344 = 132{,}096\)</span>개로 2017년식(편향 포함 131,712개)과 거의 같습니다(실습 01).</p>
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">y</span> <span class="o">=</span> <span class="n">down</span><span class="p">(</span><span class="n">F</span><span class="o">.</span><span class="n">silu</span><span class="p">(</span><span class="n">gate</span><span class="p">(</span><span class="n">x</span><span class="p">))</span> <span class="o">*</span> <span class="n">up</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
 </code></pre></div>
@@ -6227,7 +6226,7 @@
 <h2 id="5-추론-효율-kv-캐시-멀티쿼리그룹쿼리-어텐션">5. 추론 효율: KV 캐시, 멀티쿼리·그룹쿼리 어텐션<a class="headerlink" href="#5-추론-효율-kv-캐시-멀티쿼리그룹쿼리-어텐션" title="Permanent link">&para;</a></h2>
 <p>2.8에서 본 대로 GPT는 글을 한 토큰씩 씁니다. 그런데 인과 마스크 덕분에, 앞 토큰들의 키와 값은 뒤에 무엇이 오든 바뀌지 않습니다. 그러니 한 번 계산한 키와 값을 층마다 저장해 두었다가, 새 토큰이 오면 <strong>그 토큰의 키·값만</strong> 계산해 이어 붙이면 됩니다. 이것이 <strong>KV 캐시</strong>(Key-Value Cache)입니다. 캐시가 없으면 토큰 <span class="arithmatex">\(n\)</span>개를 쓰는 동안 키·값을 <span class="arithmatex">\(1 + 2 + \dots + n = n(n+1)/2\)</span>번 계산하고, 캐시가 있으면 <span class="arithmatex">\(n\)</span>번만 계산합니다.</p>
 <p><img alt="KV 캐시 그림 두 칸. 두 칸 모두 가로에 토큰 '이', '영화', '진짜', '재밌', '어요', '!'가 있고 세로에 1번째~6번째 걸음이 있어, 걸음마다 그때까지의 토큰 수만큼 칸이 놓인 계단 모양이다. 왼쪽 '캐시 없이: 걸음마다 처음부터 다시'는 모든 칸이 주황 '계산'이고 아래에 '키·값 계산 21번(토큰 n개면 n(n+1)/2번)'이라고 적혀 있다. 오른쪽 'KV 캐시: 새 토큰 하나만 계산하고 쌓아 둔다'는 걸음마다 마지막 칸만 주황 '계산'이고 나머지는 보라 '저장'이며, 아래에 '키·값 계산 6번(토큰 n개면 n번)'이라고 적혀 있다." src="images/fig04_kv_cache.png" /></p>
-<p>실습 01에서 LLaMA식 미니 GPT로 100글자를 쓰게 하자, 캐시가 있든 없든 똑같은 글이 나왔고 KV 캐시 쪽이 2.0배 빨랐습니다. 모델이 작고 글이 짧아 차이가 작은 것입니다. 실습 03에서 Qwen2.5-0.5B로 같은 글을 쓰게 하자, 토큰 32개에서 1.8배였던 차이가 256개에서는 4.3배(캐시 없이 79.3초, 캐시로 18.4초)로 벌어졌습니다. 캐시가 없으면 걸리는 시간이 글 길이보다 빠르게 늘고, 캐시가 있으면 거의 길이에 비례합니다.</p>
+<p>실습 01에서 LLaMA식 미니 GPT로 100글자를 쓰게 하자, 캐시가 있든 없든 똑같은 글이 나왔고 KV 캐시 쪽이 2.0배 빨랐습니다. 모델이 작고 글이 짧아 차이가 작은 것입니다. 실습 03에서 Qwen2.5-0.5B로 같은 실험을 하자, 토큰 32개에서 1.8배였던 차이가 256개에서는 4.3배(캐시 없이 79.3초, 캐시로 18.4초)로 벌어졌습니다. 캐시가 없으면 걸리는 시간이 글 길이보다 빠르게 늘고, 캐시가 있으면 거의 길이에 비례합니다.</p>
 <p><img alt="KV 캐시 속도 그림. 제목은 'Qwen2.5-0.5B로 이어 쓰기: KV 캐시가 있고 없고'. 가로축은 이어 쓴 토큰 수(32, 64, 128, 256), 세로축은 걸린 시간(초, CPU)이다. 회색 선 '캐시 없이: 걸음마다 처음부터'는 5, 11, 29, 79초로 가파르게 오르고, 보라 선 'KV 캐시: 새 토큰만 계산'은 3, 5, 10, 18초로 완만하게 오른다." src="images/fig10_cache_speed.png" /></p>
 <p>대신 KV 캐시는 메모리를 먹습니다. 층마다, 토큰마다, 키·값 헤드마다 벡터를 둘(키와 값)씩 저장하기 때문입니다.</p>
 <p><strong>핵심 수식 ④ — KV 캐시 메모리</strong></p>
@@ -6256,8 +6255,8 @@
 <p>어텐션은 토큰 <span class="arithmatex">\(n\)</span>개마다 <span class="arithmatex">\(n \times n\)</span> 점수표를 만듭니다. 토큰 32,768개면 점수표 하나가 10억 칸이 넘고, bfloat16으로 2GiB입니다. 이것이 층마다, 헤드마다 있습니다. 그런데 GPU에서 실제로 시간이 드는 곳은 곱셈보다, 이 큰 점수표를 느리고 큰 메모리(HBM)에 썼다가 다시 읽어 오는 일입니다. GPU 안의 빠른 메모리(SRAM)는 수십 MB뿐이기 때문입니다.</p>
 <p>2022년 다오(Dao) 등의 <strong>FlashAttention</strong>은 점수표 전체를 만들지 않습니다. 쿼리와 키·값을 작은 조각으로 나눠 빠른 메모리에 올리고, 조각마다 점수 → 소프트맥스 → 값의 가중합을 끝까지 계산해 결과만 내보냅니다. 소프트맥스는 모든 점수를 봐야 분모를 알 수 있는데, 지금까지의 최댓값과 분모를 들고 다니며 새 조각이 올 때마다 고쳐 가는 '온라인 소프트맥스'로 이 문제를 풉니다. 근사가 아니라 <strong>결과가 똑같은</strong> 어텐션이면서, 메모리는 <span class="arithmatex">\(n^2\)</span>이 아니라 <span class="arithmatex">\(n\)</span>에 비례하고, GPT-2 학습을 최대 3배 빠르게 했습니다. 지금은 PyTorch의 <code>F.scaled_dot_product_attention</code>이 쓸 수 있는 장치에서 이런 커널을 알아서 골라 씁니다. 실습의 <code>llmstudy/modern.py</code>도 이 함수를 부릅니다.</p>
 <blockquote>
-<p><strong>잠깐, 온라인 소프트맥스</strong>
-점수 <span class="arithmatex">\((1, 3)\)</span>을 먼저 보고 <span class="arithmatex">\((2)\)</span>를 나중에 본다고 합시다. 첫 조각의 최댓값은 3, 분모는 <span class="arithmatex">\(e^{1-3} + e^{3-3} = 1.135\)</span>입니다. 둘째 조각의 2는 최댓값 3보다 작으니 분모에 <span class="arithmatex">\(e^{2-3} = 0.368\)</span>만 더해 1.503이 됩니다. 셋을 한꺼번에 본 소프트맥스의 분모 <span class="arithmatex">\(e^{1-3} + e^{3-3} + e^{2-3}\)</span>과 같습니다. 새 조각에 더 큰 점수가 나오면, 지금까지의 분모에 <span class="arithmatex">\(e^{(\text{옛 최댓값} - \text{새 최댓값})}\)</span>을 곱해 고친 뒤 더합니다. 가중합도 같은 방식으로 고쳐 가므로, 점수표를 한 번에 들고 있을 필요가 없습니다.</p>
+<p><strong>잠깐, 온라인 소프트맥스</strong></p>
+<p>점수 <span class="arithmatex">\((1, 3)\)</span>을 먼저 보고 <span class="arithmatex">\((2)\)</span>를 나중에 본다고 합시다. 첫 조각의 최댓값은 3, 분모는 <span class="arithmatex">\(e^{1-3} + e^{3-3} = 1.135\)</span>입니다. 둘째 조각의 2는 최댓값 3보다 작으니 분모에 <span class="arithmatex">\(e^{2-3} = 0.368\)</span>만 더해 1.503이 됩니다. 셋을 한꺼번에 본 소프트맥스의 분모 <span class="arithmatex">\(e^{1-3} + e^{3-3} + e^{2-3}\)</span>과 같습니다. 새 조각에 더 큰 점수가 나오면, 지금까지의 분모에 <span class="arithmatex">\(e^{(\text{옛 최댓값} - \text{새 최댓값})}\)</span>을 곱해 고친 뒤 더합니다. 가중합도 같은 방식으로 고쳐 가므로, 점수표를 한 번에 들고 있을 필요가 없습니다.</p>
 </blockquote>
 <h2 id="7-전문가-혼합moe-토큰마다-필요한-전문가만-부르기">7. 전문가 혼합(MoE): 토큰마다 필요한 전문가만 부르기<a class="headerlink" href="#7-전문가-혼합moe-토큰마다-필요한-전문가만-부르기" title="Permanent link">&para;</a></h2>
 <p>모델을 키우면 똑똑해지지만(2.8의 스케일링 법칙), 토큰마다 드는 계산도 함께 커집니다. <strong>전문가 혼합</strong>(Mixture of Experts, MoE)은 이 둘을 떼어 냅니다. 피드포워드 자리에 작은 피드포워드(전문가)를 여럿 두고, <strong>라우터</strong>(router)라는 작은 행렬이 토큰마다 점수가 높은 전문가 몇 명만 골라 계산합니다. 2017년 셔지어 등이 LSTM 사이에 처음 넣었고, 2021년 Switch Transformer가 트랜스포머에서 단순하게 다듬었으며, 2024년 Mixtral 8x7B가 공개 LLM으로 널리 알렸습니다.</p>
@@ -6282,7 +6281,7 @@
 <p>라우터를 그냥 두면 몇몇 전문가에게 토큰이 몰리고, 나머지는 놀게 됩니다. 그래서 Switch Transformer는 <strong>부하 균형 손실</strong>을 더합니다. 전문가 <span class="arithmatex">\(e\)</span>가 받은 토큰의 비율 <span class="arithmatex">\(f_e\)</span>와 라우터가 준 평균 확률 <span class="arithmatex">\(P_e\)</span>를 곱해 더한 <span class="arithmatex">\(N \sum_e f_e P_e\)</span>로, 고르면 1이고 쏠릴수록 커집니다. 실습 01에서 아직 학습하지 않은 라우터는 토큰 128개를 64, 61, 65, 66개로 나눠 이 값이 1.001이었습니다. 실습 02에서 LLaMA식 미니 GPT의 피드포워드를 전문가 4명 가운데 2명을 고르는 MoE로 바꾸자, 매개변수는 1,491,072개로 55% 늘고 토큰마다 쓰는 매개변수는 962,688개로 거의 그대로였습니다. 1,000걸음 뒤 검증 퍼플렉서티는 17.02로, MoE가 아닌 모델(17.08)과 거의 같았습니다. 이 작은 실험에서는 전문가를 늘린 이득이 드러나지 않았고, 전문가를 하나씩 돌며 계산하는 구현이라 CPU에서는 걸음마다 18% 느렸습니다(311ms → 366ms). 큰 모델은 전문가들을 여러 GPU에 나눠 두고 동시에 계산합니다.</p>
 <p>그 대신 라우터가 고른 전문가에서 뚜렷한 무늬가 보였습니다. 1층에서 띄어쓰기와 줄바꿈은 거의 모두 전문가 2와 4로, 숫자와 영문자는 전문가 1과 4로 갔고, 한글 음절은 네 전문가에게 고루 퍼졌습니다(0.33, 0.16, 0.30, 0.22). 아무도 '띄어쓰기 담당'을 정해 주지 않았는데, 라우터가 글자의 종류에 따라 길을 나눈 것입니다. 4층에서는 이 무늬가 흐려졌습니다. 깊은 층의 벡터는 글자 하나보다 앞뒤 문맥을 담기 때문일 것입니다.</p>
 <h2 id="8-실전-미니-gpt를-부품-하나씩-업그레이드하기-관통-과제-언어-모델과-글-생성-덤">8. 실전: 미니 GPT를 부품 하나씩 업그레이드하기 (관통 과제 '언어 모델과 글 생성' 덤)<a class="headerlink" href="#8-실전-미니-gpt를-부품-하나씩-업그레이드하기-관통-과제-언어-모델과-글-생성-덤" title="Permanent link">&para;</a></h2>
-<p>실습 01에서 RMSNorm(치우침도 뺌), RoPE, SwiGLU(숨은 차원 344), 그룹쿼리 어텐션(쿼리 헤드 4개, 키·값 헤드 2개)을 모두 끼운 <strong>LLaMA식 미니 GPT</strong>를, 2.8과 똑같은 조건(같은 데이터·어휘집, 블록 4층, 128차원, 문맥 길이 128, 토막 64개씩 4,000걸음, 학습률 0.003, 같은 씨앗)으로 학습했습니다(CPU 21분). 매개변수는 960,640개로 GPT-2식(1,044,224개)보다 8% 적습니다.</p>
+<p>실습 01에서 RMSNorm(편향도 뺌), RoPE, SwiGLU(숨은 차원 344), 그룹쿼리 어텐션(쿼리 헤드 4개, 키·값 헤드 2개)을 모두 끼운 <strong>LLaMA식 미니 GPT</strong>를, 2.8과 똑같은 조건(같은 데이터·어휘집, 블록 4층, 128차원, 문맥 길이 128, 토막 64개씩 4,000걸음, 학습률 0.003, 같은 씨앗)으로 학습했습니다(CPU 21분). 매개변수는 960,640개로 GPT-2식(1,044,224개)보다 8% 적습니다.</p>
 <p>결과는 시험 데이터의 글자당 퍼플렉서티 <strong>13.74</strong>로, 2.8의 14.55보다 0.81 낮습니다. 부품만 바꿔서, 매개변수를 덜 쓰고도 더 잘 맞혔습니다. 이것이 관통 과제 '언어 모델과 글 생성'의 덤 기록입니다.</p>
 <p>그렇다면 어느 부품이 얼마나 도왔을까요? 실습 02에서 GPT-2식(A)에서 출발해 부품을 하나씩 더 끼우며(B: + RMSNorm, C: + RoPE, D: + SwiGLU, E: + GQA) 같은 조건으로 1,000걸음씩 학습했습니다. 씨앗만 바꾼 A도 한 번 더 학습해 '우연의 폭'을 쟀습니다.</p>
 <table>
@@ -6303,7 +6302,7 @@
 </tr>
 <tr>
 <td>B</td>
-<td>+ RMSNorm(치우침도 뺌)</td>
+<td>+ RMSNorm(편향도 뺌)</td>
 <td>1,038,464</td>
 <td>22.80</td>
 </tr>
@@ -6337,7 +6336,7 @@
 <p>부품을 하나 더할 때마다 퍼플렉서티가 내려갔습니다. 그런데 같은 A를 씨앗만 바꿔 학습해도 24.34와 25.42로 1.08만큼 달랐습니다. 이 '우연의 폭'에 견주면 RMSNorm(−1.54)은 그 폭과 비슷하고, SwiGLU(−0.73)와 그룹쿼리 어텐션(−0.43)은 그보다 작아서 이 실험만으로는 효과가 있다고 말하기 어렵습니다. 확실히 큰 것은 RoPE(−4.56)입니다. 학습 곡선에서도 RoPE를 넣은 C부터는 200걸음 무렵부터 손실이 뚜렷이 빨리 내려갔습니다. 글자 단위 리뷰에서는 바로 앞 몇 글자와의 거리가 중요한데, RoPE는 거리를 처음부터 어텐션 점수에 넣어 주고, 학습 위치 임베딩은 자리마다의 위치 벡터를 처음부터 배워야 하기 때문으로 보입니다. RMSNorm과 SwiGLU의 이득은 큰 모델과 긴 학습에서 보고된 것이라, 1,000걸음짜리 작은 실험에서는 잘 드러나지 않았습니다. 부품의 효과를 말할 때는 이처럼 씨앗을 바꾼 반복으로 우연의 폭부터 재야 합니다.</p>
 <h2 id="9-공개-모델의-설정-파일configjson-읽는-법">9. 공개 모델의 설정 파일(config.json) 읽는 법<a class="headerlink" href="#9-공개-모델의-설정-파일configjson-읽는-법" title="Permanent link">&para;</a></h2>
 <p>허깅페이스의 모델에는 가중치 말고도 <code>config.json</code>이라는 작은 설정 파일이 있습니다. 실습 03에서 공개 모델 10개의 설정 파일만 내려받아 견주었습니다.</p>
-<p>2019년의 GPT-2 XL만 학습 위치 임베딩(문맥 1,024)과 GELU를 쓰고, 나머지 아홉은 모두 RoPE와 SiLU(SwiGLU)를 씁니다. 키·값 헤드는 OLMo 2 7B와 SmolLM2-1.7B만 쿼리 헤드와 같은 수(멀티헤드)이고, 나머지 일곱은 그룹쿼리 어텐션입니다. Qwen2.5-0.5B는 쿼리 헤드 14개에 키·값 헤드 2개, Qwen2.5-72B는 64개에 8개입니다. θ의 밑은 Mistral 7B만 1만이고, 나머지는 13만~100만으로 키웠습니다. Mixtral 8x7B는 Mistral 7B와 모양이 같고 피드포워드만 전문가 8명 가운데 2명을 고르는 MoE로 바꾼 모델이며, Qwen3-30B-A3B는 숨은 차원 768짜리 작은 전문가 128명 가운데 8명을 고릅니다.</p>
+<p>2019년의 GPT-2 XL만 학습 위치 임베딩(문맥 1,024)과 GELU를 쓰고, 나머지 아홉은 모두 RoPE와 SiLU(SwiGLU)를 씁니다. 키·값 헤드는 이 아홉 가운데 OLMo 2 7B와 SmolLM2-1.7B만 쿼리 헤드와 같은 수(멀티헤드)이고, 나머지 일곱은 그룹쿼리 어텐션입니다. Qwen2.5-0.5B는 쿼리 헤드 14개에 키·값 헤드 2개, Qwen2.5-72B는 64개에 8개입니다. θ의 밑은 Mistral 7B만 1만이고, 나머지는 13만~100만으로 키웠습니다. Mixtral 8x7B는 Mistral 7B와 모양이 같고 피드포워드만 전문가 8명 가운데 2명을 고르는 MoE로 바꾼 모델이며, Qwen3-30B-A3B는 숨은 차원 768짜리 작은 전문가 128명 가운데 8명을 고릅니다.</p>
 <p>설정 파일의 숫자만으로 매개변수를 셀 수 있습니다. LLaMA식 모델이면 층마다 어텐션 <span class="arithmatex">\(d \cdot h d_h + 2 \cdot d \cdot h_{kv} d_h + h d_h \cdot d\)</span>, SwiGLU <span class="arithmatex">\(3 d d_{ff}\)</span>, RMSNorm <span class="arithmatex">\(2d\)</span>이고, 여기에 임베딩 <span class="arithmatex">\(Vd\)</span>(출력층과 묶지 않으면 두 번)와 마지막 RMSNorm <span class="arithmatex">\(d\)</span>를 더합니다. 이렇게 센 수는 10개 모델 모두에서, 메모리 없이 뼈대만 만들어 실제로 센 수와 하나도 틀리지 않았습니다(실습 03). 나눠 보면 모델이 클수록 피드포워드의 몫이 커서 Qwen2.5-72B는 80%가 피드포워드입니다. 작은 모델은 임베딩의 몫이 큽니다. Qwen2.5-0.5B는 어휘가 15만 가지나 되어 매개변수의 28%가 임베딩입니다. MoE 모델은 피드포워드가 95% 이상이고, 토큰마다 쓰는 매개변수는 Mixtral 8x7B가 467억 개 가운데 129억 개, Qwen3-30B-A3B가 305억 개 가운데 약 34억 개입니다. 모델 이름의 'A3B'가 '토큰마다 30억 개 남짓을 쓴다(active)'는 뜻입니다.</p>
 <p><img alt="KV 캐시 메모리 그림. 가로 막대그래프(로그 눈금)로, 공개 모델 10개마다 토큰 32,768개를 bfloat16으로 담은 KV 캐시 메모리(GiB)를 보인다. 보라 막대는 실제 값, 회색 막대는 '키·값 헤드를 쿼리 헤드만큼 둔다면(MHA)'의 값이다. GPT-2 XL은 9.38로 두 막대가 같고, Qwen2.5-0.5B는 0.38(MHA라면 2.62), Qwen2.5-7B는 1.75(12.25), Qwen2.5-72B는 10.00(80.00), Mistral 7B와 Mixtral 8x7B는 4.00(16.00), Qwen3-30B-A3B는 3.00(24.00), Phi-4는 6.25(25.00)이다. 멀티헤드인 OLMo 2 7B는 16.00, SmolLM2-1.7B는 6.00으로 두 막대가 같다. 제목은 '긴 글 하나를 기억하는 데 드는 메모리: 키·값 헤드를 줄이면 몇 분의 1로'." src="images/fig09_kv_memory.png" /></p>
 <p>키·값 헤드를 줄인 모델들은 긴 글의 KV 캐시가 몇 분의 1입니다. Qwen2.5-72B는 토큰 32,768개의 캐시가 10GiB로, 멀티헤드였다면 80GiB였습니다. 가중치(bfloat16으로 135.4GiB)에 견주면 작아 보이지만, 캐시는 동시에 처리하는 글마다 따로 들기 때문에 여러 사람이 함께 쓰면 금세 가중치만큼 커집니다. 멀티헤드인 OLMo 2 7B는 가중치가 13.6GiB인데 토큰 32,768개의 캐시가 16GiB로 더 큽니다(OLMo 2의 문맥 길이는 4,096이라 실제로 이만큼 담지는 않습니다). 오늘날의 큰 모델 대부분이 그룹쿼리 어텐션을 쓰는 까닭입니다.</p>
@@ -6352,7 +6351,7 @@
 <ul>
 <li><strong>① 토큰</strong>: RoPE 덕분에 토큰 임베딩은 '무엇'만 담고, '어디'는 어텐션 안에서 회전으로 붙습니다. 그래서 같은 '7점'은 어디에 놓여도 같은 점수로 서로를 봅니다. MoE에서는 토큰마다 지나갈 길(전문가)까지 고릅니다.</li>
 <li><strong>② 목표</strong>: 이 장은 목표를 하나도 바꾸지 않았습니다. 2.8과 같은 '다음 토큰 맞히기'를 같은 데이터로 학습했고, 몸통의 부품만 바꿨습니다. 같은 목표 아래에서 부품은 더 빨리 배우고(RoPE), 메모리를 덜 쓰고(GQA, KV 캐시), 같은 계산으로 더 큰 모델을 쓰게(MoE) 해 줍니다.</li>
-<li><strong>③ 만남</strong>: 이 부품들은 언어 모델만의 것이 아닙니다. 그림과 글을 함께 읽는 모델들도 몸통으로 LLaMA나 Qwen 같은 LLM을 그대로 쓰고, 그림 조각의 위치를 가로·세로 두 방향의 RoPE로 넣기도 합니다(2.13).</li>
+<li><strong>③ 만남</strong>: 이 부품들은 언어 모델만의 것이 아닙니다. 그림과 글을 함께 읽는 모델들(2.13)도 몸통으로 LLaMA나 Qwen 같은 LLM을 그대로 쓰고, 그림 조각의 위치를 가로·세로 두 방향의 RoPE로 넣기도 합니다.</li>
 </ul>
 <hr />
 <h2 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h2>
@@ -6445,7 +6444,7 @@
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
 <p>이 장의 그림 1~6은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 7은 노트북 01이, 그림 8은 노트북 02가, 그림 9와 10은 노트북 03이 그립니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>RMSNorm(Root Mean Square Normalization) · RoPE(Rotary Position Embedding) · SiLU(Sigmoid Linear Unit) · SwiGLU(Swish-Gated Linear Unit) · KV 캐시(Key-Value Cache) · 멀티쿼리 어텐션(Multi-Query Attention, MQA) · 그룹쿼리 어텐션(Grouped-Query Attention, GQA) · FlashAttention(FlashAttention) · 전문가 혼합(Mixture of Experts, MoE) · 라우터(Router) · 부하 균형 손실(Load Balancing Loss)</p>
+<p>RMSNorm(Root Mean Square Normalization) · RoPE(Rotary Position Embedding) · SiLU(Sigmoid Linear Unit) · SwiGLU(Swish-Gated Linear Unit) · KV 캐시(Key-Value Cache) · 멀티쿼리 어텐션(Multi-Query Attention, MQA) · 그룹쿼리 어텐션(Grouped-Query Attention, GQA) · FlashAttention · 전문가 혼합(Mixture of Experts, MoE) · 라우터(Router) · 부하 균형 손실(Load Balancing Loss)</p>
 <blockquote>
 <p>쉬운 설명은 <a href="../../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
 </blockquote>
@@ -6468,7 +6467,7 @@
 </ol>
 </details>
 <h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
-<p>몸통은 완성되었습니다. 그러나 이 장의 모델들도, 2.8의 Qwen2.5-0.5B 기본 모델도 하는 일은 '다음 토큰 이어 쓰기'뿐입니다. '대한민국의 수도는?'이라고 물으면 답 대신 밑줄이나 다른 질문을 이어 쓰기도 했습니다. 어떻게 해야 질문에 답하고, 지시를 따르고, 해로운 부탁은 거절하는 조수가 될까요? 다음 장에서 지시 학습과 사람의 선호로 모델을 다듬는 법을 배웁니다.</p>
+<p>몸통은 완성되었습니다. 그러나 이 장의 모델들도, 2.8의 Qwen2.5-0.5B 기본 모델도 하는 일은 '다음 토큰 이어 쓰기'뿐입니다. Qwen2.5-0.5B는 '대한민국의 수도는' 다음 토큰으로 ' 서울'을 1등에 올리면서도, 밑줄이나 '?'처럼 답이 아닌 이어 쓰기를 함께 후보에 두었습니다. 어떻게 해야 질문에 답하고, 지시를 따르고, 해로운 부탁은 거절하는 조수가 될까요? 다음 장에서 지시 학습과 사람의 선호로 모델을 다듬는 법을 배웁니다.</p>
 <p>→ 다음: <a href="../ch10-instruction-tuning-and-alignment/">2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬</a></p>
 
 

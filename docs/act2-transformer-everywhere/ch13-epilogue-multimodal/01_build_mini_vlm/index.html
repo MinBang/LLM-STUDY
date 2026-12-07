@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6296,8 +6296,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 3~4절, 6절, 8절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU 약 19분</td>
+<td>실행 시간</td>
+<td>CPU 약 19분</td>
 </tr>
 </tbody>
 </table>
@@ -6815,7 +6815,7 @@ print("학습 전에 그림 7을 보여 주고 '무슨 숫자인가요?' →", v
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4-1">4. 1단계: 맞추기 — 프로젝터만 학습<a class="anchor-link" href="#4-1">¶</a></h2><p>LLaVA의 1단계처럼 눈, 귀, 뇌는 모두 얼리고 <strong>프로젝터만</strong> 학습합니다. 가르치는 질문은 하나뿐입니다. 그림이나 소리를 넣고 '무슨 숫자인가요?'에 '7입니다.'라고 답하게 합니다. 2.10의 SFT처럼 답의 글자만 맞히게 합니다.</p>
+<h2 id="4-1">4. 1단계: 맞추기 — 프로젝터만 학습<a class="anchor-link" href="#4-1">¶</a></h2><p>LLaVA의 1단계처럼 눈, 귀, 뇌는 모두 얼리고 <strong>프로젝터만</strong> 학습합니다. 가르치는 질문은 하나뿐입니다. 그림이나 소리를 넣고 '무슨 숫자인가요?'에 '7입니다.'처럼 답하게 합니다. 2.10의 SFT처럼 답의 글자만 맞히게 합니다.</p>
 <p><div class="arithmatex">\[L = -\sum_{t \in \text{답}} \log P(y_t \mid \mathbf{H}_v, \mathbf{x}_\text{질문}, y_{&lt;t})\]</div></p>
 <p>그다음 시험 그림 300장과 시험 소리 300개에, 한 번도 가르치지 않은 질문(짝수·홀수, 더하기, 영어 이름)을 해 봅니다.</p>
 </div>

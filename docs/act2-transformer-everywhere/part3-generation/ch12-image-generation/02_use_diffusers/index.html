@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6254,8 +6254,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 6~7절, 9~12절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU 약 5분(GPU가 있으면 훨씬 빠릅니다). 처음에는 DiT-XL/2(3.2GB 남짓)와 SD-Turbo(fp16, 2.5GB 남짓)를 내려받는 시간이 더 듭니다.</td>
+<td>실행 시간</td>
+<td>CPU 약 5분(GPU가 있으면 훨씬 빠릅니다). 처음에는 DiT-XL/2(3.2GB 남짓)와 SD-Turbo(fp16, 2.5GB 남짓)를 내려받는 시간이 더 듭니다.</td>
 </tr>
 </tbody>
 </table>
@@ -6745,7 +6745,7 @@ plt.show()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>SD-Turbo는 U-Net 8억 6,591만 개, 텍스트 인코더(OpenCLIP) 3억 4,039만 개, VAE 8,365만 개로 이루어져 있습니다. 512×512 그림 한 장에 1걸음은 10초 안팎, 4걸음은 20초 안팎이 걸렸습니다.</p>
+<p>SD-Turbo는 U-Net 8억 6,591만 개, 텍스트 인코더(OpenCLIP) 3억 4,039만 개, VAE 8,365만 개로 이루어져 있습니다. 512×512 그림 한 장에 1걸음은 10초 안팎, 4걸음은 16~18초가 걸렸습니다.</p>
 <p>1걸음만으로도 우주복을 입은 고양이와 노을 진 등대 수채화가 나왔습니다. 수십 걸음짜리 확산을 1~4걸음으로 증류한 덕입니다. 4걸음은 세부가 더 많지만, 색과 대비가 강해져 수채화보다는 판화처럼 보이기도 합니다. SD-Turbo는 가이던스 없이(<code>guidance_scale=0.0</code>) 쓰도록 만들어져, 한 걸음에 모델을 한 번만 돌립니다.</p>
 </div>
 </div>

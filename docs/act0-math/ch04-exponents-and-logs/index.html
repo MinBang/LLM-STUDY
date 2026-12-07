@@ -3007,7 +3007,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6008,8 +6008,7 @@
 
 <h1 id="04-곱셈을-세는-법--지수와-로그">0.4 곱셈을 세는 법 — 지수와 로그<a class="headerlink" href="#04-곱셈을-세는-법--지수와-로그" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>상태</strong>: 완성<br />
-<strong>위치</strong>: <a href="../">0막</a> › 0.4<br />
+<p><strong>위치</strong>: <a href="../">0막</a> › 0.4<br />
 이전: <a href="../ch03-matrices/">0.3 공간을 바꾸는 기계 — 행렬</a> · 다음: <a href="../ch05-derivatives/">0.5 언덕을 내려가는 법 — 미분과 경사 하강법</a></p>
 </blockquote>
 <p><strong>한 줄 요약</strong> — 같은 수를 거듭 곱하는 <strong>거듭제곱</strong>(power)과, 거꾸로 '몇 번 곱했나'를 세는 <strong>로그</strong>(logarithm)를 배웁니다. 로그는 곱하기를 더하기로 바꾸고, 어마어마하게 큰 수와 작은 수를 다루기 좋은 크기로 줄여 줍니다. 소프트맥스, 퍼플렉서티, 스케일링 법칙, 그리고 컴퓨터가 수를 담는 방식까지 1·2막의 곳곳이 이 두 가지 위에 서 있습니다.</p>
@@ -6131,7 +6130,7 @@
 <div class="arithmatex">\[
 2^a \times 2^b = 2^{a+b}, \qquad \frac{2^a}{2^b} = 2^{a-b}, \qquad (2^a)^b = 2^{ab}
 \]</div>
-<p>이 규칙이 늘 맞으려면, 0이나 음수나 분수인 지수의 뜻이 저절로 정해집니다.</p>
+<p>이 규칙이 늘 맞는다고 하면, 0이나 음수나 분수인 지수의 뜻이 저절로 정해집니다.</p>
 <ul>
 <li><strong><span class="arithmatex">\(2^0 = 1\)</span></strong>: <span class="arithmatex">\(2^3 \div 2^3 = 2^{3-3} = 2^0\)</span>인데, 같은 수끼리 나누면 1이니까요.</li>
 <li><strong><span class="arithmatex">\(2^{-1} = \frac{1}{2}\)</span>, <span class="arithmatex">\(2^{-3} = \frac{1}{8}\)</span></strong>: 지수가 1 줄 때마다 2로 나눕니다. 접은 종이를 거꾸로 한 번씩 펴는 것입니다.</li>
@@ -6190,7 +6189,7 @@ b^{\,y} = x \quad \Longleftrightarrow \quad y = \log_b x
 <p>이제 두 축을 모두 로그 눈금으로 그려 봅니다. 이런 그래프를 <strong>로그-로그 그래프</strong>(log-log plot)라고 합니다. 실습에서 태양계 행성 8개의 태양까지 거리(지구 = 1)와 공전 주기(년)를 그렸습니다. 보통 눈금에서는 휘어진 곡선이고 안쪽 행성 넷이 왼쪽 아래에 뭉치지만, 로그-로그 눈금에서는 8개가 곧은 직선 위에 고르게 놓입니다.</p>
 <p><img alt="행성 그림. 전체 제목은 '행성의 거리와 공전 주기: 로그 눈금에서 거듭제곱 법칙이 직선으로 드러난다'. 두 그래프 모두 가로축이 태양까지 거리(지구 = 1), 세로축이 공전 주기(년)이고, 보라 점 8개가 행성, 주황 점선이 '주기 = 거리^1.50'이다. 왼쪽 '보통 눈금: 휘어진 곡선, 안쪽 행성 넷은 왼쪽 아래에 뭉친다'에서는 점선이 위로 휘어 올라가고 목성, 토성, 천왕성, 해왕성만 떨어져 보이며 수성, 금성, 지구, 화성은 원점 근처에 겹쳐 있다. 오른쪽 '로그-로그 눈금: 곧은 직선, 기울기 1.50'에서는 수성부터 해왕성까지 8개가 곧은 점선 위에 차례로 놓인다." src="images/fig08_power_law.png" /></p>
 <p>왜 직선이 될까요? <span class="arithmatex">\(y = a x^{k}\)</span>에 로그를 씌우면 로그의 법칙으로 <span class="arithmatex">\(\log y = \log a + k \log x\)</span>가 됩니다. 가로에 <span class="arithmatex">\(\log x\)</span>, 세로에 <span class="arithmatex">\(\log y\)</span>를 놓으면 기울기 <span class="arithmatex">\(k\)</span>인 직선입니다. <strong>로그를 씌우면 거듭제곱의 지수가 직선의 기울기로 바뀝니다.</strong> 실습에서 로그끼리 직선을 맞추니 기울기가 1.500이었습니다. 곧 주기 = 거리<span class="arithmatex">\(^{1.5}\)</span>이고, 거리가 2배면 주기는 <span class="arithmatex">\(2^{1.5} = 2.83\)</span>배입니다. 1619년 케플러가 찾아낸 행성 운동의 셋째 법칙입니다. 이렇게 한 값이 다른 값의 거듭제곱에 비례하는 관계를 <strong>거듭제곱 법칙</strong>(power law)이라고 합니다.</p>
-<p>2.0과 2.8의 <strong>스케일링 법칙</strong>도 같은 방법으로 찾았습니다. 모델 크기와 손실을 로그-로그 그래프에 그리면 직선이 되고, 그 기울기가 '모델을 10배 키우면 손실이 몇 배로 줄어드나'를 알려 줍니다.</p>
+<p>2.0과 2.8에서 만날 <strong>스케일링 법칙</strong>도 같은 방법으로 찾아낸 규칙입니다. 모델 크기와 손실을 로그-로그 그래프에 그리면 직선이 되고, 그 기울기가 '모델을 10배 키우면 손실이 몇 배로 줄어드나'를 알려 줍니다.</p>
 <blockquote>
 <p><strong>잠깐, 그림 1의 오른쪽은?</strong> 그림 1의 오른쪽 그래프는 세로축만 로그 눈금이었고, 거기서 <span class="arithmatex">\(2^n\)</span>이 곧은 직선이 되었습니다. <span class="arithmatex">\(\log (0.1 \times 2^n) = \log 0.1 + n \log 2\)</span>라 <span class="arithmatex">\(n\)</span>에 대한 직선이기 때문입니다. 정리하면, <strong>세로축만 로그일 때 직선이면 지수 함수, 두 축 모두 로그일 때 직선이면 거듭제곱 법칙</strong>입니다.</p>
 </blockquote>
@@ -6204,10 +6203,10 @@ b^{\,y} = x \quad \Longleftrightarrow \quad y = \log_b x
 <p><strong>잠깐, 코드의 log는 어느 로그?</strong> 파이썬의 <code>math.log</code>, <code>np.log</code>, <code>torch.log</code>는 모두 밑이 e인 자연로그 <span class="arithmatex">\(\ln\)</span>입니다. 밑이 2면 <code>log2</code>, 10이면 <code>log10</code>을 씁니다. 거꾸로 <span class="arithmatex">\(e^x\)</span>는 <code>exp(x)</code>입니다.</p>
 </blockquote>
 <h2 id="7-작은-확률-다루기-로그-확률과-퍼플렉서티">7. 작은 확률 다루기: 로그 확률과 퍼플렉서티<a class="headerlink" href="#7-작은-확률-다루기-로그-확률과-퍼플렉서티" title="Permanent link">&para;</a></h2>
-<p>1.1의 언어 모델은 문장의 확률을 '단어마다 다음 단어가 올 확률'을 곱해서 냅니다. 확률은 1보다 작으니, 곱할수록 0에 가까워집니다. 실습에서 단어 12개의 확률을 곱하자 <span class="arithmatex">\(2.7 \times 10^{-11}\)</span>이 되었습니다. 0.000000000027입니다. 로그를 씌우면 곱이 합이 되어(핵심 수식 ②) <span class="arithmatex">\(\ln\)</span>의 합 −24.335가 나옵니다. 같은 정보를 담으면서 다루기 좋은 크기입니다. 이렇게 확률에 로그를 씌운 값을 <strong>로그 확률</strong>(log probability)이라고 합니다. 확률은 1 이하라 로그 확률은 0 이하이고, 0에 가까울수록 높은 확률입니다.</p>
+<p>1.1의 언어 모델은 '단어마다 다음 단어가 올 확률'을 곱해 문장의 확률을 냅니다. 확률은 1보다 작으니, 곱할수록 0에 가까워집니다. 실습에서 단어 12개의 확률을 곱하자 <span class="arithmatex">\(2.7 \times 10^{-11}\)</span>이 되었습니다. 0.000000000027입니다. 로그를 씌우면 곱이 합이 되어(핵심 수식 ②) <span class="arithmatex">\(\ln\)</span>의 합 −24.335가 나옵니다. 같은 정보를 담으면서 다루기 좋은 크기입니다. 이렇게 확률에 로그를 씌운 값을 <strong>로그 확률</strong>(log probability)이라고 합니다. 확률은 1 이하라 로그 확률은 0 이하이고, 0에 가까울수록 높은 확률입니다.</p>
 <p><img alt="확률의 곱과 로그 확률의 합 그림. 아래 설명은 '단어마다의 다음 단어 확률: 0.2, 0.05, 0.3, 0.1, 0.4, 0.02, 0.25, 0.1, 0.15, 0.3, 0.05, 0.2'. 왼쪽 '확률을 곱하면: 단어 12개에 2.7 × 10^−11 — 금세 0에 붙는다'는 가로축이 단어 수 1~12, 세로축이 문장 확률(곱)인 보라 선으로, 0.2에서 시작해 둘째 단어에 0.01로 떨어진 뒤 0.003, 2.4 × 10^−6, 2.7 × 10^−11로 바닥에 붙어 차이가 보이지 않는다. 오른쪽 '로그 확률을 더하면: −24.3처럼 다루기 좋은 수 (ln 곱 = ln의 합)'는 세로축이 로그 확률(합)인 주황 선으로, −1.6, −5.8, −12.9를 거쳐 −24.3까지 고르게 내려가 단어마다의 차이가 잘 보인다." src="images/fig05_logprob.png" /></p>
 <p>로그 확률이 꼭 필요한 이유가 있습니다. 글이 길어지면 곱이 컴퓨터가 적을 수 있는 가장 작은 수보다 작아집니다. 실습에서 토큰 1,000개에 모두 확률 0.1을 주었더니, 진짜 값 <span class="arithmatex">\(10^{-1000}\)</span> 대신 0.0이 나왔습니다. float64(9절)가 적을 수 있는 가장 작은 보통 수는 <span class="arithmatex">\(2.23 \times 10^{-308}\)</span>이기 때문입니다. 이렇게 너무 작은 수가 0으로 뭉개지는 것을 <strong>언더플로</strong>(underflow)라고 합니다. <span class="arithmatex">\(\ln\)</span>의 합 −2302.6은 아무 문제 없이 적힙니다. 그래서 언어 모델은 확률을 곱하지 않고 늘 로그 확률을 더합니다.</p>
-<p>로그 확률의 평균에서 1.1과 2.8에서 성적표로 썼던 <strong>퍼플렉서티</strong>가 나옵니다.</p>
+<p>로그 확률의 평균에서 <strong>퍼플렉서티</strong>가 나옵니다. 1.1과 2.8에서 언어 모델의 성적표로 쓰는 값입니다.</p>
 <div class="arithmatex">\[
 \mathrm{PPL} = \exp\!\Big(-\frac{1}{N}\sum_{i=1}^{N} \ln p_i\Big) = \frac{1}{\sqrt[N]{p_1 p_2 \cdots p_N}}
 \]</div>
@@ -6347,7 +6346,7 @@ x = (-1)^{s} \times (1.m)_2 \times 2^{\,e - \text{bias}}
 </table>
 <blockquote>
 <p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>CPU에서 몇 초면 끝납니다. 7절은 PyTorch를 씁니다.</p>
+<p>CPU에서 몇 초면 끝납니다. 노트북의 7절은 PyTorch를 씁니다.</p>
 </blockquote>
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
 <p>이 장의 그림 1~7은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch04-exponents-and-logs/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 8과 9는 노트북 01이 그립니다. 그림 3의 모델 크기는 각 논문이 밝힌 매개변수 수이고, 미니 GPT는 2.8 실습 01의 값입니다. 그림 8의 행성 자료는 태양까지의 평균 거리와 공전 주기를 널리 알려진 값으로 적은 것입니다.</p>
@@ -6379,7 +6378,7 @@ x = (-1)^{s} \times (1.m)_2 \times 2^{\,e - \text{bias}}
 </ol>
 </details>
 <h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
-<p>6절에서 <span class="arithmatex">\(e^x\)</span>는 그래프의 기울기가 자기 값과 같은 함수라고 했습니다. 그런데 곡선의 '기울기'란 정확히 무엇일까요? 1.3에서 신경망은 손실이라는 언덕의 기울기를 따라 한 걸음씩 내려가며 배웠습니다. 다음 장에서는 곡선의 기울기를 재는 미분과, 그 기울기로 언덕을 내려가는 경사 하강법을 배웁니다.</p>
+<p>6절에서 <span class="arithmatex">\(e^x\)</span>는 그래프의 기울기가 자기 값과 같은 함수라고 했습니다. 그런데 곡선의 '기울기'란 정확히 무엇일까요? 1.3에서 신경망은 손실이라는 언덕의 기울기를 따라 한 걸음씩 내려가며 배웁니다. 다음 장에서는 곡선의 기울기를 재는 미분과, 그 기울기로 언덕을 내려가는 경사 하강법을 배웁니다.</p>
 <p>→ 다음: <a href="../ch05-derivatives/">0.5 언덕을 내려가는 법 — 미분과 경사 하강법</a></p>
 
 

@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6298,8 +6298,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 1절, 5절, 7절, 9절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU 약 3분. 설정 파일은 모델마다 수 KB이고, 가중치는 Qwen2.5-0.5B(1GB 남짓)만 내려받습니다.</td>
+<td>실행 시간</td>
+<td>CPU 약 3분. 설정 파일은 모델마다 수 KB이고, 가중치는 Qwen2.5-0.5B(1GB 남짓)만 내려받습니다.</td>
 </tr>
 </tbody>
 </table>
@@ -6536,7 +6536,7 @@ Phi-4 (2024)            40  5,120      40     10     128  17,920  silu       100
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>2019년의 GPT-2 XL만 학습 위치 임베딩(문맥 1,024)과 GELU를 쓰고, 나머지 아홉은 모두 RoPE와 SiLU(SwiGLU)를 씁니다. 키·값 헤드는 OLMo 2 7B와 SmolLM2-1.7B만 쿼리 헤드와 같은 수(멀티헤드)이고, 나머지 일곱은 그룹쿼리 어텐션입니다. Qwen2.5-0.5B는 쿼리 헤드 14개에 키·값 헤드 2개, Qwen2.5-72B는 64개에 8개입니다. θ의 밑은 Mistral 7B만 1만이고, 나머지는 13만~100만으로 키웠습니다. Mixtral 8x7B는 Mistral 7B와 모양이 같고 피드포워드만 전문가 8명 가운데 2명을 고르는 MoE로 바꾼 모델이며, Qwen3-30B-A3B는 숨은 차원 768짜리 작은 전문가 128명 가운데 8명을 고릅니다.</p>
+<p>2019년의 GPT-2 XL만 학습 위치 임베딩(문맥 1,024)과 GELU를 쓰고, 나머지 아홉은 모두 RoPE와 SiLU(SwiGLU)를 씁니다. 키·값 헤드는 이 아홉 가운데 OLMo 2 7B와 SmolLM2-1.7B만 쿼리 헤드와 같은 수(멀티헤드)이고, 나머지 일곱은 그룹쿼리 어텐션입니다. Qwen2.5-0.5B는 쿼리 헤드 14개에 키·값 헤드 2개, Qwen2.5-72B는 64개에 8개입니다. θ의 밑은 Mistral 7B만 1만이고, 나머지는 13만~100만으로 키웠습니다. Mixtral 8x7B는 Mistral 7B와 모양이 같고 피드포워드만 전문가 8명 가운데 2명을 고르는 MoE로 바꾼 모델이며, Qwen3-30B-A3B는 숨은 차원 768짜리 작은 전문가 128명 가운데 8명을 고릅니다.</p>
 </div>
 </div>
 </div>
@@ -6554,7 +6554,7 @@ Phi-4 (2024)            40  5,120      40     10     128  17,920  silu       100
 <li>SwiGLU(층마다): 행렬 3개라 <span class="arithmatex">\(`3 d d_{ff}`\)</span>. 전문가 혼합이면 전문가 수만큼 곱하고 라우터 <span class="arithmatex">\(`d \times E`\)</span>를 더합니다.</li>
 <li>RMSNorm(층마다 2개 + 마지막 1개): <span class="arithmatex">\(`d`\)</span>씩</li>
 </ul>
-<p>모델마다 작은 차이(Qwen2의 쿼리·키·값 치우침, OLMo 2와 Qwen3의 쿼리·키 정규화)도 넣었습니다. 셈이 맞는지는 메모리를 쓰지 않는 '메타' 장치에 모델의 뼈대만 만들어 실제로 세어 견줍니다.</p>
+<p>모델마다 작은 차이(Qwen2의 쿼리·키·값 편향, OLMo 2와 Qwen3의 쿼리·키 정규화)도 넣었습니다. 셈이 맞는지는 메모리를 쓰지 않는 '메타' 장치에 모델의 뼈대만 만들어 실제로 세어 견줍니다.</p>
 </div>
 </div>
 </div>
@@ -6579,7 +6579,7 @@ Phi-4 (2024)            40  5,120      40     10     128  17,920  silu       100
 </clipboard-copy>
 </div>
 <div class="highlight-ipynb hl-python"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">count_params</span><span class="p">(</span><span class="n">c</span><span class="p">):</span>
-    <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">model_type</span> <span class="o">==</span> <span class="s2">"gpt2"</span><span class="p">:</span>                                     <span class="c1"># 2019년식: 위치 임베딩, 치우침, 층 정규화</span>
+    <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">model_type</span> <span class="o">==</span> <span class="s2">"gpt2"</span><span class="p">:</span>                                     <span class="c1"># 2019년식: 위치 임베딩, 편향, 층 정규화</span>
         <span class="n">d</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">P</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">n_embd</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">n_layer</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">vocab_size</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">n_positions</span>
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">embed</span><span class="o">=</span><span class="n">V</span> <span class="o">*</span> <span class="n">d</span> <span class="o">+</span> <span class="n">P</span> <span class="o">*</span> <span class="n">d</span><span class="p">,</span> <span class="n">attn</span><span class="o">=</span><span class="n">L</span> <span class="o">*</span> <span class="p">(</span><span class="mi">4</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="n">d</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">d</span><span class="p">),</span> <span class="n">ffn</span><span class="o">=</span><span class="n">L</span> <span class="o">*</span> <span class="p">(</span><span class="mi">8</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="n">d</span> <span class="o">+</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">d</span><span class="p">),</span>
                     <span class="n">norm</span><span class="o">=</span><span class="n">L</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">d</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">d</span><span class="p">,</span> <span class="n">active</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
@@ -6587,7 +6587,7 @@ Phi-4 (2024)            40  5,120      40     10     128  17,920  silu       100
     <span class="n">d</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">V</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">kv</span><span class="p">,</span> <span class="n">dh</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="s2">"d"</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"L"</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"V"</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"h"</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"kv"</span><span class="p">],</span> <span class="n">s</span><span class="p">[</span><span class="s2">"dh"</span><span class="p">]</span>
     <span class="n">attn</span> <span class="o">=</span> <span class="n">d</span> <span class="o">*</span> <span class="n">h</span> <span class="o">*</span> <span class="n">dh</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="n">kv</span> <span class="o">*</span> <span class="n">dh</span> <span class="o">+</span> <span class="n">h</span> <span class="o">*</span> <span class="n">dh</span> <span class="o">*</span> <span class="n">d</span>
     <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">model_type</span> <span class="o">==</span> <span class="s2">"qwen2"</span><span class="p">:</span>
-        <span class="n">attn</span> <span class="o">+=</span> <span class="n">h</span> <span class="o">*</span> <span class="n">dh</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">kv</span> <span class="o">*</span> <span class="n">dh</span>                                 <span class="c1"># 쿼리·키·값의 치우침</span>
+        <span class="n">attn</span> <span class="o">+=</span> <span class="n">h</span> <span class="o">*</span> <span class="n">dh</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">kv</span> <span class="o">*</span> <span class="n">dh</span>                                 <span class="c1"># 쿼리·키·값의 편향</span>
     <span class="n">qk_norm</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"olmo2"</span><span class="p">:</span> <span class="n">h</span> <span class="o">*</span> <span class="n">dh</span> <span class="o">+</span> <span class="n">kv</span> <span class="o">*</span> <span class="n">dh</span><span class="p">,</span> <span class="s2">"qwen3_moe"</span><span class="p">:</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">dh</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">model_type</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">s</span><span class="p">[</span><span class="s2">"E"</span><span class="p">]:</span>
         <span class="n">ffn_all</span> <span class="o">=</span> <span class="n">s</span><span class="p">[</span><span class="s2">"E"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">d</span> <span class="o">*</span> <span class="n">s</span><span class="p">[</span><span class="s2">"ff"</span><span class="p">]</span> <span class="o">+</span> <span class="n">d</span> <span class="o">*</span> <span class="n">s</span><span class="p">[</span><span class="s2">"E"</span><span class="p">]</span>               <span class="c1"># 전문가 E명 + 라우터</span>
@@ -6613,7 +6613,7 @@ Phi-4 (2024)            40  5,120      40     10     128  17,920  silu       100
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">:</span><span class="s2">&lt;22</span><span class="si">}{</span><span class="n">total</span><span class="si">:</span><span class="s2">&gt;18,</span><span class="si">}{</span><span class="n">real</span><span class="si">:</span><span class="s2">&gt;18,</span><span class="si">}{</span><span class="n">real</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">total</span><span class="si">:</span><span class="s2">&gt;6</span><span class="si">}</span><span class="s2">   </span><span class="si">{</span><span class="n">share</span><span class="si">}{</span><span class="n">act</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 <div class="clipboard-copy-txt" id="cell-3">def count_params(c):
-    if c.model_type == "gpt2":                                     # 2019년식: 위치 임베딩, 치우침, 층 정규화
+    if c.model_type == "gpt2":                                     # 2019년식: 위치 임베딩, 편향, 층 정규화
         d, L, V, P = c.n_embd, c.n_layer, c.vocab_size, c.n_positions
         return dict(embed=V * d + P * d, attn=L * (4 * d * d + 4 * d), ffn=L * (8 * d * d + 5 * d),
                     norm=L * 4 * d + 2 * d, active=None)
@@ -6621,7 +6621,7 @@ Phi-4 (2024)            40  5,120      40     10     128  17,920  silu       100
     d, L, V, h, kv, dh = s["d"], s["L"], s["V"], s["h"], s["kv"], s["dh"]
     attn = d * h * dh + 2 * d * kv * dh + h * dh * d
     if c.model_type == "qwen2":
-        attn += h * dh + 2 * kv * dh                                 # 쿼리·키·값의 치우침
+        attn += h * dh + 2 * kv * dh                                 # 쿼리·키·값의 편향
     qk_norm = {"olmo2": h * dh + kv * dh, "qwen3_moe": 2 * dh}.get(c.model_type, 0)
     if s["E"]:
         ffn_all = s["E"] * 3 * d * s["ff"] + d * s["E"]               # 전문가 E명 + 라우터
@@ -7015,7 +7015,7 @@ SwiGLU : 우리 것과 Qwen의 출력 차이(가장 큰 값) 0.0e+00
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Qwen2.5-0.5B의 블록 하나는 쿼리·키·값·출력 행렬(q_proj, k_proj, v_proj, o_proj), SwiGLU의 세 행렬(gate_proj, up_proj, down_proj)과 SiLU, 그리고 RMSNorm 두 개로 되어 있습니다. 이 장의 부품 그대로입니다. 키와 값 행렬의 출력은 128차원(키·값 헤드 2개 × 64)으로, 쿼리의 896차원(14 × 64)의 7분의 1입니다. 쿼리·키·값에는 치우침이 있고(bias=True) 출력 행렬에는 없는 것이 Qwen2의 특징입니다. 위치는 블록 밖에서 계산한 회전(RoPE)을 어텐션 안의 쿼리와 키에 적용합니다. 노트북 01에서 만든 RMSNorm과 SwiGLU에 Qwen의 가중치를 끼우자, 같은 입력에 대한 출력이 Qwen의 것과 정확히 같았습니다(차이 0).</p>
+<p>Qwen2.5-0.5B의 블록 하나는 쿼리·키·값·출력 행렬(q_proj, k_proj, v_proj, o_proj), SwiGLU의 세 행렬(gate_proj, up_proj, down_proj)과 SiLU, 그리고 RMSNorm 두 개로 되어 있습니다. 이 장의 부품 그대로입니다. 키와 값 행렬의 출력은 128차원(키·값 헤드 2개 × 64)으로, 쿼리의 896차원(14 × 64)의 7분의 1입니다. 쿼리·키·값에는 편향이 있고(bias=True) 출력 행렬에는 없는 것이 Qwen2의 특징입니다. 위치는 블록 밖에서 계산한 회전(RoPE)을 어텐션 안의 쿼리와 키에 적용합니다. 노트북 01에서 만든 RMSNorm과 SwiGLU에 Qwen의 가중치를 끼우자, 같은 입력에 대한 출력이 Qwen의 것과 정확히 같았습니다(차이 0).</p>
 </div>
 </div>
 </div>

@@ -3212,7 +3212,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6380,8 +6380,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a></td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU에서 1분 안쪽으로 끝까지 실행됩니다.</td>
+<td>실행 시간</td>
+<td>CPU에서 1분 안쪽</td>
 </tr>
 </tbody>
 </table>
@@ -7248,7 +7248,7 @@ print("헤드별 가중치 일치:", torch.allclose(my_w, their_w, atol=1e-6), t
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>헤드를 8개로 나눠도 파라미터 수는 헤드 하나짜리와 똑같습니다. 큰 어텐션 하나를 작은 어텐션 여러 개로 <strong>쪼갠 것</strong>이지, 어텐션을 여러 벌 <strong>더 만든 것</strong>이 아니기 때문입니다.</p>
+<p>헤드를 8개로 나눠도 매개변수 수는 헤드 하나짜리와 똑같습니다. 큰 어텐션 하나를 작은 어텐션 여러 개로 <strong>쪼갠 것</strong>이지, 어텐션을 여러 벌 <strong>더 만든 것</strong>이 아니기 때문입니다.</p>
 </div>
 </div>
 </div>
@@ -7601,7 +7601,7 @@ print(f"섞은 뒤 같은 단어(이제 {new_pos + 1}번째 자리)의 출력:",
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>예를 들어 "고양이가 쥐를 쫓았다"와 "쥐가 고양이를 쫓았다"를 조사까지 떼어 토큰화하면 두 문장의 토큰 묶음('고양이', '가', '쥐', '를', '쫓았다')이 똑같습니다. 셀프 어텐션만으로는 누가 누구를 쫓았는지 구별하지 못한다는 뜻입니다. 이 약점은 1.10에서 <strong>위치 인코딩</strong>으로 고칩니다. 8절에서 실제로 학습을 시켜 확인합니다.</p>
+<p>예를 들어 "고양이가 쥐를 쫓았다"와 "쥐가 고양이를 쫓았다"를 조사까지 떼어 토큰화하면 두 문장의 토큰 묶음('고양이', '가', '쥐', '를', '쫓았다')이 똑같습니다. 셀프 어텐션만으로는 누가 누구를 쫓았는지 구별하지 못한다는 뜻입니다. 8절에서 실제로 학습을 시켜 확인하고, 이 약점은 1.10에서 <strong>위치 인코딩</strong>으로 고칩니다.</p>
 </div>
 </div>
 </div>
@@ -7614,7 +7614,7 @@ print(f"섞은 뒤 같은 단어(이제 {new_pos + 1}번째 자리)의 출력:",
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="7">7. 학습해 보기: 카드 짝 찾기<a class="anchor-link" href="#7">¶</a></h2><p>지금까지는 가중치를 직접 정하거나 무작위로 두었습니다. 이번에는 셀프 어텐션이 <strong>스스로 누구를 볼지 배우는지</strong> 확인합니다.</p>
 <p><strong>과제</strong>: 색이 4가지(빨강, 파랑, 노랑, 초록)인 카드가 색마다 2장씩, 모두 8장 섞여 있습니다. 카드마다 0~9 사이의 숫자가 적혀 있습니다. 각 카드 자리에서 <strong>같은 색 짝 카드의 숫자</strong>를 맞혀야 합니다.</p>
-<p>이 과제는 본문 첫머리의 질문과 닮았습니다. "그녀"가 문장 속에서 '영희'를 찾아가듯, 카드는 카드 줄 속에서 자기 짝을 찾아가야 합니다. 짝이 몇 번째 자리에 있는지는 상관없으므로 순서를 모르는 셀프 어텐션으로도 풀 수 있습니다.</p>
+<p>이 과제는 본문 첫머리의 질문과 닮았습니다. '그녀'가 문장 속에서 '영희'를 찾아가듯, 카드는 카드 줄 속에서 자기 짝을 찾아가야 합니다. 짝이 몇 번째 자리에 있는지는 상관없으므로 순서를 모르는 셀프 어텐션으로도 풀 수 있습니다.</p>
 </div>
 </div>
 </div>
@@ -8434,7 +8434,7 @@ print("노트북 버전과 패키지 버전의 결과 일치:", torch.allclose(l
 <h2 id="">정리<a class="anchor-link" href="#">¶</a></h2><ul>
 <li>셀프 어텐션은 같은 입력에서 쿼리, 키, 값을 만들고, 모든 단어 쌍의 점수를 한 번에 계산합니다.</li>
 <li><span class="arithmatex">\(\sqrt{d_k}\)</span>로 나누면 내적의 분산이 1로 돌아와 소프트맥스가 한쪽으로 몰리지 않고 기울기가 살아 있습니다.</li>
-<li>멀티헤드 어텐션은 큰 어텐션 하나를 작은 어텐션 여러 개로 쪼갠 것이고, 파라미터 수는 그대로입니다.</li>
+<li>멀티헤드 어텐션은 큰 어텐션 하나를 작은 어텐션 여러 개로 쪼갠 것이고, 매개변수 수는 그대로입니다.</li>
 <li>마스크는 가릴 자리에 <span class="arithmatex">\(-\infty\)</span>를 더해 가중치를 정확히 0으로 만듭니다. 라이브러리마다 마스크의 True/False 뜻이 다르니 확인합니다.</li>
 <li>셀프 어텐션은 순서를 모릅니다. 짝 찾기처럼 순서와 상관없는 과제는 풀지만, '바로 앞 카드'처럼 순서가 필요한 과제는 위치 정보 없이는 풀지 못합니다.</li>
 </ul>

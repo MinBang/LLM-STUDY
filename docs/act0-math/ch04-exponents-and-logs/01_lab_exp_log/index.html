@@ -3181,7 +3181,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6327,8 +6327,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a></td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU에서 몇 초</td>
+<td>실행 시간</td>
+<td>CPU에서 몇 초</td>
 </tr>
 </tbody>
 </table>
@@ -7004,7 +7004,7 @@ plt.show()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5">5. 작은 확률 곱하기: 언더플로와 로그 확률<a class="anchor-link" href="#5">¶</a></h2><p>언어 모델은 문장의 확률을 '단어마다의 다음 단어 확률'을 곱해서 냅니다. 1보다 작은 수를 거듭 곱하면 금세 0에 가까워집니다. 로그를 씌우면 곱이 합이 됩니다.</p>
+<h2 id="5">5. 작은 확률 곱하기: 언더플로와 로그 확률<a class="anchor-link" href="#5">¶</a></h2><p>언어 모델은 '단어마다의 다음 단어 확률'을 곱해 문장의 확률을 냅니다. 1보다 작은 수를 거듭 곱하면 금세 0에 가까워집니다. 로그를 씌우면 곱이 합이 됩니다.</p>
 </div>
 </div>
 </div>
@@ -7163,7 +7163,7 @@ print(f"모든 단어를 확률 1/{ppl:.2f} = {1 / ppl:.3f}로 맞힌 모델과 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6">6. 소프트맥스와 온도<a class="anchor-link" href="#6">¶</a></h2><p>소프트맥스는 점수(로짓) <span class="arithmatex">\(z_i\)</span>를 확률로 바꿉니다. <span class="arithmatex">\(e^{z_i}\)</span>로 모두 양수로 만들고, 합으로 나눠 합이 1이 되게 합니다. 점수를 온도 <span class="arithmatex">\(T\)</span>로 나누고 넣으면 분포의 모양이 바뀝니다.</p>
+<h2 id="6">6. 소프트맥스와 온도<a class="anchor-link" href="#6">¶</a></h2><p>소프트맥스는 점수(로짓) <span class="arithmatex">\(z_i\)</span>를 확률로 바꿉니다. <span class="arithmatex">\(e^{z_i}\)</span>로 모두 양수로 만들고, 합으로 나눠 합이 1이 되게 합니다. 점수를 온도 <span class="arithmatex">\(T\)</span>로 나눈 뒤 넣으면 분포의 모양이 바뀝니다.</p>
 </div>
 </div>
 </div>

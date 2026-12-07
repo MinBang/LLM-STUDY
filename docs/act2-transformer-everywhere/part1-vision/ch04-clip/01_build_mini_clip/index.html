@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6364,8 +6364,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 1~3절, 5~8절, 11절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU 약 4분</td>
+<td>실행 시간</td>
+<td>CPU 약 4분</td>
 </tr>
 </tbody>
 </table>
@@ -7085,7 +7085,7 @@ print(f"학습 전, 그림 256장의 손실: {loss0:.3f}  (256개 가운데 아�
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5">5. 학습하기<a class="anchor-link" href="#5">¶</a></h2><p>학습 그림 55,000장에서 한 걸음에 256장을 뽑고, 그림마다 설명 글을 새로 지어 InfoNCE를 줄입니다. 3,000걸음은 학습 그림을 14바퀴 남짓 보는 길이로, CPU에서 3~4분 걸립니다.</p>
+<h2 id="5">5. 학습하기<a class="anchor-link" href="#5">¶</a></h2><p>학습 그림 55,000장에서 한 걸음에 256장을 뽑고, 그림마다 설명 글을 새로 지어 InfoNCE를 줄입니다. 3,000걸음은 학습 그림을 14바퀴 가까이 보는 길이로, CPU에서 3~4분 걸립니다.</p>
 <p>한 가지 실험을 숨겨 둡니다. <strong>굵은 7에는 '굵은'이라는 말을 한 번도 붙이지 않습니다.</strong> 굵은 7은 '7'이나 '오른쪽으로 기운 일곱'으로만 불리고, '굵은'이라는 말은 다른 숫자의 굵은 그림에만 붙습니다. 학습이 끝난 뒤 '굵은 일곱'이라는, 한 번도 본 적 없는 조합으로 그림을 찾아보겠습니다(8절).</p>
 </div>
 </div>
@@ -7279,7 +7279,7 @@ plt.show()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>손실은 학습 전 5.83에서 3,000걸음 뒤 2.67로 줄었습니다. 2.67은 진짜 짝에 평균 7% 남짓(<span class="arithmatex">\(e^{-2.67} \approx 0.07\)</span>)의 확률을 준다는 뜻이라 커 보입니다. 하지만 한 배치 안에는 같은 숫자의 그림이 25장 남짓씩 있고 설명 글도 비슷비슷해서, 그 가운데 진짜 짝 하나를 골라내기는 원래 어렵습니다(README 3절). 온도는 0.07에서 출발해 0.0555까지 내려갔습니다. 모델이 스스로 분포를 조금 더 뾰족하게 만든 것입니다.</p>
+<p>손실은 학습 전 5.83에서 3,000걸음 뒤 2.67로 줄었습니다. 2.67은 진짜 짝에 평균 7% 안팎(<span class="arithmatex">\(e^{-2.67} \approx 0.07\)</span>)의 확률을 준다는 뜻이라 커 보입니다. 하지만 한 배치 안에는 같은 숫자의 그림이 25장 남짓씩 있고 설명 글도 비슷비슷해서, 그 가운데 진짜 짝 하나를 골라내기는 원래 어렵습니다(README 3절). 온도는 0.07에서 출발해 0.0555까지 내려갔습니다. 모델이 스스로 분포를 조금 더 뾰족하게 만든 것입니다.</p>
 <p>같은 코드를 <code>llmstudy/clip.py</code>에 담아 두었습니다. 시드가 같으면 같은 손실이 나오는지 확인합니다. 노트북 02와 뒤의 장에서는 이 패키지 버전을 씁니다.</p>
 </div>
 </div>

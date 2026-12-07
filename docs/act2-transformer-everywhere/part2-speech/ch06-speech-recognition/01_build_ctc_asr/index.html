@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6364,8 +6364,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 2~6절, 10절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU 약 15분(대부분 학습)</td>
+<td>실행 시간</td>
+<td>CPU 약 15분(대부분 학습)</td>
 </tr>
 </tbody>
 </table>
@@ -6671,7 +6671,7 @@ plt.show()</div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>숫자 다섯 개짜리 문제가 적은 것은, 4초에 들어가지 않으면 뒤의 숫자를 빼기 때문입니다. 녹음을 이어 붙인 사이의 쉼은 소리가 전혀 없는 0이라 스펙트로그램에서 검은 띠로 보입니다.</p>
-<p>4초짜리 소리는 로그 멜 프레임이 398개인데, 정답은 띄어쓰기를 포함해 평균 16글자 남짓(가장 긴 것 29글자)입니다. 어느 프레임이 어느 글자인지는 아무도 알려 주지 않습니다. 이것이 음성 인식의 <strong>정렬</strong>(alignment) 문제입니다.</p>
+<p>4초짜리 소리는 로그 멜 프레임이 398개인데, 정답은 띄어쓰기를 포함해 평균 16글자 가까이(가장 긴 것 29글자)입니다. 어느 프레임이 어느 글자인지는 아무도 알려 주지 않습니다. 이것이 음성 인식의 <strong>정렬</strong>(alignment) 문제입니다.</p>
 </div>
 </div>
 </div>
@@ -7325,7 +7325,7 @@ print("학습 전 받아쓰기:", repr(greedy_decode(model(x))[0][:60]))</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5">5. 학습하기<a class="anchor-link" href="#5">¶</a></h2><p><code>train_ctc</code>는 걸음마다 학습 데이터의 목소리로 새 문제 64개를 만들고, 로그 멜 스펙트로그램을 계산해 CTC 손실로 학습합니다. 같은 조합의 문제가 거의 되풀이되지 않으니, 데이터를 무한히 만들어 쓰는 셈입니다. 학습률은 2.5와 같이 처음 15% 동안 올렸다가 끝까지 내리고, 기울기가 너무 커지지 않도록 크기를 1로 자릅니다(1.5의 기울기 자르기). 3,000걸음, CPU에서 15분 안팎 걸립니다.</p>
+<h2 id="5">5. 학습하기<a class="anchor-link" href="#5">¶</a></h2><p><code>train_ctc</code>는 걸음마다 학습 데이터의 목소리로 새 문제 64개를 만들고, 로그 멜 스펙트로그램을 계산해 CTC 손실로 학습합니다. 같은 조합의 문제가 거의 되풀이되지 않으니, 데이터를 무한히 만들어 쓰는 셈입니다. 학습률은 2.5와 같이 처음 15% 동안 올렸다가 끝까지 내리고, 기울기가 너무 커지지 않도록 크기를 1로 자릅니다(1.5의 기울기 클리핑). 3,000걸음, CPU에서 15분 안팎 걸립니다.</p>
 </div>
 </div>
 </div>

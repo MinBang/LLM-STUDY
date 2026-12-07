@@ -3007,7 +3007,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -5986,8 +5986,7 @@
 
 <h1 id="02-얼마나-닮았나--내적과-코사인-유사도">0.2 얼마나 닮았나 — 내적과 코사인 유사도<a class="headerlink" href="#02-얼마나-닮았나--내적과-코사인-유사도" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>상태</strong>: 완성<br />
-<strong>위치</strong>: <a href="../">0막</a> › 0.2<br />
+<p><strong>위치</strong>: <a href="../">0막</a> › 0.2<br />
 이전: <a href="../ch01-vectors/">0.1 숫자 목록을 화살표로 — 벡터</a> · 다음: <a href="../ch03-matrices/">0.3 공간을 바꾸는 기계 — 행렬</a></p>
 </blockquote>
 <p><strong>한 줄 요약</strong> — 두 벡터의 같은 자리 숫자끼리 곱해 모두 더한 <strong>내적</strong>을 배웁니다. 내적은 장보기 영수증의 합계이기도 하고, 한 화살표가 다른 화살표 위에 드리운 그림자이기도 합니다. 그래서 두 화살표가 얼마나 같은 쪽을 가리키는지, 곧 얼마나 닮았는지를 숫자 하나로 알려 줍니다. 어텐션과 CLIP과 검색이 모두 이 숫자로 움직입니다.</p>
@@ -6078,7 +6077,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">a</span> <span class="o">@</span> <span class="n">b</span>            <span class="c1"># 또는 np.dot(a, b), (a * b).sum()</span>
 </code></pre></div>
 <blockquote>
-<p><strong>잠깐, 곱하기만 하고 더하지 않으면?</strong> 같은 자리끼리 곱한 결과를 더하지 않고 그대로 늘어놓으면 벡터가 하나 나옵니다. 장보기라면 <span class="arithmatex">\((3, 2, 5)\)</span>와 <span class="arithmatex">\((500, 1000, 200)\)</span>에서 과일별 금액 <span class="arithmatex">\((1500, 2000, 1000)\)</span>입니다. 이것을 1.6의 <strong>원소별 곱</strong>(element-wise product, 아다마르 곱)이라 하고 <span class="arithmatex">\(\mathbf{a} \odot \mathbf{b}\)</span>로 씁니다. 코드로는 <code>a * b</code>이고, 내적은 원소별 곱을 모두 더한 것(<code>(a * b).sum()</code>)입니다. 1.6의 LSTM은 0~1 사이 값의 벡터를 원소별로 곱해 '칸마다 얼마나 통과시킬지'를 정하고(게이트), 2.9의 SwiGLU도 두 벡터를 원소별로 곱합니다.</p>
+<p><strong>잠깐, 곱하기만 하고 더하지 않으면?</strong> 같은 자리끼리 곱한 결과를 더하지 않고 그대로 늘어놓으면 벡터가 하나 나옵니다. 장보기라면 <span class="arithmatex">\((3, 2, 5)\)</span>와 <span class="arithmatex">\((500, 1000, 200)\)</span>에서 과일별 금액 <span class="arithmatex">\((1500, 2000, 1000)\)</span>입니다. 이것을 <strong>원소별 곱</strong>(element-wise product, 아다마르 곱)이라 하고 <span class="arithmatex">\(\mathbf{a} \odot \mathbf{b}\)</span>로 씁니다. 코드로는 <code>a * b</code>이고, 내적은 원소별 곱을 모두 더한 것(<code>(a * b).sum()</code>)입니다. 1.6의 LSTM은 0~1 사이 값의 벡터를 원소별로 곱해 '칸마다 얼마나 통과시킬지'를 정하고(게이트), 2.9의 SwiGLU도 두 벡터를 원소별로 곱합니다.</p>
 </blockquote>
 <h2 id="2-그림으로-보기-그림자">2. 그림으로 보기: 그림자<a class="headerlink" href="#2-그림으로-보기-그림자" title="Permanent link">&para;</a></h2>
 <p>1절의 계산을 화살표 그림으로 보면 놀라운 일이 일어납니다. 내적이 <strong>그림자의 길이 × 바닥의 길이</strong>와 같습니다. 화살표 <span class="arithmatex">\(\mathbf{a}\)</span>를 화살표 <span class="arithmatex">\(\mathbf{b}\)</span> 위에 수직으로 떨어뜨린 그림자의 길이는, 삼각비로 <span class="arithmatex">\(\lVert\mathbf{a}\rVert \cos\theta\)</span>입니다(빗변이 <span class="arithmatex">\(\lVert\mathbf{a}\rVert\)</span>, 밑변이 그림자인 직각삼각형). 여기에 <span class="arithmatex">\(\mathbf{b}\)</span>의 길이를 곱한 것이 내적입니다.</p>
@@ -6125,7 +6124,7 @@
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">a</span> <span class="o">@</span> <span class="n">b</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">a</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">b</span><span class="p">))</span>
 </code></pre></div>
-<p>실습 노트북에서는 실제 문장 네 개를 단어 가방(1.2) 벡터로 바꿔 견주었습니다. '축구 경기에서 골을 넣었다'와, 같은 말을 길게 되풀이한 문장의 코사인 유사도는 0.85, 야구 문장과는 0.25('경기에서'만 겹침), '오늘 저녁은 김치찌개를 먹었다'와는 0이었습니다. 겹치는 단어가 하나도 없으면 두 벡터는 직교합니다.</p>
+<p>실습 노트북에서는 실제 문장 네 개를 단어 주머니(BoW, 1.2) 벡터로 바꿔 견주었습니다. '축구 경기에서 골을 넣었다'와, 같은 말을 길게 되풀이한 문장의 코사인 유사도는 0.85, 야구 문장과는 0.25('경기에서'만 겹침), '오늘 저녁은 김치찌개를 먹었다'와는 0이었습니다. 겹치는 단어가 하나도 없으면 두 벡터는 직교합니다.</p>
 <h2 id="5-내적으로-고르고-섞기-어텐션의-뼈대">5. 내적으로 고르고, 섞기: 어텐션의 뼈대<a class="headerlink" href="#5-내적으로-고르고-섞기-어텐션의-뼈대" title="Permanent link">&para;</a></h2>
 <p>내적은 '가장 닮은 것 고르기'에 씁니다. 질문 벡터(<strong>쿼리</strong>) 하나와 후보 벡터(<strong>키</strong>) 여러 개가 있을 때, 쿼리와 각 키의 내적을 점수로 삼으면 됩니다. 쿼리가 '귀여운 동물'을 뜻하는 쪽을 가리킨다면, 고양이와 강아지 키는 큰 양수, 자동차는 0 가까이, 구름은 음수를 받습니다.</p>
 <p><img alt="쿼리와 키 그림. 왼쪽 '쿼리와 키들: 같은 쪽을 가리킬수록 관계가 깊다': 원점에서 굵은 보라 화살표 '질문(쿼리) '귀여운 동물''이 오른쪽 위로 뻗고, 그 양옆으로 초록 화살표 '고양이'(오른쪽 약간 위)와 '강아지'(위쪽 약간 오른쪽), 왼쪽 위로 회색 '자동차', 아래쪽으로 주황 '구름'이 있다. 오른쪽 '점수가 큰 키에 더 '주목'한다 — 1.8~1.9의 어텐션': 가로 막대그래프로 고양이 +3.68, 강아지 +3.84(초록), 자동차 −0.88(회색), 구름 −3.12(주황)이다. 가로축은 '쿼리 · 키 (내적 점수)'." src="images/fig05_query.png" /></p>
@@ -6207,10 +6206,10 @@ y_i = \sum_{j=1}^{k} w_j \, x_{i+j-1}
 </table>
 <blockquote>
 <p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>CPU에서 몇 초면 끝납니다. 6절은 MNIST를 씁니다(0.1에서 내려받았다면 다시 받지 않습니다).</p>
+<p>CPU에서 몇 초면 끝납니다. 노트북의 6절은 MNIST를 씁니다(0.1에서 내려받았다면 다시 받지 않습니다).</p>
 </blockquote>
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~6은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch02-dot-product/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 7과 8은 노트북 01이 그립니다. 그림 5의 쿼리와 키는 생각을 보이려고 손으로 정한 좌표입니다.</p>
+<p>이 장의 그림 1~6은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch02-dot-product/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 7과 8은 노트북 01이 그립니다. 그림 5의 쿼리와 키는 생각을 보여 주려고 손으로 정한 좌표입니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
 <p>내적(Dot Product) · 가중합(Weighted Sum) · 원소별 곱(Element-wise Product) · 직교(Orthogonal) · 코사인 유사도(Cosine Similarity) · 쿼리(Query) · 키(Key) · 값(Value) · 합성곱(Convolution) · 필터(Filter)</p>
 <blockquote>

@@ -3179,7 +3179,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6314,8 +6314,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a></td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU에서 1분 안팎. 처음 실행할 때는 Hugging Face에서 모델 네 개(2GB 남짓)를 내려받는 시간이 더 듭니다. 모델 이름이 바뀌어 내려받기가 실패하면 <a href="https://huggingface.co/models">Hugging Face Hub</a>에서 과제 이름과 'korean'으로 검색해 다른 모델 이름을 넣으면 됩니다.</td>
+<td>실행 시간</td>
+<td>CPU에서 1분 안팎. 처음 실행할 때는 Hugging Face에서 모델 네 개(2GB 남짓)를 내려받는 시간이 더 듭니다. 모델 이름이 바뀌어 내려받기가 실패하면 <a href="https://huggingface.co/models">Hugging Face Hub</a>에서 과제 이름과 'korean'으로 검색해 다른 모델 이름을 넣으면 됩니다.</td>
 </tr>
 </tbody>
 </table>
@@ -6607,7 +6607,7 @@ for sentence, text in zip(sentences, mt_tokenizer.batch_decode(out_ids, skip_spe
 <li>두 문장의 '사과'가 각각 apple과 apology(또는 apologize)로 옮겨졌나요?</li>
 <li>'그녀', '그것'은 she, it으로 자연스럽게 이어졌나요?</li>
 </ul>
-<p>집필 환경에서 실행하면 문장 A는 'He gave Yeong-hee an apple. She ate it deliciously.', 문장 B는 'He apologized to Young-hee. She laughed and accepted.'로, 두 '사과'를 바르게 갈랐습니다. 그런데 1.10의 실습 03에서 보듯, 문장 A의 앞 문장 '철수는 영희에게 사과를 건넸다.'만 따로 넣으면 같은 모델이 'He apologized to Young-hee.'로 옮깁니다. 뒤 문장의 '맛있게 먹었다'가 있어야 apple을 고르는 것입니다. 문맥에 따라 뜻이 갈리는 이런 문제를 1막 내내 쫓아갑니다.</p>
+<p>위 출력에서 모델은 문장 A를 'He gave Yeong-hee an apple. She ate it deliciously.'로, 문장 B를 'He apologized to Young-hee. She laughed and accepted.'로 옮겨 두 '사과'를 바르게 갈랐습니다. 그런데 1.10의 실습 03에서 보듯, 문장 A의 앞 문장 '철수는 영희에게 사과를 건넸다.'만 따로 넣으면 같은 모델이 'He apologized to Young-hee.'로 옮깁니다. 뒤 문장의 '맛있게 먹었다'가 있어야 apple을 고르는 것입니다. 문맥에 따라 뜻이 갈리는 이런 문제를 1막 내내 쫓아갑니다.</p>
 <h2 id="4">4. 요약<a class="anchor-link" href="#4">¶</a></h2><p>한국어 BART 모델로 이 장 README의 한 문단을 요약해 봅니다. BART는 1.10의 트랜스포머 인코더-디코더 구조를 그대로 쓰는 모델입니다.</p>
 </div>
 </div>

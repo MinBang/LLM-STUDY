@@ -3168,7 +3168,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6292,8 +6292,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 9절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU에서 10분 안팎(학습 두 번). <a href="../01_build_seq2seq/">01 노트북</a>을 먼저 실행해 모델을 저장해 두어야 합니다.</td>
+<td>실행 시간</td>
+<td>CPU에서 10분 안팎(학습 두 번). <a href="../01_build_seq2seq/">01 노트북</a>을 먼저 실행해 모델을 저장해 두어야 합니다.</td>
 </tr>
 </tbody>
 </table>
@@ -6693,7 +6693,7 @@ plt.show()</div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3">3. 문맥 벡터에는 무엇이 남나: 이름 하나 바꿔 보기<a class="anchor-link" href="#3">¶</a></h2><p>긴 문장이 무너지는 까닭으로 먼저 떠오르는 짐작은 '인코더가 문장 앞부분을 잊는다'입니다. 1.5와 1.6에서 RNN의 메모는 오래된 내용일수록 흐려졌습니다. 문맥 벡터 <span class="arithmatex">\(\mathbf{c}\)</span>도 그럴까요?</p>
-<p>그때처럼 한 곳만 다른 두 문장을 넣고 메모가 얼마나 다른지 잽니다. 절이 3~4개인 시험 문장에서 사람 이름 하나만 다른 이름으로 바꾸고, 원래 문장과 바꾼 문장의 <span class="arithmatex">\(\mathbf{c}\)</span>가 얼마나 달라지는지(상대 거리) 잽니다. 앞쪽 이름을 바꿨을 때 <span class="arithmatex">\(\mathbf{c}\)</span>가 거의 달라지지 않는다면, <span class="arithmatex">\(\mathbf{c}\)</span>가 앞부분을 잊었다는 뜻입니다. 조사가 어색해지지 않도록 받침이 있는 이름은 받침이 있는 이름끼리, 없는 이름은 없는 이름끼리 바꿉니다.</p>
+<p>그때처럼 한 곳만 다른 두 문장을 넣어 봅니다. 절이 3~4개인 시험 문장에서 사람 이름 하나만 다른 이름으로 바꾸고, 원래 문장과 바꾼 문장의 <span class="arithmatex">\(\mathbf{c}\)</span>가 얼마나 달라지는지(상대 거리) 잽니다. 앞쪽 이름을 바꿨을 때 <span class="arithmatex">\(\mathbf{c}\)</span>가 거의 달라지지 않는다면, <span class="arithmatex">\(\mathbf{c}\)</span>가 앞부분을 잊었다는 뜻입니다. 조사가 어색해지지 않도록 받침이 있는 이름은 받침이 있는 이름끼리, 없는 이름은 없는 이름끼리 바꿉니다.</p>
 </div>
 </div>
 </div>
@@ -6864,7 +6864,7 @@ for lo, hi in zip(edges[:-1], edges[1:]):
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4">4. 번역문에서는 어디서 틀리나<a class="anchor-link" href="#4">¶</a></h2><p><span class="arithmatex">\(\mathbf{c}\)</span>에 정보가 남아 있다고 해서 디코더가 그것을 제대로 꺼내 쓴다는 보장은 없습니다. 이번에는 번역문을 봅니다. 절 3~4개짜리 시험 문장에서 이름마다 번역문에 제대로 나왔는지 셉니다. 정답 번역에 그 이름이 나온 횟수만큼 번역문에도 나왔으면 맞힌 것으로 칩니다.</p>
+<h2 id="4">4. 번역문에서는 어디서 틀리나<a class="anchor-link" href="#4">¶</a></h2><p>이번에는 번역문을 봅니다. 절 3~4개짜리 시험 문장에서 이름마다 번역문에 제대로 나왔는지 셉니다. 정답 번역에 그 이름이 나온 횟수만큼 번역문에도 나왔으면 맞힌 것으로 칩니다.</p>
 <p>이름의 자리는 두 가지로 잽니다. 하나는 <strong>원문</strong>(한국어)에서의 자리이고, 다른 하나는 <strong>정답 번역</strong>(영어)에서의 자리입니다. 두 자리는 다를 수 있습니다. 예를 들어 '-기 때문에' 절은 한국어에서는 문장 앞에, 영어에서는 문장 뒤에 옵니다.</p>
 </div>
 </div>

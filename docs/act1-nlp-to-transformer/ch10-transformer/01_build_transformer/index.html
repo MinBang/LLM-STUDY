@@ -3262,7 +3262,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6480,8 +6480,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 1~8절, 12절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU에서 20~25분(학습 15분 남짓)</td>
+<td>실행 시간</td>
+<td>CPU에서 20~25분(학습 15분 남짓)</td>
 </tr>
 </tbody>
 </table>
@@ -7979,7 +7979,7 @@ print("출력:", [t - 4 for t in outs[0]])</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="9-3">9. 학습 (관통 과제 3회차)<a class="anchor-link" href="#9-3">¶</a></h2><p>원 논문의 학습 방법을 따릅니다. Adam(<span class="arithmatex">\(\beta_1 = 0.9\)</span>, <span class="arithmatex">\(\beta_2 = 0.98\)</span>, <span class="arithmatex">\(\epsilon = 10^{-9}\)</span>), 워밍업 4,000 배치, 레이블 스무딩 0.1, 드롭아웃 0.1입니다. 나머지는 1.7, 1.8과 같습니다. 배치 64, 기울기 자르기 1.0, 10 epoch, 같은 시드입니다.</p>
+<h2 id="9-3">9. 학습 (관통 과제 3회차)<a class="anchor-link" href="#9-3">¶</a></h2><p>원 논문의 학습 방법을 따릅니다. Adam(<span class="arithmatex">\(\beta_1 = 0.9\)</span>, <span class="arithmatex">\(\beta_2 = 0.98\)</span>, <span class="arithmatex">\(\epsilon = 10^{-9}\)</span>), 워밍업 4,000 배치, 레이블 스무딩 0.1, 드롭아웃 0.1입니다. 나머지는 1.7, 1.8과 같습니다. 배치 64, 기울기 클리핑 1.0, 10 epoch, 같은 시드입니다.</p>
 <p>한 가지가 다릅니다. 1.7, 1.8에서는 검증 손실이 가장 낮았던 가중치를 골랐지만, 이번에는 <strong>검증 BLEU가 가장 높았던</strong> 가중치를 고릅니다. 레이블 스무딩은 모델이 일부러 덜 확신하도록 가르치므로, 보통의 교차 엔트로피로 잰 검증 손실이 번역 실력을 제대로 따라가지 못하기 때문입니다. 학습이 끝나면 실제로 그런지 확인합니다. 검증 손실은 1.7, 1.8과 견주기 위해 레이블 스무딩 없이 잽니다.</p>
 </div>
 </div>
@@ -8745,7 +8745,7 @@ plt.show()</div>
 <li><strong>헤드 3</strong>: 같은 네 토큰이 앞 절의 동사 '했기'를 봅니다.</li>
 <li><strong>헤드 2</strong>: '하은이 나에게 준 가방을'의 토큰들이 그 마디의 주어 '하은이'를 0.7~0.99로 보고, '수진은 그에게'는 '수진은'을 봅니다.</li>
 </ul>
-<p>단어마다 '나는 어느 절, 어느 마디에 속하는가'를 확인하는 것처럼 보입니다. 1.8의 인코더에서는 GRU가 앞에서 뒤로 읽으며 이런 정보를 은닉 상태에 담았다면, 트랜스포머에서는 단어들이 서로를 직접 봅니다. 그리고 '같은 절에 있다'는 것은 결국 자리의 정보입니다. 위치 인코딩이 없다면 알 길이 없겠지요(실습 02). 물론 이것도 가중치를 읽은 해석일 뿐, 모델이 실제로 이 정보를 어떻게 쓰는지까지 보여 주지는 않습니다.</p>
+<p>단어마다 '나는 어느 절, 어느 마디에 속하는가'를 확인하는 것처럼 보입니다. 1.8의 인코더에서는 GRU가 앞에서 뒤로 읽으며 이런 정보를 은닉 상태에 담았다면, 트랜스포머에서는 단어들이 서로를 직접 봅니다. 물론 이것도 가중치를 읽은 해석일 뿐, 모델이 실제로 이 정보를 어떻게 쓰는지까지 보여 주지는 않습니다. 그리고 '같은 절에 있다'는 것은 결국 자리의 정보입니다. 위치 인코딩이 없다면 알 길이 없겠지요(실습 02).</p>
 </div>
 </div>
 </div>

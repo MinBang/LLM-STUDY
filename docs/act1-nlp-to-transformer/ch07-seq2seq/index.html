@@ -3016,7 +3016,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6039,8 +6039,7 @@
 
 <h1 id="17-문장을-문장으로--seq2seq">1.7 문장을 문장으로 — Seq2Seq<a class="headerlink" href="#17-문장을-문장으로--seq2seq" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>상태</strong>: 완성<br />
-<strong>위치</strong>: <a href="../">1막</a> › 1.7<br />
+<p><strong>위치</strong>: <a href="../">1막</a> › 1.7<br />
 이전: <a href="../ch06-lstm-gru/">1.6 오래 기억하는 법 — LSTM과 GRU</a> · 다음: <a href="../ch08-attention/">1.8 어디를 볼 것인가 — 어텐션</a></p>
 </blockquote>
 <p><strong>한 줄 요약</strong> — 지금까지의 모델은 문장을 읽고 답 하나를 냈습니다. 번역은 문장을 읽고 길이도 어순도 다른 문장을 써야 합니다. 원문을 읽는 GRU(인코더)와 번역문을 쓰는 GRU(디코더)를 이은 Seq2Seq로 한영 번역기를 직접 만듭니다. 티처 포싱으로 학습하고, 빔 서치로 번역하고, BLEU로 채점합니다. 짧은 문장은 거의 완벽하게 옮기지만, 문장이 길어지면 원문 전체를 벡터 하나에 담아야 하는 <strong>병목</strong>에 부딪힙니다.</p>
@@ -6103,10 +6102,10 @@
 </ul>
 <h2 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>앞선 내용</strong>: <a href="../ch01-history-of-nlp/">1.1</a>의 확률의 연쇄 법칙과 기계 번역의 역사, <a href="../ch02-text-to-numbers/">1.2</a>의 BPE와 특수 토큰, <a href="../ch03-neural-network-basics/">1.3</a>의 소프트맥스와 교차 엔트로피, <a href="../ch05-rnn/">1.5</a>의 언어 모델(다음 토큰 맞히기)과 기울기 자르기, <a href="../ch06-lstm-gru/">1.6</a>의 GRU와 packed sequence</li>
+<li><strong>앞선 내용</strong>: <a href="../ch01-history-of-nlp/">1.1</a>의 확률의 연쇄 법칙과 기계 번역의 역사, <a href="../ch02-text-to-numbers/">1.2</a>의 BPE와 특수 토큰, <a href="../ch03-neural-network-basics/">1.3</a>의 소프트맥스와 교차 엔트로피, <a href="../ch05-rnn/">1.5</a>의 언어 모델(다음 토큰 맞히기)과 기울기 클리핑, <a href="../ch06-lstm-gru/">1.6</a>의 GRU와 packed sequence</li>
 <li><strong>수학</strong> (<a href="../../act0-math/">0막</a> <a href="../../act0-math/ch04-exponents-and-logs/">0.4</a>, <a href="../../act0-math/ch06-probability/">0.6</a>): 조건부 확률과 확률의 연쇄 법칙, 지수와 로그, 기하평균</li>
 </ul>
-<p>새로 나오는 수학은 '기하평균' 하나입니다. BLEU를 다루는 7절에서 짧게 짚습니다.</p>
+<p>새로 나오는 수학은 없습니다. 0.4에서 퍼플렉서티를 풀며 본 '기하평균'을 BLEU를 다루는 7절에서 다시 짧게 짚습니다.</p>
 <hr />
 <h2 id="1-기계-번역의-짧은-역사">1. 기계 번역의 짧은 역사<a class="headerlink" href="#1-기계-번역의-짧은-역사" title="Permanent link">&para;</a></h2>
 <p>1.1에서 본 것처럼 자연어 처리의 역사는 기계 번역과 함께 시작했습니다. 1954년 조지타운-IBM 실험은 단어 250개와 규칙 6개로 러시아어 문장 60여 개를 영어로 옮겨 보였지만, 사람이 규칙을 적는 방식은 1966년 ALPAC 보고서와 함께 한계를 드러냈습니다. 1990년 IBM 연구진은 번역을 확률 문제로 바꿨습니다.</p>
@@ -6184,7 +6183,7 @@ L = -\frac{1}{|\mathbf{y}|} \sum_{t=1}^{|\mathbf{y}|} \log P(y_t \mid y_{&lt;t},
 <li><span class="arithmatex">\(L\)</span>: 정답 토큰에 준 확률의 <span class="arithmatex">\(-\log\)</span>를 평균한 값. 1.5의 언어 모델 손실(교차 엔트로피)과 같습니다.</li>
 </ul>
 <p><strong>③ 말로 읽기</strong> — "번역문 전체의 확률은 '원문과 앞 토큰들을 보고 다음 토큰 맞히기' 확률들의 곱이다. 학습은 정답 번역의 토큰마다 정답에 준 확률을 높이는 것이다."</p>
-<p>첫 식은 1.1의 확률의 연쇄 법칙 그대로입니다. 1.1의 n-gram은 앞의 몇 단어만 보고 나머지를 버렸지만, 디코더는 앞 토큰 전부와 원문 전체를 봅니다. 다만 원문 전체는 <span class="arithmatex">\(\mathbf{c}\)</span>라는 메모 한 장을 거쳐서 봅니다.</p>
+<p>첫 식은 1.1에서 본 확률의 연쇄 법칙 그대로입니다. 1.1의 n-gram은 앞의 몇 단어만 보고 나머지를 버렸지만, 디코더는 앞 토큰 전부와 원문 전체를 봅니다. 다만 원문 전체는 <span class="arithmatex">\(\mathbf{c}\)</span>라는 메모 한 장을 거쳐서 봅니다.</p>
 <p><strong>④ 숫자 예시</strong> — 정답 'cheolsu handed younghee an apple [EOS]'에 디코더가 이런 확률을 주었다고 합시다(설명을 위해 지어낸 값입니다).</p>
 <table>
 <thead>
@@ -6237,8 +6236,8 @@ L = -\frac{1}{|\mathbf{y}|} \sum_{t=1}^{|\mathbf{y}|} \log P(y_t \mid y_{&lt;t},
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">loss</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">cross_entropy</span><span class="p">(</span><span class="n">logits</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">V</span><span class="p">),</span> <span class="n">Y_out</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="n">ignore_index</span><span class="o">=</span><span class="n">PAD</span><span class="p">)</span>   <span class="c1"># 토큰마다 -log P를 평균, [PAD] 자리는 뺀다</span>
 </code></pre></div>
 <blockquote>
-<p><strong>잠깐, 수학 — 확률을 곱하지 않고 로그를 더하는 이유</strong>
-로그는 곱을 합으로 바꿉니다. <span class="arithmatex">\(\log(ab) = \log a + \log b\)</span>. 그래서 문장 확률의 로그는 토큰 확률의 로그를 모두 더한 것입니다. 굳이 로그로 바꾸는 이유는 두 가지입니다. 첫째, 확률을 수십 번 곱하면 컴퓨터가 다루기 어려울 만큼 작아집니다. 토큰마다 0.1이면 토큰 30개짜리 문장의 확률은 <span class="arithmatex">\(10^{-30}\)</span>이고, 300개면 <span class="arithmatex">\(10^{-300}\)</span>이라 딥러닝에서 흔히 쓰는 32비트 실수로는 0이 되어 버립니다. 로그로는 각각 <span class="arithmatex">\(-69\)</span>와 <span class="arithmatex">\(-691\)</span>일 뿐입니다. 둘째, 합의 미분은 각 항의 미분을 더하면 되므로 학습이 간단해집니다. 6절의 빔 서치도 확률 대신 로그 확률의 합을 점수로 씁니다.</p>
+<p><strong>잠깐, 수학 — 확률을 곱하지 않고 로그를 더하는 이유</strong></p>
+<p>로그는 곱을 합으로 바꿉니다. <span class="arithmatex">\(\log(ab) = \log a + \log b\)</span>. 그래서 문장 확률의 로그는 토큰 확률의 로그를 모두 더한 것입니다. 굳이 로그로 바꾸는 이유는 두 가지입니다. 첫째, 확률을 수십 번 곱하면 컴퓨터가 다루기 어려울 만큼 작아집니다. 토큰마다 0.1이면 토큰 30개짜리 문장의 확률은 <span class="arithmatex">\(10^{-30}\)</span>이고, 300개면 <span class="arithmatex">\(10^{-300}\)</span>이라 딥러닝에서 흔히 쓰는 32비트 실수로는 0이 되어 버립니다. 로그로는 각각 <span class="arithmatex">\(-69\)</span>와 <span class="arithmatex">\(-691\)</span>일 뿐입니다. 둘째, 합의 미분은 각 항의 미분을 더하면 되므로 학습이 간단해집니다. 6절의 빔 서치도 확률 대신 로그 확률의 합을 점수로 씁니다.</p>
 </blockquote>
 <h2 id="5-학습-티처-포싱과-노출-편향">5. 학습: 티처 포싱과 노출 편향<a class="headerlink" href="#5-학습-티처-포싱과-노출-편향" title="Permanent link">&para;</a></h2>
 <p><img alt="위아래 두 줄로 그린 디코더. 위 줄(학습할 때, 티처 포싱)에서는 디코더가 3번째에 younghee 대신 jiyoung을 잘못 써도 4번째 입력으로는 정답 younghee가 들어가 실수가 번지지 않는다. 아래 줄(번역할 때)에서는 잘못 쓴 jiyoung이 그대로 다음 입력이 되고, 이어서 a와 photo까지 틀려 실수가 뒤로 번진다" src="images/fig03_teacher_forcing.png" /></p>
@@ -6313,7 +6312,7 @@ L = -\frac{1}{|\mathbf{y}|} \sum_{t=1}^{|\mathbf{y}|} \log P(y_t \mid y_{&lt;t},
 <li>짧은 후보 'cheolsu apologized [EOS]': 토큰 3개, 로그 확률의 합 <span class="arithmatex">\(-1.2\)</span></li>
 <li>긴 후보 'cheolsu apologized to younghee [EOS]': 토큰 5개, 로그 확률의 합 <span class="arithmatex">\(-1.6\)</span></li>
 </ul>
-<p><span class="arithmatex">\(\alpha = 0\)</span>이면 <span class="arithmatex">\(-1.2 &gt; -1.6\)</span>이라, '영희에게'를 빠뜨린 짧은 후보가 이깁니다. <span class="arithmatex">\(\alpha = 1\)</span>이면 <span class="arithmatex">\(-1.2 / 3 = -0.40\)</span>, <span class="arithmatex">\(-1.6 / 5 = -0.32\)</span>라 긴 후보가 이깁니다. 긴 후보가 토큰 하나하나는 더 확신 있게 쓴 문장입니다.</p>
+<p><span class="arithmatex">\(\alpha = 0\)</span>이면 <span class="arithmatex">\(-1.2 &gt; -1.6\)</span>이라, '영희에게'를 빠뜨린 짧은 후보가 이깁니다. <span class="arithmatex">\(\alpha = 1\)</span>이면 <span class="arithmatex">\(-1.2 / 3 = -0.40\)</span>, <span class="arithmatex">\(-1.6 / 5 = -0.32\)</span>라 긴 후보가 이깁니다. 긴 후보는 토큰 하나하나를 더 확신 있게 쓴 문장입니다.</p>
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">finished</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">logp_sum</span> <span class="o">/</span> <span class="n">length</span> <span class="o">**</span> <span class="n">alpha</span><span class="p">,</span> <span class="n">tokens</span><span class="p">))</span>    <span class="c1"># [EOS]로 끝난 후보를 보정 점수와 함께 모아 둔다</span>
 </code></pre></div>
@@ -6422,8 +6421,8 @@ L = -\frac{1}{|\mathbf{y}|} \sum_{t=1}^{|\mathbf{y}|} \log P(y_t \mid y_{&lt;t},
 </code></pre></div>
 <p><strong>말뭉치 BLEU.</strong> 시험 데이터 전체의 BLEU는 문장마다 점수를 내서 평균하지 않습니다. 모든 문장의 '겹친 n-gram 수'와 '전체 n-gram 수'를 먼저 더한 뒤 나눠 <span class="arithmatex">\(p_n\)</span>을 구하고, 단어 수도 전체를 더해 벌점을 매깁니다. 짧은 문장 하나에서 4-gram이 하나도 겹치지 않아 그 문장의 점수가 0이 되는 일을 막기 위해서입니다. 실습 01에서 직접 만든 BLEU는 표준 도구 sacrebleu(Post, 2018)와 소수점 넷째 자리까지 같았습니다(84.1535).</p>
 <blockquote>
-<p><strong>잠깐, 수학 — 기하평균</strong>
-수 <span class="arithmatex">\(n\)</span>개를 모두 곱한 뒤 <span class="arithmatex">\(n\)</span>제곱근을 취한 값이 <strong>기하평균</strong>(geometric mean)입니다. 0.8과 0.2의 산술평균은 0.5이지만 기하평균은 <span class="arithmatex">\(\sqrt{0.8 \times 0.2} = 0.4\)</span>입니다. 로그를 씌우면 '로그들의 산술평균'이 됩니다. <span class="arithmatex">\(\log\sqrt{ab} = \frac{1}{2}(\log a + \log b)\)</span>. BLEU 식의 <span class="arithmatex">\(\exp\left(\frac{1}{4}\sum \log p_n\right)\)</span>이 바로 네 정밀도의 기하평균입니다. 기하평균은 하나라도 0에 가까우면 전체가 0에 가까워집니다. 단어는 다 맞혔는데(<span class="arithmatex">\(p_1 = 1\)</span>) 순서가 엉망이라 4-gram이 하나도 겹치지 않으면(<span class="arithmatex">\(p_4 = 0\)</span>) BLEU는 0입니다. 4절에서 손실 0.086을 '정답 토큰에 평균 0.92의 확률'로 읽은 것도 기하평균입니다. <span class="arithmatex">\(e^{-0.086}\)</span>은 정답 토큰들이 받은 확률의 기하평균입니다.</p>
+<p><strong>잠깐, 수학 — 기하평균</strong></p>
+<p>수 <span class="arithmatex">\(n\)</span>개를 모두 곱한 뒤 <span class="arithmatex">\(n\)</span>제곱근을 취한 값이 <strong>기하평균</strong>(geometric mean)입니다. 0.8과 0.2의 산술평균은 0.5이지만 기하평균은 <span class="arithmatex">\(\sqrt{0.8 \times 0.2} = 0.4\)</span>입니다. 로그를 씌우면 '로그들의 산술평균'이 됩니다. <span class="arithmatex">\(\log\sqrt{ab} = \frac{1}{2}(\log a + \log b)\)</span>. BLEU 식의 <span class="arithmatex">\(\exp\left(\frac{1}{4}\sum \log p_n\right)\)</span>이 바로 네 정밀도의 기하평균입니다. 기하평균은 하나라도 0에 가까우면 전체가 0에 가까워집니다. 단어는 다 맞혔는데(<span class="arithmatex">\(p_1 = 1\)</span>) 순서가 엉망이라 4-gram이 하나도 겹치지 않으면(<span class="arithmatex">\(p_4 = 0\)</span>) BLEU는 0입니다. 4절에서 손실 0.086을 '정답 토큰에 평균 0.92의 확률'로 읽은 것도 기하평균입니다. <span class="arithmatex">\(e^{-0.086}\)</span>은 정답 토큰들이 받은 확률의 기하평균입니다.</p>
 </blockquote>
 <p><strong>BLEU의 한계.</strong> BLEU는 정답과 겹치는 단어만 셉니다. 'Cheolsu handed Younghee an apple'과 'Cheolsu gave Younghee an apple'은 둘 다 좋은 번역이지만, 정답이 앞의 것이면 뒤의 것은 점수가 깎입니다. 그래서 BLEU는 원래 사람이 만든 정답 번역 여러 개와 견주도록 설계되었습니다. 또 같은 번역도 토큰을 어떻게 자르느냐에 따라 점수가 달라지므로, 논문들의 BLEU를 비교할 때는 같은 도구와 설정으로 쟀는지 확인해야 합니다(Post, 2018). 실습의 연습용 말뭉치는 원문마다 번역이 하나로 정해지도록 만들었으므로, BLEU가 번역의 정확도를 잘 나타냅니다.</p>
 <h2 id="8-실전-한영-번역기-만들기-관통-과제-1회차">8. 실전: 한영 번역기 만들기 (관통 과제 1회차)<a class="headerlink" href="#8-실전-한영-번역기-만들기-관통-과제-1회차" title="Permanent link">&para;</a></h2>
@@ -6464,7 +6463,7 @@ L = -\frac{1}{|\mathbf{y}|} \sum_{t=1}^{|\mathbf{y}|} \log P(y_t \mid y_{&lt;t},
 </tbody>
 </table>
 <p>학습 6만 쌍, 검증 2천 쌍, 시험 4천 쌍입니다. 시험 데이터는 절이 1~4개인 문장을 거의 같은 비율로 담았습니다. 어휘와 문법은 같고 길이만 다르므로, 길이가 번역에 주는 영향만 따로 볼 수 있습니다.</p>
-<p><strong>모델과 학습.</strong> 한국어와 영어에 1.2의 BPE를 따로 학습합니다(병합 1,000번, 어휘 802개와 479개). 이 말뭉치에서는 거의 모든 어절이 토큰 하나가 됩니다. 모델은 3절의 GRU 인코더-디코더(임베딩 128칸, 은닉 상태 256칸)이고, Adam(학습률 0.001)과 기울기 자르기로 10 epoch 학습한 뒤 검증 손실이 가장 낮았던 가중치를 씁니다.</p>
+<p><strong>모델과 학습.</strong> 한국어와 영어에 1.2의 BPE를 따로 학습합니다(병합 1,000번, 어휘 802개와 479개). 이 말뭉치에서는 거의 모든 어절이 토큰 하나가 됩니다. 모델은 3절의 GRU 인코더-디코더(임베딩 128칸, 은닉 상태 256칸)이고, Adam(학습률 0.001)과 기울기 클리핑으로 10 epoch 학습한 뒤 검증 손실이 가장 낮았던 가중치를 씁니다.</p>
 <p><strong>관통 과제 1회차 기록.</strong> 시험 BLEU는 그리디 디코딩 <strong>84.15</strong>, 빔 서치(빔 5, <span class="arithmatex">\(\alpha = 1\)</span>) <strong>85.49</strong>입니다. 빔 서치 번역의 64.2%는 정답과 글자 하나 다르지 않게 똑같습니다. 1.8과 1.10이 같은 시험 데이터로 이 기록에 도전합니다.</p>
 <p>절의 수로 나눠 보면 그림이 달라집니다(빔 서치 번역).</p>
 <table>
@@ -6546,7 +6545,7 @@ L = -\frac{1}{|\mathbf{y}|} \sum_{t=1}^{|\mathbf{y}|} \log P(y_t \mid y_{&lt;t},
 <p>긴 문장에서는 정확히 무엇이 잘못되는 걸까요? 메모지 한 장, 곧 <span class="arithmatex">\(\mathbf{c}\)</span>가 정말 문제일까요? 실습 02에서 세 가지 실험으로 따져 봅니다. 실험은 빠르게 여러 번 재야 하므로 그리디 디코딩으로 합니다.</p>
 <p><img alt="문장 길이에 따른 시험 BLEU(문맥 벡터 256칸, 그리디 디코딩). 왼쪽 막대는 절 1~4개에서 99.9, 96.7, 87.9, 71.3. 오른쪽 꺾은선은 원문 토큰 1~5개 100.0, 6~10개 97.3, 11~15개 85.6, 16~20개 71.7, 21~30개 59.6" src="images/fig07_bleu_by_length.png" /></p>
 <p><strong>길이에 따라.</strong> 원문이 토큰 10개 이하이면 BLEU가 97~100으로 거의 완벽합니다. 그 뒤로는 토큰이 5개 늘 때마다 12점 안팎씩 떨어져, 토큰이 21개 넘는 문장에서는 59.6입니다. 어휘도 문법도 같은 말뭉치이니, 떨어지는 몫은 길이 탓입니다.</p>
-<p><strong>문맥 벡터는 앞부분을 잊을까.</strong> 먼저 떠오르는 짐작은 '인코더가 문장 앞부분을 잊는다'입니다. 1.5와 1.6에서 RNN의 메모는 오래된 내용일수록 흐려졌습니다. 그때처럼 한 곳만 다른 두 문장을 넣고 메모가 얼마나 다른지 잽니다. 절이 3~4개인 시험 문장에서 사람 이름 하나만 다른 이름으로 바꾸고, 원래 문장과 바꾼 문장의 <span class="arithmatex">\(\mathbf{c}\)</span>가 얼마나 달라지는지 잽니다. 앞쪽 이름을 바꿨을 때 <span class="arithmatex">\(\mathbf{c}\)</span>가 거의 달라지지 않는다면, <span class="arithmatex">\(\mathbf{c}\)</span>가 앞부분을 잊었다는 뜻입니다.</p>
+<p><strong>문맥 벡터는 앞부분을 잊을까.</strong> 먼저 떠오르는 짐작은 '인코더가 문장 앞부분을 잊는다'입니다. 1.5와 1.6에서 RNN의 메모는 오래된 내용일수록 흐려졌습니다. 그때처럼 한 곳만 다른 두 문장을 넣어 봅니다. 절이 3~4개인 시험 문장에서 사람 이름 하나만 다른 이름으로 바꾸고, 원래 문장과 바꾼 문장의 <span class="arithmatex">\(\mathbf{c}\)</span>가 얼마나 달라지는지 잽니다. 앞쪽 이름을 바꿨을 때 <span class="arithmatex">\(\mathbf{c}\)</span>가 거의 달라지지 않는다면, <span class="arithmatex">\(\mathbf{c}\)</span>가 앞부분을 잊었다는 뜻입니다.</p>
 <p><img alt="두 그래프. 왼쪽은 절 3~4개짜리 문장에서 이름 하나를 바꿨을 때 문맥 벡터 c의 상대 거리로, 원문 앞쪽 0.340에서 뒤쪽 0.305까지 자리에 상관없이 비슷하다. 오른쪽은 이름을 번역문에 제대로 옮긴 비율로, 정답 번역에서의 자리를 기준으로 하면 앞쪽 97.2%에서 뒤쪽 88.8%로 떨어지고, 원문에서의 자리를 기준으로 한 점선은 94.5%에서 89.3%로 덜 뚜렷하게 떨어진다" src="images/fig08_what_is_lost.png" /></p>
 <p>결과는 짐작과 달랐습니다(그림 왼쪽). 문장 맨 앞 20% 자리의 이름을 바꿔도 <span class="arithmatex">\(\mathbf{c}\)</span>의 상대 거리는 평균 0.340으로, 맨 뒤 20% 자리(0.305)보다 오히려 조금 더 큽니다. 이 모델의 <span class="arithmatex">\(\mathbf{c}\)</span>가 앞부분을 잊어버린 것은 아닙니다.</p>
 <p><strong>번역문에서는 어디서 틀리나.</strong> 이번에는 이름마다 번역문에 제대로 나왔는지 셉니다(그림 오른쪽). 정답 번역의 앞쪽 20%에 나올 이름은 97.2%를 맞히지만, 뒤쪽 20%에 나올 이름은 88.8%만 맞힙니다. 원문에서의 자리로 나누면 이 경향이 흐려집니다(94.5% → 89.3%). '-기 때문에' 절처럼 원문에서는 앞에 있다가 번역문에서는 뒤로 가는 내용이 있기 때문입니다. 틀리는 것은 원문의 앞부분이 아니라, 디코더가 <strong>번역문을 오래 써 나간 뒤</strong>에 쓸 내용입니다.</p>
@@ -6703,7 +6702,7 @@ L = -\frac{1}{|\mathbf{y}|} \sum_{t=1}^{|\mathbf{y}|} \log P(y_t \mid y_{&lt;t},
 </table>
 <blockquote>
 <p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>01은 CPU에서 12분 안팎(학습 10분 정도), 02는 10분 안팎(학습 두 번)으로 끝까지 실행됩니다. 01은 뉴스 말뭉치(9MB 정도)를 내려받고, 02는 01이 저장한 모델과 토크나이저를 불러오므로 01을 먼저 실행하세요. 연습용 말뭉치는 내려받지 않고 실행할 때마다 똑같이 만들어집니다.</p>
+<p>01은 CPU에서 12~15분(학습 10분 정도), 02는 10분 안팎(학습 두 번)으로 끝까지 실행됩니다. 01은 뉴스 말뭉치(9MB 정도)를 내려받고, 02는 01이 저장한 모델과 토크나이저를 불러오므로 01을 먼저 실행하세요. 연습용 말뭉치는 내려받지 않고 실행할 때마다 똑같이 만들어집니다.</p>
 </blockquote>
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
 <p>이 장의 그림 1~5는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act1-nlp-to-transformer/ch07-seq2seq/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6은 노트북 01이, 그림 7~9는 노트북 02가 그립니다.</p>
@@ -6733,7 +6732,7 @@ L = -\frac{1}{|\mathbf{y}|} \sum_{t=1}^{|\mathbf{y}|} \log P(y_t \mid y_{&lt;t},
 <h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
 <p>Seq2Seq는 원문을 읽는 RNN과 번역문을 쓰는 RNN을 문맥 벡터 하나로 이어, 길이도 어순도 다른 문장을 옮기는 문제를 신경망 하나로 풀었습니다. 번역은 원문을 조건으로 받는 언어 모델이 되었고, 티처 포싱으로 학습하고, 빔 서치로 번역하고, BLEU로 채점했습니다. 연습용 말뭉치에서 시험 BLEU 85.49, 짧은 문장은 거의 완벽했습니다.</p>
 <p>남은 문제는 이 장의 제목 그대로 '문장을 문장으로' 옮기는 길목에 있습니다. 원문이 아무리 길어도 디코더에게 가는 길은 256개의 수 하나뿐입니다. 실습 02에서 본 것처럼 <span class="arithmatex">\(\mathbf{c}\)</span>에는 원문의 내용이 담겨 있지만, 디코더는 메모 한 장에서 지금 옮길 대목을 스스로 찾아 가며 써야 하고, 번역문이 길어질수록 이 일에 실패합니다. 메모지를 키우면 나아지지만, 크기는 문장 길이를 모른 채 미리 정해야 하고 길이에 따른 하락은 남습니다.</p>
-<p>비유의 통역사에게 메모지 한 장 대신 <strong>원고 전체</strong>를 쥐여 주면 어떨까요? 영어 단어를 하나 말할 때마다 원고에서 지금 옮길 부분에 손가락을 짚어 가며 통역하는 것입니다. 2014년, 몬트리올 대학의 바다나우(Bahdanau), 조경현, 벤지오(Bengio)가 바로 이 생각을 신경망으로 옮겼습니다. 디코더가 단어를 하나 쓸 때마다 인코더가 버렸던 시점별 메모 <span class="arithmatex">\(\mathbf{h}_1, \dots, \mathbf{h}_T\)</span>를 모두 다시 보고, 그중 지금 필요한 곳에 무게를 싣는 것입니다. 이것이 <strong>어텐션</strong>입니다. 1.8에서는 이 장의 모델에 어텐션을 더해 관통 과제 2회차에 도전하고, 긴 문장에서 무너지던 번역이 살아나는지 확인합니다.</p>
+<p>비유의 통역사가 메모지 한 장에 모두 눌러 담는 대신, 어절을 들을 때마다 <strong>메모를 한 장씩</strong> 적어 두었다가 모두 펼쳐 놓고 통역하면 어떨까요? 영어 단어를 하나 말할 때마다 지금 옮길 대목의 메모를 골라 보는 것입니다. 2014년, 몬트리올 대학의 바다나우(Bahdanau), 조경현, 벤지오(Bengio)가 바로 이 생각을 신경망으로 옮겼습니다. 디코더가 단어를 하나 쓸 때마다 인코더가 버렸던 시점별 메모 <span class="arithmatex">\(\mathbf{h}_1, \dots, \mathbf{h}_T\)</span>를 모두 다시 보고, 그중 지금 필요한 곳에 무게를 싣는 것입니다. 이것이 <strong>어텐션</strong>입니다. 1.8에서는 이 장의 모델에 어텐션을 더해 관통 과제 2회차에 도전하고, 긴 문장에서 무너지던 번역이 살아나는지 확인합니다.</p>
 <p>→ 다음: <a href="../ch08-attention/">1.8 어디를 볼 것인가 — 어텐션</a></p>
 
 

@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6364,8 +6364,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 2~8절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU 약 22분(대부분 학습 21분)</td>
+<td>실행 시간</td>
+<td>CPU 약 22분(대부분 학습 21분)</td>
 </tr>
 </tbody>
 </table>
@@ -6554,7 +6554,7 @@ GPT-2식 미니 GPT: 매개변수 1,044,224개 (2.8의 미니 GPT: 1,044,224개)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2-rmsnorm">2. RMSNorm: 평균 빼기를 덜어 낸 정규화<a class="anchor-link" href="#2-rmsnorm">¶</a></h2><p>1.10의 층 정규화는 토큰 벡터 하나의 값들에서 평균을 빼고 표준편차로 나눈 뒤, 배율 <span class="arithmatex">\(`\gamma`\)</span>를 곱하고 위치 <span class="arithmatex">\(`\beta`\)</span>를 더했습니다. RMSNorm은 평균 빼기와 <span class="arithmatex">\(`\beta`\)</span>를 덜어 내고, 값들의 제곱평균제곱근(RMS)으로만 나눕니다.</p>
+<h2 id="2-rmsnorm">2. RMSNorm: 평균 빼기를 덜어 낸 정규화<a class="anchor-link" href="#2-rmsnorm">¶</a></h2><p>1.10의 층 정규화는 토큰 벡터 하나의 값들에서 평균을 빼고 표준편차로 나눈 뒤, 배율 <span class="arithmatex">\(`\gamma`\)</span>를 곱하고 <span class="arithmatex">\(`\beta`\)</span>를 더해 옮겼습니다. RMSNorm은 평균 빼기와 <span class="arithmatex">\(`\beta`\)</span>를 덜어 내고, 값들의 제곱평균제곱근(RMS)으로만 나눕니다.</p>
 <p><div class="arithmatex">\[\mathrm{RMSNorm}(\mathbf{x}) = \frac{\mathbf{x}}{\sqrt{\frac{1}{d}\sum_{i=1}^{d} x_i^2 + \epsilon}} \odot \mathbf{g}\]</div></p>
 </div>
 </div>
@@ -6655,7 +6655,7 @@ llmstudy.modern.RMSNorm과 같은가: True
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>층 정규화는 평균 3을 빼서 1과 2를 음수로 바꾸고, 표준편차 1.87로 나눴습니다. RMSNorm은 평균을 빼지 않으므로 부호와 값들의 비율(1 : 2 : 3 : 6)이 그대로이고, 전체를 RMS 3.536으로 나눠 크기만 맞췄습니다. 배율 <span class="arithmatex">\(\mathbf{g}\)</span>만 있고 위치 <span class="arithmatex">\(\beta\)</span>가 없으니 매개변수도 절반(128개)입니다. 평균을 빼지 않아도 학습이 잘 된다는 것이 RMSNorm 논문의 발견이고, 그만큼 계산이 줄어듭니다.</p>
+<p>층 정규화는 평균 3을 빼서 1과 2를 음수로 바꾸고, 표준편차 1.87로 나눴습니다. RMSNorm은 평균을 빼지 않으므로 부호와 값들의 비율(1 : 2 : 3 : 6)이 그대로이고, 전체를 RMS 3.536으로 나눠 크기만 맞췄습니다. 배율 <span class="arithmatex">\(\mathbf{g}\)</span>만 있고 <span class="arithmatex">\(\beta\)</span>가 없으니 매개변수도 절반(128개)입니다. 평균을 빼지 않아도 학습이 잘 된다는 것이 RMSNorm 논문의 발견이고, 그만큼 계산이 줄어듭니다.</p>
 </div>
 </div>
 </div>
@@ -6933,7 +6933,7 @@ plt.show()</div>
 <span class="n">d_ff</span> <span class="o">=</span> <span class="n">modern</span><span class="o">.</span><span class="n">swiglu_hidden</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
 <span class="n">mlp</span> <span class="o">=</span> <span class="n">modern</span><span class="o">.</span><span class="n">MLP</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">d</span><span class="p">,</span> <span class="s2">"relu"</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">swi</span> <span class="o">=</span> <span class="n">MySwiGLU</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">d_ff</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"2017년식(ReLU, 숨은 차원 </span><span class="si">{</span><span class="mi">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="si">}</span><span class="s2">, 치우침 있음): 매개변수 </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">mlp</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">개"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"2017년식(ReLU, 숨은 차원 </span><span class="si">{</span><span class="mi">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="si">}</span><span class="s2">, 편향 있음): 매개변수 </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">mlp</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">개"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SwiGLU(숨은 차원 2/3 × </span><span class="si">{</span><span class="mi">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> → 8의 배수로 올려 </span><span class="si">{</span><span class="n">d_ff</span><span class="si">}</span><span class="s2">): 매개변수 </span><span class="si">{</span><span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">swi</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">개"</span><span class="p">)</span>
 <span class="n">z</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">SiLU(z) = z·σ(z):"</span><span class="p">,</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"z=</span><span class="si">{</span><span class="n">a</span><span class="si">:</span><span class="s2">+.0f</span><span class="si">}</span><span class="s2"> → </span><span class="si">{</span><span class="n">b</span><span class="si">:</span><span class="s2">+.3f</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">z</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="n">F</span><span class="o">.</span><span class="n">silu</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())))</span>
@@ -6957,7 +6957,7 @@ d = 128
 d_ff = modern.swiglu_hidden(d)
 mlp = modern.MLP(d, 4 * d, "relu", bias=True)
 swi = MySwiGLU(d, d_ff)
-print(f"2017년식(ReLU, 숨은 차원 {4 * d}, 치우침 있음): 매개변수 {sum(p.numel() for p in mlp.parameters()):,}개")
+print(f"2017년식(ReLU, 숨은 차원 {4 * d}, 편향 있음): 매개변수 {sum(p.numel() for p in mlp.parameters()):,}개")
 print(f"SwiGLU(숨은 차원 2/3 × {4 * d} = {2 * 4 * d / 3:.1f} → 8의 배수로 올려 {d_ff}): 매개변수 {sum(p.numel() for p in swi.parameters()):,}개")
 z = torch.linspace(-4, 2, 7)
 print("\nSiLU(z) = z·σ(z):", ", ".join(f"z={a:+.0f} → {b:+.3f}" for a, b in zip(z.tolist(), F.silu(z).tolist())))
@@ -6976,7 +6976,7 @@ print("llmstudy.modern.SwiGLU와 같은가:", torch.allclose(swi(x), ref(x), ato
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>2017년식(ReLU, 숨은 차원 512, 치우침 있음): 매개변수 131,712개
+<pre>2017년식(ReLU, 숨은 차원 512, 편향 있음): 매개변수 131,712개
 SwiGLU(숨은 차원 2/3 × 512 = 341.3 → 8의 배수로 올려 344): 매개변수 132,096개
 
 SiLU(z) = z·σ(z): z=-4 → -0.072, z=-3 → -0.142, z=-2 → -0.238, z=-1 → -0.269, z=+0 → +0.000, z=+1 → +0.731, z=+2 → +1.762
@@ -7165,7 +7165,7 @@ llmstudy.modern.Attention과 같은가: True
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="6-llama-gpt">6. 조립과 학습: LLaMA식 미니 GPT (관통 과제 덤)<a class="anchor-link" href="#6-llama-gpt">¶</a></h2><p>네 부품을 모두 끼웁니다. RMSNorm(치우침도 모두 뺌), RoPE(위치 임베딩 없음), SwiGLU(숨은 차원 344), 그룹쿼리 어텐션(쿼리 헤드 4개, 키·값 헤드 2개)입니다. 나머지는 2.8과 똑같습니다. 블록 4층, 128차원, 문맥 길이 128글자, 길이 128짜리 토막 64개씩 4,000걸음, 학습률 0.003, 같은 씨앗입니다. CPU에서 20분 남짓 걸립니다.</p>
+<h2 id="6-llama-gpt">6. 조립과 학습: LLaMA식 미니 GPT (관통 과제 덤)<a class="anchor-link" href="#6-llama-gpt">¶</a></h2><p>네 부품을 모두 끼웁니다. RMSNorm(편향도 모두 뺌), RoPE(위치 임베딩 없음), SwiGLU(숨은 차원 344), 그룹쿼리 어텐션(쿼리 헤드 4개, 키·값 헤드 2개)입니다. 나머지는 2.8과 똑같습니다. 블록 4층, 128차원, 문맥 길이 128글자, 길이 128짜리 토막 64개씩 4,000걸음, 학습률 0.003, 같은 씨앗입니다. CPU에서 20분 남짓 걸립니다.</p>
 </div>
 </div>
 </div>
@@ -7608,7 +7608,7 @@ print(f"\n노트북 전체 실행 시간: {(time.time() - START) / 60:.1f}분")<
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="10">10. 정리<a class="anchor-link" href="#10">¶</a></h2><ul>
-<li>RMSNorm은 평균 빼기와 위치 <span class="arithmatex">\(\beta\)</span>를 덜어 내고 RMS로만 나눕니다. 매개변수도 절반입니다.</li>
+<li>RMSNorm은 평균 빼기와 <span class="arithmatex">\(\beta\)</span>를 덜어 내고 RMS로만 나눕니다. 매개변수도 절반입니다.</li>
 <li>RoPE는 쿼리와 키를 자리만큼 돌려, 어텐션 점수가 두 자리의 거리에만 달리게 합니다(거리 7이면 어디서든 −2.2571).</li>
 <li>SwiGLU는 SiLU 문이 달린 피드포워드이고, 숨은 차원을 2/3로 줄여 매개변수를 맞춥니다.</li>
 <li>그룹쿼리 어텐션은 키·값 헤드를 줄여 KV 캐시를 줄이고, KV 캐시는 새 토큰의 키·값만 계산해 이어 붙입니다. 결과는 한 번에 계산한 것과 같습니다.</li>

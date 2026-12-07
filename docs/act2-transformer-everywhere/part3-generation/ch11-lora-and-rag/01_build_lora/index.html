@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6342,8 +6342,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 1~5절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU 약 16분</td>
+<td>실행 시간</td>
+<td>CPU 약 16분</td>
 </tr>
 </tbody>
 </table>
@@ -6950,7 +6950,7 @@ plt.show()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>전체 미세조정은 뉴스를 19.36까지 가장 잘 배웠고, 리뷰는 28.39로 잊었습니다. LoRA는 랭크가 클수록 뉴스를 더 배웠지만(<span class="arithmatex">\(r\)</span> = 1, 4, 16에서 27.35, 23.21, 21.09) 리뷰도 더 잊었습니다(28.01, 35.21, 45.99). 그림에서 전체 미세조정의 길이 가장 오른쪽 아래, 곧 같은 만큼 잊으면서 가장 많이 배운 자리에 있습니다. 이 작은 모델에서는 LoRA가 품질에서 이기지 못했습니다. 대신 학습하는 매개변수가 1~15%로, Adam 상태가 7,505KB에서 72~1,156KB로 줄었습니다. 100만 개짜리 모델에서는 대단치 않지만, 70억 개짜리에서는 이 차이가 112GB와 14GB 남짓의 차이입니다. 걸린 시간은 비슷했습니다. 모델이 작아서 앞으로 계산하는 시간이 대부분이기 때문입니다.</p>
+<p>전체 미세조정은 뉴스를 19.36까지 가장 잘 배웠고, 리뷰는 28.39로 잊었습니다. LoRA는 랭크가 클수록 뉴스를 더 배웠지만(<span class="arithmatex">\(r\)</span> = 1, 4, 16에서 27.35, 23.21, 21.09) 리뷰도 더 잊었습니다(28.01, 35.21, 45.99). 그림에서 전체 미세조정의 길이 가장 오른쪽 아래, 곧 같은 만큼 잊으면서 가장 많이 배운 자리에 있습니다. 이 작은 모델에서는 LoRA가 품질에서 이기지 못했습니다. 대신 학습하는 매개변수가 1~15%로, Adam 상태가 7,505KB에서 72~1,156KB로 줄었습니다. 100만 개짜리 모델에서는 대단치 않지만, 70억 개짜리에서는 이 차이가 112GB와 14GB 남짓의 차이입니다. 걸린 시간은 비슷했습니다. 모델이 작아서 걸리는 시간의 대부분이 순전파 계산이기 때문입니다.</p>
 </div>
 </div>
 </div>
@@ -7138,7 +7138,7 @@ LoRA r=16 어댑터만 저장하면 147,968개 = float32로 578KB · 모델 전�
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>합친 모델은 합치기 전과 출력이 같고(최대 차이 <span class="arithmatex">\(1.4 \times 10^{-5}\)</span>는 부동소수점의 반올림 차이), 매개변수 수도 원래와 똑같습니다. 합치지 않고 어댑터만 저장하면 578KB로, 모델 전체(3,752KB)의 6분의 1 남짓입니다. 큰 모델에서는 이 비율이 훨씬 작아집니다(노트북 02에서 Qwen2.5-0.5B의 어댑터는 16.8MB, 모델 전체는 1.9GB).</p>
+<p>합친 모델은 합치기 전과 출력이 같고(최대 차이 <span class="arithmatex">\(1.4 \times 10^{-5}\)</span>는 부동소수점의 반올림 차이), 매개변수 수도 원래와 똑같습니다. 합치지 않고 어댑터만 저장하면 578KB로, 모델 전체(3,752KB)의 6분의 1에 조금 못 미칩니다. 큰 모델에서는 이 비율이 훨씬 작아집니다(노트북 02에서 Qwen2.5-0.5B의 어댑터는 16.8MB, 모델 전체는 1.9GB).</p>
 </div>
 </div>
 </div>

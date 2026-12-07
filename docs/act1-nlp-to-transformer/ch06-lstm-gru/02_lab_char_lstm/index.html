@@ -3190,7 +3190,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6336,8 +6336,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 7절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU에서 15분 안팎. 1.5의 <a href="../../ch05-rnn/01_build_char_rnn/">01 노트북</a>을 먼저 실행해 RNN 모델을 저장해 두어야 합니다.</td>
+<td>실행 시간</td>
+<td>CPU에서 15분 안팎. 1.5의 <a href="../../ch05-rnn/01_build_char_rnn/">01 노트북</a>을 먼저 실행해 RNN 모델을 저장해 두어야 합니다.</td>
 </tr>
 </tbody>
 </table>
@@ -6614,7 +6614,7 @@ print(f"1.5의 RNN: 검증 PPL {ckpt['valid_ppl']:.2f} · 시험 PPL {ckpt['test
 <span class="n">optimizer</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">lstm</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="n">LR</span><span class="p">)</span>
 <span class="n">scheduler</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">optim</span><span class="o">.</span><span class="n">lr_scheduler</span><span class="o">.</span><span class="n">CosineAnnealingLR</span><span class="p">(</span><span class="n">optimizer</span><span class="p">,</span> <span class="n">T_max</span><span class="o">=</span><span class="n">EPOCHS</span> <span class="o">*</span> <span class="n">steps_per_epoch</span><span class="p">)</span>
 <span class="n">n_params</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">m</span><span class="p">:</span> <span class="nb">sum</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">numel</span><span class="p">()</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">parameters</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"파라미터: RNN </span><span class="si">{</span><span class="n">n_params</span><span class="p">(</span><span class="n">rnn</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">개 · LSTM </span><span class="si">{</span><span class="n">n_params</span><span class="p">(</span><span class="n">lstm</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">개"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"매개변수: RNN </span><span class="si">{</span><span class="n">n_params</span><span class="p">(</span><span class="n">rnn</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">개 · LSTM </span><span class="si">{</span><span class="n">n_params</span><span class="p">(</span><span class="n">lstm</span><span class="p">)</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2">개"</span><span class="p">)</span>
 
 <span class="n">train_losses</span><span class="p">,</span> <span class="n">valid_ppls</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
 <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
@@ -6645,7 +6645,7 @@ if FORGET_BIAS is not None:
 optimizer = torch.optim.Adam(lstm.parameters(), lr=LR)
 scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=EPOCHS * steps_per_epoch)
 n_params = lambda m: sum(p.numel() for p in m.parameters())
-print(f"파라미터: RNN {n_params(rnn):,}개 · LSTM {n_params(lstm):,}개")
+print(f"매개변수: RNN {n_params(rnn):,}개 · LSTM {n_params(lstm):,}개")
 
 train_losses, valid_ppls = [], []
 t0 = time.time()
@@ -6666,7 +6666,7 @@ lstm.eval()</div>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>파라미터: RNN 670,504개 · LSTM 917,800개
+<pre>매개변수: RNN 670,504개 · LSTM 917,800개
 </pre>
 </div>
 </div>
@@ -6847,7 +6847,7 @@ print(f"{'LSTM':&gt;8} {valid_ppls[-1]:&gt;8.2f} {lstm_test:&gt;8.2f}")</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>LSTM의 시험 퍼플렉서티는 <strong>17.03</strong>입니다. 같은 조건의 RNN(17.73)보다 낮고, 글자 5-gram(16.89)과는 0.14 차이입니다. 파라미터는 92만 개로 RNN(67만 개)보다 37% 많습니다. 순환 층은 네 배가 되었지만 임베딩과 출력 층은 그대로이기 때문입니다. 그래도 5-gram이 저장한 504만 개의 숫자에 비하면 약 5.5분의 1입니다.</p>
+<p>LSTM의 시험 퍼플렉서티는 <strong>17.03</strong>입니다. 같은 조건의 RNN(17.73)보다 낮고, 글자 5-gram(16.89)과는 0.14 차이입니다. 매개변수는 92만 개로 RNN(67만 개)보다 37% 많습니다. 순환 층은 네 배가 되었지만 임베딩과 출력 층은 그대로이기 때문입니다. 그래도 5-gram이 저장한 504만 개의 숫자에 비하면 약 5.5분의 1입니다.</p>
 <p>차이가 커 보이지는 않습니다. 다음 글자를 맞히는 데는 대개 바로 앞 몇 글자로 충분하기 때문입니다(1.5의 8절). LSTM이 나은 점은 먼 과거가 필요한 드문 자리에서 드러날 것입니다. 정말 그런지, 실제로 쓰는 과거의 길이로 확인합니다.</p>
 </div>
 </div>
@@ -7016,7 +7016,7 @@ print(f"{time.time() - t0:.0f}초")</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>RNN은 앞 15글자만 진짜로 읽혀도 전체 과거를 읽을 때와 성적이 거의 같습니다(17.74 대 17.72). 1.5에서 본 그대로입니다. LSTM은 15글자로는 17.06, 30글자로는 16.94이고, 전체 과거(16.91)에 닿으려면 30~50글자가 필요합니다. <strong>LSTM은 RNN보다 두세 배 먼 과거를 실제로 씁니다.</strong></p>
+<p>RNN은 앞 15글자만 진짜로 읽혀도 전체 과거를 읽을 때와 성적이 거의 같습니다(17.74 대 17.72). 1.5에서 본 것과 같은 모습입니다. 평가에 쓴 자리가 1.5와 달라 숫자는 조금 다릅니다. LSTM은 15글자로는 17.06, 30글자로는 16.94이고, 전체 과거(16.91)에 닿으려면 30~50글자가 필요합니다. <strong>LSTM은 RNN보다 두세 배 먼 과거를 실제로 씁니다.</strong></p>
 <p>다만 그 몫은 작습니다. 15글자보다 먼 과거는 LSTM의 퍼플렉서티를 0.15쯤 낮출 뿐입니다. 먼 과거가 도움이 되는 자리가 드물기 때문입니다.</p>
 </div>
 </div>

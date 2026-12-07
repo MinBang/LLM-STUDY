@@ -3212,7 +3212,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6380,8 +6380,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a></td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU에서 10초 안쪽으로 끝까지 실행됩니다.</td>
+<td>실행 시간</td>
+<td>CPU에서 10초 안쪽으로 끝까지 실행됩니다.</td>
 </tr>
 </tbody>
 </table>
@@ -6678,7 +6678,7 @@ XOR 3바퀴 뒤 가중치 [-0.1  0. ], 편향 +0.10
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>AND와 OR은 몇 바퀴 만에 틀린 개수가 0이 됩니다. XOR은 20바퀴를 돌아도 틀린 개수가 줄지 않습니다. 셋째 바퀴부터는 한 바퀴를 도는 동안 틀릴 때마다 가중치를 고치느라 네 문제를 차례로 모두 틀리고, 바퀴가 끝나면 가중치가 늘 같은 값으로 돌아와 제자리를 맴돕니다. 아래 줄에서 바퀴가 끝날 때의 가중치를 확인합니다.</p>
+<p>AND와 OR은 몇 바퀴 만에 틀린 개수가 0이 됩니다. XOR은 20바퀴를 돌아도 틀린 개수가 줄지 않습니다. 셋째 바퀴부터는 한 바퀴를 도는 동안 틀릴 때마다 가중치를 고치느라 네 문제를 차례로 모두 틀리고, 바퀴가 끝나면 가중치가 늘 같은 값으로 돌아와 제자리를 맴돕니다. 위 출력의 마지막 세 줄에서 바퀴가 끝날 때의 가중치를 확인할 수 있습니다.</p>
 <h2 id="3-xor">3. XOR에서 실패하기<a class="anchor-link" href="#3-xor">¶</a></h2><p>퍼셉트론이 내놓는 답은 <span class="arithmatex">\(\mathbf{w} \cdot \mathbf{x} + b &gt; 0\)</span>인지 아닌지입니다. 입력이 두 개면 <span class="arithmatex">\(w_1 x_1 + w_2 x_2 + b = 0\)</span>은 평면 위의 <strong>직선</strong>이므로, 퍼셉트론은 평면을 직선 하나로 둘로 나눌 수밖에 없습니다. 그림으로 확인합니다.</p>
 </div>
 </div>
@@ -7308,7 +7308,7 @@ plt.show()</div>
 \mathbf{z}_1 = X W_1 + \mathbf{b}_1, \quad H = \tanh(\mathbf{z}_1), \quad \mathbf{z}_2 = H W_2 + \mathbf{b}_2, \quad \hat{Y} = \mathrm{softmax}(\mathbf{z}_2), \quad L = \frac{1}{N}\sum_{n} \mathrm{CE}(\hat{\mathbf{y}}_n, \mathbf{y}_n)
 \]</div></p>
 <p>(코드에서는 입력을 행으로 쌓아 <span class="arithmatex">\(XW\)</span> 꼴로 씁니다. README의 <span class="arithmatex">\(W\mathbf{x}\)</span>와 같은 계산을 데이터 여러 개에 한꺼번에 하는 것입니다.)</p>
-<p>역전파는 이 식을 <strong>거꾸로</strong> 따라가며 연쇄 법칙을 적용합니다. README 7절의 '예측 빼기 정답'(<span class="arithmatex">\(\hat{Y} - Y\)</span>)에서 출발해, 연쇄 법칙으로 층마다 기울기를 여기서 유도합니다.</p>
+<p>역전파는 이 식을 <strong>거꾸로</strong> 따라가며 연쇄 법칙을 적용합니다. README 7절의 '예측 빼기 정답'(<span class="arithmatex">\(\hat{Y} - Y\)</span>)에서 출발해 층마다 기울기를 유도합니다.</p>
 <table>
 <thead>
 <tr>

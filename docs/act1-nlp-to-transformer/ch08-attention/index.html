@@ -3016,7 +3016,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6039,8 +6039,7 @@
 
 <h1 id="18-어디를-볼-것인가--어텐션">1.8 어디를 볼 것인가 — 어텐션<a class="headerlink" href="#18-어디를-볼-것인가--어텐션" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>상태</strong>: 완성<br />
-<strong>위치</strong>: <a href="../">1막</a> › 1.8<br />
+<p><strong>위치</strong>: <a href="../">1막</a> › 1.8<br />
 이전: <a href="../ch07-seq2seq/">1.7 문장을 문장으로 — Seq2Seq</a> · 다음: <a href="../ch09-self-attention/">1.9 스스로를 바라보는 어텐션 — 셀프 어텐션과 멀티헤드 어텐션</a></p>
 </blockquote>
 <p><strong>한 줄 요약</strong> — 1.7의 디코더는 원문 전체를 담은 메모 한 장, 곧 문맥 벡터 하나만 보고 번역문을 썼습니다. <strong>어텐션</strong>은 디코더가 단어를 하나 쓸 때마다 원문의 모든 시점의 메모를 다시 보고, 지금 필요한 곳에 무게를 실어 새 문맥 벡터를 섞어 만들게 합니다. 점수 → 가중치 → 가중합의 세 단계를 1.7의 번역기에 더하면, 매개변수는 오히려 줄었는데 시험 BLEU가 85.49에서 99.77로 오르고 긴 문장에서 무너지던 번역이 살아납니다. 모델이 스스로 배운 단어의 짝(정렬)을 그림으로 볼 수 있지만, 그 그림을 모델의 판단 근거로 읽을 때는 조심해야 합니다.</p>
@@ -6101,7 +6100,7 @@
 <li>관통 과제 '한영 번역' 2회차: 같은 데이터, 같은 조건에서 1.7의 기록을 넘고, 문장 길이에 따른 하락이 사라지는 것을 보일 수 있습니다.</li>
 <li>1.7의 하락이 병목 때문이었는지 노출 편향 때문이었는지 실험으로 가를 수 있습니다.</li>
 <li>어텐션 맵을 그려 모델이 스스로 배운 정렬을 읽고, 그것을 판단의 근거로 읽을 때의 한계를 설명할 수 있습니다.</li>
-<li>어텐션을 쿼리·키·값으로 하는 '소프트 검색'으로 다시 볼 수 있습니다(1.9의 예고).</li>
+<li>어텐션을 쿼리·키·값을 쓰는 '소프트 검색'으로 다시 볼 수 있습니다(1.9의 예고).</li>
 </ul>
 <h2 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h2>
 <ul>
@@ -6118,7 +6117,7 @@
 <li>문맥 벡터를 키우면 나아졌지만, 길이에 따른 하락은 남았습니다.</li>
 </ol>
 <p>디코더는 같은 <span class="arithmatex">\(\mathbf{c}\)</span> 하나를 보며 지금이 원문의 어느 대목을 옮길 차례인지를 스스로 따라가야 했고, 번역문이 길어질수록 이 추적이 흐트러졌습니다. 앞의 실수가 뒤로 번지는 노출 편향도 섞여 있을 수 있었습니다.</p>
-<p>그런데 1.7의 인코더를 다시 보면 아까운 점이 있습니다. 인코더는 원문을 읽으며 토큰마다 은닉 상태를 하나씩 만듭니다. '철수는'까지 읽은 메모 <span class="arithmatex">\(\mathbf{h}_1\)</span>, '영희에게'까지 읽은 메모 <span class="arithmatex">\(\mathbf{h}_2\)</span>, …. 그리고 마지막 메모 하나만 <span class="arithmatex">\(\mathbf{c}\)</span>로 넘기고 나머지는 버립니다. 원문이 길수록 버리는 메모도 많아집니다. 1.7의 끝에서 필요하다고 한 '원문 길이에 맞춰 늘어나는 메모'는 이미 계산되어 있었던 셈입니다. 버리지 말고 디코더에게 넘기면 됩니다.</p>
+<p>그런데 1.7의 인코더를 다시 보면 아까운 점이 있습니다. 인코더는 원문을 읽으며 토큰마다 은닉 상태를 하나씩 만듭니다. '철수는'까지 읽은 메모 <span class="arithmatex">\(\mathbf{h}_1\)</span>, '영희에게'까지 읽은 메모 <span class="arithmatex">\(\mathbf{h}_2\)</span>, …. 그리고 마지막 메모 하나만 <span class="arithmatex">\(\mathbf{c}\)</span>로 넘기고 나머지는 버립니다. 원문이 길수록 버리는 메모도 많아집니다. 1.7 9절의 끝에서 필요하다고 한 '원문 길이에 맞춰 늘어나는 메모'는 이미 계산되어 있었던 셈입니다. 버리지 말고 디코더에게 넘기면 됩니다.</p>
 <blockquote>
 <p>1.7에서는 원문의 토큰 수를 <span class="arithmatex">\(T\)</span>라고 썼습니다. 이 장에서는 번역문의 시점 <span class="arithmatex">\(t\)</span>와 헷갈리지 않도록 원문의 토큰 수를 <span class="arithmatex">\(S\)</span>라고 씁니다. 원문 메모는 <span class="arithmatex">\(\mathbf{h}_1, \dots, \mathbf{h}_S\)</span>이고, 1.7의 문맥 벡터는 <span class="arithmatex">\(\mathbf{c} = \mathbf{h}_S\)</span>입니다.</p>
 </blockquote>
@@ -6215,7 +6214,7 @@ e_{t,i} = \mathbf{s}_t^{\top}\mathbf{h}_i
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">alpha</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">);</span> <span class="n">context</span> <span class="o">=</span> <span class="n">alpha</span> <span class="o">@</span> <span class="n">H</span>   <span class="c1"># 원문 쪽(S)으로 소프트맥스, (B, T, S) @ (B, S, 256) → (B, T, 256)</span>
 </code></pre></div>
-<p><strong>[PAD]는 보지 않기.</strong> 배치 안의 짧은 문장은 [PAD]로 채워져 있습니다(1.7 4절). [PAD] 자리의 메모는 아무 의미가 없으니 가중치를 받으면 안 됩니다. 그래서 소프트맥스를 하기 전에 [PAD] 자리의 점수를 <span class="arithmatex">\(-\infty\)</span>로 바꿉니다. <span class="arithmatex">\(e^{-\infty} = 0\)</span>이므로 그 자리의 가중치는 정확히 0이 됩니다. 1.6의 패딩 마스크와 같은 생각입니다.</p>
+<p><strong>[PAD]는 보지 않기.</strong> 배치 안의 짧은 문장은 [PAD]로 채워져 있습니다(1.6 9절). [PAD] 자리의 메모는 아무 의미가 없으니 가중치를 받으면 안 됩니다. 그래서 소프트맥스를 하기 전에 [PAD] 자리의 점수를 <span class="arithmatex">\(-\infty\)</span>로 바꿉니다. <span class="arithmatex">\(e^{-\infty} = 0\)</span>이므로 그 자리의 가중치는 정확히 0이 됩니다. 1.6의 패딩 마스크와 같은 생각입니다.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">scores</span> <span class="o">=</span> <span class="n">scores</span><span class="o">.</span><span class="n">masked_fill</span><span class="p">(</span><span class="o">~</span><span class="n">mask</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"-inf"</span><span class="p">))</span>   <span class="c1"># mask: (B, S), 진짜 토큰이면 True</span>
 </code></pre></div>
 <p><strong>1.7의 문맥 벡터는 어텐션의 특수한 경우입니다.</strong> 어느 시점이든 마지막 메모에만 가중치 1을 주면 <span class="arithmatex">\(\mathbf{c}_t = \mathbf{h}_S = \mathbf{c}\)</span>가 됩니다. 1.7의 디코더는 이렇게 '늘 마지막 메모만 보는' 고정된 어텐션을 쓴 셈입니다. 어텐션은 그 비율을 시점마다 학습으로 정하게 풀어 준 것입니다.</p>
@@ -6296,7 +6295,7 @@ e_{t,i} = \mathbf{v}^{\top}\tanh\left(W_s\,\mathbf{s}_{t-1} + W_h\,\mathbf{h}_i\
 <li><span class="arithmatex">\(\mathbf{v}\)</span>: 비교 공간의 256칸을 점수 하나로 모으는 가중치 벡터.</li>
 </ul>
 <p><strong>③ 말로 읽기</strong> — "디코더 상태와 인코더 메모를 각각 행렬로 바꿔 더하고, tanh를 거친 뒤 벡터 <span class="arithmatex">\(\mathbf{v}\)</span>와 내적해 점수 하나로 만든다. 은닉층이 하나인 작은 신경망이 두 벡터가 얼마나 어울리는지 판정하는 셈이다."</p>
-<p><strong>④ 숫자 예시</strong> — 3절의 2칸짜리 예시에서 <span class="arithmatex">\(W_s\)</span>와 <span class="arithmatex">\(W_h\)</span>를 단위 행렬(곱해도 그대로인 행렬), <span class="arithmatex">\(\mathbf{v} = (1, 1)\)</span>로 두고 '사과를'의 점수를 매겨 봅니다. <span class="arithmatex">\((1, 1) + (2, 1) = (3, 2)\)</span>이고, <span class="arithmatex">\(\tanh\)</span>를 씌우면 <span class="arithmatex">\((0.995, 0.964)\)</span>, <span class="arithmatex">\(\mathbf{v}\)</span>와 내적하면 <span class="arithmatex">\(1.959\)</span>입니다. 나머지 셋도 같은 방법으로 1.726, 0.964, 1.726입니다. 순위는 내적과 비슷하지만, 점수가 2를 넘지 못합니다. <span class="arithmatex">\(\tanh\)</span>의 값이 -1과 1 사이라서, 점수가 <span class="arithmatex">\(\mathbf{v}\)</span>의 원소들의 절댓값 합 안에 묶이기 때문입니다. 내적 점수에는 이런 울타리가 없습니다.</p>
+<p><strong>④ 숫자 예시</strong> — 3절의 2칸짜리 예시에서 <span class="arithmatex">\(W_s\)</span>와 <span class="arithmatex">\(W_h\)</span>를 단위 행렬(곱해도 그대로인 행렬), <span class="arithmatex">\(\mathbf{v} = (1, 1)\)</span>로 두고 '사과를'의 점수를 매겨 봅니다. <span class="arithmatex">\((1, 1) + (2, 1) = (3, 2)\)</span>이고, <span class="arithmatex">\(\tanh\)</span>를 씌우면 <span class="arithmatex">\((0.995, 0.964)\)</span>, <span class="arithmatex">\(\mathbf{v}\)</span>와 내적하면 <span class="arithmatex">\(1.959\)</span>입니다. 나머지 셋도 같은 방법으로 1.726, 0.964, 1.726입니다. 순위는 내적과 비슷하지만, 점수가 2를 넘지 못합니다. <span class="arithmatex">\(\tanh\)</span>의 값이 -1과 1 사이라서, 점수가 <span class="arithmatex">\(\mathbf{v}\)</span> 원소들의 절댓값 합 안에 묶이기 때문입니다. 내적 점수에는 이런 울타리가 없습니다.</p>
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">scores</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">v</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">W_s</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">W_h</span><span class="p">(</span><span class="n">H</span><span class="p">)</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">1</span><span class="p">)))</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># (B,T,1,A)+(B,1,S,A) → (B,T,S)</span>
 </code></pre></div>
@@ -6373,11 +6372,11 @@ e_{t,i} = \mathbf{v}^{\top}\tanh\left(W_s\,\mathbf{s}_{t-1} + W_h\,\mathbf{h}_i\
 </tr>
 </tbody>
 </table>
-<p>1 epoch만 학습했을 때는 덧셈 점수를 쓴 두 번역기가 앞서고, 가중치도 덜 한곳에 몰립니다. 덧셈 점수는 <span class="arithmatex">\(\tanh\)</span>의 울타리 안에 묶여 점수 차이가 덜 벌어지기 때문으로 보입니다(④의 숫자 예시). 다만 이것은 출발 속도일 뿐 최종 순위가 아닙니다. 이 장의 실습은 가장 단순하고 빠른 내적 점수로 10 epoch 학습합니다. 1.9와 1.10의 트랜스포머도 내적 점수를 씁니다. 행렬 곱 한 번으로 모든 점수를 계산할 수 있기 때문입니다.</p>
+<p>1 epoch만 학습했을 때는 덧셈 점수를 쓴 두 번역기가 앞서고, 가중치도 한 곳에 덜 몰립니다. 덧셈 점수는 <span class="arithmatex">\(\tanh\)</span>의 울타리 안에 묶여 점수 차이가 덜 벌어지기 때문으로 보입니다(④의 숫자 예시). 다만 이것은 출발 속도일 뿐 최종 순위가 아닙니다. 이 장의 실습은 가장 단순하고 빠른 내적 점수로 10 epoch 학습합니다. 1.9와 1.10의 트랜스포머도 내적 점수를 씁니다. 행렬 곱 한 번으로 모든 점수를 계산할 수 있기 때문입니다.</p>
 <h2 id="5-실전-17-번역기에-어텐션-더하기-관통-과제-2회차">5. 실전: 1.7 번역기에 어텐션 더하기 (관통 과제 2회차)<a class="headerlink" href="#5-실전-17-번역기에-어텐션-더하기-관통-과제-2회차" title="Permanent link">&para;</a></h2>
-<p>실습 01은 1.7과 모든 것을 똑같이 둡니다. 같은 연습용 한영 말뭉치(학습 6만 쌍, 검증 2천 쌍, 시험 4천 쌍), 같은 BPE 토크나이저, 같은 인코더(임베딩 128칸, GRU 256칸), 같은 학습 조건(Adam 학습률 0.001, 배치 64, 기울기 자르기, 10 epoch, 같은 시드)입니다. 바꾸는 것은 디코더 하나, 곧 매 시점 같은 <span class="arithmatex">\(\mathbf{c}\)</span>를 받던 자리에 루옹 방식의 내적 어텐션을 넣은 것뿐입니다. 1.7의 디코딩 함수(그리디 디코딩, 빔 서치)와 BLEU 함수도 고치지 않고 그대로 씁니다.</p>
+<p>실습 01은 1.7과 모든 것을 똑같이 둡니다. 같은 연습용 한영 말뭉치(학습 6만 쌍, 검증 2천 쌍, 시험 4천 쌍), 같은 BPE 토크나이저, 같은 인코더(임베딩 128칸, GRU 256칸), 같은 학습 조건(Adam 학습률 0.001, 배치 64, 기울기 클리핑, 10 epoch, 같은 시드)입니다. 바꾸는 것은 디코더 하나, 곧 매 시점 같은 <span class="arithmatex">\(\mathbf{c}\)</span>를 받던 자리에 루옹 방식의 내적 어텐션을 넣은 것뿐입니다. 1.7의 디코딩 함수(그리디 디코딩, 빔 서치)와 BLEU 함수도 고치지 않고 그대로 씁니다.</p>
 <p><img alt="두 그래프. 왼쪽은 epoch마다의 검증 손실을 로그 눈금으로 그린 것으로, 어텐션 번역기가 1.7보다 줄곧 훨씬 아래에 있다. 오른쪽은 검증 BLEU로, 1.7은 1 epoch 47.2에서 10 epoch 90.4까지 오르고, 어텐션 번역기는 1 epoch에 이미 93.5이고 10 epoch에 99.9이다" src="images/fig05_training_curve.png" /></p>
-<p>1.7의 번역기가 10 epoch 걸려 도달한 검증 BLEU(90.4)를, 어텐션 번역기는 첫 epoch에 이미 넘어섭니다(93.5). 검증 손실도 첫 epoch의 0.068이 1.7이 10 epoch 학습한 뒤의 0.086보다 낮습니다. 어텐션 계산이 더해진 만큼 학습은 조금 느려졌지만(배치 100개에 5.3초 → 6.2초), 매개변수는 오히려 6만 5천 개쯤 적습니다(4절 ③의 표). 메모 한 장에 원문 전체를 눌러 담는 어려운 일을 하지 않아도 되니, 같은 크기의 모델로도 훨씬 빨리 배우는 것입니다.</p>
+<p>1.7의 번역기가 10 epoch 걸려 도달한 검증 BLEU(90.4)를, 어텐션 번역기는 첫 epoch에 이미 넘어섭니다(93.5). 검증 손실도 첫 epoch에 이미 0.068로, 1.7이 10 epoch 학습한 뒤의 0.086보다 낮습니다. 어텐션 계산이 더해진 만큼 학습은 조금 느려졌지만(배치 100개에 5.3초 → 6.2초), 매개변수는 오히려 6만 5천 개쯤 적습니다(4절 ③의 표). 메모 한 장에 원문 전체를 눌러 담는 어려운 일을 하지 않아도 되니, 같은 크기의 모델로도 훨씬 빨리 배우는 것입니다.</p>
 <p><strong>관통 과제 2회차 기록.</strong> 시험 BLEU는 그리디 디코딩 <strong>99.76</strong>, 빔 서치(빔 5, <span class="arithmatex">\(\alpha = 1\)</span>) <strong>99.77</strong>입니다. 1.7의 84.15와 85.49를 크게 넘었고, 빔 서치 번역의 98.7%가 정답과 글자 하나 다르지 않게 똑같습니다(1.7은 64.2%).</p>
 <p>절의 수로 나눠 보면 차이가 어디서 나는지 보입니다(빔 서치 번역).</p>
 <table>
@@ -6426,7 +6425,7 @@ e_{t,i} = \mathbf{v}^{\top}\tanh\left(W_s\,\mathbf{s}_{t-1} + W_h\,\mathbf{h}_i\
 </tr>
 </tbody>
 </table>
-<p>1.7의 번역기는 절이 늘수록 BLEU가 99.9에서 73.5로 떨어졌습니다. 어텐션 번역기는 절이 4개인 문장도 99.5로, 짧은 문장과 거의 같은 성적입니다. 정답과 똑같은 번역의 비율로 보면 차이가 더 뚜렷합니다. 절 4개짜리 문장에서 1.7은 여섯에 하나꼴(16%)이었는데, 1.8은 스물다섯에 하나꼴로만 틀립니다(96%). 짧은 문장에서는 1.7도 이미 거의 완벽했으니, 늘어난 점수는 거의 다 긴 문장에서 나왔습니다. 길이에 따른 하락이 거의 사라진 것입니다.</p>
+<p>1.7의 번역기는 절이 늘수록 BLEU가 99.9에서 73.5로 떨어졌습니다. 어텐션 번역기는 절이 4개인 문장도 99.5로, 짧은 문장과 거의 같은 성적입니다. 정답과 똑같은 번역의 비율로 보면 차이가 더 뚜렷합니다. 절 4개짜리 문장에서 1.7은 여섯에 하나꼴(16%)만 정답과 똑같았는데, 1.8은 스물다섯에 하나꼴로만 틀립니다(96%). 짧은 문장에서는 1.7도 이미 거의 완벽했으니, 늘어난 점수는 거의 다 긴 문장에서 나왔습니다. 길이에 따른 하락이 거의 사라진 것입니다.</p>
 <p>1.7의 번역기가 틀린 절 4개짜리 시험 문장을 두 번역기로 나란히 옮겨 보면 이렇습니다(그리디 디코딩, 1.7이 틀린 곳은 굵게).</p>
 <blockquote>
 <p><strong>원문</strong> 하은이 부산에서 놀았기 때문에 철수는 큰 사과를 좋아하고 아이들은 나를 기다리고 도윤은 서울에 갔다.</p>
@@ -6483,14 +6482,14 @@ e_{t,i} = \mathbf{v}^{\top}\tanh\left(W_s\,\mathbf{s}_{t-1} + W_h\,\mathbf{h}_i\
 <p>그러나 9%는 0이 아닙니다. '그들은 서울에 오지 않았다'에 study를 억지로 넣으면 어텐션 번역기도 '서울에'를 통째로 잃습니다. 디코더가 원문을 다시 보니 실수한 뒤에도 제 길로 돌아오기 쉬워졌을 뿐, 학습할 때 자기 실수를 본 적이 없다는 노출 편향은 그대로입니다. 정리하면 1.7의 하락은 주로 병목 때문이었고, 노출 편향은 그 위에 얹힌 작은 몫이었습니다. 노출 편향은 자기가 쓴 토큰을 다음 입력으로 받는 모든 생성 모델이 안고 있는 문제입니다.</p>
 <h2 id="8-쿼리-키-값-검색으로-다시-보는-어텐션">8. 쿼리, 키, 값: 검색으로 다시 보는 어텐션<a class="headerlink" href="#8-쿼리-키-값-검색으로-다시-보는-어텐션" title="Permanent link">&para;</a></h2>
 <p>어텐션을 검색에 빗대어 다시 보면, 다음 장으로 가는 다리가 생깁니다.</p>
-<p><img alt="두 그림. 왼쪽 '보통 검색'은 쿼리 s_t가 키 넷(철수는, 영희에게, 사과를, 건넸다)과 비교되어 가장 잘 맞는 키(사과를)의 값 h3 하나만 가져온다. 가중치는 0, 0, 1, 0이다. 오른쪽 '어텐션(소프트 검색)'은 같은 비교로 가중치 0.10, 0.04, 0.76, 0.10을 얻고, 네 값을 그 비율대로 섞어 c_t를 가져온다. 아래에 '1.8의 모델에서는 키와 값이 모두 같은 은닉 상태 h입니다. 1.9에서는 둘을 따로 만듭니다'라고 적혀 있다" src="images/fig04_soft_search.png" /></p>
+<p><img alt="두 그림. 쿼리는 파랑, 키는 주황 테두리, 값은 청록으로 1.9와 같은 색이다. 왼쪽 '보통 검색'은 쿼리 s_t가 키 넷(철수는, 영희에게, 사과를, 건넸다)과 비교되어 가장 잘 맞는 키(사과를)의 값 h3 하나만 가져온다. 가중치는 0, 0, 1, 0이다. 오른쪽 '어텐션(소프트 검색)'은 같은 비교로 가중치 0.10, 0.04, 0.76, 0.10을 얻고, 네 값을 그 비율대로 섞어 c_t를 가져온다. 아래에 '1.8의 모델에서는 키와 값이 모두 같은 은닉 상태 h입니다. 1.9에서는 둘을 따로 만듭니다'라고 적혀 있다" src="images/fig04_soft_search.png" /></p>
 <p>도서관 검색창에 검색어를 넣으면, 검색 엔진은 검색어를 책마다 붙은 색인(제목, 주제어)과 비교해 가장 잘 맞는 책을 찾고, 그 책의 내용을 보여 줍니다. 이 세 역할에 이름을 붙이면 다음과 같습니다.</p>
 <ul>
 <li><strong>쿼리</strong>(query): 무엇을 찾는가. 어텐션에서는 디코더 상태 <span class="arithmatex">\(\mathbf{s}_t\)</span>, 곧 '지금 쓸 단어에 필요한 것'입니다.</li>
 <li><strong>키</strong>(key): 각 항목이 내건 색인. 쿼리와 비교해 점수를 매기는 데 쓰입니다. 어텐션에서는 원문의 메모 <span class="arithmatex">\(\mathbf{h}_i\)</span>입니다.</li>
 <li><strong>값</strong>(value): 각 항목이 실제로 건네는 내용. 어텐션에서는 이것도 메모 <span class="arithmatex">\(\mathbf{h}_i\)</span>입니다.</li>
 </ul>
-<p>보통 검색은 가장 잘 맞는 하나를 골라 옵니다. 어텐션은 잘 맞는 정도에 따라 모든 값을 <strong>섞어</strong> 옵니다. 바다나우 등이 이를 '부드러운 검색'(soft-search)이라 부른 까닭입니다. 이렇게 하나를 고르는 대신 섞는 어텐션을 <strong>소프트 어텐션</strong>(soft attention)이라고 합니다. 굳이 섞는 이유는 학습 때문입니다. 하나만 골라 오는 일(1.3의 argmax)은 점수를 조금 바꿔도 고른 결과가 그대로이다가 어느 순간 갑자기 바뀌므로, 경사 하강법이 쓸 기울기가 생기지 않습니다. 소프트맥스로 섞으면 점수가 조금 바뀔 때 결과도 조금 바뀌므로, '어디를 더 볼지'를 기울기로 배울 수 있습니다. 하나를 확률적으로 골라 오는 <strong>하드 어텐션</strong>(hard attention)도 있지만, 기울기를 바로 구할 수 없어 다른 학습 요령이 필요합니다. 쇼, 어텐드 앤드 텔(Xu 등, 2015)은 그림 캡션에서 두 가지를 모두 시험했습니다.</p>
+<p>보통 검색은 가장 잘 맞는 하나를 골라 옵니다. 어텐션은 잘 맞는 정도에 따라 모든 값을 <strong>섞어</strong> 옵니다. 바다나우 등이 이를 '부드러운 검색'(soft-search)이라 부른 까닭입니다. 이렇게 하나를 고르는 대신 섞는 어텐션을 <strong>소프트 어텐션</strong>(soft attention)이라고 합니다. 굳이 섞는 이유는 학습 때문입니다. 하나만 골라 오는 일(1.3의 argmax)은 점수를 조금 바꿔도 고른 결과가 그대로이다가 어느 순간 갑자기 바뀌므로, 경사 하강법이 쓸 기울기가 생기지 않습니다. 소프트맥스로 섞으면 점수가 조금 바뀔 때 결과도 조금 바뀌므로, '어디를 더 볼지'를 기울기로 배울 수 있습니다. 하나를 확률적으로 골라 오는 <strong>하드 어텐션</strong>(hard attention)도 있지만, 기울기를 바로 구할 수 없어 다른 학습 요령이 필요합니다. 쇼, 어텐드 앤드 텔(Xu 등, 2015)은 이미지 캡션에서 두 가지를 모두 시험했습니다.</p>
 <p>1.8의 번역기에서는 키와 값이 둘 다 같은 메모 <span class="arithmatex">\(\mathbf{h}_i\)</span>입니다. 일반 점수 <span class="arithmatex">\(\mathbf{s}_t^{\top}W\mathbf{h}_i\)</span>는 키를 행렬 <span class="arithmatex">\(W\)</span>로 한 번 바꿔 쓰는 셈이고요. 1.9는 여기서 두 걸음 더 나갑니다. 첫째, 같은 벡터에서 쿼리·키·값을 서로 다른 행렬로 따로 만듭니다. 찾는 것, 내거는 것, 건네는 것이 꼭 같을 필요는 없기 때문입니다. 둘째, 쿼리와 키·값을 <strong>같은 문장</strong>에서 가져옵니다. 번역문이 원문을 보는 것이 아니라, 문장 안의 단어들이 서로를 봅니다. 이것이 셀프 어텐션입니다. 1.8처럼 한 문장이 다른 문장을 보는 어텐션도 사라지지 않습니다. 1.10의 트랜스포머 디코더에 <strong>크로스 어텐션</strong>이라는 이름으로 그대로 남습니다.</p>
 <h2 id="9-어텐션-맵은-설명일까">9. 어텐션 맵은 설명일까<a class="headerlink" href="#9-어텐션-맵은-설명일까" title="Permanent link">&para;</a></h2>
 <p>어텐션 맵은 보기 좋은 그림입니다. 번역문의 단어마다 원문의 짝이 진하게 칠해져 있으면, 모델이 '그 단어를 보고 이렇게 번역했다'고 읽고 싶어집니다. 그렇게 읽어도 될까요? 실습 02에서 세 가지를 확인했습니다.</p>

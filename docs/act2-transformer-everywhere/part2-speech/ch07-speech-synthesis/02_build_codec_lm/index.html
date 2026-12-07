@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6342,8 +6342,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 7절, 8절, 10절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU 약 29분(학습 15분). 처음에는 EnCodec(90MB 남짓)과 AST(350MB 남짓)의 가중치를 내려받는 시간이 더 듭니다.</td>
+<td>실행 시간</td>
+<td>CPU 약 29분(학습 15분). 처음에는 EnCodec(90MB 남짓)과 AST(350MB 남짓)의 가중치를 내려받는 시간이 더 듭니다.</td>
 </tr>
 </tbody>
 </table>
@@ -6928,7 +6928,7 @@ print("학습 전 손실:", round(lm.loss(train_labels[:64], train_codes[:64]).i
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5">5. 학습하기<a class="anchor-link" href="#5">¶</a></h2><p>한 걸음에 녹음 64개(토큰 9,600개)를 뽑아 3,000걸음 학습합니다. <code>codec.train_codec_lm</code>은 2.5, 2.6과 같은 학습 루프(AdamW, 학습률을 처음 10% 동안 올렸다가 내림, 기울기 자르기)입니다. CPU에서 15분 남짓 걸립니다.</p>
+<h2 id="5">5. 학습하기<a class="anchor-link" href="#5">¶</a></h2><p>한 걸음에 녹음 64개(토큰 9,600개)를 뽑아 3,000걸음 학습합니다. <code>codec.train_codec_lm</code>은 2.5, 2.6과 같은 학습 루프(AdamW, 학습률을 처음 10% 동안 올렸다가 내림, 기울기 클리핑)입니다. CPU에서 15분 남짓 걸립니다.</p>
 </div>
 </div>
 </div>
@@ -7268,7 +7268,7 @@ for d in [1, 3, 7]:
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>숫자 토큰만 주고 말하게 한 소리 500개를 AST는 <strong>73.2%</strong> 그 숫자로 알아들었습니다(아무렇게나 고르면 10%). 이것이 관통 과제 '말한 숫자' 3회차의 기록입니다. 2절의 천장(97.0%)과의 차이가 모델이 아직 배우지 못한 몫입니다. 숫자별로는 'eight'(88%)과 'six'(86%)가 가장 또렷했고, 'nine'(60%)과 'one'(64%)이 가장 흐렸습니다. 'nine'을 'one'으로(9번), 'three'를 'two'(7번)나 'eight'(6번)로 들은 것이 많은데, 2.5의 모델도 헷갈리던 끝소리나 모음이 닮은 짝입니다.</p>
+<p>숫자 토큰만 주고 말하게 한 소리 500개를 AST는 <strong>73.2%</strong> 그 숫자로 알아들었습니다(아무렇게나 고르면 10%). 이것이 관통 과제 '말한 숫자' 3회차의 기록입니다. 2절의 천장(97.0%)과의 차이가 모델이 아직 배우지 못한 몫입니다. 숫자별로는 'eight'(88%)와 'six'(86%)가 가장 또렷했고, 'nine'(60%)과 'one'(64%)이 가장 흐렸습니다. 'nine'을 'one'으로(9번), 'three'를 'two'(7번)나 'eight'(6번)로 들은 것이 많은데, 2.5의 모델도 헷갈리던 끝소리나 모음이 닮은 짝입니다.</p>
 <p>스펙트로그램을 보면 숫자마다 소리가 나는 때와 길이, 배경 잡음이 저마다 다릅니다. 숫자 토큰만 주었을 뿐 누구의 목소리로 말하라는 정보는 없으니, 모델은 학습 데이터에 담긴 여러 사람의 목소리와 녹음 환경 가운데 하나를 그때그때 골라 흉내 낸 것입니다. AST가 알아들었다고 사람에게도 자연스럽게 들린다는 보장은 없으니, 위의 소리를 직접 들어 보세요. 매개변수 100만 개 남짓, 녹음 10,000개, CPU 15분의 결과로는 놀랍지만, VALL-E(녹음 6만 시간)와는 거리가 멉니다.</p>
 </div>
 </div>

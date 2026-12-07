@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6342,8 +6342,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 1~5절, 9절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU 1분 안팎</td>
+<td>실행 시간</td>
+<td>CPU 1분 안팎</td>
 </tr>
 </tbody>
 </table>
@@ -6586,7 +6586,7 @@ plt.show()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>값은 −30,668에서 32,767 사이를 오르내립니다. 32,767은 16비트로 적을 수 있는 가장 큰 값입니다. 이 녹음은 너무 크게 녹음되어 파도의 꼭대기가 잘렸습니다. 오른쪽 그림에서 꼭대기가 평평한 것이 그 흔적으로, 이렇게 잘리는 것을 <strong>클리핑</strong>(clipping)이라고 합니다. 오른쪽 20ms에는 점, 곧 숫자가 320개 있습니다. 숫자 하나는 1/16,000초라는 너무 짧은 순간이라, 그 자체로는 아무 소리도 아닙니다(2.0).</p>
+<p>값은 −30,668에서 32,767 사이를 오르내립니다. 32,767은 16비트로 적을 수 있는 가장 큰 값입니다. 소리를 너무 크게 녹음해서 파도의 꼭대기가 잘렸습니다. 오른쪽 그림에서 꼭대기가 평평한 것이 그 흔적으로, 이렇게 잘리는 것을 <strong>클리핑</strong>(clipping)이라고 합니다. 오른쪽 20ms에는 점, 곧 숫자가 320개 있습니다. 숫자 하나는 1/16,000초라는 너무 짧은 순간이라, 그 자체로는 아무 소리도 아닙니다(2.0).</p>
 </div>
 </div>
 </div>
@@ -6772,7 +6772,7 @@ display(Audio(requantize(x, 4), rate=SR))</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4">4. 이산 푸리에 변환 직접 만들기<a class="anchor-link" href="#4">¶</a></h2><p>README의 핵심 수식 ②를 그대로 옮깁니다. <span class="arithmatex">\(X[k] = \sum_n x[n]\, e^{-i 2\pi k n / N}\)</span>은 <span class="arithmatex">\(N \times N\)</span> 행렬 <span class="arithmatex">\(W_{kn} = e^{-i 2\pi k n / N}\)</span>과 신호 벡터의 곱입니다. 행렬의 <span class="arithmatex">\(k\)</span>번째 줄은 1초에 <span class="arithmatex">\(k\)</span>바퀴(신호 길이 동안 <span class="arithmatex">\(k\)</span>바퀴) 도는 바늘이고, 신호와 곱해 더한 값이 크면 그 주파수가 많이 섞였다는 뜻입니다. NumPy의 빠른 푸리에 변환(FFT)과 견줍니다.</p>
+<h2 id="4">4. 이산 푸리에 변환 직접 만들기<a class="anchor-link" href="#4">¶</a></h2><p>README의 핵심 수식 ②를 그대로 옮깁니다. <span class="arithmatex">\(X[k] = \sum_n x[n]\, e^{-i 2\pi k n / N}\)</span>은 <span class="arithmatex">\(N \times N\)</span> 행렬 <span class="arithmatex">\(W_{kn} = e^{-i 2\pi k n / N}\)</span>과 신호 벡터의 곱입니다. 행렬의 <span class="arithmatex">\(k\)</span>번째 줄은 신호 길이 동안 <span class="arithmatex">\(k\)</span>바퀴 도는 바늘이고, 신호와 곱해 더한 값이 크면 그 주파수가 많이 섞였다는 뜻입니다. NumPy의 빠른 푸리에 변환(FFT)과 견줍니다.</p>
 </div>
 </div>
 </div>

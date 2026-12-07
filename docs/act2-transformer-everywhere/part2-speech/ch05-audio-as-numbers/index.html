@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6012,8 +6012,7 @@
 
 <h1 id="25-소리를-숫자로--디지털-오디오와-스펙트로그램">2.5 소리를 숫자로 — 디지털 오디오와 스펙트로그램<a class="headerlink" href="#25-소리를-숫자로--디지털-오디오와-스펙트로그램" title="Permanent link">&para;</a></h1>
 <blockquote>
-<p><strong>상태</strong>: 완성<br />
-<strong>위치</strong>: <a href="../../">2막</a> › <a href="../">2부 음성</a> › 2.5<br />
+<p><strong>위치</strong>: <a href="../../">2막</a> › <a href="../">2부 음성</a> › 2.5<br />
 이전: <a href="../../part1-vision/ch04-clip/">2.4 그림과 말을 잇다 — CLIP</a> · 다음: <a href="../ch06-speech-recognition/">2.6 듣는 트랜스포머 — 음성 인식(ASR)</a></p>
 </blockquote>
 <p><strong>한 줄 요약</strong> — 공기의 떨림인 소리가 어떻게 숫자의 줄(파형)이 되고, 다시 '언제, 어떤 높이의 소리가, 얼마나 세게'를 그린 스펙트로그램이 되는지 직접 계산해 봅니다. 사람의 귀를 닮은 로그 멜 스펙트로그램을 만들어 작은 트랜스포머에 넣고, 관통 과제 '말한 숫자 알아듣기'의 1회차를 치릅니다.</p>
@@ -6024,7 +6023,7 @@
 <ul>
 <li><strong>가로축 = 시간</strong>: 악보의 박자처럼, 왼쪽에서 오른쪽으로 시간이 흐릅니다.</li>
 <li><strong>세로축 = 음의 높이(주파수)</strong>: 아래는 낮은 소리, 위는 높은 소리입니다.</li>
-<li><strong>밝기 = 세기</strong>: 그 때, 그 높이의 소리가 셀수록 밝게 칠합니다.</li>
+<li><strong>밝기 = 세기</strong>: 그때, 그 높이의 소리가 셀수록 밝게 칠합니다.</li>
 <li><strong>화음 = 한 세로줄의 여러 밝은 칸</strong>: 말소리는 한 순간에도 여러 높이의 소리가 섞여 있습니다.</li>
 </ul>
 <blockquote>
@@ -6055,7 +6054,7 @@
 </tr>
 </tbody>
 </table>
-<p>이 장의 도구는 대부분 딥러닝보다 훨씬 오래되었습니다. 신호를 사인파로 나누는 푸리에의 생각은 19세기 초에 나왔고, 소리를 디지털로 적는 규칙(샘플링 정리)은 1940년대에, 그것을 빠르게 계산하는 FFT는 1960년대에 정리되었습니다. 1980년 데이비스(Davis)와 머멜스틴(Mermelstein)이 MFCC를 음성 인식의 표준 입력으로 자리 잡게 한 뒤, 2010년대에 신경망이 들어오면서 입력은 조금 덜 다듬은 <strong>로그 멜 스펙트로그램</strong>으로 바뀌었습니다. 오늘날의 음성 트랜스포머(2.6의 Whisper)도 이 입력을 씁니다.</p>
+<p>이 장의 도구는 대부분 딥러닝보다 훨씬 오래되었습니다. 신호를 사인파로 나누는 푸리에의 생각은 19세기 초에 나왔고, 소리를 디지털로 적는 규칙(샘플링 정리)은 1940년대에, 푸리에 변환을 빠르게 계산하는 FFT는 1960년대에 정리되었습니다. 1980년 데이비스(Davis)와 머멜스틴(Mermelstein)이 MFCC를 음성 인식의 표준 입력으로 자리 잡게 한 뒤, 2010년대에 신경망이 들어오면서 입력은 조금 덜 다듬은 <strong>로그 멜 스펙트로그램</strong>으로 바뀌었습니다. 오늘날의 음성 트랜스포머(2.6의 Whisper)도 이 입력을 씁니다.</p>
 <h2 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h2>
 <ul>
 <li>마이크로 들어온 소리는 컴퓨터에 어떤 숫자로 적힐까요?</li>
@@ -6096,11 +6095,11 @@ x[n] = x\!\left(\frac{n}{f_s}\right), \qquad f_{\text{Nyquist}} = \frac{f_s}{2}
 <li><span class="arithmatex">\(f_{\text{Nyquist}}\)</span>: <strong>나이퀴스트 주파수</strong>. 담을 수 있는 가장 높은 주파수로, 샘플링 레이트의 절반입니다</li>
 </ul>
 <p><strong>③ 말로 읽기</strong> — "1초에 <span class="arithmatex">\(f_s\)</span>번, 그 순간의 값을 잰다. 한 번 오르내리는 떨림을 적으려면 적어도 두 번은 재야 하므로, <span class="arithmatex">\(f_s / 2\)</span>보다 빨리 떠는 소리는 적을 수 없다."</p>
-<p><strong>④ 숫자 예시</strong> — 16kHz로 재면 나이퀴스트 주파수는 8,000Hz입니다. 440Hz의 '라'는 한 번 떠는 동안 <span class="arithmatex">\(16{,}000 / 440 \approx 36\)</span>번 재므로 넉넉히 담깁니다. 9,000Hz의 소리는 담을 수 없을 뿐 아니라, 8,000Hz를 넘은 만큼 거꾸로 접혀 <span class="arithmatex">\(16{,}000 - 9{,}000 = 7{,}000\)</span>Hz의 소리로 둔갑합니다(그림 ③). 이것이 <strong>겹침</strong>(에일리어싱, aliasing)입니다. 실습 01에서 15,000Hz의 사인파를 16kHz로 재면 1,000Hz로 보였습니다. 그래서 녹음 장치는 나이퀴스트 주파수보다 높은 소리를 먼저 걸러 낸 뒤 잽니다. CD가 44,100Hz로 재는 것은 사람이 듣는 20,000Hz를 넉넉히 담기 위해서이고, 말소리는 16kHz로 8,000Hz까지만 담아도 알아듣기에 충분합니다.</p>
+<p><strong>④ 숫자 예시</strong> — 16kHz로 재면 나이퀴스트 주파수는 8,000Hz입니다. 440Hz의 '라'는 한 번 떠는 동안 <span class="arithmatex">\(16{,}000 / 440 \approx 36\)</span>번 재므로 넉넉히 담깁니다. 9,000Hz의 소리는 담을 수 없을 뿐 아니라, 8,000Hz를 넘은 만큼 거꾸로 접혀 <span class="arithmatex">\(16{,}000 - 9{,}000 = 7{,}000\)</span>Hz의 소리로 둔갑합니다(그림 ③). 이것이 <strong>겹침</strong>(에일리어싱, aliasing)입니다. 실습 01에서 15,000Hz의 사인파를 16kHz로 재니 1,000Hz로 보였습니다. 그래서 녹음 장치는 나이퀴스트 주파수보다 높은 소리를 먼저 걸러 낸 뒤 잽니다. CD가 44,100Hz로 재는 것은 사람이 듣는 20,000Hz를 넉넉히 담기 위해서이고, 말소리는 16kHz로 8,000Hz까지만 담아도 알아듣기에 충분합니다.</p>
 <p><strong>⑤ 코드 한 줄</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mi">9000</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">16000</span><span class="p">)</span> <span class="o">/</span> <span class="mi">16000</span><span class="p">)</span>   <span class="c1"># 9kHz를 16kHz로 재면 7kHz 사인파와 같은 점들이 된다</span>
 </code></pre></div>
-<p>양자화는 잰 값을 몇 개의 눈금으로 적을지 정합니다. Speech Commands는 <strong>16비트</strong>, 곧 눈금 <span class="arithmatex">\(2^{16} = 65{,}536\)</span>개로 −32,768부터 32,767까지의 정수로 적습니다. 실습 01에서 'seven'을 더 적은 비트로 다시 적어 보니, 비트를 하나 줄일 때마다 신호 대 잡음비(SNR)가 6dB쯤 떨어졌습니다(8비트 42.1dB, 4비트 15.6dB). 4비트로 적은 'seven'은 '치익' 하는 잡음이 섞여도 알아들을 수 있었습니다. 그리고 실습의 'seven'은 가장 큰 값이 32,767로, 16비트의 끝에 닿아 파도의 꼭대기가 잘려 있었습니다. 너무 크게 녹음하면 생기는 <strong>클리핑</strong>(clipping)입니다.</p>
+<p>양자화는 잰 값을 몇 개의 눈금으로 적을지 정합니다. 값 하나를 몇 비트로 적는지를 <strong>비트 깊이</strong>(bit depth)라고 합니다. Speech Commands는 <strong>16비트</strong>, 곧 눈금 <span class="arithmatex">\(2^{16} = 65{,}536\)</span>개로 −32,768부터 32,767까지의 정수로 적습니다. 실습 01에서 'seven'을 더 적은 비트로 다시 적어 보니, 비트를 하나 줄일 때마다 신호 대 잡음비(SNR)가 6dB쯤 떨어졌습니다(8비트 42.1dB, 4비트 15.6dB). 4비트로 적은 'seven'은 '치익' 하는 잡음이 섞여도 알아들을 수 있었습니다. 그리고 실습의 'seven'은 가장 큰 값이 32,767로, 16비트의 끝에 닿아 파도의 꼭대기가 잘려 있었습니다. 너무 크게 녹음하면 생기는 <strong>클리핑</strong>(clipping)입니다.</p>
 <h2 id="3-푸리에-변환-섞인-소리-나누기">3. 푸리에 변환: 섞인 소리 나누기<a class="headerlink" href="#3-푸리에-변환-섞인-소리-나누기" title="Permanent link">&para;</a></h2>
 <p>파형은 '시간마다 압력이 얼마인가'를 적은 것이라, 어떤 높이의 소리가 섞여 있는지는 보이지 않습니다. 화음 '도미솔'의 파형은 세 음이 더해져 울퉁불퉁한 물결 하나일 뿐입니다.</p>
 <p><img alt="세 부분으로 된 그림. 왼쪽 '사인파 세 개'는 보라색 사인파 셋을 위아래로 놓았다('도 262Hz', '미 330Hz', '솔 392Hz', 20ms). 가운데 '더하면: 화음 '도미솔'의 파형'은 세 사인파를 더한 청록색 물결로, 높낮이가 불규칙하게 오르내린다('파형만 보면 어떤 음이 섞였는지 알기 어렵습니다'). 오른쪽 '푸리에 변환: 어떤 높이가 얼마나 섞였나'는 가로축이 주파수(150~500Hz), 세로축이 세기인 주황 그래프로, 262Hz(도)에 1.0, 330Hz(미)에 0.7, 392Hz(솔)에 0.5 높이의 뾰족한 봉우리 세 개만 솟아 있다." src="images/fig03_fourier.png" /></p>
@@ -6188,7 +6187,7 @@ m = 2595 \log_{10}\!\left(1 + \frac{f}{700}\right)
 <p>모델은 2.2의 ViT를 시간 축으로 옮긴 꼴입니다. 로그 멜 스펙트로그램(프레임 98개 × 멜 채널 40개)에서 프레임 하나하나를 토큰으로 삼으면 토큰이 98개라 CPU에서는 학습이 느립니다. 그래서 2.2에서 그림을 7×7 조각으로 묶었듯 <strong>이웃한 프레임 4개(40ms)를 한 조각으로 묶어</strong> 토큰 하나로 삼습니다. 조각 하나는 숫자 <span class="arithmatex">\(4 \times 40 = 160\)</span>개이고, 선형 층으로 64차원 토큰을 만듭니다. 토큰 24개 앞에 [CLS]를 붙여 1.10의 인코더 블록 4층을 지난 뒤, [CLS]로 숫자를 맞힙니다. 매개변수는 146,634개입니다. 실제 음성 트랜스포머(2.6의 Whisper)도 앞단에서 합성곱으로 프레임 수를 절반으로 줄인 뒤 트랜스포머에 넣습니다.</p>
 <p>실습 02에서 3,000걸음(학습 데이터를 12바퀴 남짓, CPU 3분 남짓) 학습하자, 처음 듣는 241명의 목소리로 잰 <strong>시험 정확도가 96.69%</strong>였습니다. 이것이 관통 과제 '말한 숫자 알아듣기'의 1회차 기록입니다.</p>
 <p><img alt="10×10 혼동 행렬. 행은 실제로 말한 낱말(zero~nine), 열은 모델이 알아들은 낱말이다. 대각선(맞힌 것)에는 청록 숫자로 403, 384, 409, 386, 393, 432, 385, 393, 386, 400이 적혀 있고, 나머지 칸은 틀린 횟수만큼 보라색으로 칠했다. 가장 진한 칸은 'three'를 'eight'로 들은 7번이고, 'one'을 'nine'으로 6번, 'eight'를 'nine'으로 6번, 'zero'를 'seven'으로 5번, 'two'를 'four'로 5번, 'five'를 'four'로 5번, 'eight'를 'two'와 'three'로 5번씩, 'nine'을 'five'로 5번 들었다. 나머지 틀린 칸은 대부분 1~4번이다." src="images/fig08_confusion.png" /></p>
-<p>틀린 것은 시험 데이터 4,107개 가운데 136개입니다. 가장 많이 헷갈린 것은 'three'를 'eight'로 들은 것(7번)이고, 'one'을 'nine'으로, 'eight'를 'nine'으로 들은 것(6번씩)이 뒤를 잇습니다. 'nine'과 'five'는 가운데 모음 [aɪ]가 같고, 'one'과 'nine'은 끝소리 [n]이 같습니다. 모델은 소리가 닮은 낱말끼리 헷갈립니다.</p>
+<p>틀린 것은 시험 데이터 4,107개 가운데 136개입니다. 가장 많이 헷갈린 것은 'three'를 'eight'로 들은 것(7번)이고, 'one'을 'nine'으로, 'eight'를 'nine'으로 들은 것(6번씩)이 뒤를 잇습니다. 'nine'을 'five'로 들은 것도 5번입니다. 'nine'과 'five'는 가운데 모음 [aɪ]가 같고, 'one'과 'nine'은 끝소리 [n]이 같습니다. 모델은 소리가 닮은 낱말끼리 헷갈립니다.</p>
 <h2 id="7-무엇을-토큰으로-삼을까-그리고-specaugment">7. 무엇을 토큰으로 삼을까, 그리고 SpecAugment<a class="headerlink" href="#7-무엇을-토큰으로-삼을까-그리고-specaugment" title="Permanent link">&para;</a></h2>
 <p>로그 멜 스펙트로그램은 정말 필요할까요? 2.0에서는 파형의 숫자 400개를 그대로 프레임 토큰으로 삼았습니다. 실습 03에서 같은 트랜스포머에 입력만 바꿔 넣고 3,000걸음씩 학습했습니다.</p>
 <p><img alt="두 칸으로 된 가로 막대그래프. 왼쪽 '입력에 따라(3,000걸음, 괄호는 프레임 하나의 숫자 수)'는 시험 정확도로, '파형 그대로(400)' 57.05%(회색), '스펙트로그램(257)' 95.50%(보라), '로그 멜(40)' 96.66%(청록), 'MFCC(13)' 96.37%(보라)다. 오른쪽 'SpecAugment(로그 멜, 6,000걸음)'는 '증강 없음' 96.64%(회색), 'SpecAugment' 97.22%(청록)다." src="images/fig09_inputs.png" /></p>
@@ -6242,7 +6241,7 @@ m = 2595 \log_{10}\!\left(1 + \frac{f}{700}\right)
 <ul>
 <li><strong>① 토큰</strong>: 소리가 처음으로 '쓸 만한' 토큰의 줄이 되었습니다. 1초에 숫자 16,000개였던 'seven'이 25ms 창, 10ms 간격의 로그 멜 프레임 98개(숫자 3,920개)가 되고, 이웃한 프레임 4개를 묶어 64차원 토큰 24개가 되었습니다. 2.2에서 그림을 조각으로 묶은 것과 같은 방법입니다.</li>
 <li><strong>② 목표</strong>: 2.1, 2.2처럼 '10개 가운데 무엇인가'를 맞혔습니다. 사람이 단 정답(낱말 이름)으로 배웠습니다.</li>
-<li><strong>③ 만남</strong>: 아직 소리 'seven'은 그림 7과도, 글자 '7'과도 만나지 못했습니다. 이 장의 모델에게 'seven'은 10개 가운데 7번째일 뿐입니다. 다음 장에서 소리를 글자로 옮기면, 소리와 글이 처음으로 이어집니다.</li>
+<li><strong>③ 만남</strong>: 2.4에서 그림 7과 글자 '7'은 한 공간에서 만났지만, 소리 'seven'은 아직 어느 쪽과도 만나지 못했습니다. 이 장의 모델에게 'seven'은 '10개 가운데 7번'일 뿐입니다. 다음 장에서 소리를 글자로 옮기면, 소리와 글이 처음으로 이어집니다.</li>
 </ul>
 <hr />
 <h2 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h2>
@@ -6329,7 +6328,7 @@ m = 2595 \log_{10}\!\left(1 + \frac{f}{700}\right)
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
 <p>이 장의 그림 1~6은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/part2-speech/ch05-audio-as-numbers/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 7은 노트북 01이, 그림 8은 노트북 02가, 그림 9는 노트북 03이 그립니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>파형(Waveform) · 주파수(Frequency) · 샘플링(Sampling) · 나이퀴스트 주파수(Nyquist Frequency) · 겹침(Aliasing) · 양자화(Quantization) · 비트 깊이(Bit Depth) · 클리핑(Clipping) · 신호 대 잡음비(Signal-to-Noise Ratio, SNR) · 푸리에 변환(Fourier Transform) · 이산 푸리에 변환(Discrete Fourier Transform, DFT) · 빠른 푸리에 변환(Fast Fourier Transform, FFT) · STFT(Short-Time Fourier Transform) · 창 함수(Window Function) · 홉 길이(Hop Length) · 스펙트로그램(Spectrogram) · 멜 스케일(Mel Scale) · 멜 필터뱅크(Mel Filterbank) · 멜 스펙트로그램(Mel Spectrogram) · MFCC(Mel-Frequency Cepstral Coefficients) · 키워드 인식(Keyword Spotting) · 혼동 행렬(Confusion Matrix) · SpecAugment</p>
+<p>파형(Waveform) · 주파수(Frequency) · 샘플링(Sampling) · 나이퀴스트 주파수(Nyquist Frequency) · 겹침(Aliasing) · 양자화(Quantization) · 비트 깊이(Bit Depth) · 클리핑(Clipping) · 신호 대 잡음비(Signal-to-Noise Ratio, SNR) · 푸리에 변환(Fourier Transform) · 이산 푸리에 변환(Discrete Fourier Transform, DFT) · 빠른 푸리에 변환(Fast Fourier Transform, FFT) · STFT(Short-Time Fourier Transform) · 창 함수(Window Function) · 홉 길이(Hop Length) · 스펙트로그램(Spectrogram) · 멜 눈금(Mel Scale) · 멜 필터뱅크(Mel Filterbank) · 멜 스펙트로그램(Mel Spectrogram) · MFCC(Mel-Frequency Cepstral Coefficients) · 키워드 인식(Keyword Spotting) · 혼동 행렬(Confusion Matrix) · SpecAugment</p>
 <blockquote>
 <p>쉬운 설명은 <a href="../../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
 </blockquote>

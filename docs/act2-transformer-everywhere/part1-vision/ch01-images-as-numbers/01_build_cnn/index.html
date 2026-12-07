@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6342,8 +6342,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 1~6절, 9절, 11절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU에서 3~4분 (처음 실행하면 MNIST 12MB를 내려받습니다)</td>
+<td>실행 시간</td>
+<td>CPU에서 3~4분 (처음 실행하면 MNIST 12MB를 내려받습니다)</td>
 </tr>
 </tbody>
 </table>
@@ -6775,7 +6775,7 @@ print(f"사진 600×512×3 → 은닉 1,000개 : {fc_params(600 * 512 * 3, 1000)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>작은 사진 한 장을 은닉 1,000개로 잇는 데에만 매개변수가 1억 5천만 개 필요합니다. 그래도 MNIST 정도는 다룰 만하니, 1.3의 방식대로 학습해 봅니다. 784 → 256 → 256 → 10의 <strong>다층 퍼셉트론</strong>(MLP)입니다. 학습은 1,300걸음, 한 걸음에 128장씩(학습 데이터를 3바퀴 남짓) 합니다. 학습 고리는 1.3과 같은 것을 <code>llmstudy.vision.train_classifier</code>에 담아 두었습니다.</p>
+<p>작은 사진 한 장을 은닉 1,000개로 잇는 데에만 매개변수가 1억 5천만 개 필요합니다. 그래도 MNIST 정도는 다룰 만하니, 1.3의 방식대로 학습해 봅니다. 784 → 256 → 256 → 10의 <strong>다층 퍼셉트론</strong>(MLP)입니다. 학습은 1,300걸음, 한 걸음에 128장씩(학습 데이터를 3바퀴 남짓) 합니다. 학습 루프는 1.3과 같은 것을 <code>llmstudy.vision.train_classifier</code>에 담아 두었습니다.</p>
 </div>
 </div>
 </div>
@@ -8316,7 +8316,7 @@ plt.show()</div>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>CNN은 첫 번째 7을 0.9997의 확률로 7이라고 합니다. 시험 데이터의 7 1,028장 가운데 틀린 것은 6장입니다. 틀린 7들을 보면 CNN을 탓하기 어려운 것이 많습니다. 가운데에 가로줄을 그은 7(유럽에서 흔히 쓰는 모양)은 2로, 머리가 둥글게 말린 7은 9로, 획이 흐리거나 끊긴 7은 1로 보았습니다. 학습 데이터에 드문 모양일수록 틀리기 쉽습니다.</p>
+<p>CNN은 첫 번째 7을 0.9997의 확률로 7이라고 합니다. 시험 데이터의 7은 1,028장이고, 그 가운데 틀린 것은 6장입니다. 틀린 7들을 보면 CNN을 탓하기 어려운 것이 많습니다. 가운데에 가로줄을 그은 7(유럽에서 흔히 쓰는 모양)은 2로, 머리가 둥글게 말린 7은 9로, 획이 흐리거나 끊긴 7은 1로 보았습니다. 학습 데이터에 드문 모양일수록 틀리기 쉽습니다.</p>
 <p>이 CNN은 28×28칸의 흑백 격자만 받습니다. 입력이 격자라는 것을 구조에 품고 있기 때문입니다. 말한 "seven"은 2.5에서처럼 스펙트로그램이라는 격자로 바꾸면 CNN에 넣을 수 있지만, 글자 '7'처럼 격자가 아닌 것은 넣을 길이 없습니다. 다음 장의 ViT는 그림을 조각으로 잘라 토큰의 줄로 만들어, 글을 다루던 1.10의 트랜스포머에 그대로 넣습니다.</p>
 </div>
 </div>

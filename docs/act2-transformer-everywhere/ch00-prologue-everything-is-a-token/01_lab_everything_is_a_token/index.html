@@ -2976,7 +2976,7 @@
   <span class="md-ellipsis">
     
   
-    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분석' 3회차의 덤)
+    실습 03 · 사전학습 한국어 BERT 가져다 쓰기 (관통 과제 '감성 분류' 3회차의 덤)
   
 
     
@@ -6318,8 +6318,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <td><a href="../">README.md</a> 2~5절, 9절</td>
 </tr>
 <tr>
-<td>상태</td>
-<td>완성 · CPU에서 1분 안팎 (처음 실행하면 MNIST 12MB와 Speech Commands 2.4GB를 내려받습니다)</td>
+<td>실행 시간</td>
+<td>CPU에서 1분 안팎 (처음 실행하면 MNIST 12MB와 Speech Commands 2.4GB를 내려받습니다)</td>
 </tr>
 </tbody>
 </table>
@@ -6897,7 +6897,7 @@ print(f"선형 층과 합성곱의 결과 차이(가장 큰 값): {(image_tokens
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>차이가 0에 가까우니(컴퓨터의 반올림 오차 정도) 같은 계산입니다.</p>
+<p>차이가 0이니 같은 계산입니다.</p>
 <p>MNIST는 아주 작은 그림입니다. 보통 크기의 사진이면 어떨까요? matplotlib에 들어 있는 사진(컴퓨터 과학자 그레이스 호퍼의 초상)을 ViT의 기본 크기인 224×224로 줄이고 16×16 조각으로 잘라 봅니다.</p>
 </div>
 </div>
@@ -7288,7 +7288,7 @@ print(f"            입구: 글 {count(text_entrance):,}개 · 그림 {count(ima
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>몸통은 들어온 줄의 길이(7, 16, 98)만큼 똑같은 길이의 줄을 내보냅니다. 출구(헤드)는 과제에 맞게 이 줄을 씁니다. 분류라면 줄 전체를 평균하거나 [CLS] 토큰 하나를 골라 선형 층에 넣고(1.11), 다음 토큰 맞히기라면 토큰마다 어휘 수만큼의 점수를 냅니다.</p>
-<p>매개변수 수도 눈여겨볼 만합니다. 글의 입구는 어휘 10,581개마다 상자를 하나씩 두므로 몸통보다 훨씬 큽니다. 그림과 소리의 입구는 선형 층 하나라서 작습니다. 큰 모델에서는 몸통이 훨씬 커져 이 비율이 뒤집힙니다.</p>
+<p>매개변수 수도 눈여겨볼 만합니다. 글의 입구는 어휘 10,581개에 상자를 하나씩 두므로 몸통보다 훨씬 큽니다. 그림과 소리의 입구는 선형 층 하나라서 작습니다. 큰 모델에서는 몸통이 훨씬 커져 이 비율이 뒤집힙니다.</p>
 </div>
 </div>
 </div>
@@ -7691,8 +7691,8 @@ for seed in range(5):
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>같은 데이터인데도 시작값에 따라 값이 크게 오르내립니다. 같은 몸통을 지난다고 해서 셋이 같은 것이라는 것을 알게 되지는 않습니다.</p>
-<p>몸통은 같아도, 그림의 7과 소리의 7과 글의 7을 <strong>같은 자리로 모으라고 가르치는 목표</strong>가 따로 필요합니다. 2.4의 CLIP은 그림과 글의 짝을 맞히게 해서 이 일을 하고, 2.13에서는 하나의 모델이 그림을 보고 글로 답합니다.</p>
+<p>같은 데이터인데도 시작값에 따라 값이 크게 오르내립니다. 같은 몸통을 지난다고 해서 셋이 같은 것임을 알게 되지는 않습니다.</p>
+<p>몸통은 같아도, 그림의 7과 소리의 7과 글의 7을 <strong>같은 자리로 모으라고 가르치는 목표</strong>가 따로 필요합니다. 2.4의 CLIP은 그림과 글의 짝을 맞히게 해서 이 일을 하고, 2.13에서는 하나의 모델이 그림을 보고 소리를 듣고 글로 답합니다.</p>
 </div>
 </div>
 </div>
