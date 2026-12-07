@@ -17,3 +17,8 @@
 .jp-OutputArea-output img { max-width: 100%; height: auto; }
 /* 노트북 페이지 위의 링크 줄 */
 .md-typeset .nb-links { font-size: 0.75rem; padding: 0.5em 0.8em; border-radius: 4px; background: var(--md-code-bg-color); }
+/* 첫 화면의 '그림으로 둘러보기' 표: 그림을 칸 폭에 맞춘다 */
+.md-typeset table:not([class]) td img { width: 100%; max-width: 24rem; margin: 0.4em auto; }
+.md-typeset table:not([class]) td { vertical-align: top; }
+/* 머리글 칸이 모두 비어 있는 표(그림 둘러보기)는 머리글 줄을 감춘다 */
+.md-typeset table:not([class]) thead tr:not(:has(th:not(:empty))) { display: none; }

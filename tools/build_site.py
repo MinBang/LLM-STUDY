@@ -30,7 +30,7 @@ REPO = "MinBang/LLM-STUDY"
 SITE_URL = "https://minbang.github.io/LLM-STUDY/"
 TOP_FILES = {"README.md": "README.md", "GLOSSARY.md": "GLOSSARY.md", "PAPERS.md": "PAPERS.md",
              "STYLE_GUIDE.md": "STYLE_GUIDE.md"}
-CONTENT_DIRS = ["act0-math", "act1-nlp-to-transformer", "act2-transformer-everywhere"]
+CONTENT_DIRS = ["images", "act0-math", "act1-nlp-to-transformer", "act2-transformer-everywhere"]   # images: 첫 화면(README.md)의 그림
 ASSET_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".svg", ".wav", ".mp3"}
 
 
