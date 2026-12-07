@@ -6039,7 +6039,7 @@
           
             <div class="md-content" data-md-component="content">
               
-              <article class="md-content__inner md-typeset"><a href="../../pdf/1.3-neural-network-basics.pdf" download="LLM-STUDY_1.3-neural-network-basics.pdf" class="md-content__button md-icon pdf-download" title="이 장을 PDF로 내려받기 (0.8MB)" aria-label="이 장을 PDF로 내려받기 (0.8MB)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg><span>PDF</span></a>
+              <article class="md-content__inner md-typeset"><a href="../../pdf/1.3-neural-network-basics.pdf" download="LLM-STUDY_1.3-neural-network-basics.pdf" class="md-content__button md-icon pdf-download" title="이 장을 PDF로 내려받기 (0.9MB)" aria-label="이 장을 PDF로 내려받기 (0.9MB)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg><span>PDF</span></a>
                 
                   
 
@@ -6217,6 +6217,13 @@ y = \sigma(\mathbf{w} \cdot \mathbf{x} + b), \qquad \mathbf{h} = f(W\mathbf{x} +
 </tbody>
 </table>
 <p>ReLU는 계산이 아주 간단하고, 양수 쪽에서 기울기가 늘 1이라 층을 깊이 쌓아도 학습이 잘됩니다. 시그모이드와 tanh는 양 끝이 납작해서 그곳의 기울기가 0에 가깝습니다. 이 문제는 1.5에서 '기울기 소실'이라는 이름으로 다시 만납니다.</p>
+<p>공간을 '휜다'는 말을 그림으로 확인해 봅시다. 아래 그림은 XOR 네 점이 놓인 평면을 모눈종이처럼 그려 놓고, 은닉층의 두 뉴런을 거치며 이 종이가 어떻게 바뀌는지 따라갑니다. 가중합은 <span class="arithmatex">\(z_1 = 5x_1 - 3x_2 - 3\)</span>, <span class="arithmatex">\(z_2 = -3x_1 + 5x_2 - 3\)</span>이고, 세 활성화 함수 모두에서 결과가 잘 보이도록 손으로 고른 값입니다. 종이는 <span class="arithmatex">\(z_1\)</span>과 <span class="arithmatex">\(z_2\)</span>가 둘 다 음수인 가운데 띠(회색)와 둘 중 하나가 양수인 두 귀퉁이(연보라)로 나눠 칠했습니다.</p>
+<p><img alt="XOR 네 점이 놓인 모눈종이가 가중합과 활성화 함수를 거치며 바뀌는 모습. 위 왼쪽 입력 공간에서는 출력이 1인 (0,1)과 (1,0), 출력이 0인 (0,0)과 (1,1)이 대각선으로 마주 보아 직선 하나로 가를 수 없다. 위 오른쪽 가중합 뒤에는 모눈이 비스듬한 평행사변형으로 늘어나지만 선은 여전히 곧고 나란해서 여전히 가를 수 없다. 아래 줄에서 같은 가중합에 시그모이드와 tanh를 씌우면 모눈이 상자 안으로 눌려 휘고, ReLU를 씌우면 음수 쪽이 축 위로 접혀 출력이 0인 두 점이 원점에 포개진다. 세 경우 모두 초록 점선 직선 하나로 두 무리가 갈린다" src="images/fig10_xor_spaces.png" /></p>
+<ul>
+<li><strong>가중합만 거치면</strong>(위 오른쪽) 모눈이 비스듬히 늘어나고 기울어지지만, 곧은 선은 곧은 채로, 나란한 선은 나란한 채로 남습니다. 네 점이 대각선으로 마주 보는 배치도 그대로여서 여전히 직선 하나로는 가를 수 없습니다. 가중합을 몇 번 거듭해도 마찬가지입니다.</li>
+<li><strong>활성화 함수를 씌우면</strong>(아래 줄) 모눈이 휘거나 접힙니다. 시그모이드와 tanh는 아주 큰 값과 아주 작은 값을 상자의 가장자리 쪽으로 눌러 모눈을 휩니다. 회색 띠에 있던 ○ 두 점은 왼쪽 아래 구석으로 몰리고, 연보라 귀퉁이에 있던 ● 두 점은 서로 다른 축을 따라 바깥으로 밀려납니다. ReLU는 음수를 모두 0으로 만듭니다. 회색 띠 전체가 원점 한 점으로 접혀 ○ 두 점이 포개지고, 연보라 귀퉁이는 각각 한 축 위로 납작하게 눌립니다.</li>
+<li>그 결과 세 경우 모두 <strong>직선 하나</strong>(초록 점선)로 ●와 ○를 가를 수 있게 됩니다. 이 직선을 긋는 것이 다음 층, 곧 출력 뉴런의 몫입니다. 휘어진 공간에서 그은 이 직선을 원래 입력 공간으로 되돌려 그리면 더는 직선이 아닙니다. 7절 끝에서 학습한 신경망이 그린 휘어진 결정 경계가 바로 이것입니다.</li>
+</ul>
 <h2 id="4-점수를-확률로-소프트맥스">4. 점수를 확률로: 소프트맥스<a class="headerlink" href="#4-점수를-확률로-소프트맥스" title="Permanent link">&para;</a></h2>
 <p>분류 모델의 마지막 층은 클래스(답의 종류)마다 점수 하나씩을 냅니다. 이 날것의 점수를 <strong>로짓</strong>(logit)이라고 합니다. 로짓은 음수일 수도 있고 합이 1도 아니어서 확률로 읽을 수 없습니다. 로짓을 확률로 바꾸는 함수가 <strong>소프트맥스</strong>(softmax)입니다.</p>
 <p><img alt="로짓이 지수 함수와 나누기를 거쳐 확률이 되는 과정" src="images/fig05_softmax.png" /></p>
@@ -6582,7 +6589,7 @@ L = -\sum_{i} y_i \log \hat{y}_i
 <p>01과 02는 CPU에서 30초 안쪽, 03은 CPU에서 10분 안쪽으로 끝까지 실행됩니다. 03은 1.2에서 만든 BPE를 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/llmstudy/tokenizer.py"><code>llmstudy</code></a> 패키지에서 불러옵니다(저장소 최상위 폴더에서 <code>pip install -e .</code>, Colab에서는 노트북 첫머리의 설치 명령).</p>
 </blockquote>
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1, 2, 5, 7은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act1-nlp-to-transformer/ch03-neural-network-basics/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 3, 4, 6, 8은 노트북 01이, 그림 9는 노트북 03이 그립니다.</p>
+<p>이 장의 그림 1, 2, 5, 7, 10은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act1-nlp-to-transformer/ch03-neural-network-basics/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 3, 4, 6, 8은 노트북 01이, 그림 9는 노트북 03이 그립니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
 <p>뉴런(Neuron) · 가중치(Weight) · 가중합(Weighted Sum) · 편향(Bias) · 매개변수(Parameter) · 활성화 함수(Activation Function) · 시그모이드(Sigmoid) · 퍼셉트론(Perceptron) · 은닉층(Hidden Layer) · 다층 퍼셉트론(Multi-Layer Perceptron, MLP) · tanh · ReLU · 로짓(Logit) · 소프트맥스(Softmax) · 손실 함수(Loss Function) · 평균 제곱 오차(Mean Squared Error, MSE) · 교차 엔트로피(Cross-Entropy) · 미분(Derivative) · 편미분(Partial Derivative) · 기울기(Gradient) · 경사 하강법(Gradient Descent) · 학습률(Learning Rate) · 하이퍼파라미터(Hyperparameter) · 계산 그래프(Computational Graph) · 순전파(Forward Pass) · 역전파(Backpropagation) · 연쇄 법칙(Chain Rule) · 수치 미분(Numerical Differentiation) · 결정 경계(Decision Boundary) · 텐서(Tensor) · 모양(Shape) · 자동 미분(Automatic Differentiation, Autograd) · 옵티마이저(Optimizer) · SGD(Stochastic Gradient Descent) · Adam · 미니배치(Mini-batch) · 에포크(Epoch) · 정확도(Accuracy) · 과적합(Overfitting) · 드롭아웃(Dropout) · 조기 종료(Early Stopping) · 기준 성능(Baseline) · 데이터 누수(Data Leakage) · 로지스틱 회귀(Logistic Regression)</p>
 <blockquote>

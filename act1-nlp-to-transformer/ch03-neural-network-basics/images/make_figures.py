@@ -4,7 +4,7 @@
     pip install koreanize-matplotlib
     python act1-nlp-to-transformer/ch03-neural-network-basics/images/make_figures.py
 
-이 스크립트는 개념 그림(fig01, fig02, fig05, fig07)을 그립니다.
+이 스크립트는 개념 그림(fig01, fig02, fig05, fig07, fig10)을 그립니다.
 계산 결과 그림은 노트북이 그립니다: fig03, fig04, fig06, fig08은 01 노트북, fig09는 03 노트북.
 색은 STYLE_GUIDE.md 6절의 색표를 따릅니다.
 """
@@ -239,8 +239,168 @@ def fig07_computational_graph():
     save(fig, "fig07_computational_graph.png")
 
 
+def fig10_xor_spaces():
+    """XOR 네 점과 그 둘레의 모눈종이가 가중합과 활성화 함수를 거치며 어떻게 옮겨지는지.
+
+    위 줄: 입력 공간 → 가중합 z = Wx + b. 모눈은 비틀리고 늘어나지만 곧고 나란한 채로 남는다.
+    아래 줄: 같은 z의 두 칸에 시그모이드, tanh, ReLU를 각각 씌운 뒤. 모눈이 휘거나 접히고, 직선 하나로 XOR을 가를 수 있게 된다.
+    종이는 가중합 z₁, z₂가 둘 다 음수인 가운데 띠(회색, ○ 두 점)와 둘 중 하나가 양수인 두 귀퉁이(연보라, ● 두 점)로 나눠 칠한다.
+    가중치는 세 함수 모두에서 직선 하나로 넉넉히 갈리도록 고른 손 값이다(학습한 값이 아니다).
+    """
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+
+    W = np.array([[5.0, -3.0], [-3.0, 5.0]])
+    b = np.array([-3.0, -3.0])
+    pts = np.array([[0, 0], [0, 1], [1, 0], [1, 1]], float)
+    label = np.array([0, 1, 1, 0])
+    names = ["(0,0)", "(0,1)", "(1,0)", "(1,1)"]
+    GRID = "#c9c9c9"
+    BAND, CORNER = "#e6e6e6", "#e4ddfb"     # 가운데 띠(z₁, z₂ 모두 음수), 두 귀퉁이(z₁이나 z₂가 양수)
+    SPLIT, SPLIT_TEXT = "#00b894", "#00866a"
+
+    lo, hi = -0.5, 1.5
+    ticks = np.arange(lo, hi + 1e-9, 0.25)
+    t = np.linspace(lo, hi, 600)
+    square = [(lo, lo), (hi, lo), (hi, hi), (lo, hi)]
+
+    def clip(poly, a, c):
+        """다각형에서 a·x + c ≤ 0인 쪽만 남긴다(볼록 다각형 자르기)."""
+        out = []
+        for i in range(len(poly)):
+            p, q = np.array(poly[i]), np.array(poly[(i + 1) % len(poly)])
+            fp, fq = a @ p + c, a @ q + c
+            if fp <= 0:
+                out.append(tuple(p))
+            if fp * fq < 0:
+                out.append(tuple(p + (q - p) * fp / (fp - fq)))
+        return out
+
+    def dense(poly, n=300):
+        return np.concatenate([np.linspace(poly[i], poly[(i + 1) % len(poly)], n) for i in range(len(poly))])
+
+    band = dense(clip(clip(square, W[0], b[0]), W[1], b[1]))
+    corners = [dense(clip(square, -W[0], -b[0])), dense(clip(square, -W[1], -b[1]))]
+    unit = dense([(0, 0), (1, 0), (1, 1), (0, 1)])
+
+    def draw(ax, f, offsets, lim, tick_vals, axis_names, flat=False):
+        for poly, color in [(band, BAND)] + [(c, CORNER) for c in corners]:
+            P = f(poly)
+            ax.fill(P[:, 0], P[:, 1], color=color, lw=0, zorder=0)
+            if flat:    # 넓이 없이 선이나 점으로 눌린 조각은 굵은 선으로 보이게 한다
+                ax.plot(P[:, 0], P[:, 1], color=color if color == CORNER else "#d0d0d0", lw=7, zorder=0,
+                        solid_capstyle="round")
+        for v in ticks:
+            for xy in (np.c_[np.full_like(t, v), t], np.c_[t, np.full_like(t, v)]):
+                Q = f(xy)
+                ax.plot(Q[:, 0], Q[:, 1], color=GRID, lw=0.8, zorder=1)
+        U = f(unit)
+        ax.plot(U[:, 0], U[:, 1], color=INK_2, lw=1.1, zorder=2)
+        Q = f(pts)
+        for (px, py), lab in zip(Q, label):
+            ax.scatter(px, py, s=110, zorder=5, lw=1.8, edgecolor=DATA_COLOR, facecolor=DATA_COLOR if lab else "white")
+        for i, (text, dx, dy, ha) in offsets.items():
+            ax.annotate(text, Q[i], xytext=(dx, dy), textcoords="offset points", ha=ha, va="center",
+                        fontsize=9.5, color=INK, zorder=6,
+                        bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85))
+        ax.set_xlim(*lim[0])
+        ax.set_ylim(*lim[1])
+        ax.set_aspect("equal")
+        ax.set_xticks(tick_vals)
+        ax.set_yticks(tick_vals)
+        ax.tick_params(labelsize=9, length=2)
+        ax.set_xlabel(axis_names[0], fontsize=10, labelpad=1)
+        ax.set_ylabel(axis_names[1], fontsize=10, labelpad=10, rotation=0, va="center")
+        for s in ax.spines.values():
+            s.set_color("#d4d4d4")
+        return Q
+
+    def split_line(ax, H, lim, text, xy):
+        # 클래스 1의 h₁ + h₂ 가운데 가장 작은 값과 클래스 0의 가장 큰 값 사이 한가운데를 지나는 직선 h₁ + h₂ = c
+        c = (H[label == 1].sum(1).min() + H[label == 0].sum(1).max()) / 2
+        xs = np.linspace(lim[0], min(lim[1], c - lim[0]), 50)
+        ax.plot(xs, c - xs, color=SPLIT, lw=2, ls=(0, (5, 3)), zorder=4)
+        ax.text(*xy, text, color=SPLIT_TEXT, fontsize=9.5, ha="left", va="center", zorder=6)
+
+    lin = lambda x: x @ W.T + b
+    sig = lambda x: 1 / (1 + np.exp(-lin(x)))
+    tanh = lambda x: np.tanh(lin(x))
+    relu = lambda x: np.maximum(lin(x), 0)
+
+    fig = plt.figure(figsize=(10.6, 7.75))
+    pw, ph = 0.245, 0.33
+    ax_in = fig.add_axes([0.15, 0.55, pw, ph])
+    ax_z = fig.add_axes([0.58, 0.55, pw, ph])
+    ax_s = fig.add_axes([0.04, 0.05, pw, ph])
+    ax_t = fig.add_axes([0.375, 0.05, pw, ph])
+    ax_r = fig.add_axes([0.71, 0.05, pw, ph])
+
+    lab_in = {0: ("(0,0)", -8, -9, "right"), 1: ("(0,1)", -8, 9, "right"), 2: ("(1,0)", 8, -9, "left"), 3: ("(1,1)", 8, 9, "left")}
+    draw(ax_in, lambda x: x, lab_in, ((-0.6, 1.6), (-0.6, 1.6)), [0, 1], ("$x_1$", "$x_2$"))
+    xs = np.linspace(lo, hi, 50)
+    for k in range(2):
+        ys = (-b[k] - W[k, 0] * xs) / W[k, 1]
+        ax_in.plot(xs, ys, color=INK_2, lw=0.9, ls=(0, (2, 2)), zorder=3)
+    ax_in.text(0.47, -0.4, "$z_1 = 0$", fontsize=9, color=INK_2, zorder=6)
+    ax_in.text(-0.47, 0.56, "$z_2 = 0$", fontsize=9, color=INK_2, zorder=6, va="bottom")
+    ax_in.set_title("입력 공간: 곧은 모눈", pad=6)
+
+    lab_z = {0: ("(0,0)", 9, 0, "left"), 1: ("(0,1)", 9, 0, "left"), 2: ("(1,0)", 9, 0, "left"), 3: ("(1,1)", 9, 0, "left")}
+    draw(ax_z, lin, lab_z, ((-11, 7), (-11, 7)), [-8, -4, 0, 4], ("$z_1$", "$z_2$"))
+    ax_z.axhline(0, color=INK_2, lw=0.9, ls=(0, (2, 2)), zorder=3)
+    ax_z.axvline(0, color=INK_2, lw=0.9, ls=(0, (2, 2)), zorder=3)
+    ax_z.set_title("가중합 뒤: 비틀렸지만 여전히 곧다", pad=6)
+
+    for ax, x, y, txt in ((ax_in, 0.5, 1.4, "직선 하나로는 ●와 ○를 가를 수 없다"), (ax_z, -2, -10.2, "여전히 직선 하나로는 못 가른다")):
+        ax.text(x, y, txt, ha="center", fontsize=9.5, color=ACCENT, zorder=6,
+                bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.9))
+
+    H = draw(ax_s, sig, {1: ("(0,1)", 9, 0, "left"), 2: ("(1,0)", 0, 12, "center"), 3: ("(1,1)", -9, 8, "right"),
+                         0: ("(0,0)", 9, -7, "left")},
+             ((-0.06, 1.06), (-0.06, 1.06)), [0, 0.5, 1], ("$h_1$", "$h_2$"))
+    split_line(ax_s, H, (-0.06, 1.06), "직선 하나로 갈린다", (0.48, 0.55))
+    ax_s.set_title(r"시그모이드: $0$~$1$ 상자 안으로 눌러 휜다", pad=6)
+
+    H = draw(ax_t, tanh, {1: ("(0,1)", 9, 0, "left"), 2: ("(1,0)", 0, 12, "center"),
+                          3: ("(1,1)", 10, 6, "left"), 0: ("(0,0)", 13, 7, "left")},
+             ((-1.12, 1.12), (-1.12, 1.12)), [-1, 0, 1], ("$h_1$", "$h_2$"))
+    split_line(ax_t, H, (-1.12, 1.12), "직선 하나로 갈린다", (-0.15, 0.25))
+    ax_t.set_title(r"tanh: $-1$~$1$ 상자 안으로 눌러 휜다", pad=6)
+
+    H = draw(ax_r, relu, {1: ("(0,1)", 9, 0, "left"), 2: ("(1,0)", 9, 10, "left")},
+             ((-0.45, 6.45), (-0.45, 6.45)), [0, 2, 4, 6], ("$h_1$", "$h_2$"), flat=True)
+    ax_r.text(0.8, 4.3, "○ 두 점 (0,0)과 (1,1)이\n원점 한 점에 포개진다", fontsize=9.5, color=INK, ha="left", va="center", zorder=6)
+    split_line(ax_r, H, (-0.45, 1.2), "직선 하나로 갈린다", (0.45, 1.15))
+    ax_r.set_title("ReLU: 음수 쪽을 0으로 납작하게 접는다", pad=6)
+
+    # 입력 → 가중합
+    fig.add_artist(FancyArrowPatch((0.415, 0.715), (0.525, 0.715), transform=fig.transFigure, arrowstyle="-|>",
+                                   mutation_scale=16, color=INK, lw=1.6))
+    fig.text(0.47, 0.755, "가중합", ha="center", fontsize=11, color=INK, weight="bold")
+    fig.text(0.47, 0.69, "$z_1 = 5x_1 - 3x_2 - 3$\n$z_2 = -3x_1 + 5x_2 - 3$", ha="center", va="top", fontsize=9.5,
+             color=INK_2, linespacing=1.6)
+    # 가중합 → 세 활성화 함수
+    src = (0.7025, 0.497)
+    for ax in (ax_s, ax_t, ax_r):
+        p = ax.get_position()
+        fig.add_artist(FancyArrowPatch(src, ((p.x0 + p.x1) / 2, 0.44), transform=fig.transFigure, arrowstyle="-|>",
+                                       mutation_scale=14, color=INK_2, lw=1.3))
+    fig.text(0.85, 0.475, "같은 z의 두 칸에\n활성화 함수를 씌운다", ha="left", va="center", fontsize=10.5, color=INK,
+             weight="bold", linespacing=1.4)
+
+    handles = [Line2D([], [], ls="", marker="o", ms=9, mfc=DATA_COLOR, mec=DATA_COLOR, mew=1.6, label="XOR 출력 1"),
+               Line2D([], [], ls="", marker="o", ms=9, mfc="white", mec=DATA_COLOR, mew=1.6, label="XOR 출력 0"),
+               Patch(fc=BAND, ec="none", label="$z_1, z_2$가 둘 다 음수인 띠"),
+               Patch(fc=CORNER, ec="none", label="$z_1$이나 $z_2$가 양수인 귀퉁이"),
+               Line2D([], [], color=INK_2, lw=1.1, label="네 점이 놓인 정사각형")]
+    fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, 0.995), ncol=5, frameon=False, fontsize=9.5,
+               handletextpad=0.5, columnspacing=1.6)
+    save(fig, "fig10_xor_spaces.png")
+
+
 if __name__ == "__main__":
     fig01_fog_mountain()
     fig02_neuron()
     fig05_softmax()
     fig07_computational_graph()
+    fig10_xor_spaces()
