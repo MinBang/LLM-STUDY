@@ -68,6 +68,35 @@ function footer(text) {
         if (a.href.startsWith(base)) a.href = site + a.href.slice(base.length);
       });
       document.querySelectorAll("img[loading=lazy]").forEach((img) => { img.loading = "eager"; });
+      // 장 안의 번호 붙은 절(1., 2., …)과, 본문이 끝난 뒤의 정리 부분(핵심 수식 한눈에 보기 등)은 새 쪽에서 시작한다
+      const hs = [...document.querySelectorAll("article h2")];
+      let last = -1;
+      hs.forEach((h, i) => { if (/^\d+\.\s/.test(h.textContent.trim())) { h.style.breakBefore = "page"; last = i; } });
+      if (last >= 0 && hs[last + 1]) hs[last + 1].style.breakBefore = "page";
+      // 새 쪽에서 시작하는 절 바로 앞의 문단은 통째로 옮겨, 두세 줄만 빈 쪽에 남지 않게 한다
+      hs.forEach((h) => {
+        const prev = h.previousElementSibling;
+        if (h.style.breakBefore === "page" && prev && prev.matches("p")) prev.style.breakInside = "avoid";
+      });
+      // 장 끝의 '→ 다음: …' 줄은 앞 문단과 함께 둔다(그 문단도 쪼개지 않는다)
+      document.querySelectorAll("article p").forEach((p) => {
+        if (/^→\s*(다음|처음으로)/.test(p.textContent.trim())) {
+          p.style.breakBefore = "avoid-page";
+          const prev = p.previousElementSibling;
+          if (prev && prev.matches("p")) prev.style.breakInside = "avoid";
+        }
+      });
+      // 제목 바로 뒤에 그림이 오면 제목과 그림을 한 덩어리로 묶는다(그림만 다음 쪽으로 넘어가 제목이 홀로 남지 않게)
+      document.querySelectorAll("article h2, article h3, article h4").forEach((h) => {
+        const next = h.nextElementSibling;
+        if (next && next.matches("p") && next.querySelector(":scope > img")) {
+          const box = document.createElement("div");
+          box.style.breakInside = "avoid";
+          h.parentNode.insertBefore(box, h);
+          box.appendChild(h);
+          box.appendChild(next);
+        }
+      });
     }, [job.base, job.site]);
     const failed = await page.evaluate(async () => {
       const bad = [];
