@@ -43,3 +43,23 @@
 /* 본문이 넓어져도 그림은 한눈에 들어오는 크기까지만 키운다 */
 .md-typeset img { max-width: min(100%, 48rem); }
 .md-typeset table:not([class]) td img { max-width: 24rem; }
+/* 형광펜(highlight.js): 본문을 드래그해 노랗게 칠한다. 이 브라우저에만 저장된다 */
+.md-typeset mark.user-hl { background: #fff176; color: inherit; padding: 0; border-radius: 2px; box-shadow: none; cursor: pointer;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+[data-md-color-scheme="slate"] .md-typeset mark.user-hl { background: rgba(255, 214, 0, 0.35); }
+.hl-ui { position: absolute; z-index: 10; display: none; gap: 2px; padding: 3px; background: #2b2b2b; border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+.hl-ui button { font: inherit; font-size: 0.7rem; line-height: 1.4; color: #fff; background: none; border: 0; padding: 0.3em 0.7em;
+  border-radius: 4px; cursor: pointer; white-space: nowrap; }
+.hl-ui button:hover, .hl-ui button:focus-visible { background: rgba(255, 255, 255, 0.18); outline: none; }
+/* 인쇄·PDF에서는 화면용 버튼을 감춘다 */
+@media print {
+  .hl-ui, .nav-toggle, .toc-toggle, .md-content__button, .md-clipboard, .nb-links { display: none !important; }
+  .md-typeset img { break-inside: avoid; }
+}
+/* 장·막 제목 옆의 'PDF' 내려받기 버튼(build_site.py가 단다) */
+.md-typeset .md-content__button.pdf-download { display: inline-flex; align-items: center; gap: 0.15rem; width: auto;
+  padding: 0.1rem 0.45rem 0.1rem 0.3rem; margin-top: 0.3rem; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 0.3rem;
+  font-size: 0.65rem; font-weight: 700; color: var(--md-default-fg-color--light); text-decoration: none; }
+.md-typeset .md-content__button.pdf-download:hover { color: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); }
+.md-typeset .md-content__button.pdf-download svg { width: 1rem; height: 1rem; }

@@ -101,7 +101,8 @@ def copy_tree(ref):
     (SRC / "assets").mkdir(exist_ok=True)
     shutil.copy2(ROOT / "tools" / "site" / "extra.css", SRC / "assets" / "extra.css")
     shutil.copy2(ROOT / "tools" / "site" / "katex-init.js", SRC / "assets" / "katex-init.js")
-    shutil.copy2(ROOT / "tools" / "site" / "nav-toggle.js", SRC / "assets" / "nav-toggle.js")   # 왼쪽 메뉴 접기 버튼
+    for js in ("nav-toggle.js", "highlight.js", "print.js"):   # 메뉴·목차 접기, 형광펜, 인쇄할 때 답 펼치기
+        shutil.copy2(ROOT / "tools" / "site" / js, SRC / "assets" / js)
     shutil.copytree(ROOT / "tools" / "site" / "katex", SRC / "assets" / "katex")   # KaTeX 0.16(MIT)를 사이트 안에 함께 둔다
 
 
@@ -198,7 +199,8 @@ def write_config(ref):
                                 "ignore_h1_titles": True, "remove_tag_config": {}}},
         ],
         "extra_javascript": ["assets/katex/katex.min.js", "assets/katex/contrib/auto-render.min.js", "assets/katex-init.js",
-                             "assets/nav-toggle.js"],
+                             "assets/nav-toggle.js",
+                             "assets/highlight.js", "assets/print.js"],
         "extra_css": ["assets/katex/katex.min.css", "assets/extra.css"],
         "nav": build_nav(),
         "not_in_nav": "/act0-math/*.md\n",
@@ -299,6 +301,37 @@ def postprocess(ref):
     return len(saved)
 
 
+PDF_ICON = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 '
+            '2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg>')
+
+
+def add_pdfs():
+    """pdf/(tools/build_pdf.py가 만든 PDF)를 사이트에 넣고, 장과 막 페이지 제목 옆에 'PDF' 내려받기 버튼을 단다."""
+    src = ROOT / "pdf"
+    manifest = src / "manifest.json"
+    if not manifest.exists():
+        return 0
+    (OUT / "pdf").mkdir(exist_ok=True)
+    for f in src.glob("*.pdf"):
+        shutil.copy2(f, OUT / "pdf" / f.name)
+    n = 0
+    for rel_dir, info in json.loads(manifest.read_text(encoding="utf-8")).items():
+        page = OUT / rel_dir / "index.html"
+        if not page.exists() or not (src / info["file"]).exists():
+            continue
+        prefix = "../" * len(Path(rel_dir).parts)
+        size = (src / info["file"]).stat().st_size / 1e6
+        title = f'{info["label"]} ({size:.1f}MB)'
+        button = (f'<a href="{prefix}pdf/{info["file"]}" download="{info["download"]}" class="md-content__button md-icon pdf-download" '
+                  f'title="{title}" aria-label="{title}">{PDF_ICON}<span>PDF</span></a>')
+        html = page.read_text(encoding="utf-8")
+        html = html.replace('<article class="md-content__inner md-typeset">',
+                            '<article class="md-content__inner md-typeset">' + button, 1)
+        page.write_text(html, encoding="utf-8")
+        n += 1
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--serve", action="store_true")
@@ -310,8 +343,10 @@ def main():
         shutil.rmtree(OUT)
     subprocess.run([sys.executable, "-m", "mkdocs", "build", "-f", str(config), "--quiet"], check=True)
     n_css = postprocess(ref)
+    n_pdf = add_pdfs()
     (OUT / ".nojekyll").write_text("")
     print(f"노트북 공통 스타일 {n_css}개를 assets/ 로 뺐습니다.")
+    print(f"PDF 내려받기 버튼을 {n_pdf}개 페이지에 달았습니다." if n_pdf else "pdf/가 없어 PDF 버튼은 달지 않았습니다(tools/build_pdf.py).")
     print(f"사이트를 만들었습니다: {OUT}")
     if args.serve:
         subprocess.run([sys.executable, "-m", "http.server", "8000", "-d", str(OUT)])

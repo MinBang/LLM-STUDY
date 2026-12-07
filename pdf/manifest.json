@@ -1,0 +1,182 @@
+{
+ "act0-math/ch01-vectors": {
+  "file": "0.1-vectors.pdf",
+  "download": "LLM-STUDY_0.1-vectors.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act0-math/ch02-dot-product": {
+  "file": "0.2-dot-product.pdf",
+  "download": "LLM-STUDY_0.2-dot-product.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act0-math/ch03-matrices": {
+  "file": "0.3-matrices.pdf",
+  "download": "LLM-STUDY_0.3-matrices.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act0-math/ch04-exponents-and-logs": {
+  "file": "0.4-exponents-and-logs.pdf",
+  "download": "LLM-STUDY_0.4-exponents-and-logs.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act0-math/ch05-derivatives": {
+  "file": "0.5-derivatives.pdf",
+  "download": "LLM-STUDY_0.5-derivatives.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act0-math/ch06-probability": {
+  "file": "0.6-probability.pdf",
+  "download": "LLM-STUDY_0.6-probability.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act0-math/ch07-information": {
+  "file": "0.7-information.pdf",
+  "download": "LLM-STUDY_0.7-information.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act0-math/ch08-waves-and-rotation": {
+  "file": "0.8-waves-and-rotation.pdf",
+  "download": "LLM-STUDY_0.8-waves-and-rotation.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act0-math": {
+  "file": "act0-math.pdf",
+  "download": "LLM-STUDY_act0-math.pdf",
+  "label": "이 막 전체를 PDF로 내려받기"
+ },
+ "act1-nlp-to-transformer/ch01-history-of-nlp": {
+  "file": "1.1-history-of-nlp.pdf",
+  "download": "LLM-STUDY_1.1-history-of-nlp.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-nlp-to-transformer/ch02-text-to-numbers": {
+  "file": "1.2-text-to-numbers.pdf",
+  "download": "LLM-STUDY_1.2-text-to-numbers.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-nlp-to-transformer/ch03-neural-network-basics": {
+  "file": "1.3-neural-network-basics.pdf",
+  "download": "LLM-STUDY_1.3-neural-network-basics.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-nlp-to-transformer/ch04-word-embedding": {
+  "file": "1.4-word-embedding.pdf",
+  "download": "LLM-STUDY_1.4-word-embedding.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-nlp-to-transformer/ch05-rnn": {
+  "file": "1.5-rnn.pdf",
+  "download": "LLM-STUDY_1.5-rnn.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-nlp-to-transformer/ch06-lstm-gru": {
+  "file": "1.6-lstm-gru.pdf",
+  "download": "LLM-STUDY_1.6-lstm-gru.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-nlp-to-transformer/ch07-seq2seq": {
+  "file": "1.7-seq2seq.pdf",
+  "download": "LLM-STUDY_1.7-seq2seq.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-nlp-to-transformer/ch08-attention": {
+  "file": "1.8-attention.pdf",
+  "download": "LLM-STUDY_1.8-attention.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-nlp-to-transformer/ch09-self-attention": {
+  "file": "1.9-self-attention.pdf",
+  "download": "LLM-STUDY_1.9-self-attention.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-nlp-to-transformer/ch10-transformer": {
+  "file": "1.10-transformer.pdf",
+  "download": "LLM-STUDY_1.10-transformer.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-nlp-to-transformer/ch11-pretrained-language-models": {
+  "file": "1.11-pretrained-language-models.pdf",
+  "download": "LLM-STUDY_1.11-pretrained-language-models.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act1-nlp-to-transformer": {
+  "file": "act1-nlp-to-transformer.pdf",
+  "download": "LLM-STUDY_act1-nlp-to-transformer.pdf",
+  "label": "이 막 전체를 PDF로 내려받기"
+ },
+ "act2-transformer-everywhere/ch00-prologue-everything-is-a-token": {
+  "file": "2.0-prologue-everything-is-a-token.pdf",
+  "download": "LLM-STUDY_2.0-prologue-everything-is-a-token.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act2-transformer-everywhere/part1-vision/ch01-images-as-numbers": {
+  "file": "2.1-images-as-numbers.pdf",
+  "download": "LLM-STUDY_2.1-images-as-numbers.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act2-transformer-everywhere/part1-vision/ch02-vision-transformer": {
+  "file": "2.2-vision-transformer.pdf",
+  "download": "LLM-STUDY_2.2-vision-transformer.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act2-transformer-everywhere/part1-vision/ch03-self-supervised-vision": {
+  "file": "2.3-self-supervised-vision.pdf",
+  "download": "LLM-STUDY_2.3-self-supervised-vision.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act2-transformer-everywhere/part1-vision/ch04-clip": {
+  "file": "2.4-clip.pdf",
+  "download": "LLM-STUDY_2.4-clip.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act2-transformer-everywhere/part2-speech/ch05-audio-as-numbers": {
+  "file": "2.5-audio-as-numbers.pdf",
+  "download": "LLM-STUDY_2.5-audio-as-numbers.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act2-transformer-everywhere/part2-speech/ch06-speech-recognition": {
+  "file": "2.6-speech-recognition.pdf",
+  "download": "LLM-STUDY_2.6-speech-recognition.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act2-transformer-everywhere/part2-speech/ch07-speech-synthesis": {
+  "file": "2.7-speech-synthesis.pdf",
+  "download": "LLM-STUDY_2.7-speech-synthesis.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act2-transformer-everywhere/part3-generation/ch08-gpt": {
+  "file": "2.8-gpt.pdf",
+  "download": "LLM-STUDY_2.8-gpt.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act2-transformer-everywhere/part3-generation/ch09-modern-llm-architecture": {
+  "file": "2.9-modern-llm-architecture.pdf",
+  "download": "LLM-STUDY_2.9-modern-llm-architecture.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment": {
+  "file": "2.10-instruction-tuning-and-alignment.pdf",
+  "download": "LLM-STUDY_2.10-instruction-tuning-and-alignment.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act2-transformer-everywhere/part3-generation/ch11-lora-and-rag": {
+  "file": "2.11-lora-and-rag.pdf",
+  "download": "LLM-STUDY_2.11-lora-and-rag.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act2-transformer-everywhere/part3-generation/ch12-image-generation": {
+  "file": "2.12-image-generation.pdf",
+  "download": "LLM-STUDY_2.12-image-generation.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act2-transformer-everywhere/ch13-epilogue-multimodal": {
+  "file": "2.13-epilogue-multimodal.pdf",
+  "download": "LLM-STUDY_2.13-epilogue-multimodal.pdf",
+  "label": "이 장을 PDF로 내려받기"
+ },
+ "act2-transformer-everywhere": {
+  "file": "act2-transformer-everywhere.pdf",
+  "download": "LLM-STUDY_act2-transformer-everywhere.pdf",
+  "label": "이 막 전체를 PDF로 내려받기"
+ }
+}
