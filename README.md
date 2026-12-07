@@ -5,8 +5,8 @@
 > **웹사이트에서 읽기** → **[minbang.github.io/LLM-STUDY](https://minbang.github.io/LLM-STUDY/)**  
 > 목차와 검색, 수식 표시를 갖춘 읽기용 사이트입니다. 노트북마다 'Colab에서 열기' 버튼이 있어 따로 설치하지 않고도 바로 실행해 볼 수 있습니다. 본문을 드래그하면 **형광펜**으로 칠할 수 있습니다(칠한 곳은 지금 쓰는 브라우저에만 저장됩니다).
 >
-> **PDF로 내려받기** → [0막 전체](https://minbang.github.io/LLM-STUDY/pdf/act0-math.pdf) · [1막 전체](https://minbang.github.io/LLM-STUDY/pdf/act1-nlp-to-transformer.pdf) · [2막 전체](https://minbang.github.io/LLM-STUDY/pdf/act2-transformer-everywhere.pdf)  
-> 막마다 표지와 책갈피를 붙여 한 파일로 묶었습니다. 장 하나만 받으려면 웹사이트에서 장 제목 옆의 'PDF' 버튼을 누르세요. 실습 노트북은 PDF에 넣지 않았습니다.
+> **PDF로 내려받기** → [통합본(강의 전체)](https://minbang.github.io/LLM-STUDY/pdf/LLM-STUDY-full.pdf) · [0막](https://minbang.github.io/LLM-STUDY/pdf/act0-math.pdf) · [1막](https://minbang.github.io/LLM-STUDY/pdf/act1-nlp-to-transformer.pdf) · [2막](https://minbang.github.io/LLM-STUDY/pdf/act2-transformer-everywhere.pdf)  
+> 표지와 저자 소개, 쪽 번호가 붙은 차례, 책갈피를 넣어 한 권씩 묶었습니다. 통합본에는 용어 사전과 논문 계보도 부록으로 들어 있습니다. 장 하나만 받으려면 웹사이트에서 장 제목 옆의 'PDF' 버튼을 누르세요. 실습 노트북은 PDF에 넣지 않았습니다.
 
 > **누구나 자유롭게 쓸 수 있도록 공개한 자료입니다.** 글과 그림은 CC BY 4.0, 코드는 MIT 라이선스를 따릅니다. 이 자료는 **Anthropic의 AI인 Claude**(Claude Code)로 만들었습니다. 자세한 내용은 아래 [공개와 라이선스](#공개와-라이선스), [Claude로 만든 자료입니다](#claude로-만든-자료입니다)를 참고하세요.
 
@@ -220,7 +220,7 @@ LLM-STUDY/
 │   ├── part2-speech/        ← ch05 ~ ch07
 │   ├── part3-generation/    ← ch08 ~ ch12
 │   └── ch13-epilogue-multimodal/
-├── pdf/                     ← 장별·막별 PDF(tools/build_pdf.py가 만듭니다)
+├── pdf/                     ← 장별·막별 PDF와 통합본(tools/build_pdf.py가 만듭니다)
 ├── tools/                   ← 웹사이트와 PDF를 만드는 도구(build_site.py, build_pdf.py)
 └── docs/                    ← 만들어진 웹사이트(GitHub Pages가 여기를 보여 줍니다)
 ```

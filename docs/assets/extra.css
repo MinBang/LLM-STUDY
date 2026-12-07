@@ -56,6 +56,13 @@
 @media print {
   .hl-ui, .nav-toggle, .toc-toggle, .md-content__button, .md-clipboard, .nb-links { display: none !important; }
   .md-typeset img { break-inside: avoid; }
+  /* 종이에서는 본문이 쪽 폭을 다 쓰게 하고, 표는 쪽 폭에 맞춰 넓힌다(화면처럼 내용 폭으로 줄어들면 칸이 좁아져 글이 잘게 꺾인다) */
+  .md-grid, .md-main__inner, .md-content { max-width: none !important; margin: 0 !important; }
+  .md-content__inner { margin: 0 !important; padding: 0 !important; }
+  .md-typeset__scrollwrap, .md-typeset__table { display: block !important; overflow: visible !important; margin: 0.8em 0 !important; }
+  .md-typeset table:not([class]) { display: table !important; width: 100% !important; font-size: 0.7rem; }
+  .md-typeset table:not([class]) th, .md-typeset table:not([class]) td { padding: 0.45em 0.65em; word-break: keep-all; overflow-wrap: anywhere; }
+  .md-typeset table:not([class]) tr { break-inside: avoid; }
 }
 /* 장·막 제목 옆의 'PDF' 내려받기 버튼(build_site.py가 단다) */
 .md-typeset .md-content__button.pdf-download { display: inline-flex; align-items: center; gap: 0.15rem; width: auto;

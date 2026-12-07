@@ -12,19 +12,22 @@ const { chromium } = require("playwright");
 function fontCSS(base) {
   const u = (f) => `url("${base}__pdf_fonts/${f}")`;
   return `@font-face { font-family: "PDFKR"; src: ${u("NanumGothicLight.ttf")}; font-weight: 300; }
-    @font-face { font-family: "PDFKR"; src: ${u("NanumGothic.ttf")}; font-weight: 400; }
-    @font-face { font-family: "PDFKR"; src: ${u("NanumGothicBold.ttf")}; font-weight: 700; }
+    @font-face { font-family: "PDFKR"; src: ${u("NanumGothic-Regular.ttf")}; font-weight: 400; }
+    @font-face { font-family: "PDFKR"; src: ${u("NanumGothic-Bold.ttf")}; font-weight: 700; }
     @font-face { font-family: "PDFMono"; src: ${u("DejaVuSansMono.ttf")}; font-weight: 400; }
     @font-face { font-family: "PDFMono"; src: ${u("DejaVuSansMono-Bold.ttf")}; font-weight: 700; }
+    @font-face { font-family: "PDFSerif"; src: ${u("NanumMyeongjo-Regular.ttf")}; font-weight: 400; }
+    @font-face { font-family: "PDFSerif"; src: ${u("NanumMyeongjo-Bold.ttf")}; font-weight: 700; }
+    @font-face { font-family: "PDFSerif"; src: ${u("NanumMyeongjo-ExtraBold.ttf")}; font-weight: 800; }
     :root, [data-md-color-scheme] { --md-text-font: "PDFKR"; --md-code-font: "PDFMono"; }
     body, .md-typeset { font-family: "PDFKR", sans-serif; }
     code, pre, kbd, .md-typeset code, .md-typeset pre { font-family: "PDFMono", "PDFKR", monospace; }`;
 }
 
+// 아래 여백의 글: 책 이름과 장 제목. 쪽 번호는 넣지 않는다(여러 장을 한 권으로 합치면 장마다 새로 세는 번호가 차례와 어긋나므로,
+// 쪽 번호는 PDF 뷰어의 번호와 차례를 쓴다).
 function footer(text) {
-  return `<div style="font-family:'Noto Sans KR',sans-serif;font-size:7.5px;color:#777;width:100%;padding:0 14mm;
-    display:flex;justify-content:space-between;"><span>${text}</span>
-    <span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`;
+  return `<div style="font-family:sans-serif;font-size:7.5px;color:#888;width:100%;padding:0 14mm;">${text}</div>`;
 }
 
 (async () => {
@@ -47,7 +50,11 @@ function footer(text) {
     }
     return route.continue();
   });
+  // 본문 페이지는 종이 폭(A4에서 좌우 여백 14mm를 뺀 182mm = 688px)을 배율 0.85로 나눈 폭(810px)에서 배치한다.
+  // 창 폭이 이보다 넓으면 넓게 배치한 뒤 줄여 찍어서, 글이 작아지고 본문이 쪽의 가운데에 좁게 모인다.
+  const SCALE = 0.85;
   for (const j of job.jobs) {
+    await page.setViewportSize(j.html ? { width: 794, height: 1123 } : { width: Math.round(688 / SCALE), height: 1200 });
     if (j.html) {
       await page.setContent(j.html, { waitUntil: "networkidle" });
     } else {
@@ -62,13 +69,21 @@ function footer(text) {
       });
       document.querySelectorAll("img[loading=lazy]").forEach((img) => { img.loading = "eager"; });
     }, [job.base, job.site]);
-    await page.evaluate(() => document.fonts.ready);
-    await page.waitForLoadState("networkidle");
-    await page.pdf({
-      path: j.out, format: "A4", printBackground: true,
-      margin: { top: "16mm", bottom: "16mm", left: "14mm", right: "14mm" },
-      displayHeaderFooter: !j.html, headerTemplate: "<div></div>", footerTemplate: footer(j.footer || ""),
+    const failed = await page.evaluate(async () => {
+      const bad = [];
+      for (const f of ["16px PDFKR", "bold 16px PDFKR", "300 16px PDFKR", "16px PDFMono", "16px PDFSerif", "bold 16px PDFSerif", "800 16px PDFSerif"]) {
+        try { await document.fonts.load(f, "가A"); } catch (e) { bad.push(f + ": " + e.message); }
+      }
+      await document.fonts.ready;
+      return bad;
     });
+    if (failed.length) console.error("\n글꼴을 불러오지 못했습니다:", j.url || "html", failed);
+    await page.waitForLoadState("networkidle");
+    // 표지·저자 소개·차례(html)는 쪽 전체를 직접 꾸미므로 여백 없이, 본문 페이지는 A4 여백과 아래 글을 둔다
+    await page.pdf(j.html
+      ? { path: j.out, format: "A4", printBackground: true, preferCSSPageSize: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } }
+      : { path: j.out, format: "A4", printBackground: true, scale: SCALE, margin: { top: "16mm", bottom: "16mm", left: "14mm", right: "14mm" },
+          displayHeaderFooter: true, headerTemplate: "<div></div>", footerTemplate: footer(j.footer || "") });
     process.stdout.write(".");
   }
   process.stdout.write("\n");

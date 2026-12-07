@@ -39,11 +39,6 @@
   "download": "LLM-STUDY_0.8-waves-and-rotation.pdf",
   "label": "이 장을 PDF로 내려받기"
  },
- "act0-math": {
-  "file": "act0-math.pdf",
-  "download": "LLM-STUDY_act0-math.pdf",
-  "label": "이 막 전체를 PDF로 내려받기"
- },
  "act1-nlp-to-transformer/ch01-history-of-nlp": {
   "file": "1.1-history-of-nlp.pdf",
   "download": "LLM-STUDY_1.1-history-of-nlp.pdf",
@@ -98,11 +93,6 @@
   "file": "1.11-pretrained-language-models.pdf",
   "download": "LLM-STUDY_1.11-pretrained-language-models.pdf",
   "label": "이 장을 PDF로 내려받기"
- },
- "act1-nlp-to-transformer": {
-  "file": "act1-nlp-to-transformer.pdf",
-  "download": "LLM-STUDY_act1-nlp-to-transformer.pdf",
-  "label": "이 막 전체를 PDF로 내려받기"
  },
  "act2-transformer-everywhere/ch00-prologue-everything-is-a-token": {
   "file": "2.0-prologue-everything-is-a-token.pdf",
@@ -174,9 +164,24 @@
   "download": "LLM-STUDY_2.13-epilogue-multimodal.pdf",
   "label": "이 장을 PDF로 내려받기"
  },
+ "act0-math": {
+  "file": "act0-math.pdf",
+  "download": "LLM-STUDY_act0-math.pdf",
+  "label": "이 막 전체를 PDF로 내려받기"
+ },
+ "act1-nlp-to-transformer": {
+  "file": "act1-nlp-to-transformer.pdf",
+  "download": "LLM-STUDY_act1-nlp-to-transformer.pdf",
+  "label": "이 막 전체를 PDF로 내려받기"
+ },
  "act2-transformer-everywhere": {
   "file": "act2-transformer-everywhere.pdf",
   "download": "LLM-STUDY_act2-transformer-everywhere.pdf",
   "label": "이 막 전체를 PDF로 내려받기"
+ },
+ ".": {
+  "file": "LLM-STUDY-full.pdf",
+  "download": "LLM-STUDY_full.pdf",
+  "label": "강의 전체(통합본)를 PDF로 내려받기"
  }
 }
