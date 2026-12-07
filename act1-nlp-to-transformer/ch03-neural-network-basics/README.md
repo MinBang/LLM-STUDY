@@ -1,6 +1,5 @@
 # 1.3 기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음
 
-> **상태**: 완성  
 > **위치**: [1막](../README.md) › 1.3  
 > 이전: [1.2 텍스트를 숫자로 — 토큰화와 단어 표현](../ch02-text-to-numbers/README.md) · 다음: [1.4 단어의 뜻을 벡터로 — 단어 임베딩](../ch04-word-embedding/README.md)
 

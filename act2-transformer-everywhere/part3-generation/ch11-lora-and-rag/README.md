@@ -1,6 +1,5 @@
 # 2.11 적은 자원으로 고쳐 쓰기 — LoRA와 RAG
 
-> **상태**: 완성  
 > **위치**: [2막](../../README.md) › [3부 생성](../README.md) › 2.11  
 > 이전: [2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬](../ch10-instruction-tuning-and-alignment/README.md) · 다음: [2.12 그림을 그리는 트랜스포머 — 확산 모델과 DiT](../ch12-image-generation/README.md)
 

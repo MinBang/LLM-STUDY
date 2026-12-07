@@ -1,6 +1,5 @@
 # 2.4 그림과 말을 잇다 — CLIP
 
-> **상태**: 완성  
 > **위치**: [2막](../../README.md) › [1부 이미지](../README.md) › 2.4  
 > 이전: [2.3 가려진 그림 맞히기 — 비전 자기지도 학습](../ch03-self-supervised-vision/README.md) · 다음: [2.5 소리를 숫자로 — 디지털 오디오와 스펙트로그램](../../part2-speech/ch05-audio-as-numbers/README.md)
 

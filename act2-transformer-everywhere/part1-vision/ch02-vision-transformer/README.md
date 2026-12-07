@@ -1,6 +1,5 @@
 # 2.2 16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)
 
-> **상태**: 완성  
 > **위치**: [2막](../../README.md) › [1부 이미지](../README.md) › 2.2  
 > 이전: [2.1 이미지를 숫자로 — 픽셀, 합성곱, ResNet](../ch01-images-as-numbers/README.md) · 다음: [2.3 가려진 그림 맞히기 — 비전 자기지도 학습](../ch03-self-supervised-vision/README.md)
 

@@ -1,6 +1,5 @@
 # 2.1 이미지를 숫자로 — 픽셀, 합성곱, ResNet
 
-> **상태**: 완성  
 > **위치**: [2막](../../README.md) › [1부 이미지](../README.md) › 2.1  
 > 이전: [2.0 프롤로그 — 모든 것은 토큰이다](../../ch00-prologue-everything-is-a-token/README.md) · 다음: [2.2 16×16 픽셀 조각이 단어가 된다 — 비전 트랜스포머(ViT)](../ch02-vision-transformer/README.md)
 

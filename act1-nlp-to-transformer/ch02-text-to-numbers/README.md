@@ -1,6 +1,5 @@
 # 1.2 텍스트를 숫자로 — 토큰화와 단어 표현
 
-> **상태**: 완성  
 > **위치**: [1막](../README.md) › 1.2  
 > 이전: [1.1 자연어 처리의 긴 여정 — 규칙에서 통계까지](../ch01-history-of-nlp/README.md) · 다음: [1.3 기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음](../ch03-neural-network-basics/README.md)
 

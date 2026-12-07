@@ -1,6 +1,5 @@
 # 1.6 오래 기억하는 법 — LSTM과 GRU
 
-> **상태**: 완성  
 > **위치**: [1막](../README.md) › 1.6  
 > 이전: [1.5 순서를 기억하는 신경망 — RNN](../ch05-rnn/README.md) · 다음: [1.7 문장을 문장으로 — Seq2Seq](../ch07-seq2seq/README.md)
 

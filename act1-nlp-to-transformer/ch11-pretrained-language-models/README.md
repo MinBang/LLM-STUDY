@@ -1,6 +1,5 @@
 # 1.11 사전학습의 시대 — ELMo, GPT, BERT
 
-> **상태**: 완성  
 > **위치**: [1막](../README.md) › 1.11  
 > 이전: [1.10 어텐션만 있으면 된다 — 트랜스포머 조립하기](../ch10-transformer/README.md) · 다음: [2.0 프롤로그 — 모든 것은 토큰이다](../../act2-transformer-everywhere/ch00-prologue-everything-is-a-token/README.md)
 

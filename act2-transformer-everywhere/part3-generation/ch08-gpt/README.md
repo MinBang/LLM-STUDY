@@ -1,6 +1,5 @@
 # 2.8 다음 토큰을 맞혀라 — GPT와 언어 생성
 
-> **상태**: 완성  
 > **위치**: [2막](../../README.md) › [3부 생성](../README.md) › 2.8  
 > 이전: [2.7 말하는 트랜스포머 — 음성 합성(TTS)과 오디오 토큰](../../part2-speech/ch07-speech-synthesis/README.md) · 다음: [2.9 오늘날의 LLM은 어떻게 생겼나 — 현대 트랜스포머 해부](../ch09-modern-llm-architecture/README.md)
 

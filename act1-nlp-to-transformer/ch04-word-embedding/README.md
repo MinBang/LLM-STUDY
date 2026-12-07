@@ -1,6 +1,5 @@
 # 1.4 단어의 뜻을 벡터로 — 단어 임베딩
 
-> **상태**: 완성  
 > **위치**: [1막](../README.md) › 1.4  
 > 이전: [1.3 기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음](../ch03-neural-network-basics/README.md) · 다음: [1.5 순서를 기억하는 신경망 — RNN](../ch05-rnn/README.md)
 

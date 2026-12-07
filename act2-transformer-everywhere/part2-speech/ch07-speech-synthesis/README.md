@@ -1,6 +1,5 @@
 # 2.7 말하는 트랜스포머 — 음성 합성(TTS)과 오디오 토큰
 
-> **상태**: 완성  
 > **위치**: [2막](../../README.md) › [2부 음성](../README.md) › 2.7  
 > 이전: [2.6 듣는 트랜스포머 — 음성 인식(ASR)](../ch06-speech-recognition/README.md) · 다음: [2.8 다음 토큰을 맞혀라 — GPT와 언어 생성](../../part3-generation/ch08-gpt/README.md)
 

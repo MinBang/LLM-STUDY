@@ -1,6 +1,5 @@
 # 2.9 오늘날의 LLM은 어떻게 생겼나 — 현대 트랜스포머 해부
 
-> **상태**: 완성  
 > **위치**: [2막](../../README.md) › [3부 생성](../README.md) › 2.9  
 > 이전: [2.8 다음 토큰을 맞혀라 — GPT와 언어 생성](../ch08-gpt/README.md) · 다음: [2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬](../ch10-instruction-tuning-and-alignment/README.md)
 

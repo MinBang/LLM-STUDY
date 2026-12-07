@@ -1,6 +1,5 @@
 # 2.5 소리를 숫자로 — 디지털 오디오와 스펙트로그램
 
-> **상태**: 완성  
 > **위치**: [2막](../../README.md) › [2부 음성](../README.md) › 2.5  
 > 이전: [2.4 그림과 말을 잇다 — CLIP](../../part1-vision/ch04-clip/README.md) · 다음: [2.6 듣는 트랜스포머 — 음성 인식(ASR)](../ch06-speech-recognition/README.md)
 

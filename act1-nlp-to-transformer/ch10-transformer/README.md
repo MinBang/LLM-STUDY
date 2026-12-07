@@ -1,6 +1,5 @@
 # 1.10 어텐션만 있으면 된다 — 트랜스포머 조립하기
 
-> **상태**: 완성  
 > **위치**: [1막](../README.md) › 1.10  
 > 이전: [1.9 스스로를 바라보는 어텐션 — 셀프 어텐션과 멀티헤드 어텐션](../ch09-self-attention/README.md) · 다음: [1.11 사전학습의 시대 — ELMo, GPT, BERT](../ch11-pretrained-language-models/README.md)
 

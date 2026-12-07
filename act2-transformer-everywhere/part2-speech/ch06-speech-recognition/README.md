@@ -1,6 +1,5 @@
 # 2.6 듣는 트랜스포머 — 음성 인식(ASR)
 
-> **상태**: 완성  
 > **위치**: [2막](../../README.md) › [2부 음성](../README.md) › 2.6  
 > 이전: [2.5 소리를 숫자로 — 디지털 오디오와 스펙트로그램](../ch05-audio-as-numbers/README.md) · 다음: [2.7 말하는 트랜스포머 — 음성 합성(TTS)과 오디오 토큰](../ch07-speech-synthesis/README.md)
 

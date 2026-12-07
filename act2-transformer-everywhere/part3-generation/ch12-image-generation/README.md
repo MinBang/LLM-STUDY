@@ -1,6 +1,5 @@
 # 2.12 그림을 그리는 트랜스포머 — 확산 모델과 DiT
 
-> **상태**: 완성  
 > **위치**: [2막](../../README.md) › [3부 생성](../README.md) › 2.12  
 > 이전: [2.11 적은 자원으로 고쳐 쓰기 — LoRA와 RAG](../ch11-lora-and-rag/README.md) · 다음: [2.13 에필로그 — 하나의 모델, 모든 감각: 멀티모달](../../ch13-epilogue-multimodal/README.md)
 

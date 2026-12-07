@@ -1,6 +1,5 @@
 # 2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬
 
-> **상태**: 완성  
 > **위치**: [2막](../../README.md) › [3부 생성](../README.md) › 2.10  
 > 이전: [2.9 오늘날의 LLM은 어떻게 생겼나 — 현대 트랜스포머 해부](../ch09-modern-llm-architecture/README.md) · 다음: [2.11 적은 자원으로 고쳐 쓰기 — LoRA와 RAG](../ch11-lora-and-rag/README.md)
 

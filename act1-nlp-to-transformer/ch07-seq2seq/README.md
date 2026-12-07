@@ -1,6 +1,5 @@
 # 1.7 문장을 문장으로 — Seq2Seq
 
-> **상태**: 완성  
 > **위치**: [1막](../README.md) › 1.7  
 > 이전: [1.6 오래 기억하는 법 — LSTM과 GRU](../ch06-lstm-gru/README.md) · 다음: [1.8 어디를 볼 것인가 — 어텐션](../ch08-attention/README.md)
 

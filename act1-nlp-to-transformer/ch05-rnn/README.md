@@ -1,6 +1,5 @@
 # 1.5 순서를 기억하는 신경망 — RNN
 
-> **상태**: 완성  
 > **위치**: [1막](../README.md) › 1.5  
 > 이전: [1.4 단어의 뜻을 벡터로 — 단어 임베딩](../ch04-word-embedding/README.md) · 다음: [1.6 오래 기억하는 법 — LSTM과 GRU](../ch06-lstm-gru/README.md)
 

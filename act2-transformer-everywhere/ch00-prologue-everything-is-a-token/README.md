@@ -1,6 +1,5 @@
 # 2.0 프롤로그 — 모든 것은 토큰이다
 
-> **상태**: 완성  
 > **위치**: [2막](../README.md) › 2.0  
 > 이전: [1.11 사전학습의 시대 — ELMo, GPT, BERT](../../act1-nlp-to-transformer/ch11-pretrained-language-models/README.md) · 다음: [2.1 이미지를 숫자로 — 픽셀, 합성곱, ResNet](../part1-vision/ch01-images-as-numbers/README.md)
 
