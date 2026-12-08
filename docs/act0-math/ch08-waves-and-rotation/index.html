@@ -6239,6 +6239,13 @@ e^{i\theta} = \cos\theta + i \sin\theta, \qquad e^{i\alpha} \cdot e^{i\beta} = e
 </ol>
 </details>
 <h2 id="0막을-마치며">0막을 마치며<a class="headerlink" href="#0막을-마치며" title="Permanent link">&para;</a></h2>
+<blockquote>
+<ul>
+<li><strong>이 장이 푼 문제</strong>: 돌고 도는 수를 다룬다 → 삼각함수로 주기를, 푸리에 변환으로 파동 나누기를, 복소수로 곱셈 한 번에 돌리기를 한다</li>
+<li><strong>남은 문제</strong>: 여덟 가지 도구를 모두 갖췄지만, 아직 언어를 다루는 모델은 만들지 않았다</li>
+<li><strong>다음 장의 해법</strong>: 1막 1.1: 말뭉치에서 세어 다음 단어의 확률을 매기는 언어 모델부터 만든다</li>
+</ul>
+</blockquote>
 <p>0막에서 배운 여덟 가지 도구를 한 줄로 이으면, 1·2막의 트랜스포머 한 번의 계산이 됩니다. 단어는 <strong>벡터</strong>(0.1)이고, 어텐션은 쿼리와 키의 <strong>내적</strong>(0.2)으로 닮음을 재고, 층은 <strong>행렬</strong>(0.3)로 공간을 바꿉니다. 점수는 <span class="arithmatex">\(\sqrt{d}\)</span>로 나눠(0.6) <strong>소프트맥스</strong>(0.4)로 확률이 되고, 위치는 <strong>사인과 코사인</strong>이나 <strong>돌리기</strong>(0.8)로 적습니다. 예측은 정답의 <strong>놀람</strong>(0.7)으로 채점하고, 그 손실의 <strong>기울기</strong>를 연쇄 법칙으로 구해 언덕을 내려갑니다(0.5). 글을 지을 때는 확률 분포에서 <strong>뽑습니다</strong>(0.6).</p>
 <p>이제 1막에서 이 도구들로 실제 언어 모델을 처음부터 만들어 봅니다.</p>
 <p>→ 다음: <a href="../../act1-nlp-to-transformer/">1막. 단어에서 트랜스포머까지</a></p>

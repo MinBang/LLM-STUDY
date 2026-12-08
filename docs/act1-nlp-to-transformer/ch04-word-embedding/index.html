@@ -6755,6 +6755,13 @@ J = \sum_{i,j} g(X_{ij}) \left(\mathbf{w}_i^{\top}\tilde{\mathbf{w}}_j + b_i + \
 </ol>
 </details>
 <h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
+<blockquote>
+<ul>
+<li><strong>이 장이 푼 문제</strong>: 처음 보는 조합에 약하다(희소성) → 비슷한 단어가 가까이 놓이는 단어 벡터를 배운다(NNLM, Word2Vec, GloVe, FastText)</li>
+<li><strong>남은 문제</strong>: 단어 순서와 문맥을 모른다. 단어를 하나씩 따로 보므로 '철수는 영희에게'와 '영희는 철수에게'가 같고, '사과'는 늘 같은 벡터다</li>
+<li><strong>다음 장의 해법</strong>: 1.5 RNN: 토큰을 하나씩 차례로 읽으며, 읽은 내용을 메모(은닉 상태)에 담아 들고 간다</li>
+</ul>
+</blockquote>
 <p>단어에 뜻을 담는 데 성공했습니다. 비슷한 단어는 가까이 모이고, 말뭉치가 충분히 크면 '남자 → 여자' 같은 관계가 방향으로 새겨지며, 처음 보는 단어도 글자 조각으로 다룰 수 있게 되었습니다. 하지만 단어 벡터는 단어를 <strong>하나씩 따로</strong> 봅니다.</p>
 <ul>
 <li><strong>순서</strong>: 단어 벡터를 평균하면 '철수는 영희에게'와 '영희는 철수에게'가 같아집니다. 감성 분류에서도 순서를 버린 평균은 TF-IDF를 넘지 못했습니다.</li>
