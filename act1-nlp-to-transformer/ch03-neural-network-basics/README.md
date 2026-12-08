@@ -446,39 +446,6 @@ for epoch in range(num_epochs):
 | ⑤ | $`\partial L / \partial x = (\partial L / \partial y)(\partial y / \partial x)`$ | 출력 쪽에서 받은 기울기에 내 몫을 곱해 입력 쪽으로 넘긴다(역전파) |
 | ⑥ | $`\partial L / \partial \mathbf{z} = \hat{\mathbf{y}} - \mathbf{y}`$ | 분류 신경망 끝의 기울기는 '예측 빼기 정답' |
 
-## 핵심 논문과 자료
-
-- **Rosenblatt (1958)**. [The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain](https://doi.org/10.1037/h0042519). *Psychological Review*. — 예제를 보며 가중치를 스스로 고치는 첫 학습 기계, 퍼셉트론
-- **Minsky & Papert (1969)**. [Perceptrons](https://mitpressbookstore.mit.edu/book/9780262534772). *MIT Press (단행본, 링크는 2017년 재출간판)*. — 층 하나짜리 퍼셉트론의 한계(XOR)를 수학적으로 보여, 신경망 연구가 한동안 침체하는 계기가 됨
-- **Rumelhart, Hinton & Williams (1986)**. [Learning Representations by Back-propagating Errors](https://doi.org/10.1038/323533a0). *Nature*. — 역전파로 다층 신경망이 쓸모 있는 은닉층을 스스로 배운다는 것을 보임
-- **Kingma & Ba (2014)**. [Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980). *ICLR 2015*. — 오늘날 가장 널리 쓰이는 옵티마이저
-- **Srivastava, Hinton, Krizhevsky, Sutskever & Salakhutdinov (2014)**. [Dropout: A Simple Way to Prevent Neural Networks from Overfitting](https://jmlr.org/papers/v15/srivastava14a.html). *JMLR*. — 학습 중에 뉴런을 무작위로 꺼서 과적합을 줄이는 방법
-- [PyTorch 공식 튜토리얼](https://pytorch.org/tutorials/) — 이 장의 실습 02를 마친 뒤 이어서 보기 좋은 자료
-
-> 전체 논문을 연도순으로 보려면 [논문 계보](../../PAPERS.md)를 참고하세요.
-
-## 실습 노트북
-
-| 노트북 | 종류 | 내용 |
-|---|---|---|
-| [01_build_neural_net_numpy.ipynb](01_build_neural_net_numpy.ipynb) | 만들기 | **NumPy로 신경망과 역전파 구현하기** — 인공 뉴런 계산 / 퍼셉트론으로 AND·OR 풀기, XOR에서 실패하기 / 활성화 함수 / 손으로 정한 가중치로 XOR 풀기 / 소프트맥스와 교차 엔트로피 / 경사 하강법과 학습률 / 역전파 유도와 수치 미분 검산 / XOR 학습과 결정 경계 |
-| [02_build_pytorch_basics.ipynb](02_build_pytorch_basics.ipynb) | 만들기 | **PyTorch 첫걸음** — 텐서와 모양(shape) / 행렬 곱과 브로드캐스팅 / 자동 미분: 손으로 구한 기울기와 비교 / `nn.Module`로 같은 신경망 다시 만들기 / SGD와 Adam / `Dataset`, `DataLoader`와 학습 루프의 표준 형태 |
-| [03_build_sentiment_mlp.ipynb](03_build_sentiment_mlp.ipynb) | 만들기 | **영화 리뷰 감성 분류 (관통 과제 1회차)** — 학습·검증·시험 나누기 / 1.2의 BPE와 TF-IDF로 특징 만들기 / 찍기와 선형 모델로 기준 성능 정하기 / 다층 퍼셉트론과 과적합 / 드롭아웃과 조기 종료 / 시험 성적 기록 / 가중치와 오답 들여다보기 |
-
-> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
->
-> 01과 02는 CPU에서 30초 안쪽, 03은 CPU에서 10분 안쪽으로 끝까지 실행됩니다. 03은 1.2에서 만든 BPE를 [`llmstudy`](../../llmstudy/tokenizer.py) 패키지에서 불러옵니다(저장소 최상위 폴더에서 `pip install -e .`, Colab에서는 노트북 첫머리의 설치 명령).
-
-## 그림
-
-이 장의 그림 1, 2, 5, 7, 10은 [`images/make_figures.py`](images/make_figures.py)가, 그림 3, 4, 6, 8은 노트북 01이, 그림 9는 노트북 03이 그립니다.
-
-## 새로 나오는 용어
-
-뉴런(Neuron) · 가중치(Weight) · 가중합(Weighted Sum) · 편향(Bias) · 매개변수(Parameter) · 활성화 함수(Activation Function) · 시그모이드(Sigmoid) · 퍼셉트론(Perceptron) · 은닉층(Hidden Layer) · 다층 퍼셉트론(Multi-Layer Perceptron, MLP) · tanh · ReLU · 로짓(Logit) · 소프트맥스(Softmax) · 손실 함수(Loss Function) · 평균 제곱 오차(Mean Squared Error, MSE) · 교차 엔트로피(Cross-Entropy) · 미분(Derivative) · 편미분(Partial Derivative) · 기울기(Gradient) · 경사 하강법(Gradient Descent) · 학습률(Learning Rate) · 하이퍼파라미터(Hyperparameter) · 계산 그래프(Computational Graph) · 순전파(Forward Pass) · 역전파(Backpropagation) · 연쇄 법칙(Chain Rule) · 수치 미분(Numerical Differentiation) · 결정 경계(Decision Boundary) · 텐서(Tensor) · 모양(Shape) · 자동 미분(Automatic Differentiation, Autograd) · 옵티마이저(Optimizer) · SGD(Stochastic Gradient Descent) · Adam · 미니배치(Mini-batch) · 에포크(Epoch) · 정확도(Accuracy) · 과적합(Overfitting) · 드롭아웃(Dropout) · 조기 종료(Early Stopping) · 기준 성능(Baseline) · 데이터 누수(Data Leakage) · 로지스틱 회귀(Logistic Regression)
-
-> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
-
 ## 스스로 확인하기
 
 1. 활성화 함수 없이 가중합만 하는 층을 10개 쌓으면 층 하나짜리 신경망보다 무엇을 더 할 수 있을까요?
@@ -513,3 +480,36 @@ for epoch in range(num_epochs):
 첫 번째 문제부터 풉니다. 단어마다 뜻을 담은 벡터를 사람이 정해 줄 수는 없으니, 이 장의 방법으로 **데이터에서 배우게** 합니다. 그런데 무엇을 정답으로 삼아 배울까요? 다음 장에서는 '주변 단어 맞히기'라는 문제를 텍스트에서 스스로 만들어 풀면, 그 부산물로 단어의 뜻을 담은 벡터가 생긴다는 것을 봅니다.
 
 → 다음: [1.4 단어의 뜻을 벡터로 — 단어 임베딩](../ch04-word-embedding/README.md)
+
+## 핵심 논문과 자료
+
+- **Rosenblatt (1958)**. [The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain](https://doi.org/10.1037/h0042519). *Psychological Review*. — 예제를 보며 가중치를 스스로 고치는 첫 학습 기계, 퍼셉트론
+- **Minsky & Papert (1969)**. [Perceptrons](https://mitpressbookstore.mit.edu/book/9780262534772). *MIT Press (단행본, 링크는 2017년 재출간판)*. — 층 하나짜리 퍼셉트론의 한계(XOR)를 수학적으로 보여, 신경망 연구가 한동안 침체하는 계기가 됨
+- **Rumelhart, Hinton & Williams (1986)**. [Learning Representations by Back-propagating Errors](https://doi.org/10.1038/323533a0). *Nature*. — 역전파로 다층 신경망이 쓸모 있는 은닉층을 스스로 배운다는 것을 보임
+- **Kingma & Ba (2014)**. [Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980). *ICLR 2015*. — 오늘날 가장 널리 쓰이는 옵티마이저
+- **Srivastava, Hinton, Krizhevsky, Sutskever & Salakhutdinov (2014)**. [Dropout: A Simple Way to Prevent Neural Networks from Overfitting](https://jmlr.org/papers/v15/srivastava14a.html). *JMLR*. — 학습 중에 뉴런을 무작위로 꺼서 과적합을 줄이는 방법
+- [PyTorch 공식 튜토리얼](https://pytorch.org/tutorials/) — 이 장의 실습 02를 마친 뒤 이어서 보기 좋은 자료
+
+> 전체 논문을 연도순으로 보려면 [논문 계보](../../PAPERS.md)를 참고하세요.
+
+## 실습 노트북
+
+| 노트북 | 종류 | 내용 |
+|---|---|---|
+| [01_build_neural_net_numpy.ipynb](01_build_neural_net_numpy.ipynb) | 만들기 | **NumPy로 신경망과 역전파 구현하기** — 인공 뉴런 계산 / 퍼셉트론으로 AND·OR 풀기, XOR에서 실패하기 / 활성화 함수 / 손으로 정한 가중치로 XOR 풀기 / 소프트맥스와 교차 엔트로피 / 경사 하강법과 학습률 / 역전파 유도와 수치 미분 검산 / XOR 학습과 결정 경계 |
+| [02_build_pytorch_basics.ipynb](02_build_pytorch_basics.ipynb) | 만들기 | **PyTorch 첫걸음** — 텐서와 모양(shape) / 행렬 곱과 브로드캐스팅 / 자동 미분: 손으로 구한 기울기와 비교 / `nn.Module`로 같은 신경망 다시 만들기 / SGD와 Adam / `Dataset`, `DataLoader`와 학습 루프의 표준 형태 |
+| [03_build_sentiment_mlp.ipynb](03_build_sentiment_mlp.ipynb) | 만들기 | **영화 리뷰 감성 분류 (관통 과제 1회차)** — 학습·검증·시험 나누기 / 1.2의 BPE와 TF-IDF로 특징 만들기 / 찍기와 선형 모델로 기준 성능 정하기 / 다층 퍼셉트론과 과적합 / 드롭아웃과 조기 종료 / 시험 성적 기록 / 가중치와 오답 들여다보기 |
+
+> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
+>
+> 01과 02는 CPU에서 30초 안쪽, 03은 CPU에서 10분 안쪽으로 끝까지 실행됩니다. 03은 1.2에서 만든 BPE를 [`llmstudy`](../../llmstudy/tokenizer.py) 패키지에서 불러옵니다(저장소 최상위 폴더에서 `pip install -e .`, Colab에서는 노트북 첫머리의 설치 명령).
+
+## 그림
+
+이 장의 그림 1, 2, 5, 7, 10은 [`images/make_figures.py`](images/make_figures.py)가, 그림 3, 4, 6, 8은 노트북 01이, 그림 9는 노트북 03이 그립니다.
+
+## 새로 나오는 용어
+
+뉴런(Neuron) · 가중치(Weight) · 가중합(Weighted Sum) · 편향(Bias) · 매개변수(Parameter) · 활성화 함수(Activation Function) · 시그모이드(Sigmoid) · 퍼셉트론(Perceptron) · 은닉층(Hidden Layer) · 다층 퍼셉트론(Multi-Layer Perceptron, MLP) · tanh · ReLU · 로짓(Logit) · 소프트맥스(Softmax) · 손실 함수(Loss Function) · 평균 제곱 오차(Mean Squared Error, MSE) · 교차 엔트로피(Cross-Entropy) · 미분(Derivative) · 편미분(Partial Derivative) · 기울기(Gradient) · 경사 하강법(Gradient Descent) · 학습률(Learning Rate) · 하이퍼파라미터(Hyperparameter) · 계산 그래프(Computational Graph) · 순전파(Forward Pass) · 역전파(Backpropagation) · 연쇄 법칙(Chain Rule) · 수치 미분(Numerical Differentiation) · 결정 경계(Decision Boundary) · 텐서(Tensor) · 모양(Shape) · 자동 미분(Automatic Differentiation, Autograd) · 옵티마이저(Optimizer) · SGD(Stochastic Gradient Descent) · Adam · 미니배치(Mini-batch) · 에포크(Epoch) · 정확도(Accuracy) · 과적합(Overfitting) · 드롭아웃(Dropout) · 조기 종료(Early Stopping) · 기준 성능(Baseline) · 데이터 누수(Data Leakage) · 로지스틱 회귀(Logistic Regression)
+
+> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.

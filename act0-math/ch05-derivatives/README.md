@@ -290,26 +290,6 @@ $`w = 0, b = 0`$에서 학습률 0.0015로 출발하자, 첫 걸음에 $`w`$가 
 | ③ | $`\theta \leftarrow \theta - \eta \frac{dL}{d\theta}`$ | 기울기의 반대로 학습률만큼 한 걸음 |
 | ④ | $`\frac{dy}{dx} = \frac{dy}{du} \times \frac{du}{dx}`$ | 이어 붙이면 변화율은 곱해진다(역전파) |
 
-## 실습 노트북
-
-| 노트북 | 종류 | 내용 |
-|---|---|---|
-| [01_lab_derivatives.ipynb](01_lab_derivatives.ipynb) | 실험 | **기울기를 재고, 언덕을 내려가기** — 할선에서 접선으로, $`h`$가 너무 작을 때 / 미분 규칙을 수치 미분으로 확인 / 울타리 문제 / 학습률 네 가지로 경사 하강법 / 편미분, 16방향 실험, 2차원 지그재그 / 연쇄 법칙과 기울기 소실(시그모이드, tanh, ReLU) / 섭씨·화씨 공식 찾기 |
-
-> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
->
-> CPU에서 몇 초면 끝납니다. 노트북의 6~7절은 PyTorch의 자동 미분을 씁니다.
-
-## 그림
-
-이 장의 그림 1~8은 [`images/make_figures.py`](images/make_figures.py)가, 그림 9~12는 노트북 01이 그립니다. 그림 1의 언덕은 골짜기 두 개를 보이려고 만든 함수입니다.
-
-## 새로 나오는 용어
-
-변화율(Rate of Change) · 할선(Secant Line) · 접선(Tangent Line) · 미분(Derivative) · 수치 미분(Numerical Differentiation) · 선형 근사(Linear Approximation) · 도함수(Derivative Function) · 극솟값(Local Minimum) · 경사 하강법(Gradient Descent) · 학습률(Learning Rate) · 편미분(Partial Derivative) · 기울기(Gradient) · 등고선(Contour Line) · 연쇄 법칙(Chain Rule) · 역전파(Backpropagation) · 기울기 소실(Vanishing Gradient) · 잔차 연결(Residual Connection)
-
-> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
-
 ## 스스로 확인하기
 
 1. $`y = -3x + 2`$의 기울기는 얼마인가요? $`x`$가 2만큼 늘면 $`y`$는 얼마나 변하나요?
@@ -342,3 +322,23 @@ $`w = 0, b = 0`$에서 학습률 0.0015로 출발하자, 첫 걸음에 $`w`$가 
 이 장에서는 손실이라는 언덕이 이미 있다고 보고 내려가는 법을 배웠습니다. 그런데 언어 모델의 손실은 대개 '정답 단어에 준 **확률**'로 만듭니다(1.3의 교차 엔트로피). 실제 학습에서 데이터를 **무작위로** 골라 미니배치를 만드는 것도, 글을 지을 때 다음 단어를 **뽑는** 것도 확률입니다. 다음 장에서는 경우의 수와 확률에서 출발해, 조건부 확률, 평균과 분산, 정규 분포, 샘플링을 배웁니다.
 
 → 다음: [0.6 가능성을 세는 법 — 확률과 통계](../ch06-probability/README.md)
+
+## 실습 노트북
+
+| 노트북 | 종류 | 내용 |
+|---|---|---|
+| [01_lab_derivatives.ipynb](01_lab_derivatives.ipynb) | 실험 | **기울기를 재고, 언덕을 내려가기** — 할선에서 접선으로, $`h`$가 너무 작을 때 / 미분 규칙을 수치 미분으로 확인 / 울타리 문제 / 학습률 네 가지로 경사 하강법 / 편미분, 16방향 실험, 2차원 지그재그 / 연쇄 법칙과 기울기 소실(시그모이드, tanh, ReLU) / 섭씨·화씨 공식 찾기 |
+
+> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
+>
+> CPU에서 몇 초면 끝납니다. 노트북의 6~7절은 PyTorch의 자동 미분을 씁니다.
+
+## 그림
+
+이 장의 그림 1~8은 [`images/make_figures.py`](images/make_figures.py)가, 그림 9~12는 노트북 01이 그립니다. 그림 1의 언덕은 골짜기 두 개를 보이려고 만든 함수입니다.
+
+## 새로 나오는 용어
+
+변화율(Rate of Change) · 할선(Secant Line) · 접선(Tangent Line) · 미분(Derivative) · 수치 미분(Numerical Differentiation) · 선형 근사(Linear Approximation) · 도함수(Derivative Function) · 극솟값(Local Minimum) · 경사 하강법(Gradient Descent) · 학습률(Learning Rate) · 편미분(Partial Derivative) · 기울기(Gradient) · 등고선(Contour Line) · 연쇄 법칙(Chain Rule) · 역전파(Backpropagation) · 기울기 소실(Vanishing Gradient) · 잔차 연결(Residual Connection)
+
+> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.

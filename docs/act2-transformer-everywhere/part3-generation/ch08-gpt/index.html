@@ -5925,50 +5925,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#핵심-논문과-자료" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        핵심 논문과 자료
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6255,7 +6211,38 @@ V^{(p)} = \text{smallest } V' \subseteq V \;\text{ s.t. }\; \sum_{x \in V'} P(x 
 </tr>
 </tbody>
 </table>
-<h2 id="핵심-논문과-자료">핵심 논문과 자료<a class="headerlink" href="#핵심-논문과-자료" title="Permanent link">&para;</a></h2>
+<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
+<ol>
+<li>1.10의 디코더 블록과 미니 GPT의 블록은 무엇이 같고 무엇이 다른가요? 인과 마스크를 빼고 학습하면 무슨 일이 생길까요?</li>
+<li>수식 ④의 예에서 점수가 (2, 1, 0)일 때, 온도 0.5와 2에서 3등 토큰이 뽑힐 확률은 각각 몇 배 차이 나나요?</li>
+<li>다음 토큰의 확률이 (0.5, 0.3, 0.1, 0.05, 0.05)일 때, top-k(k = 2)와 top-p(p = 0.85)는 각각 후보를 몇 개 남기나요?</li>
+<li>매개변수 10억 개짜리 모델의 컴퓨트 최적 학습 토큰 수와 학습 계산량은 얼마인가요?</li>
+<li>실습 03에서 예시 없이는 한국어 낱말을 하나도 영어로 옮기지 못하던 모델이, 예시 한 줄을 보여 주자 절반 넘게 옮겼습니다. 모델의 매개변수는 하나도 바뀌지 않았는데, 무엇이 달라졌기 때문일까요?</li>
+</ol>
+<details markdown="1">
+<summary>답 보기</summary>
+
+<ol>
+<li>같은 것은 마스크드 셀프 어텐션과 피드포워드, 잔차 연결과 층 정규화입니다. 다른 것은 인코더를 보는 크로스 어텐션이 없다는 것입니다. 인과 마스크를 빼면 자리마다 뒤의 글자, 곧 정답을 볼 수 있으므로 모델은 '바로 다음 칸을 베끼기'만 배워 학습 손실은 0 가까이 내려가지만, 실제로 글을 쓸 때는 뒤의 글자가 없으니 전혀 쓰지 못합니다.</li>
+<li>3등의 확률이 온도 0.5에서 0.02, 온도 2에서 0.19이므로 열 배 가까이 차이 납니다. 온도는 꼬리의 토큰이 뽑힐 기회를 크게 바꿉니다.</li>
+<li>top-k는 늘 2개(0.5, 0.3)입니다. top-p는 누적 합이 0.5, 0.8, 0.9이므로 0.85를 처음 넘는 3개까지 남깁니다.</li>
+<li><span class="arithmatex">\(D_{\text{opt}} \approx 20 \times 10^9 = 2 \times 10^{10}\)</span>, 곧 토큰 200억 개입니다. 계산량은 <span class="arithmatex">\(6 \times 10^9 \times 2 \times 10^{10} = 1.2 \times 10^{20}\)</span>번입니다.</li>
+<li>달라진 것은 입력, 곧 문맥입니다. <code>고양이 → cat</code> 같은 예시가 '화살표 앞의 한국어 낱말을 뒤에 영어로 옮겨 쓴다'는 형식을 보여 주고, 모델은 다음 토큰 맞히기로 배운 대로 그 꼴을 이어 씁니다. 학습(매개변수 갱신) 없이 문맥만으로 과제에 맞춰지는 것이 문맥 내 학습입니다. 다만 감정 맞히기처럼 판단이 필요한 과제는 예시를 늘려도 조금만 나아졌습니다. 이 능력은 모델이 클수록 뚜렷해집니다.</li>
+</ol>
+</details>
+<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
+<blockquote>
+<ul>
+<li><strong>이 장이 푼 문제</strong>: 다음 토큰 맞히기를 키운다 → 미니 GPT로 글을 쓰고(디코딩 전략), 키울수록 나아지며(스케일링 법칙), 예시만 보여 줘도 과제를 푼다(문맥 내 학습)</li>
+<li><strong>남은 문제</strong>: 오늘날 LLM은 부품이 다르고, 기본 모델은 이어 쓰기만 한다. 질문에 답하는 조수가 아니다</li>
+<li><strong>다음 장의 해법</strong>: 2.9 현대 트랜스포머: 무엇이 왜 바뀌었는지 부품을 하나씩 해부한다</li>
+</ul>
+</blockquote>
+<p>이 장의 미니 GPT는 2019년 GPT-2의 모양을 따랐습니다. 그런데 실습 03의 Qwen2.5를 들여다보면 부품이 꽤 다릅니다. 위치 임베딩 대신 회전으로 위치를 넣고(RoPE), 층 정규화 대신 RMSNorm을, ReLU 대신 SwiGLU를 쓰고, 키와 값을 여러 헤드가 나눠 씁니다. 뼈대는 그대로인데 무엇이 왜 바뀌었을까요? 그리고 Qwen2.5 기본 모델은 이어 쓰기만 할 뿐 '질문에 답하는' 조수는 아닙니다. 다음 장에서 오늘날 LLM의 부품을 해부하고, 2.10에서 조수로 다듬는 법을 배웁니다.</p>
+<p>→ 다음: <a href="../ch09-modern-llm-architecture/">2.9 오늘날의 LLM은 어떻게 생겼나 — 현대 트랜스포머 해부</a></p>
+<hr />
+<details class="appendix">
+<summary>핵심 논문과 자료</summary>
 <ul>
 <li><strong>Brown et al. (2020)</strong>. <a href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners</a>. <em>NeurIPS 2020</em>. — GPT-3. 1,750억 매개변수와 문맥 내 학습(퓨샷)</li>
 <li><strong>Radford, Narasimhan, Salimans &amp; Sutskever (2018)</strong>. <a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf">Improving Language Understanding by Generative Pre-Training</a>. <em>OpenAI 기술 보고서</em>. — GPT-1. 트랜스포머 디코더 사전학습 + 미세조정</li>
@@ -6270,7 +6257,9 @@ V^{(p)} = \text{smallest } V' \subseteq V \;\text{ s.t. }\; \sum_{x \in V'} P(x 
 <blockquote>
 <p>전체 논문을 연도순으로 보려면 <a href="../../../PAPERS/">논문 계보</a>를 참고하세요.</p>
 </blockquote>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
+</details>
+<details class="appendix">
+<summary>실습 노트북</summary>
 <table>
 <thead>
 <tr>
@@ -6301,41 +6290,18 @@ V^{(p)} = \text{smallest } V' \subseteq V \;\text{ s.t. }\; \sum_{x \in V'} P(x 
 <p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
 <p>CPU에서 01은 22분 남짓(학습 19분), 02는 18분 남짓, 03은 18분 남짓 걸립니다. 01과 02는 NSMC(20MB 남짓)를 처음 한 번 내려받습니다(1막에서 이미 했다면 건너뜁니다). 03은 Qwen2.5-0.5B의 가중치(1GB 남짓)를 처음 한 번 내려받습니다. 만든 함수와 모델은 <code>llmstudy/gpt.py</code>에 담아 두었고, 2.9에서 현대식 부품으로 고쳐 씁니다.</p>
 </blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
+</details>
+<details class="appendix">
+<summary>그림</summary>
 <p>이 장의 그림 1~5는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/part3-generation/ch08-gpt/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6은 노트북 01이, 그림 7은 노트북 02가, 그림 8은 노트북 03이 그립니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
 <p>가중치 묶기(Weight Tying) · 문맥 길이(Context Length) · 퓨샷(Few-shot) · 문맥 내 학습(In-Context Learning) · 거듭제곱 법칙(Power Law) · 컴퓨트 최적(Compute-Optimal) · 디코딩 전략(Decoding Strategy) · top-k 샘플링(Top-k Sampling) · top-p 샘플링(Top-p (Nucleus) Sampling)</p>
 <blockquote>
 <p>쉬운 설명은 <a href="../../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
 </blockquote>
-<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
-<ol>
-<li>1.10의 디코더 블록과 미니 GPT의 블록은 무엇이 같고 무엇이 다른가요? 인과 마스크를 빼고 학습하면 무슨 일이 생길까요?</li>
-<li>수식 ④의 예에서 점수가 (2, 1, 0)일 때, 온도 0.5와 2에서 3등 토큰이 뽑힐 확률은 각각 몇 배 차이 나나요?</li>
-<li>다음 토큰의 확률이 (0.5, 0.3, 0.1, 0.05, 0.05)일 때, top-k(k = 2)와 top-p(p = 0.85)는 각각 후보를 몇 개 남기나요?</li>
-<li>매개변수 10억 개짜리 모델의 컴퓨트 최적 학습 토큰 수와 학습 계산량은 얼마인가요?</li>
-<li>실습 03에서 예시 없이는 한국어 낱말을 하나도 영어로 옮기지 못하던 모델이, 예시 한 줄을 보여 주자 절반 넘게 옮겼습니다. 모델의 매개변수는 하나도 바뀌지 않았는데, 무엇이 달라졌기 때문일까요?</li>
-</ol>
-<details>
-<summary>답 보기</summary>
-<ol>
-<li>같은 것은 마스크드 셀프 어텐션과 피드포워드, 잔차 연결과 층 정규화입니다. 다른 것은 인코더를 보는 크로스 어텐션이 없다는 것입니다. 인과 마스크를 빼면 자리마다 뒤의 글자, 곧 정답을 볼 수 있으므로 모델은 '바로 다음 칸을 베끼기'만 배워 학습 손실은 0 가까이 내려가지만, 실제로 글을 쓸 때는 뒤의 글자가 없으니 전혀 쓰지 못합니다.</li>
-<li>3등의 확률이 온도 0.5에서 0.02, 온도 2에서 0.19이므로 열 배 가까이 차이 납니다. 온도는 꼬리의 토큰이 뽑힐 기회를 크게 바꿉니다.</li>
-<li>top-k는 늘 2개(0.5, 0.3)입니다. top-p는 누적 합이 0.5, 0.8, 0.9이므로 0.85를 처음 넘는 3개까지 남깁니다.</li>
-<li><span class="arithmatex">\(D_{\text{opt}} \approx 20 \times 10^9 = 2 \times 10^{10}\)</span>, 곧 토큰 200억 개입니다. 계산량은 <span class="arithmatex">\(6 \times 10^9 \times 2 \times 10^{10} = 1.2 \times 10^{20}\)</span>번입니다.</li>
-<li>달라진 것은 입력, 곧 문맥입니다. <code>고양이 → cat</code> 같은 예시가 '화살표 앞의 한국어 낱말을 뒤에 영어로 옮겨 쓴다'는 형식을 보여 주고, 모델은 다음 토큰 맞히기로 배운 대로 그 꼴을 이어 씁니다. 학습(매개변수 갱신) 없이 문맥만으로 과제에 맞춰지는 것이 문맥 내 학습입니다. 다만 감정 맞히기처럼 판단이 필요한 과제는 예시를 늘려도 조금만 나아졌습니다. 이 능력은 모델이 클수록 뚜렷해집니다.</li>
-</ol>
 </details>
-<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
-<blockquote>
-<ul>
-<li><strong>이 장이 푼 문제</strong>: 다음 토큰 맞히기를 키운다 → 미니 GPT로 글을 쓰고(디코딩 전략), 키울수록 나아지며(스케일링 법칙), 예시만 보여 줘도 과제를 푼다(문맥 내 학습)</li>
-<li><strong>남은 문제</strong>: 오늘날 LLM은 부품이 다르고, 기본 모델은 이어 쓰기만 한다. 질문에 답하는 조수가 아니다</li>
-<li><strong>다음 장의 해법</strong>: 2.9 현대 트랜스포머: 무엇이 왜 바뀌었는지 부품을 하나씩 해부한다</li>
-</ul>
-</blockquote>
-<p>이 장의 미니 GPT는 2019년 GPT-2의 모양을 따랐습니다. 그런데 실습 03의 Qwen2.5를 들여다보면 부품이 꽤 다릅니다. 위치 임베딩 대신 회전으로 위치를 넣고(RoPE), 층 정규화 대신 RMSNorm을, ReLU 대신 SwiGLU를 쓰고, 키와 값을 여러 헤드가 나눠 씁니다. 뼈대는 그대로인데 무엇이 왜 바뀌었을까요? 그리고 Qwen2.5 기본 모델은 이어 쓰기만 할 뿐 '질문에 답하는' 조수는 아닙니다. 다음 장에서 오늘날 LLM의 부품을 해부하고, 2.10에서 조수로 다듬는 법을 배웁니다.</p>
-<p>→ 다음: <a href="../ch09-modern-llm-architecture/">2.9 오늘날의 LLM은 어떻게 생겼나 — 현대 트랜스포머 해부</a></p>
 
 
 

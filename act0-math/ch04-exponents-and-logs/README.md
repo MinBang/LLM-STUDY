@@ -300,26 +300,6 @@ torch.finfo(torch.bfloat16)      # 범위(max, tiny)와 정밀도(eps)
 | ③ | $`p_i = e^{z_i / T} / \sum_j e^{z_j / T}`$ | 점수를 확률로. 온도가 낮으면 쏠리고 높으면 퍼진다 |
 | ④ | $`x = (-1)^{s} \times (1.m)_2 \times 2^{\,e - \text{bias}}`$ | 컴퓨터 속의 실수. 지수 칸은 범위, 가수 칸은 정밀도 |
 
-## 실습 노트북
-
-| 노트북 | 종류 | 내용 |
-|---|---|---|
-| [01_lab_exp_log.ipynb](01_lab_exp_log.ipynb) | 실험 | **접고, 세고, 줄이고, 담기** — 종이 접기와 $`\log_2`$ / 지수법칙과 로그의 법칙, 자릿수 세기 / 이자를 나눠 붙여 e 만나기 / 행성의 거리와 공전 주기를 로그-로그 그래프로 / 언더플로와 로그 확률, 퍼플렉서티 / 소프트맥스와 온도, 오버플로 / float32·float16·bfloat16 비교 |
-
-> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
->
-> CPU에서 몇 초면 끝납니다. 노트북의 7절은 PyTorch를 씁니다.
-
-## 그림
-
-이 장의 그림 1~7은 [`images/make_figures.py`](images/make_figures.py)가, 그림 8과 9는 노트북 01이 그립니다. 그림 3의 모델 크기는 각 논문이 밝힌 매개변수 수이고, 미니 GPT는 2.8 실습 01의 값입니다. 그림 8의 행성 자료는 태양까지의 평균 거리와 공전 주기를 널리 알려진 값으로 적은 것입니다.
-
-## 새로 나오는 용어
-
-거듭제곱(Power) · 지수(Exponent) · 지수 함수(Exponential Function) · 로그(Logarithm) · 로그 눈금(Log Scale) · 로그-로그 그래프(Log-log Plot) · 거듭제곱 법칙(Power Law) · 자연상수(Euler's Number) · 자연로그(Natural Logarithm) · 로그 확률(Log Probability) · 언더플로(Underflow) · 퍼플렉서티(Perplexity) · 기하평균(Geometric Mean) · 로짓(Logit) · 소프트맥스(Softmax) · 온도(Temperature) · 오버플로(Overflow) · 시그모이드(Sigmoid) · 부동소수점(Floating Point) · 가수(Mantissa) · bfloat16 · 혼합 정밀도(Mixed Precision)
-
-> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
-
 ## 스스로 확인하기
 
 1. $`2^{10}`$, $`2^{-2}`$, $`9^{0.5}`$를 계산하세요.
@@ -352,3 +332,23 @@ torch.finfo(torch.bfloat16)      # 범위(max, tiny)와 정밀도(eps)
 6절에서 $`e^x`$는 그래프의 기울기가 자기 값과 같은 함수라고 했습니다. 그런데 곡선의 '기울기'란 정확히 무엇일까요? 1.3에서 신경망은 손실이라는 언덕의 기울기를 따라 한 걸음씩 내려가며 배웁니다. 다음 장에서는 곡선의 기울기를 재는 미분과, 그 기울기로 언덕을 내려가는 경사 하강법을 배웁니다.
 
 → 다음: [0.5 언덕을 내려가는 법 — 미분과 경사 하강법](../ch05-derivatives/README.md)
+
+## 실습 노트북
+
+| 노트북 | 종류 | 내용 |
+|---|---|---|
+| [01_lab_exp_log.ipynb](01_lab_exp_log.ipynb) | 실험 | **접고, 세고, 줄이고, 담기** — 종이 접기와 $`\log_2`$ / 지수법칙과 로그의 법칙, 자릿수 세기 / 이자를 나눠 붙여 e 만나기 / 행성의 거리와 공전 주기를 로그-로그 그래프로 / 언더플로와 로그 확률, 퍼플렉서티 / 소프트맥스와 온도, 오버플로 / float32·float16·bfloat16 비교 |
+
+> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
+>
+> CPU에서 몇 초면 끝납니다. 노트북의 7절은 PyTorch를 씁니다.
+
+## 그림
+
+이 장의 그림 1~7은 [`images/make_figures.py`](images/make_figures.py)가, 그림 8과 9는 노트북 01이 그립니다. 그림 3의 모델 크기는 각 논문이 밝힌 매개변수 수이고, 미니 GPT는 2.8 실습 01의 값입니다. 그림 8의 행성 자료는 태양까지의 평균 거리와 공전 주기를 널리 알려진 값으로 적은 것입니다.
+
+## 새로 나오는 용어
+
+거듭제곱(Power) · 지수(Exponent) · 지수 함수(Exponential Function) · 로그(Logarithm) · 로그 눈금(Log Scale) · 로그-로그 그래프(Log-log Plot) · 거듭제곱 법칙(Power Law) · 자연상수(Euler's Number) · 자연로그(Natural Logarithm) · 로그 확률(Log Probability) · 언더플로(Underflow) · 퍼플렉서티(Perplexity) · 기하평균(Geometric Mean) · 로짓(Logit) · 소프트맥스(Softmax) · 온도(Temperature) · 오버플로(Overflow) · 시그모이드(Sigmoid) · 부동소수점(Floating Point) · 가수(Mantissa) · bfloat16 · 혼합 정밀도(Mixed Precision)
+
+> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.

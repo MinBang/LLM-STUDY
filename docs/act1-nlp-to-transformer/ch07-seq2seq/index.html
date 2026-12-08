@@ -5952,50 +5952,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#핵심-논문과-자료" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        핵심 논문과 자료
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6667,56 +6623,6 @@ L = -\frac{1}{|\mathbf{y}|} \sum_{t=1}^{|\mathbf{y}|} \log P(y_t \mid y_{&lt;t},
 </tr>
 </tbody>
 </table>
-<h2 id="핵심-논문과-자료">핵심 논문과 자료<a class="headerlink" href="#핵심-논문과-자료" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Papineni, Roukos, Ward &amp; Zhu (2002)</strong>. <a href="https://aclanthology.org/P02-1040/">BLEU: a Method for Automatic Evaluation of Machine Translation</a>. <em>ACL 2002</em>. — n-gram 정밀도와 간결성 벌점으로 번역을 자동 채점하는 BLEU</li>
-<li><strong>Koehn, Och &amp; Marcu (2003)</strong>. <a href="https://aclanthology.org/N03-1017/">Statistical Phrase-Based Translation</a>. <em>NAACL 2003</em>. — 구 단위로 옮기는 통계적 기계 번역. 신경망 번역 이전의 주류</li>
-<li><strong>Kalchbrenner &amp; Blunsom (2013)</strong>. <a href="https://aclanthology.org/D13-1176/">Recurrent Continuous Translation Models</a>. <em>EMNLP 2013</em>. — 신경망만으로 번역하는 초기 시도</li>
-<li><strong>Cho, van Merriënboer, Gulcehre, Bahdanau, Bougares, Schwenk &amp; Bengio (2014)</strong>. <a href="https://arxiv.org/abs/1406.1078">Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation</a>. <em>EMNLP 2014</em>. — GRU와 RNN 인코더-디코더 제안. 문맥 벡터를 디코더의 매 시점에 넣음</li>
-<li><strong>Cho, van Merriënboer, Bahdanau &amp; Bengio (2014b)</strong>. <a href="https://arxiv.org/abs/1409.1259">On the Properties of Neural Machine Translation: Encoder–Decoder Approaches</a>. <em>SSST-8</em>. — 인코더-디코더 번역의 성능이 문장이 길어질수록 빠르게 떨어짐을 보임</li>
-<li><strong>Sutskever, Vinyals &amp; Le (2014)</strong>. <a href="https://arxiv.org/abs/1409.3215">Sequence to Sequence Learning with Neural Networks</a>. <em>NeurIPS 2014</em>. — LSTM 인코더-디코더(Seq2Seq)로 통계적 번역을 넘음. 원문을 거꾸로 넣는 요령</li>
-<li><strong>Bengio, Vinyals, Jaitly &amp; Shazeer (2015)</strong>. <a href="https://arxiv.org/abs/1506.03099">Scheduled Sampling for Sequence Prediction with Recurrent Neural Networks</a>. <em>NeurIPS 2015</em>. — 학습 중 정답 대신 모델의 출력을 점점 더 넣어 노출 편향을 줄이는 예정 샘플링</li>
-<li><strong>Ranzato, Chopra, Auli &amp; Zaremba (2015)</strong>. <a href="https://arxiv.org/abs/1511.06732">Sequence Level Training with Recurrent Neural Networks</a>. <em>ICLR 2016</em>. — 학습과 생성의 차이를 '노출 편향'이라 이름 붙이고, 문장 단위 점수로 학습하는 방법을 제안</li>
-<li><strong>Wu et al. (2016)</strong>. <a href="https://arxiv.org/abs/1609.08144">Google's Neural Machine Translation System: Bridging the Gap between Human and Machine Translation</a>. <em>arXiv</em>. — 구글 번역을 신경망 번역으로 바꾼 GNMT. 어텐션, 8층 LSTM, 길이 보정을 쓴 빔 서치</li>
-<li><strong>Park, Hong &amp; Cha (2016)</strong>. <a href="https://aclanthology.org/Y16-2002/">Korean Language Resources for Everyone</a>. <em>PACLIC 30</em>. — 실습 01에서 내려받는 한영 뉴스 병렬 말뭉치를 공개</li>
-<li><strong>Post (2018)</strong>. <a href="https://aclanthology.org/W18-6319/">A Call for Clarity in Reporting BLEU Scores</a>. <em>WMT 2018</em>. — 같은 번역도 설정에 따라 BLEU가 달라지는 문제를 지적하고 표준 도구 sacrebleu를 내놓음</li>
-</ul>
-<blockquote>
-<p>전체 논문을 연도순으로 보려면 <a href="../../PAPERS/">논문 계보</a>를 참고하세요.</p>
-</blockquote>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>노트북</th>
-<th>종류</th>
-<th>내용</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="01_build_seq2seq/">01_build_seq2seq.ipynb</a></td>
-<td>만들기</td>
-<td><strong>Seq2Seq 번역 모델 직접 만들기 (관통 과제 '한영 번역' 1회차)</strong> — 진짜 뉴스 병렬 말뭉치 걸러 보기 / 연습용 한영 말뭉치와 BPE / GRU 인코더와 디코더 / 티처 포싱 학습 / 그리디 디코딩과 노출 편향 실험 / 빔 서치 / BLEU 직접 구현과 sacrebleu 비교 / 절 수별 성적 / 두 문장</td>
-</tr>
-<tr>
-<td><a href="02_lab_bottleneck/">02_lab_bottleneck.ipynb</a></td>
-<td>실험</td>
-<td><strong>고정 길이 벡터 병목 관찰하기</strong> — 절 수와 원문 길이에 따른 BLEU / 이름 하나를 바꿔 문맥 벡터 재기 / 번역문에서 사라지는 이름 / 문맥 벡터 크기 바꿔 보기</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>01은 CPU에서 12~15분(학습 10분 정도), 02는 10분 안팎(학습 두 번)으로 끝까지 실행됩니다. 01은 뉴스 말뭉치(9MB 정도)를 내려받고, 02는 01이 저장한 모델과 토크나이저를 불러오므로 01을 먼저 실행하세요. 연습용 말뭉치는 내려받지 않고 실행할 때마다 똑같이 만들어집니다.</p>
-</blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~5는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act1-nlp-to-transformer/ch07-seq2seq/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6은 노트북 01이, 그림 7~9는 노트북 02가 그립니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>기계 번역(Machine Translation) · 병렬 말뭉치(Parallel Corpus) · 통계적 기계 번역(Statistical Machine Translation, SMT) · 시퀀스-투-시퀀스(Sequence-to-Sequence, Seq2Seq) · 인코더(Encoder) · 디코더(Decoder) · 문맥 벡터(Context Vector) · 조건부 언어 모델(Conditional Language Model) · 티처 포싱(Teacher Forcing) · 노출 편향(Exposure Bias) · 예정 샘플링(Scheduled Sampling) · 그리디 디코딩(Greedy Decoding) · 빔 서치(Beam Search) · 빔 크기(Beam Size) · 길이 보정(Length Normalization) · BLEU(Bilingual Evaluation Understudy) · 정밀도(Precision) · 간결성 벌점(Brevity Penalty) · 기하평균(Geometric Mean) · 병목(Bottleneck)</p>
-<blockquote>
-<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
-</blockquote>
 <h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
 <ol>
 <li>디코더의 입력이 <code>[BOS] i love you</code>라면 정답(<code>Y_out</code>)은 무엇일까요? 정답 끝에 [EOS]를 붙이지 않고 학습하면 번역할 때 어떤 일이 생길까요?</li>
@@ -6747,6 +6653,65 @@ L = -\frac{1}{|\mathbf{y}|} \sum_{t=1}^{|\mathbf{y}|} \log P(y_t \mid y_{&lt;t},
 <p>남은 문제는 이 장의 제목 그대로 '문장을 문장으로' 옮기는 길목에 있습니다. 원문이 아무리 길어도 디코더에게 가는 길은 256개의 수 하나뿐입니다. 실습 02에서 본 것처럼 <span class="arithmatex">\(\mathbf{c}\)</span>에는 원문의 내용이 담겨 있지만, 디코더는 메모 한 장에서 지금 옮길 대목을 스스로 찾아 가며 써야 하고, 번역문이 길어질수록 이 일에 실패합니다. 메모지를 키우면 나아지지만, 크기는 문장 길이를 모른 채 미리 정해야 하고 길이에 따른 하락은 남습니다.</p>
 <p>비유의 통역사가 메모지 한 장에 모두 눌러 담는 대신, 어절을 들을 때마다 <strong>메모를 한 장씩</strong> 적어 두었다가 모두 펼쳐 놓고 통역하면 어떨까요? 영어 단어를 하나 말할 때마다 지금 옮길 대목의 메모를 골라 보는 것입니다. 2014년, 몬트리올 대학의 바다나우(Bahdanau), 조경현, 벤지오(Bengio)가 바로 이 생각을 신경망으로 옮겼습니다. 디코더가 단어를 하나 쓸 때마다 인코더가 버렸던 시점별 메모 <span class="arithmatex">\(\mathbf{h}_1, \dots, \mathbf{h}_T\)</span>를 모두 다시 보고, 그중 지금 필요한 곳에 무게를 싣는 것입니다. 이것이 <strong>어텐션</strong>입니다. 1.8에서는 이 장의 모델에 어텐션을 더해 관통 과제 2회차에 도전하고, 긴 문장에서 무너지던 번역이 살아나는지 확인합니다.</p>
 <p>→ 다음: <a href="../ch08-attention/">1.8 어디를 볼 것인가 — 어텐션</a></p>
+<hr />
+<details class="appendix">
+<summary>핵심 논문과 자료</summary>
+<ul>
+<li><strong>Papineni, Roukos, Ward &amp; Zhu (2002)</strong>. <a href="https://aclanthology.org/P02-1040/">BLEU: a Method for Automatic Evaluation of Machine Translation</a>. <em>ACL 2002</em>. — n-gram 정밀도와 간결성 벌점으로 번역을 자동 채점하는 BLEU</li>
+<li><strong>Koehn, Och &amp; Marcu (2003)</strong>. <a href="https://aclanthology.org/N03-1017/">Statistical Phrase-Based Translation</a>. <em>NAACL 2003</em>. — 구 단위로 옮기는 통계적 기계 번역. 신경망 번역 이전의 주류</li>
+<li><strong>Kalchbrenner &amp; Blunsom (2013)</strong>. <a href="https://aclanthology.org/D13-1176/">Recurrent Continuous Translation Models</a>. <em>EMNLP 2013</em>. — 신경망만으로 번역하는 초기 시도</li>
+<li><strong>Cho, van Merriënboer, Gulcehre, Bahdanau, Bougares, Schwenk &amp; Bengio (2014)</strong>. <a href="https://arxiv.org/abs/1406.1078">Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation</a>. <em>EMNLP 2014</em>. — GRU와 RNN 인코더-디코더 제안. 문맥 벡터를 디코더의 매 시점에 넣음</li>
+<li><strong>Cho, van Merriënboer, Bahdanau &amp; Bengio (2014b)</strong>. <a href="https://arxiv.org/abs/1409.1259">On the Properties of Neural Machine Translation: Encoder–Decoder Approaches</a>. <em>SSST-8</em>. — 인코더-디코더 번역의 성능이 문장이 길어질수록 빠르게 떨어짐을 보임</li>
+<li><strong>Sutskever, Vinyals &amp; Le (2014)</strong>. <a href="https://arxiv.org/abs/1409.3215">Sequence to Sequence Learning with Neural Networks</a>. <em>NeurIPS 2014</em>. — LSTM 인코더-디코더(Seq2Seq)로 통계적 번역을 넘음. 원문을 거꾸로 넣는 요령</li>
+<li><strong>Bengio, Vinyals, Jaitly &amp; Shazeer (2015)</strong>. <a href="https://arxiv.org/abs/1506.03099">Scheduled Sampling for Sequence Prediction with Recurrent Neural Networks</a>. <em>NeurIPS 2015</em>. — 학습 중 정답 대신 모델의 출력을 점점 더 넣어 노출 편향을 줄이는 예정 샘플링</li>
+<li><strong>Ranzato, Chopra, Auli &amp; Zaremba (2015)</strong>. <a href="https://arxiv.org/abs/1511.06732">Sequence Level Training with Recurrent Neural Networks</a>. <em>ICLR 2016</em>. — 학습과 생성의 차이를 '노출 편향'이라 이름 붙이고, 문장 단위 점수로 학습하는 방법을 제안</li>
+<li><strong>Wu et al. (2016)</strong>. <a href="https://arxiv.org/abs/1609.08144">Google's Neural Machine Translation System: Bridging the Gap between Human and Machine Translation</a>. <em>arXiv</em>. — 구글 번역을 신경망 번역으로 바꾼 GNMT. 어텐션, 8층 LSTM, 길이 보정을 쓴 빔 서치</li>
+<li><strong>Park, Hong &amp; Cha (2016)</strong>. <a href="https://aclanthology.org/Y16-2002/">Korean Language Resources for Everyone</a>. <em>PACLIC 30</em>. — 실습 01에서 내려받는 한영 뉴스 병렬 말뭉치를 공개</li>
+<li><strong>Post (2018)</strong>. <a href="https://aclanthology.org/W18-6319/">A Call for Clarity in Reporting BLEU Scores</a>. <em>WMT 2018</em>. — 같은 번역도 설정에 따라 BLEU가 달라지는 문제를 지적하고 표준 도구 sacrebleu를 내놓음</li>
+</ul>
+<blockquote>
+<p>전체 논문을 연도순으로 보려면 <a href="../../PAPERS/">논문 계보</a>를 참고하세요.</p>
+</blockquote>
+</details>
+<details class="appendix">
+<summary>실습 노트북</summary>
+<table>
+<thead>
+<tr>
+<th>노트북</th>
+<th>종류</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01_build_seq2seq/">01_build_seq2seq.ipynb</a></td>
+<td>만들기</td>
+<td><strong>Seq2Seq 번역 모델 직접 만들기 (관통 과제 '한영 번역' 1회차)</strong> — 진짜 뉴스 병렬 말뭉치 걸러 보기 / 연습용 한영 말뭉치와 BPE / GRU 인코더와 디코더 / 티처 포싱 학습 / 그리디 디코딩과 노출 편향 실험 / 빔 서치 / BLEU 직접 구현과 sacrebleu 비교 / 절 수별 성적 / 두 문장</td>
+</tr>
+<tr>
+<td><a href="02_lab_bottleneck/">02_lab_bottleneck.ipynb</a></td>
+<td>실험</td>
+<td><strong>고정 길이 벡터 병목 관찰하기</strong> — 절 수와 원문 길이에 따른 BLEU / 이름 하나를 바꿔 문맥 벡터 재기 / 번역문에서 사라지는 이름 / 문맥 벡터 크기 바꿔 보기</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
+<p>01은 CPU에서 12~15분(학습 10분 정도), 02는 10분 안팎(학습 두 번)으로 끝까지 실행됩니다. 01은 뉴스 말뭉치(9MB 정도)를 내려받고, 02는 01이 저장한 모델과 토크나이저를 불러오므로 01을 먼저 실행하세요. 연습용 말뭉치는 내려받지 않고 실행할 때마다 똑같이 만들어집니다.</p>
+</blockquote>
+</details>
+<details class="appendix">
+<summary>그림</summary>
+<p>이 장의 그림 1~5는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act1-nlp-to-transformer/ch07-seq2seq/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6은 노트북 01이, 그림 7~9는 노트북 02가 그립니다.</p>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
+<p>기계 번역(Machine Translation) · 병렬 말뭉치(Parallel Corpus) · 통계적 기계 번역(Statistical Machine Translation, SMT) · 시퀀스-투-시퀀스(Sequence-to-Sequence, Seq2Seq) · 인코더(Encoder) · 디코더(Decoder) · 문맥 벡터(Context Vector) · 조건부 언어 모델(Conditional Language Model) · 티처 포싱(Teacher Forcing) · 노출 편향(Exposure Bias) · 예정 샘플링(Scheduled Sampling) · 그리디 디코딩(Greedy Decoding) · 빔 서치(Beam Search) · 빔 크기(Beam Size) · 길이 보정(Length Normalization) · BLEU(Bilingual Evaluation Understudy) · 정밀도(Precision) · 간결성 벌점(Brevity Penalty) · 기하평균(Geometric Mean) · 병목(Bottleneck)</p>
+<blockquote>
+<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
+</blockquote>
+</details>
 
 
 

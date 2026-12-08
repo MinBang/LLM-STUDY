@@ -5943,39 +5943,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6237,34 +6204,6 @@ R(\theta) = \begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \co
 </tr>
 </tbody>
 </table>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>노트북</th>
-<th>종류</th>
-<th>내용</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="01_lab_matrices/">01_lab_matrices.ipynb</a></td>
-<td>실험</td>
-<td><strong>행렬로 공간을 비틀고, 잇고, 누르기</strong> — 행렬 × 벡터를 두 가지로 / 숫자를 바꿔 모눈종이 비틀기 / 행렬 곱의 순서와 shape / 텐서, 전치, 어텐션 점수표 / <code>nn.Linear</code>와 행렬 / 거듭 곱하기 / 손글씨 7의 저랭크 근사</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>CPU에서 몇 초면 끝납니다. 노트북의 5절은 PyTorch, 7절은 MNIST를 씁니다.</p>
-</blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~9는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch03-matrices/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 10과 11은 노트북 01이 그립니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>행렬(Matrix) · 행과 열(Row and Column) · shape · 선형 변환(Linear Transformation) · 행렬 곱(Matrix Multiplication) · 텐서(Tensor) · 배치(Batch) · 전치(Transpose) · 회전 행렬(Rotation Matrix) · 랭크(Rank) · 외적(Outer Product) · 저랭크 근사(Low-rank Approximation)</p>
-<blockquote>
-<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
-</blockquote>
 <h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
 <ol>
 <li><span class="arithmatex">\(\begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}\begin{pmatrix} 1 \\ -1 \end{pmatrix}\)</span>을 행으로, 또 열로 계산하세요.</li>
@@ -6293,6 +6232,41 @@ R(\theta) = \begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \co
 </blockquote>
 <p>9절에서 같은 수를 30번 곱하자 1.1이 17로, 0.9가 0.04로 바뀌었습니다. 곱하기를 거듭하는 것, 그리고 그 반대로 '몇 번 곱했나'를 세는 것은 소프트맥스, 퍼플렉서티, 스케일링 법칙, 컴퓨터 속의 수까지 1·2막 곳곳에 나옵니다. 다음 장은 지수와 로그입니다.</p>
 <p>→ 다음: <a href="../ch04-exponents-and-logs/">0.4 곱셈을 세는 법 — 지수와 로그</a></p>
+<hr />
+<details class="appendix">
+<summary>실습 노트북</summary>
+<table>
+<thead>
+<tr>
+<th>노트북</th>
+<th>종류</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01_lab_matrices/">01_lab_matrices.ipynb</a></td>
+<td>실험</td>
+<td><strong>행렬로 공간을 비틀고, 잇고, 누르기</strong> — 행렬 × 벡터를 두 가지로 / 숫자를 바꿔 모눈종이 비틀기 / 행렬 곱의 순서와 shape / 텐서, 전치, 어텐션 점수표 / <code>nn.Linear</code>와 행렬 / 거듭 곱하기 / 손글씨 7의 저랭크 근사</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
+<p>CPU에서 몇 초면 끝납니다. 노트북의 5절은 PyTorch, 7절은 MNIST를 씁니다.</p>
+</blockquote>
+</details>
+<details class="appendix">
+<summary>그림</summary>
+<p>이 장의 그림 1~9는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch03-matrices/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 10과 11은 노트북 01이 그립니다.</p>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
+<p>행렬(Matrix) · 행과 열(Row and Column) · shape · 선형 변환(Linear Transformation) · 행렬 곱(Matrix Multiplication) · 텐서(Tensor) · 배치(Batch) · 전치(Transpose) · 회전 행렬(Rotation Matrix) · 랭크(Rank) · 외적(Outer Product) · 저랭크 근사(Low-rank Approximation)</p>
+<blockquote>
+<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
+</blockquote>
+</details>
 
 
 

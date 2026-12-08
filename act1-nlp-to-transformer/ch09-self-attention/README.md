@@ -425,37 +425,6 @@ scores = scores.masked_fill(~mask, float("-inf"))  # mask: True = 볼 수 있는
 | ④ | $`\mathrm{Concat}(\mathrm{head}_1, \dots, \mathrm{head}_h)W^{O}`$ | 작은 어텐션 여러 개를 나란히 돌려 합친다 |
 | ⑤ | $`\mathrm{softmax}(QK^{\top}/\sqrt{d_k} + M)`$ | 가릴 칸에 $`-\infty`$를 더해 가중치를 0으로 만든다 |
 
-## 핵심 논문과 자료
-
-- **Cheng, Dong & Lapata (2016)**. [Long Short-Term Memory-Networks for Machine Reading](https://arxiv.org/abs/1601.06733). *EMNLP 2016*. — 문장 내부 어텐션(셀프 어텐션)의 초기 형태
-- **Lin et al. (2017)**. [A Structured Self-attentive Sentence Embedding](https://arxiv.org/abs/1703.03130). *ICLR 2017*. — 셀프 어텐션으로 문장 임베딩을 만듦
-- **Vaswani et al. (2017)**. [Attention Is All You Need](https://arxiv.org/abs/1706.03762). *NeurIPS 2017*. — 순환 없이 어텐션만으로 만든 트랜스포머. 3.2절(스케일드 닷-프로덕트 어텐션과 멀티헤드 어텐션)과 4절(왜 셀프 어텐션인가)이 이 장의 내용입니다
-- **Clark, Khandelwal, Levy & Manning (2019)**. [What Does BERT Look At? An Analysis of BERT's Attention](https://arxiv.org/abs/1906.04341). *BlackboxNLP 2019*. — 목적어, 대명사의 지시 대상처럼 특정 관계를 따라가는 헤드를 찾아냄
-- **Michel, Levy & Neubig (2019)**. [Are Sixteen Heads Really Better than One?](https://arxiv.org/abs/1905.10650). *NeurIPS 2019*. — 학습이 끝난 모델에서 헤드 상당수를 지워도 성능이 거의 그대로임을 보임
-- **Alammar (2018)**. [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/). *블로그*. — 그림으로 보는 셀프 어텐션
-
-> 전체 논문을 연도순으로 보려면 [논문 계보](../../PAPERS.md)를 참고하세요.
-
-## 실습 노트북
-
-| 노트북 | 종류 | 내용 |
-|---|---|---|
-| [01_build_self_attention.ipynb](01_build_self_attention.ipynb) | 만들기 | **셀프 어텐션과 멀티헤드 어텐션 직접 만들기** — 본문 예시로 Q, K, V 만들기와 shape 추적 / 스케일드 닷-프로덕트 어텐션 구현과 내장 함수 비교 / √d_k 실험 / 멀티헤드 어텐션 클래스 작성과 `nn.MultiheadAttention` 비교 / 패딩 마스크와 인과 마스크 / 순서를 섞어 보는 실험 / 카드 짝 찾기 학습 / 바로 앞 카드 맞히기와 위치 정보의 효과 |
-
-> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
->
-> CPU만으로 1분 안쪽에 끝까지 실행됩니다. 여기서 완성한 멀티헤드 어텐션은 [`llmstudy/attention.py`](../../llmstudy/attention.py)에 정리해 두었고, 1.10 트랜스포머와 2막의 ViT, 미니 GPT에서 불러다 씁니다.
-
-## 그림
-
-이 장의 그림 1~7은 [`images/make_figures.py`](images/make_figures.py)가, 그림 8~9는 노트북의 7~8절이 그립니다. 코드를 실행하면 누구나 같은 그림을 다시 그릴 수 있습니다.
-
-## 새로 나오는 용어
-
-셀프 어텐션(Self-Attention) · 스케일드 닷-프로덕트 어텐션(Scaled Dot-Product Attention) · 멀티헤드 어텐션(Multi-Head Attention) · 헤드(Head) · 선형 변환(Linear Transformation, Projection) · 소프트맥스 포화(Softmax Saturation) · 패딩 마스크(Padding Mask) · 인과 마스크(Causal Mask) · 위치 임베딩(Position Embedding)
-
-> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
-
 ## 스스로 확인하기
 
 1. 셀프 어텐션의 출력은 입력과 shape가 같습니다. 이 성질이 왜 중요할까요?
@@ -489,3 +458,34 @@ scores = scores.masked_fill(~mask, float("-inf"))  # mask: True = 볼 수 있는
 다음 장에서는 위치 인코딩, 단어마다 따로 적용하는 피드포워드 신경망, 잔차 연결, 층 정규화를 더해 이 장의 멀티헤드 어텐션을 트랜스포머로 조립합니다.
 
 → 다음: [1.10 어텐션만 있으면 된다 — 트랜스포머 조립하기](../ch10-transformer/README.md)
+
+## 핵심 논문과 자료
+
+- **Cheng, Dong & Lapata (2016)**. [Long Short-Term Memory-Networks for Machine Reading](https://arxiv.org/abs/1601.06733). *EMNLP 2016*. — 문장 내부 어텐션(셀프 어텐션)의 초기 형태
+- **Lin et al. (2017)**. [A Structured Self-attentive Sentence Embedding](https://arxiv.org/abs/1703.03130). *ICLR 2017*. — 셀프 어텐션으로 문장 임베딩을 만듦
+- **Vaswani et al. (2017)**. [Attention Is All You Need](https://arxiv.org/abs/1706.03762). *NeurIPS 2017*. — 순환 없이 어텐션만으로 만든 트랜스포머. 3.2절(스케일드 닷-프로덕트 어텐션과 멀티헤드 어텐션)과 4절(왜 셀프 어텐션인가)이 이 장의 내용입니다
+- **Clark, Khandelwal, Levy & Manning (2019)**. [What Does BERT Look At? An Analysis of BERT's Attention](https://arxiv.org/abs/1906.04341). *BlackboxNLP 2019*. — 목적어, 대명사의 지시 대상처럼 특정 관계를 따라가는 헤드를 찾아냄
+- **Michel, Levy & Neubig (2019)**. [Are Sixteen Heads Really Better than One?](https://arxiv.org/abs/1905.10650). *NeurIPS 2019*. — 학습이 끝난 모델에서 헤드 상당수를 지워도 성능이 거의 그대로임을 보임
+- **Alammar (2018)**. [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/). *블로그*. — 그림으로 보는 셀프 어텐션
+
+> 전체 논문을 연도순으로 보려면 [논문 계보](../../PAPERS.md)를 참고하세요.
+
+## 실습 노트북
+
+| 노트북 | 종류 | 내용 |
+|---|---|---|
+| [01_build_self_attention.ipynb](01_build_self_attention.ipynb) | 만들기 | **셀프 어텐션과 멀티헤드 어텐션 직접 만들기** — 본문 예시로 Q, K, V 만들기와 shape 추적 / 스케일드 닷-프로덕트 어텐션 구현과 내장 함수 비교 / √d_k 실험 / 멀티헤드 어텐션 클래스 작성과 `nn.MultiheadAttention` 비교 / 패딩 마스크와 인과 마스크 / 순서를 섞어 보는 실험 / 카드 짝 찾기 학습 / 바로 앞 카드 맞히기와 위치 정보의 효과 |
+
+> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
+>
+> CPU만으로 1분 안쪽에 끝까지 실행됩니다. 여기서 완성한 멀티헤드 어텐션은 [`llmstudy/attention.py`](../../llmstudy/attention.py)에 정리해 두었고, 1.10 트랜스포머와 2막의 ViT, 미니 GPT에서 불러다 씁니다.
+
+## 그림
+
+이 장의 그림 1~7은 [`images/make_figures.py`](images/make_figures.py)가, 그림 8~9는 노트북의 7~8절이 그립니다. 코드를 실행하면 누구나 같은 그림을 다시 그릴 수 있습니다.
+
+## 새로 나오는 용어
+
+셀프 어텐션(Self-Attention) · 스케일드 닷-프로덕트 어텐션(Scaled Dot-Product Attention) · 멀티헤드 어텐션(Multi-Head Attention) · 헤드(Head) · 선형 변환(Linear Transformation, Projection) · 소프트맥스 포화(Softmax Saturation) · 패딩 마스크(Padding Mask) · 인과 마스크(Causal Mask) · 위치 임베딩(Position Embedding)
+
+> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.

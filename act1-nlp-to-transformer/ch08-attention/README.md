@@ -420,39 +420,6 @@ cheolsu를 쓸 때는 '철수는'을, handed를 쓸 때는 '건넸다'를, young
 | ③ | $`\tilde{\mathbf{s}}_t = \tanh(W_c[\mathbf{c}_t; \mathbf{s}_t])`$, $`P(y_t \mid y_{<t}, \mathbf{x}) = \mathrm{softmax}(W_o\tilde{\mathbf{s}}_t)`$ | 디코더의 초안과 찾아온 내용을 섞어 다음 토큰을 낸다(루옹) |
 | ④ | $`e_{t,i} = \mathbf{v}^{\top}\tanh(W_s\mathbf{s}_{t-1} + W_h\mathbf{h}_i)`$ | 작은 신경망으로 점수를 매긴다(바다나우의 덧셈 점수) |
 
-## 핵심 논문과 자료
-
-- **Bahdanau, Cho & Bengio (2014)**. [Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/abs/1409.0473). *ICLR 2015*. — 어텐션의 시작. 디코더가 단어마다 원문을 '부드럽게 찾아보게' 해 고정 길이 문맥 벡터의 병목을 없애고, 정렬을 번역과 함께 배움
-- **Luong, Pham & Manning (2015)**. [Effective Approaches to Attention-based Neural Machine Translation](https://arxiv.org/abs/1508.04025). *EMNLP 2015*. — 내적·일반 점수와 '먼저 쓰고 그다음 보는' 구조, 전역·지역 어텐션을 비교
-- **Xu et al. (2015)**. [Show, Attend and Tell: Neural Image Caption Generation with Visual Attention](https://arxiv.org/abs/1502.03044). *ICML 2015*. — 이미지 캡션 생성에 어텐션을 쓰고 소프트·하드 어텐션을 비교. 2막의 예고편
-- **Jain & Wallace (2019)**. [Attention is not Explanation](https://arxiv.org/abs/1902.10186). *NAACL 2019*. — 어텐션 가중치를 곧바로 '설명'으로 해석하면 안 된다는 경고
-- **Wiegreffe & Pinter (2019)**. [Attention is not not Explanation](https://arxiv.org/abs/1908.04626). *EMNLP 2019*. — 설명의 정의에 따라 결론이 달라지며, 어텐션이 쓸모 있는 단서가 될 수 있다는 반론
-- **Geirhos et al. (2020)**. [Shortcut Learning in Deep Neural Networks](https://arxiv.org/abs/2004.07780). *Nature Machine Intelligence*. — 신경망이 사람이 의도한 규칙 대신 데이터에서만 통하는 손쉬운 단서를 배우는 '지름길 학습'을 정리
-- **Vaswani et al. (2017)**. [Attention Is All You Need](https://arxiv.org/abs/1706.03762). *NeurIPS 2017*. — RNN을 빼고 어텐션만 남긴 트랜스포머. 1.9와 1.10에서 다룸
-
-> 전체 논문을 연도순으로 보려면 [논문 계보](../../PAPERS.md)를 참고하세요.
-
-## 실습 노트북
-
-| 노트북 | 종류 | 내용 |
-|---|---|---|
-| [01_build_seq2seq_attention.ipynb](01_build_seq2seq_attention.ipynb) | 만들기 | **어텐션 붙인 번역 모델 만들기 (관통 과제 '한영 번역' 2회차)** — 어텐션 3단계 손으로 계산하기 / [PAD] 마스크 / 점수 함수 세 가지 / 루옹 방식 디코더 / 바다나우 방식과 속도 비교 / 학습과 시험 성적(1.7과 비교) / 긴 문장 / 어텐션 맵 / 두 문장 |
-| [02_lab_attention.ipynb](02_lab_attention.ipynb) | 실험 | **어텐션 번역기 들여다보기** — 길이별 BLEU 다시 재기 / 번역문 뒤쪽의 이름 / 실수 하나 심기 / 정렬 재기 / 하나씩 지워 보며 어텐션 맵 검증하기 / 점수 함수와 구조 바꿔 보기 |
-
-> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
->
-> 01은 CPU에서 15분 안팎(학습 10분 정도), 02는 10분 안팎(학습 네 번, 한 번에 1 epoch)으로 끝까지 실행됩니다. 두 노트북 모두 1.7의 [01_build_seq2seq.ipynb](../ch07-seq2seq/01_build_seq2seq.ipynb)가 저장한 토크나이저와 모델을 불러오므로 그 노트북을 먼저 실행하세요. 02는 01이 저장한 어텐션 번역기를 불러옵니다.
-
-## 그림
-
-이 장의 그림 1~4는 [`images/make_figures.py`](images/make_figures.py)가, 그림 5~7은 노트북 01이, 그림 8~10은 노트북 02가 그립니다.
-
-## 새로 나오는 용어
-
-어텐션(Attention) · 어텐션 점수(Attention Score) · 어텐션 가중치(Attention Weight) · 가중평균(Weighted Average) · 점수 함수(Score Function) · 내적 어텐션(Dot-Product Attention) · 덧셈 어텐션(Additive Attention) · 정렬(Alignment) · 어텐션 맵(Attention Map) · 쿼리(Query) · 키(Key) · 값(Value) · 소프트 어텐션(Soft Attention) · 하드 어텐션(Hard Attention) · 하나씩 지워 보기(Leave-One-Out) · 지름길 학습(Shortcut Learning)
-
-> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
-
 ## 스스로 확인하기
 
 1. 원문이 5토큰이고 번역문이 [EOS]까지 8토큰이라면, 디코더는 어텐션 가중치를 모두 몇 개 계산할까요? 어텐션 맵의 가로줄 하나에 적힌 가중치를 모두 더하면 얼마일까요? 1.7의 번역기를 어텐션 맵으로 그린다면 어떤 모양일까요?
@@ -488,3 +455,36 @@ cheolsu를 쓸 때는 '철수는'을, handed를 쓸 때는 '건넸다'를, young
 그렇다면 RNN을 아예 빼고, 문장 안의 단어들이 **서로에게** 어텐션을 하게 하면 어떨까요? 모든 단어가 동시에 모든 단어를 본다면, 차례를 기다릴 필요도 없고 거리도 문제가 되지 않습니다. 1.9에서는 이 장의 어텐션을 한 문장 안으로 옮긴 셀프 어텐션과, 그것을 여러 개 나란히 돌리는 멀티헤드 어텐션을 만듭니다.
 
 → 다음: [1.9 스스로를 바라보는 어텐션 — 셀프 어텐션과 멀티헤드 어텐션](../ch09-self-attention/README.md)
+
+## 핵심 논문과 자료
+
+- **Bahdanau, Cho & Bengio (2014)**. [Neural Machine Translation by Jointly Learning to Align and Translate](https://arxiv.org/abs/1409.0473). *ICLR 2015*. — 어텐션의 시작. 디코더가 단어마다 원문을 '부드럽게 찾아보게' 해 고정 길이 문맥 벡터의 병목을 없애고, 정렬을 번역과 함께 배움
+- **Luong, Pham & Manning (2015)**. [Effective Approaches to Attention-based Neural Machine Translation](https://arxiv.org/abs/1508.04025). *EMNLP 2015*. — 내적·일반 점수와 '먼저 쓰고 그다음 보는' 구조, 전역·지역 어텐션을 비교
+- **Xu et al. (2015)**. [Show, Attend and Tell: Neural Image Caption Generation with Visual Attention](https://arxiv.org/abs/1502.03044). *ICML 2015*. — 이미지 캡션 생성에 어텐션을 쓰고 소프트·하드 어텐션을 비교. 2막의 예고편
+- **Jain & Wallace (2019)**. [Attention is not Explanation](https://arxiv.org/abs/1902.10186). *NAACL 2019*. — 어텐션 가중치를 곧바로 '설명'으로 해석하면 안 된다는 경고
+- **Wiegreffe & Pinter (2019)**. [Attention is not not Explanation](https://arxiv.org/abs/1908.04626). *EMNLP 2019*. — 설명의 정의에 따라 결론이 달라지며, 어텐션이 쓸모 있는 단서가 될 수 있다는 반론
+- **Geirhos et al. (2020)**. [Shortcut Learning in Deep Neural Networks](https://arxiv.org/abs/2004.07780). *Nature Machine Intelligence*. — 신경망이 사람이 의도한 규칙 대신 데이터에서만 통하는 손쉬운 단서를 배우는 '지름길 학습'을 정리
+- **Vaswani et al. (2017)**. [Attention Is All You Need](https://arxiv.org/abs/1706.03762). *NeurIPS 2017*. — RNN을 빼고 어텐션만 남긴 트랜스포머. 1.9와 1.10에서 다룸
+
+> 전체 논문을 연도순으로 보려면 [논문 계보](../../PAPERS.md)를 참고하세요.
+
+## 실습 노트북
+
+| 노트북 | 종류 | 내용 |
+|---|---|---|
+| [01_build_seq2seq_attention.ipynb](01_build_seq2seq_attention.ipynb) | 만들기 | **어텐션 붙인 번역 모델 만들기 (관통 과제 '한영 번역' 2회차)** — 어텐션 3단계 손으로 계산하기 / [PAD] 마스크 / 점수 함수 세 가지 / 루옹 방식 디코더 / 바다나우 방식과 속도 비교 / 학습과 시험 성적(1.7과 비교) / 긴 문장 / 어텐션 맵 / 두 문장 |
+| [02_lab_attention.ipynb](02_lab_attention.ipynb) | 실험 | **어텐션 번역기 들여다보기** — 길이별 BLEU 다시 재기 / 번역문 뒤쪽의 이름 / 실수 하나 심기 / 정렬 재기 / 하나씩 지워 보며 어텐션 맵 검증하기 / 점수 함수와 구조 바꿔 보기 |
+
+> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
+>
+> 01은 CPU에서 15분 안팎(학습 10분 정도), 02는 10분 안팎(학습 네 번, 한 번에 1 epoch)으로 끝까지 실행됩니다. 두 노트북 모두 1.7의 [01_build_seq2seq.ipynb](../ch07-seq2seq/01_build_seq2seq.ipynb)가 저장한 토크나이저와 모델을 불러오므로 그 노트북을 먼저 실행하세요. 02는 01이 저장한 어텐션 번역기를 불러옵니다.
+
+## 그림
+
+이 장의 그림 1~4는 [`images/make_figures.py`](images/make_figures.py)가, 그림 5~7은 노트북 01이, 그림 8~10은 노트북 02가 그립니다.
+
+## 새로 나오는 용어
+
+어텐션(Attention) · 어텐션 점수(Attention Score) · 어텐션 가중치(Attention Weight) · 가중평균(Weighted Average) · 점수 함수(Score Function) · 내적 어텐션(Dot-Product Attention) · 덧셈 어텐션(Additive Attention) · 정렬(Alignment) · 어텐션 맵(Attention Map) · 쿼리(Query) · 키(Key) · 값(Value) · 소프트 어텐션(Soft Attention) · 하드 어텐션(Hard Attention) · 하나씩 지워 보기(Leave-One-Out) · 지름길 학습(Shortcut Learning)
+
+> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.

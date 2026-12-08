@@ -5943,39 +5943,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6258,34 +6225,6 @@ m \leftarrow \beta\, m + (1 - \beta)\, x
 </tr>
 </tbody>
 </table>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>노트북</th>
-<th>종류</th>
-<th>내용</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="01_lab_probability/">01_lab_probability.ipynb</a></td>
-<td>실험</td>
-<td><strong>던지고, 세고, 뽑고, 더하기</strong> — 큰 수의 법칙 / 작은 말뭉치의 조건부 확률과 문장 확률 / 동전의 최대우도(그래프와 경사 하강법) / 기댓값과 어텐션식 가중평균 / 내적의 분산과 √d, 소프트맥스 포화 / 정규 분포와 표준화(층 정규화) / 막대 나누어 뽑기 / 지수 이동 평균 / 손글씨 7에 노이즈 더하기 / 동적 계획법으로 길의 수와 확률 더하기</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>CPU에서 몇 초면 끝납니다. 노트북의 9절은 MNIST를 씁니다.</p>
-</blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~8은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch06-probability/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 9~13은 노트북 01이 그립니다. 그림 1, 3의 단어 확률과 그림 2의 날씨 기록은 설명을 위해 정한 예이고, 그림 9, 11, 13은 컴퓨터로 던지고 뽑은 무작위 실험, 그림 12의 손실 곡선은 실험을 위해 만든 곡선입니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>확률(Probability) · 큰 수의 법칙(Law of Large Numbers) · 확률 분포(Probability Distribution) · 조건부 확률(Conditional Probability) · 독립(Independence) · 확률의 연쇄 법칙(Chain Rule of Probability) · 우도(Likelihood) · 최대우도 추정(Maximum Likelihood Estimation) · 가중평균(Weighted Average) · 기댓값(Expected Value) · 분산(Variance) · 표준편차(Standard Deviation) · 표준화(Standardization) · 정규 분포(Normal Distribution) · 중심극한정리(Central Limit Theorem) · 샘플링(Sampling) · 지수 이동 평균(Exponential Moving Average) · 동적 계획법(Dynamic Programming)</p>
-<blockquote>
-<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
-</blockquote>
 <h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
 <ol>
 <li>주사위 두 개를 던져 눈의 합이 7이 될 확률은 얼마인가요?</li>
@@ -6320,6 +6259,41 @@ m \leftarrow \beta\, m + (1 - \beta)\, x
 </blockquote>
 <p>4절에서 신경망의 손실은 '정답에 준 확률의 음의 로그'라고 했습니다. 그런데 왜 하필 로그일까요? 확률이 작을수록 큰 값이 되는 <span class="arithmatex">\(-\log p\)</span>를, 정보이론에서는 그 일이 일어났을 때의 <strong>놀람</strong>이라고 부릅니다. 다음 장에서는 놀람에서 출발해 엔트로피, 교차 엔트로피, KL 발산, 그리고 1.1부터 쓰게 될 퍼플렉서티까지를 한 줄로 꿰어 봅니다.</p>
 <p>→ 다음: <a href="../ch07-information/">0.7 놀람을 재는 법 — 정보이론</a></p>
+<hr />
+<details class="appendix">
+<summary>실습 노트북</summary>
+<table>
+<thead>
+<tr>
+<th>노트북</th>
+<th>종류</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01_lab_probability/">01_lab_probability.ipynb</a></td>
+<td>실험</td>
+<td><strong>던지고, 세고, 뽑고, 더하기</strong> — 큰 수의 법칙 / 작은 말뭉치의 조건부 확률과 문장 확률 / 동전의 최대우도(그래프와 경사 하강법) / 기댓값과 어텐션식 가중평균 / 내적의 분산과 √d, 소프트맥스 포화 / 정규 분포와 표준화(층 정규화) / 막대 나누어 뽑기 / 지수 이동 평균 / 손글씨 7에 노이즈 더하기 / 동적 계획법으로 길의 수와 확률 더하기</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
+<p>CPU에서 몇 초면 끝납니다. 노트북의 9절은 MNIST를 씁니다.</p>
+</blockquote>
+</details>
+<details class="appendix">
+<summary>그림</summary>
+<p>이 장의 그림 1~8은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch06-probability/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 9~13은 노트북 01이 그립니다. 그림 1, 3의 단어 확률과 그림 2의 날씨 기록은 설명을 위해 정한 예이고, 그림 9, 11, 13은 컴퓨터로 던지고 뽑은 무작위 실험, 그림 12의 손실 곡선은 실험을 위해 만든 곡선입니다.</p>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
+<p>확률(Probability) · 큰 수의 법칙(Law of Large Numbers) · 확률 분포(Probability Distribution) · 조건부 확률(Conditional Probability) · 독립(Independence) · 확률의 연쇄 법칙(Chain Rule of Probability) · 우도(Likelihood) · 최대우도 추정(Maximum Likelihood Estimation) · 가중평균(Weighted Average) · 기댓값(Expected Value) · 분산(Variance) · 표준편차(Standard Deviation) · 표준화(Standardization) · 정규 분포(Normal Distribution) · 중심극한정리(Central Limit Theorem) · 샘플링(Sampling) · 지수 이동 평균(Exponential Moving Average) · 동적 계획법(Dynamic Programming)</p>
+<blockquote>
+<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
+</blockquote>
+</details>
 
 
 

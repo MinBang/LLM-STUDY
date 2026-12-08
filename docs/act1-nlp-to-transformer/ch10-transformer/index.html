@@ -5985,50 +5985,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#핵심-논문과-자료" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        핵심 논문과 자료
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6061,7 +6017,7 @@
           
             <div class="md-content" data-md-component="content">
               
-              <article class="md-content__inner md-typeset"><a href="../../pdf/1.10-transformer.pdf" download="LLM-STUDY_1.10-transformer.pdf" class="md-content__button md-icon pdf-download" title="이 장을 PDF로 내려받기 (1.3MB)" aria-label="이 장을 PDF로 내려받기 (1.3MB)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg><span>PDF</span></a>
+              <article class="md-content__inner md-typeset"><a href="../../pdf/1.10-transformer.pdf" download="LLM-STUDY_1.10-transformer.pdf" class="md-content__button md-icon pdf-download" title="이 장을 PDF로 내려받기 (1.4MB)" aria-label="이 장을 PDF로 내려받기 (1.4MB)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg><span>PDF</span></a>
                 
                   
 
@@ -6802,62 +6758,6 @@ PE_{pos} \cdot PE_{pos+k} = \sum_{i=0}^{d_{\text{model}}/2-1} \cos\left(\frac{k}
 </tr>
 </tbody>
 </table>
-<h2 id="핵심-논문과-자료">핵심 논문과 자료<a class="headerlink" href="#핵심-논문과-자료" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>He, Zhang, Ren &amp; Sun (2015)</strong>. <a href="https://arxiv.org/abs/1512.03385">Deep Residual Learning for Image Recognition</a>. <em>CVPR 2016</em>. — 잔차 연결로 152층 신경망의 학습을 가능하게 한 ResNet</li>
-<li><strong>Szegedy, Vanhoucke, Ioffe, Shlens &amp; Wojna (2015)</strong>. <a href="https://arxiv.org/abs/1512.00567">Rethinking the Inception Architecture for Computer Vision</a>. <em>CVPR 2016</em>. — 이미지 분류 모델의 과신을 막는 레이블 스무딩 제안</li>
-<li><strong>Ba, Kiros &amp; Hinton (2016)</strong>. <a href="https://arxiv.org/abs/1607.06450">Layer Normalization</a>. <em>arXiv</em>. — 배치가 아니라 벡터 하나 안에서 정규화하는 층 정규화</li>
-<li><strong>Gehring, Auli, Grangier, Yarats &amp; Dauphin (2017)</strong>. <a href="https://arxiv.org/abs/1705.03122">Convolutional Sequence to Sequence Learning</a>. <em>ICML 2017</em>. — RNN 대신 합성곱으로 만든 번역기(ConvS2S). 트랜스포머 직전의 '순환 없애기' 시도</li>
-<li><strong>Press &amp; Wolf (2017)</strong>. <a href="https://arxiv.org/abs/1608.05859">Using the Output Embedding to Improve Language Models</a>. <em>EACL 2017</em>. — 임베딩과 출력층의 가중치 공유</li>
-<li><strong>Vaswani et al. (2017)</strong>. <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>. <em>NeurIPS 2017</em>. — 순환 없이 어텐션만으로 만든 트랜스포머. 이 장의 주인공</li>
-<li><strong>Xiong et al. (2020)</strong>. <a href="https://arxiv.org/abs/2002.04745">On Layer Normalization in the Transformer Architecture</a>. <em>ICML 2020</em>. — Post-LN에 워밍업이 필요한 이유와, Pre-LN이 워밍업 없이도 학습되는 이유 분석</li>
-<li><strong>Tiedemann &amp; Thottingal (2020)</strong>. <a href="https://aclanthology.org/2020.eamt-1.61/">OPUS-MT — Building open translation services for the World</a>. <em>EAMT 2020</em>. — 실습 03에서 쓰는 공개 번역 모델들</li>
-<li><strong>Geva, Schuster, Berant &amp; Levy (2021)</strong>. <a href="https://arxiv.org/abs/2012.14913">Transformer Feed-Forward Layers Are Key-Value Memories</a>. <em>EMNLP 2021</em>. — 피드포워드 층을 키-값 기억 장치로 읽는 연구</li>
-<li><strong>Haviv, Ram, Press, Izsak &amp; Levy (2022)</strong>. <a href="https://arxiv.org/abs/2203.16634">Transformer Language Models without Positional Encodings Still Learn Positional Information</a>. <em>Findings of EMNLP 2022</em>. — 위치 인코딩이 없어도 인과 마스크를 쓰는 디코더는 자리 정보를 스스로 익힌다는 관찰</li>
-<li>Rush (2018), <a href="https://nlp.seas.harvard.edu/annotated-transformer/">"The Annotated Transformer"</a> (Harvard NLP) — 논문을 한 줄씩 코드로 옮긴 해설</li>
-<li>Alammar (2018), <a href="https://jalammar.github.io/illustrated-transformer/">"The Illustrated Transformer"</a> (블로그) — 그림으로 보는 트랜스포머</li>
-</ul>
-<blockquote>
-<p>전체 논문을 연도순으로 보려면 <a href="../../PAPERS/">논문 계보</a>를 참고하세요.</p>
-</blockquote>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>노트북</th>
-<th>종류</th>
-<th>내용</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="01_build_transformer/">01_build_transformer.ipynb</a></td>
-<td>만들기</td>
-<td><strong>트랜스포머 밑바닥부터 조립하기 (관통 과제 '한영 번역' 3회차)</strong> — 위치 인코딩 / 피드포워드, 잔차 연결, 층 정규화 / 인코더 블록 / 디코더 블록과 인과 마스크 검사 / 전체 모델 조립 / 워밍업과 레이블 스무딩 / 숫자열 뒤집기 / 번역 학습과 시험 성적(1.7, 1.8과 비교) / 어텐션 맵 / 두 문장</td>
-</tr>
-<tr>
-<td><a href="02_lab_transformer/">02_lab_transformer.ipynb</a></td>
-<td>실험</td>
-<td><strong>트랜스포머 뜯어보기</strong> — 위치 인코딩을 빼면(숫자열 뒤집기, 번역, 어순 바꾸기) / Post-LN과 Pre-LN, 워밍업이 있을 때와 없을 때 / 문장 길이와 속도</td>
-</tr>
-<tr>
-<td><a href="03_use_pretrained_translator/">03_use_pretrained_translator.ipynb</a></td>
-<td>가져다 쓰기</td>
-<td><strong>사전학습 번역 모델 써 보기</strong> — OPUS-MT 한영 번역기 불러오기 / 토크나이저 견주기 / 같은 문장을 두 번역기로 / config와 블록을 열어 우리 구조와 맞춰 보기 / 크로스 어텐션 꺼내 보기</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>01은 CPU에서 20~25분(학습 15분 남짓), 02는 30분 남짓(위치 인코딩을 뺀 번역기 학습 15분, 블록 6개짜리 번역기의 짧은 학습 네 번)으로 끝까지 실행됩니다. 두 노트북 모두 1.7의 <a href="../ch07-seq2seq/01_build_seq2seq/">01_build_seq2seq.ipynb</a>가 저장한 토크나이저와, 1.7과 1.8의 01 노트북이 저장한 번역기를 불러오므로 그 노트북들을 먼저 실행하세요. 02는 01이 저장한 트랜스포머도 불러옵니다. 03은 Hugging Face에서 사전학습 번역 모델(300MB 안팎)을 내려받고, CPU에서 1분 안팎 걸립니다.</p>
-</blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~7은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act1-nlp-to-transformer/ch10-transformer/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 8~10은 노트북 01이, 그림 11~13은 노트북 02가 그립니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>트랜스포머(Transformer) · 위치 인코딩(Positional Encoding) · 피드포워드 신경망(Feed-Forward Network, FFN) · 잔차 연결(Residual Connection) · 층 정규화(Layer Normalization) · Post-LN · Pre-LN · 인코더 블록(Encoder Block) · 디코더 블록(Decoder Block) · 메모리(Memory) · 마스크드 셀프 어텐션(Masked Self-Attention) · 크로스 어텐션(Cross-Attention) · 임베딩 가중치 공유(Weight Tying) · 워밍업(Warmup) · 레이블 스무딩(Label Smoothing)</p>
-<blockquote>
-<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
-</blockquote>
 <h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
 <ol>
 <li><span class="arithmatex">\(d_{\text{model}} = 4\)</span>인 위치 인코딩(2절의 표)에서 <span class="arithmatex">\(PE_0 \cdot PE_2\)</span>와 <span class="arithmatex">\(PE_1 \cdot PE_3\)</span>을 계산해 보세요. 두 값이 같은 까닭은 무엇일까요?</li>
@@ -6888,6 +6788,71 @@ PE_{pos} \cdot PE_{pos+k} = \sum_{i=0}^{d_{\text{model}}/2-1} \cos\left(\frac{k}
 <p>그런데 이 장의 번역기에는 분명한 한계가 있습니다. 연습용 말뭉치의 세계 밖으로 한 걸음만 나가면 아무것도 모릅니다. 1.8에서 찾은 '했다' 지름길도 구조를 바꿔서는 고쳐지지 않았습니다. 데이터에서 온 문제였기 때문입니다. 번역기를 하나 만들 때마다 병렬 말뭉치를 모아 처음부터 학습해야 한다면, 감성 분석기, 질의응답기, 요약기도 저마다 그래야 합니다.</p>
 <p>사람은 그러지 않습니다. 한국어를 할 줄 아는 사람은 새 일을 배울 때 한국어부터 다시 배우지 않습니다. 그렇다면 엄청난 양의 글로 '언어 자체'를 먼저 배워 두고, 과제마다 조금씩만 고쳐 쓰면 어떨까요? 13절의 세 갈래 가운데 디코더 전용과 인코더 전용 트랜스포머가 바로 이 길을 열었습니다.</p>
 <p>→ 다음: <a href="../ch11-pretrained-language-models/">1.11 사전학습의 시대 — ELMo, GPT, BERT</a></p>
+<hr />
+<details class="appendix">
+<summary>핵심 논문과 자료</summary>
+<ul>
+<li><strong>He, Zhang, Ren &amp; Sun (2015)</strong>. <a href="https://arxiv.org/abs/1512.03385">Deep Residual Learning for Image Recognition</a>. <em>CVPR 2016</em>. — 잔차 연결로 152층 신경망의 학습을 가능하게 한 ResNet</li>
+<li><strong>Szegedy, Vanhoucke, Ioffe, Shlens &amp; Wojna (2015)</strong>. <a href="https://arxiv.org/abs/1512.00567">Rethinking the Inception Architecture for Computer Vision</a>. <em>CVPR 2016</em>. — 이미지 분류 모델의 과신을 막는 레이블 스무딩 제안</li>
+<li><strong>Ba, Kiros &amp; Hinton (2016)</strong>. <a href="https://arxiv.org/abs/1607.06450">Layer Normalization</a>. <em>arXiv</em>. — 배치가 아니라 벡터 하나 안에서 정규화하는 층 정규화</li>
+<li><strong>Gehring, Auli, Grangier, Yarats &amp; Dauphin (2017)</strong>. <a href="https://arxiv.org/abs/1705.03122">Convolutional Sequence to Sequence Learning</a>. <em>ICML 2017</em>. — RNN 대신 합성곱으로 만든 번역기(ConvS2S). 트랜스포머 직전의 '순환 없애기' 시도</li>
+<li><strong>Press &amp; Wolf (2017)</strong>. <a href="https://arxiv.org/abs/1608.05859">Using the Output Embedding to Improve Language Models</a>. <em>EACL 2017</em>. — 임베딩과 출력층의 가중치 공유</li>
+<li><strong>Vaswani et al. (2017)</strong>. <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>. <em>NeurIPS 2017</em>. — 순환 없이 어텐션만으로 만든 트랜스포머. 이 장의 주인공</li>
+<li><strong>Xiong et al. (2020)</strong>. <a href="https://arxiv.org/abs/2002.04745">On Layer Normalization in the Transformer Architecture</a>. <em>ICML 2020</em>. — Post-LN에 워밍업이 필요한 이유와, Pre-LN이 워밍업 없이도 학습되는 이유 분석</li>
+<li><strong>Tiedemann &amp; Thottingal (2020)</strong>. <a href="https://aclanthology.org/2020.eamt-1.61/">OPUS-MT — Building open translation services for the World</a>. <em>EAMT 2020</em>. — 실습 03에서 쓰는 공개 번역 모델들</li>
+<li><strong>Geva, Schuster, Berant &amp; Levy (2021)</strong>. <a href="https://arxiv.org/abs/2012.14913">Transformer Feed-Forward Layers Are Key-Value Memories</a>. <em>EMNLP 2021</em>. — 피드포워드 층을 키-값 기억 장치로 읽는 연구</li>
+<li><strong>Haviv, Ram, Press, Izsak &amp; Levy (2022)</strong>. <a href="https://arxiv.org/abs/2203.16634">Transformer Language Models without Positional Encodings Still Learn Positional Information</a>. <em>Findings of EMNLP 2022</em>. — 위치 인코딩이 없어도 인과 마스크를 쓰는 디코더는 자리 정보를 스스로 익힌다는 관찰</li>
+<li>Rush (2018), <a href="https://nlp.seas.harvard.edu/annotated-transformer/">"The Annotated Transformer"</a> (Harvard NLP) — 논문을 한 줄씩 코드로 옮긴 해설</li>
+<li>Alammar (2018), <a href="https://jalammar.github.io/illustrated-transformer/">"The Illustrated Transformer"</a> (블로그) — 그림으로 보는 트랜스포머</li>
+</ul>
+<blockquote>
+<p>전체 논문을 연도순으로 보려면 <a href="../../PAPERS/">논문 계보</a>를 참고하세요.</p>
+</blockquote>
+</details>
+<details class="appendix">
+<summary>실습 노트북</summary>
+<table>
+<thead>
+<tr>
+<th>노트북</th>
+<th>종류</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01_build_transformer/">01_build_transformer.ipynb</a></td>
+<td>만들기</td>
+<td><strong>트랜스포머 밑바닥부터 조립하기 (관통 과제 '한영 번역' 3회차)</strong> — 위치 인코딩 / 피드포워드, 잔차 연결, 층 정규화 / 인코더 블록 / 디코더 블록과 인과 마스크 검사 / 전체 모델 조립 / 워밍업과 레이블 스무딩 / 숫자열 뒤집기 / 번역 학습과 시험 성적(1.7, 1.8과 비교) / 어텐션 맵 / 두 문장</td>
+</tr>
+<tr>
+<td><a href="02_lab_transformer/">02_lab_transformer.ipynb</a></td>
+<td>실험</td>
+<td><strong>트랜스포머 뜯어보기</strong> — 위치 인코딩을 빼면(숫자열 뒤집기, 번역, 어순 바꾸기) / Post-LN과 Pre-LN, 워밍업이 있을 때와 없을 때 / 문장 길이와 속도</td>
+</tr>
+<tr>
+<td><a href="03_use_pretrained_translator/">03_use_pretrained_translator.ipynb</a></td>
+<td>가져다 쓰기</td>
+<td><strong>사전학습 번역 모델 써 보기</strong> — OPUS-MT 한영 번역기 불러오기 / 토크나이저 견주기 / 같은 문장을 두 번역기로 / config와 블록을 열어 우리 구조와 맞춰 보기 / 크로스 어텐션 꺼내 보기</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
+<p>01은 CPU에서 20~25분(학습 15분 남짓), 02는 30분 남짓(위치 인코딩을 뺀 번역기 학습 15분, 블록 6개짜리 번역기의 짧은 학습 네 번)으로 끝까지 실행됩니다. 두 노트북 모두 1.7의 <a href="../ch07-seq2seq/01_build_seq2seq/">01_build_seq2seq.ipynb</a>가 저장한 토크나이저와, 1.7과 1.8의 01 노트북이 저장한 번역기를 불러오므로 그 노트북들을 먼저 실행하세요. 02는 01이 저장한 트랜스포머도 불러옵니다. 03은 Hugging Face에서 사전학습 번역 모델(300MB 안팎)을 내려받고, CPU에서 1분 안팎 걸립니다.</p>
+</blockquote>
+</details>
+<details class="appendix">
+<summary>그림</summary>
+<p>이 장의 그림 1~7은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act1-nlp-to-transformer/ch10-transformer/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 8~10은 노트북 01이, 그림 11~13은 노트북 02가 그립니다.</p>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
+<p>트랜스포머(Transformer) · 위치 인코딩(Positional Encoding) · 피드포워드 신경망(Feed-Forward Network, FFN) · 잔차 연결(Residual Connection) · 층 정규화(Layer Normalization) · Post-LN · Pre-LN · 인코더 블록(Encoder Block) · 디코더 블록(Decoder Block) · 메모리(Memory) · 마스크드 셀프 어텐션(Masked Self-Attention) · 크로스 어텐션(Cross-Attention) · 임베딩 가중치 공유(Weight Tying) · 워밍업(Warmup) · 레이블 스무딩(Label Smoothing)</p>
+<blockquote>
+<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
+</blockquote>
+</details>
 
 
 

@@ -5936,50 +5936,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#핵심-논문과-자료" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        핵심 논문과 자료
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6301,7 +6257,38 @@ L_{\text{DPO}} = -\log \sigma\left(\beta \log \frac{\pi_\theta(y_w \mid x)}{\pi_
 </tr>
 </tbody>
 </table>
-<h2 id="핵심-논문과-자료">핵심 논문과 자료<a class="headerlink" href="#핵심-논문과-자료" title="Permanent link">&para;</a></h2>
+<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
+<ol>
+<li>SFT에서 손실 마스킹을 하지 않고 질문 토큰까지 맞히게 하면 무엇이 문제일까요?</li>
+<li>보상 모델이 고른 답에 +2.0, 버린 답에 +1.0을 주었습니다. 브래들리-테리 모형이 말하는 '고른 답이 낫다'의 확률과 손실은 얼마인가요? 두 점수에 모두 10을 더하면 어떻게 될까요?</li>
+<li>분포 <span class="arithmatex">\(p = (0.5, 0.5)\)</span>와 <span class="arithmatex">\(q = (0.9, 0.1)\)</span>의 <span class="arithmatex">\(\mathrm{KL}(p \Vert q)\)</span>는 얼마인가요?</li>
+<li>실습 01에서 존댓말 선호로 DPO를 했더니 '부정 리뷰를 써 줘'를 따르는 비율이 떨어졌습니다. 왜 그랬고, 선호 데이터를 어떻게 바꾸면 줄일 수 있을까요?</li>
+<li>추론 모델의 강화학습에서 '검증 가능한 보상'이 보상 모델보다 나은 점과, 쓸 수 없는 경우는 무엇인가요?</li>
+</ol>
+<details markdown="1">
+<summary>답 보기</summary>
+
+<ol>
+<li>모델이 질문을 쓰는 법까지 배우느라 학습의 일부가 답과 무관한 곳에 쓰이고, 질문이 긴 예시일수록 답변의 비중이 줄어듭니다. 생성할 때 답 대신 질문 같은 글을 이어 쓰는 버릇이 생길 수도 있습니다. 답변 토큰만 맞히게 하면 '이 질문에는 이렇게 답한다'에 집중합니다.</li>
+<li>차이가 1.0이므로 확률은 <span class="arithmatex">\(\sigma(1.0) = 0.73\)</span>, 손실은 <span class="arithmatex">\(-\log 0.73 = 0.31\)</span>입니다. 두 점수에 10을 더해도 차이가 그대로이므로 확률과 손실이 같습니다. 브래들리-테리 모형에서는 점수의 차이만 의미가 있습니다.</li>
+<li><span class="arithmatex">\(0.5 \log(0.5/0.9) + 0.5 \log(0.5/0.1) = 0.5 \times (-0.588) + 0.5 \times 1.609 = 0.51\)</span>입니다. KL은 대칭이 아니어서 <span class="arithmatex">\(\mathrm{KL}(q \Vert p) = 0.9 \log 1.8 + 0.1 \log 0.2 = 0.37\)</span>로 다릅니다.</li>
+<li>학습 데이터에서 존댓말로 끝나는 리뷰는 긍정이 훨씬 많아서(17.7% 대 6.7%), 존댓말 쪽으로 미는 것이 긍정 쪽으로 미는 것과 겹쳤습니다. 선호 쌍은 늘 감정이 같았으므로 '지시를 어긴 답'을 버린 답으로 둔 쌍이 하나도 없었습니다. 존댓말이지만 지시와 감정이 반대인 답을 버린 답으로 넣은 쌍을 함께 두면, 모델이 '존댓말'과 '지시 따르기'를 따로 배우도록 도울 수 있습니다.</li>
+<li>정답이 맞았는지는 검사기가 정확하게 판정하므로, 보상 모델처럼 허점을 파고들 틈이 적고 사람의 채점도 필요 없습니다. 그러나 정답이 하나로 정해지지 않는 일(글쓰기, 상담, 요약의 좋고 나쁨)에는 쓸 수 없어서, 그런 일에는 여전히 사람이나 AI의 선호가 필요합니다.</li>
+</ol>
+</details>
+<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
+<blockquote>
+<ul>
+<li><strong>이 장이 푼 문제</strong>: 이어 쓰기만 한다 → 지도 미세조정(SFT)과 선호 학습(보상 모델, RLHF, DPO)으로 지시를 따르는 조수로 다듬는다</li>
+<li><strong>남은 문제</strong>: 큰 모델은 전부 고치기에 메모리가 모자라고, 학습한 뒤에 생긴 일은 모른다</li>
+<li><strong>다음 장의 해법</strong>: 2.11 LoRA와 RAG: 적은 매개변수만 고치고(LoRA, 양자화), 필요한 문서를 찾아 문맥에 넣어 준다(RAG)</li>
+</ul>
+</blockquote>
+<p>이 장의 실습 02에서는 매개변수 4억 9,400만 개짜리 작은 모델조차 전부 학습하기에는 메모리가 모자라, 위쪽 8층만 학습했습니다. 수십억~수천억 개짜리 모델을 고치려면 어떻게 해야 할까요? 그리고 모델이 학습한 뒤에 생긴 일, 예를 들어 어제 개봉한 영화의 평점은 어떻게 알려 줄까요? 다음 장에서 적은 매개변수만 고치는 LoRA와, 필요한 문서를 찾아 문맥에 넣어 주는 RAG를 배웁니다.</p>
+<p>→ 다음: <a href="../ch11-lora-and-rag/">2.11 적은 자원으로 고쳐 쓰기 — LoRA와 RAG</a></p>
+<hr />
+<details class="appendix">
+<summary>핵심 논문과 자료</summary>
 <ul>
 <li><strong>Ouyang et al. (2022)</strong>. <a href="https://arxiv.org/abs/2203.02155">Training Language Models to Follow Instructions with Human Feedback</a>. <em>NeurIPS 2022</em>. — InstructGPT. SFT → 보상 모델 → PPO 3단계 레시피</li>
 <li><strong>Bradley &amp; Terry (1952)</strong>. Rank Analysis of Incomplete Block Designs: I. The Method of Paired Comparisons. <em>Biometrika</em>. — 두 대상 중 어느 쪽이 나은지를 확률로 모델링(브래들리-테리 모형)</li>
@@ -6317,7 +6304,9 @@ L_{\text{DPO}} = -\log \sigma\left(\beta \log \frac{\pi_\theta(y_w \mid x)}{\pi_
 <blockquote>
 <p>전체 논문을 연도순으로 보려면 <a href="../../../PAPERS/">논문 계보</a>를 참고하세요.</p>
 </blockquote>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
+</details>
+<details class="appendix">
+<summary>실습 노트북</summary>
 <table>
 <thead>
 <tr>
@@ -6343,41 +6332,18 @@ L_{\text{DPO}} = -\log \sigma\left(\beta \log \frac{\pi_\theta(y_w \mid x)}{\pi_
 <p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
 <p>CPU에서 01은 17분 남짓(사전학습 8분), 02는 15분 남짓(SFT 3분, DPO 6.5분) 걸립니다. 01은 NSMC(20MB 남짓)를 처음 한 번 내려받습니다(앞 장에서 이미 했다면 건너뜁니다). 02는 <code>trl</code> 패키지가 필요하고, Qwen2.5-0.5B와 Qwen2.5-0.5B-Instruct의 가중치(각각 1GB 남짓)를 처음 한 번 내려받습니다. 만든 함수와 모델은 <code>llmstudy/align.py</code>에 담아 두었습니다.</p>
 </blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
+</details>
+<details class="appendix">
+<summary>그림</summary>
 <p>이 장의 그림 1~6은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/part3-generation/ch10-instruction-tuning-and-alignment/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 7은 노트북 01이, 그림 8은 노트북 02가 그립니다. 그림 4의 오른쪽은 개념을 보이려고 그린 모양이고 실측이 아닙니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
 <p>AI 정렬(AI Alignment) · 지시 학습(Instruction Tuning) · 지도 미세조정(Supervised Fine-Tuning, SFT) · 채팅 템플릿(Chat Template) · 손실 마스킹(Loss Masking) · 정책(Policy) · 선호 데이터(Preference Data) · 보상 모델(Reward Model) · best-of-n 샘플링(Best-of-n Sampling) · 강화학습(Reinforcement Learning, RL) · RLHF(Reinforcement Learning from Human Feedback) · PPO(Proximal Policy Optimization) · KL 발산(Kullback-Leibler Divergence) · DPO(Direct Preference Optimization) · 정렬세(Alignment Tax) · 원칙 기반 AI 정렬(Constitutional AI) · 생각의 사슬(Chain-of-Thought, CoT) · 추론 모델(Reasoning Model) · 검증 가능한 보상(Verifiable Reward) · 보상 해킹(Reward Hacking) · 아첨(Sycophancy)</p>
 <blockquote>
 <p>쉬운 설명은 <a href="../../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
 </blockquote>
-<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
-<ol>
-<li>SFT에서 손실 마스킹을 하지 않고 질문 토큰까지 맞히게 하면 무엇이 문제일까요?</li>
-<li>보상 모델이 고른 답에 +2.0, 버린 답에 +1.0을 주었습니다. 브래들리-테리 모형이 말하는 '고른 답이 낫다'의 확률과 손실은 얼마인가요? 두 점수에 모두 10을 더하면 어떻게 될까요?</li>
-<li>분포 <span class="arithmatex">\(p = (0.5, 0.5)\)</span>와 <span class="arithmatex">\(q = (0.9, 0.1)\)</span>의 <span class="arithmatex">\(\mathrm{KL}(p \Vert q)\)</span>는 얼마인가요?</li>
-<li>실습 01에서 존댓말 선호로 DPO를 했더니 '부정 리뷰를 써 줘'를 따르는 비율이 떨어졌습니다. 왜 그랬고, 선호 데이터를 어떻게 바꾸면 줄일 수 있을까요?</li>
-<li>추론 모델의 강화학습에서 '검증 가능한 보상'이 보상 모델보다 나은 점과, 쓸 수 없는 경우는 무엇인가요?</li>
-</ol>
-<details>
-<summary>답 보기</summary>
-<ol>
-<li>모델이 질문을 쓰는 법까지 배우느라 학습의 일부가 답과 무관한 곳에 쓰이고, 질문이 긴 예시일수록 답변의 비중이 줄어듭니다. 생성할 때 답 대신 질문 같은 글을 이어 쓰는 버릇이 생길 수도 있습니다. 답변 토큰만 맞히게 하면 '이 질문에는 이렇게 답한다'에 집중합니다.</li>
-<li>차이가 1.0이므로 확률은 <span class="arithmatex">\(\sigma(1.0) = 0.73\)</span>, 손실은 <span class="arithmatex">\(-\log 0.73 = 0.31\)</span>입니다. 두 점수에 10을 더해도 차이가 그대로이므로 확률과 손실이 같습니다. 브래들리-테리 모형에서는 점수의 차이만 의미가 있습니다.</li>
-<li><span class="arithmatex">\(0.5 \log(0.5/0.9) + 0.5 \log(0.5/0.1) = 0.5 \times (-0.588) + 0.5 \times 1.609 = 0.51\)</span>입니다. KL은 대칭이 아니어서 <span class="arithmatex">\(\mathrm{KL}(q \Vert p) = 0.9 \log 1.8 + 0.1 \log 0.2 = 0.37\)</span>로 다릅니다.</li>
-<li>학습 데이터에서 존댓말로 끝나는 리뷰는 긍정이 훨씬 많아서(17.7% 대 6.7%), 존댓말 쪽으로 미는 것이 긍정 쪽으로 미는 것과 겹쳤습니다. 선호 쌍은 늘 감정이 같았으므로 '지시를 어긴 답'을 버린 답으로 둔 쌍이 하나도 없었습니다. 존댓말이지만 지시와 감정이 반대인 답을 버린 답으로 넣은 쌍을 함께 두면, 모델이 '존댓말'과 '지시 따르기'를 따로 배우도록 도울 수 있습니다.</li>
-<li>정답이 맞았는지는 검사기가 정확하게 판정하므로, 보상 모델처럼 허점을 파고들 틈이 적고 사람의 채점도 필요 없습니다. 그러나 정답이 하나로 정해지지 않는 일(글쓰기, 상담, 요약의 좋고 나쁨)에는 쓸 수 없어서, 그런 일에는 여전히 사람이나 AI의 선호가 필요합니다.</li>
-</ol>
 </details>
-<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
-<blockquote>
-<ul>
-<li><strong>이 장이 푼 문제</strong>: 이어 쓰기만 한다 → 지도 미세조정(SFT)과 선호 학습(보상 모델, RLHF, DPO)으로 지시를 따르는 조수로 다듬는다</li>
-<li><strong>남은 문제</strong>: 큰 모델은 전부 고치기에 메모리가 모자라고, 학습한 뒤에 생긴 일은 모른다</li>
-<li><strong>다음 장의 해법</strong>: 2.11 LoRA와 RAG: 적은 매개변수만 고치고(LoRA, 양자화), 필요한 문서를 찾아 문맥에 넣어 준다(RAG)</li>
-</ul>
-</blockquote>
-<p>이 장의 실습 02에서는 매개변수 4억 9,400만 개짜리 작은 모델조차 전부 학습하기에는 메모리가 모자라, 위쪽 8층만 학습했습니다. 수십억~수천억 개짜리 모델을 고치려면 어떻게 해야 할까요? 그리고 모델이 학습한 뒤에 생긴 일, 예를 들어 어제 개봉한 영화의 평점은 어떻게 알려 줄까요? 다음 장에서 적은 매개변수만 고치는 LoRA와, 필요한 문서를 찾아 문맥에 넣어 주는 RAG를 배웁니다.</p>
-<p>→ 다음: <a href="../ch11-lora-and-rag/">2.11 적은 자원으로 고쳐 쓰기 — LoRA와 RAG</a></p>
 
 
 

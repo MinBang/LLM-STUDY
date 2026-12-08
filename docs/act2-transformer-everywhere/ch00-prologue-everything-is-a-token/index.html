@@ -5923,50 +5923,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#핵심-논문과-자료" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        핵심 논문과 자료
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6438,51 +6394,6 @@ L(10^8) \approx \left(\frac{8.8 \times 10^{13}}{10^8}\right)^{0.076} = (8.8 \tim
 </tr>
 </tbody>
 </table>
-<h2 id="핵심-논문과-자료">핵심 논문과 자료<a class="headerlink" href="#핵심-논문과-자료" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Vaswani et al. (2017)</strong>. <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>. <em>NeurIPS 2017</em>. — 순환 없이 어텐션만으로 만든 트랜스포머</li>
-<li><strong>Sutton (2019)</strong>. <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson</a>. <em>에세이 (개인 웹사이트)</em>. — 결국 이기는 것은 사람의 지식을 심는 방법이 아니라 계산량을 잘 활용하는 일반적인 방법이라는 주장</li>
-<li><strong>Kaplan et al. (2020)</strong>. <a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models</a>. <em>arXiv</em>. — 모델 크기·데이터·계산량과 손실 사이의 거듭제곱 법칙</li>
-<li><strong>Dosovitskiy et al. (2020)</strong>. <a href="https://arxiv.org/abs/2010.11929">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</a>. <em>ICLR 2021</em>. — ViT. 그림 조각을 토큰으로 삼은 순수 트랜스포머. 데이터가 많을 때 CNN을 넘는다</li>
-<li><strong>Jaegle et al. (2021)</strong>. <a href="https://arxiv.org/abs/2103.03206">Perceiver: General Perception with Iterative Attention</a>. <em>ICML 2021</em>. — 소수의 요약 토큰이 입력 전체를 보게 해, 감각에 상관없이 쓰는 범용 어텐션 구조</li>
-<li><strong>Hoffmann et al. (2022)</strong>. <a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models</a>. <em>NeurIPS 2022</em>. — Chinchilla. 계산량이 정해져 있으면 모델과 데이터를 같은 비율로 키워야 한다</li>
-</ul>
-<blockquote>
-<p>전체 논문을 연도순으로 보려면 <a href="../../PAPERS/">논문 계보</a>를 참고하세요.</p>
-</blockquote>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>노트북</th>
-<th>종류</th>
-<th>내용</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="01_lab_everything_is_a_token/">01_lab_everything_is_a_token.ipynb</a></td>
-<td>실험</td>
-<td><strong>무엇이든 토큰으로 바꿔 보기</strong> — 하나의 7, 세 가지 숫자 묶음 / 글을 서브워드 토큰으로 / 그림을 7×7 조각으로(패치 임베딩 = 합성곱 확인, 224×224 사진은 196조각) / 소리를 25ms 프레임으로 / 세 줄을 1.10의 같은 인코더에 넣기 / 조각의 순서를 섞으면(트랜스포머·위치 임베딩·CNN 비교) / 같은 몸통을 지난 세 가지 7</td>
-</tr>
-<tr>
-<td><a href="02_lab_scaling_law/">02_lab_scaling_law.ipynb</a></td>
-<td>실험</td>
-<td><strong>스케일링 법칙 직접 그려 보기</strong> — 크기가 다른 GPT식 언어 모델 여섯 개 / 같은 토큰 수만큼 학습 / 로그-로그 그래프와 직선 맞추기 / 학습 곡선: 큰 모델이 같은 토큰에서 더 많이 배운다</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>01은 CPU에서 1분 안팎이 걸립니다. 처음 실행하면 MNIST(12MB)와 Speech Commands(2.4GB)를 내려받고, Speech Commands는 숫자 낱말만 풀어 저장합니다(1~3분). 02는 모델 여섯 개를 차례로 학습하므로 CPU에서 20분 남짓 걸립니다.</p>
-</blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1, 3, 5, 7은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/ch00-prologue-everything-is-a-token/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 2와 4는 노트북 01이, 그림 6은 노트북 02가 그립니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>모달리티(Modality) · 백본(Backbone) · 귀납 편향(Inductive Bias) · 지역성(Locality) · 패치(Patch) · 패치 임베딩(Patch Embedding) · 프레임(Frame) · 샘플링 레이트(Sampling Rate) · 스케일링 법칙(Scaling Law) · 로그-로그 그래프(Log-log Plot)</p>
-<blockquote>
-<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
-</blockquote>
 <h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
 <ol>
 <li>컬러 사진 384×384를 16×16 조각으로 자르면 토큰은 몇 개이고, 토큰 하나에는 숫자가 몇 개 들어 있나요? 224×224일 때와 비교해 셀프 어텐션이 견줄 쌍은 몇 배가 되나요?</li>
@@ -6512,6 +6423,60 @@ L(10^8) \approx \left(\frac{8.8 \times 10^{13}}{10^8}\right)^{0.076} = (8.8 \tim
 <p>이 장에서 우리는 트랜스포머가 무엇이든 받는다는 것을 확인했습니다. 대신 트랜스포머는 아무것도 미리 가정하지 않으므로, 그림에 대해 알아야 할 것을 모두 데이터에서 배워야 합니다.</p>
 <p>그렇다면 그림에 딱 맞는 가정을 품은 모델은 어떻게 생겼을까요? 2012년부터 2020년까지 그림을 다루는 분야의 왕좌는 <strong>합성곱 신경망</strong>(CNN)의 차지였습니다. ViT가 무엇을 바꾸었는지 알려면 먼저 CNN이 무엇을 잘했는지 알아야 합니다. 다음 장에서는 그림을 숫자 격자로 다루는 법부터 시작해, 작은 창으로 그림을 훑는 합성곱을 손으로 계산하고, 2막 1부의 관통 과제 '손글씨 숫자 알아보기'의 1회차를 치릅니다.</p>
 <p>→ 다음: <a href="../part1-vision/ch01-images-as-numbers/">2.1 이미지를 숫자로 — 픽셀, 합성곱, ResNet</a></p>
+<hr />
+<details class="appendix">
+<summary>핵심 논문과 자료</summary>
+<ul>
+<li><strong>Vaswani et al. (2017)</strong>. <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>. <em>NeurIPS 2017</em>. — 순환 없이 어텐션만으로 만든 트랜스포머</li>
+<li><strong>Sutton (2019)</strong>. <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson</a>. <em>에세이 (개인 웹사이트)</em>. — 결국 이기는 것은 사람의 지식을 심는 방법이 아니라 계산량을 잘 활용하는 일반적인 방법이라는 주장</li>
+<li><strong>Kaplan et al. (2020)</strong>. <a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models</a>. <em>arXiv</em>. — 모델 크기·데이터·계산량과 손실 사이의 거듭제곱 법칙</li>
+<li><strong>Dosovitskiy et al. (2020)</strong>. <a href="https://arxiv.org/abs/2010.11929">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</a>. <em>ICLR 2021</em>. — ViT. 그림 조각을 토큰으로 삼은 순수 트랜스포머. 데이터가 많을 때 CNN을 넘는다</li>
+<li><strong>Jaegle et al. (2021)</strong>. <a href="https://arxiv.org/abs/2103.03206">Perceiver: General Perception with Iterative Attention</a>. <em>ICML 2021</em>. — 소수의 요약 토큰이 입력 전체를 보게 해, 감각에 상관없이 쓰는 범용 어텐션 구조</li>
+<li><strong>Hoffmann et al. (2022)</strong>. <a href="https://arxiv.org/abs/2203.15556">Training Compute-Optimal Large Language Models</a>. <em>NeurIPS 2022</em>. — Chinchilla. 계산량이 정해져 있으면 모델과 데이터를 같은 비율로 키워야 한다</li>
+</ul>
+<blockquote>
+<p>전체 논문을 연도순으로 보려면 <a href="../../PAPERS/">논문 계보</a>를 참고하세요.</p>
+</blockquote>
+</details>
+<details class="appendix">
+<summary>실습 노트북</summary>
+<table>
+<thead>
+<tr>
+<th>노트북</th>
+<th>종류</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01_lab_everything_is_a_token/">01_lab_everything_is_a_token.ipynb</a></td>
+<td>실험</td>
+<td><strong>무엇이든 토큰으로 바꿔 보기</strong> — 하나의 7, 세 가지 숫자 묶음 / 글을 서브워드 토큰으로 / 그림을 7×7 조각으로(패치 임베딩 = 합성곱 확인, 224×224 사진은 196조각) / 소리를 25ms 프레임으로 / 세 줄을 1.10의 같은 인코더에 넣기 / 조각의 순서를 섞으면(트랜스포머·위치 임베딩·CNN 비교) / 같은 몸통을 지난 세 가지 7</td>
+</tr>
+<tr>
+<td><a href="02_lab_scaling_law/">02_lab_scaling_law.ipynb</a></td>
+<td>실험</td>
+<td><strong>스케일링 법칙 직접 그려 보기</strong> — 크기가 다른 GPT식 언어 모델 여섯 개 / 같은 토큰 수만큼 학습 / 로그-로그 그래프와 직선 맞추기 / 학습 곡선: 큰 모델이 같은 토큰에서 더 많이 배운다</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
+<p>01은 CPU에서 1분 안팎이 걸립니다. 처음 실행하면 MNIST(12MB)와 Speech Commands(2.4GB)를 내려받고, Speech Commands는 숫자 낱말만 풀어 저장합니다(1~3분). 02는 모델 여섯 개를 차례로 학습하므로 CPU에서 20분 남짓 걸립니다.</p>
+</blockquote>
+</details>
+<details class="appendix">
+<summary>그림</summary>
+<p>이 장의 그림 1, 3, 5, 7은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/ch00-prologue-everything-is-a-token/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 2와 4는 노트북 01이, 그림 6은 노트북 02가 그립니다.</p>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
+<p>모달리티(Modality) · 백본(Backbone) · 귀납 편향(Inductive Bias) · 지역성(Locality) · 패치(Patch) · 패치 임베딩(Patch Embedding) · 프레임(Frame) · 샘플링 레이트(Sampling Rate) · 스케일링 법칙(Scaling Law) · 로그-로그 그래프(Log-log Plot)</p>
+<blockquote>
+<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
+</blockquote>
+</details>
 
 
 

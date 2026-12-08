@@ -5936,50 +5936,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#핵심-논문과-자료" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        핵심 논문과 자료
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6512,7 +6468,38 @@ L = -(0.805 \ln 0.506 + 0.162 \ln 0.307 + 0.033 \ln 0.186) \approx 0.794
 </tr>
 </tbody>
 </table>
-<h2 id="핵심-논문과-자료">핵심 논문과 자료<a class="headerlink" href="#핵심-논문과-자료" title="Permanent link">&para;</a></h2>
+<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
+<ol>
+<li>224×224 사진을 16×16 조각으로 자르고 MAE처럼 75%를 가리면, 인코더에 들어가는 토큰은 [CLS]까지 몇 개인가요? 모두 넣을 때와 견주어 어텐션 점수는 몇 분의 1쯤으로 줄어드나요?</li>
+<li>MAE의 손실을 가린 조각이 아니라 16조각 모두에서 잰다면, 학습 초반에 모델은 무엇부터 배우려 할까요? 그것이 왜 좋은 표현에 도움이 되지 않을까요?</li>
+<li>5절의 실험에서 15%를 가렸을 때 손실은 가장 낮았지만 선형 탐사는 가장 나빴습니다. '손실이 낮다'와 '표현이 좋다'가 다른 이유를 설명해 보세요.</li>
+<li>DINO에서 선생님에게 가운데 맞추기만 하고 온도는 학생과 같게 둔다면 어떤 붕괴가 생길까요? 수식 ②의 숫자 예시에서 <span class="arithmatex">\(\tau_t = 1\)</span>일 때의 <span class="arithmatex">\(P_t\)</span>를 떠올려 보세요.</li>
+<li>지수 이동 평균에서 <span class="arithmatex">\(\lambda = 0.99\)</span>로 바꾸면 선생님은 학생의 최근 몇 걸음쯤을 평균한 모습이 될까요? <span class="arithmatex">\(\lambda = 0\)</span>이면 무슨 일이 생기나요?</li>
+</ol>
+<details>
+<summary>답 보기</summary>
+<ol>
+<li>조각은 <span class="arithmatex">\(14 \times 14 = 196\)</span>개이고 75%를 가리면 49개가 남으므로, [CLS]까지 50개입니다. 모두 넣으면 197개입니다. 어텐션 점수는 <span class="arithmatex">\(50^2 = 2{,}500\)</span>개와 <span class="arithmatex">\(197^2 = 38{,}809\)</span>개로, 15분의 1쯤입니다. 피드포워드 신경망의 계산은 토큰 수에 비례하므로 4분의 1쯤입니다. 그래서 MAE 논문은 큰 모델을 빠르게 사전학습할 수 있었습니다.</li>
+<li>보이는 조각을 그대로 베껴 내는 법부터 배우려 할 것입니다. 16조각 가운데 4조각은 입력에 그대로 있으므로 베끼기만 해도 손실의 4분의 1이 쉽게 줄어듭니다. 하지만 베끼기는 그림을 이해하지 않아도 되는 일이라, 그만큼 학습의 힘이 '숫자가 어떻게 생겼는가'를 배우는 데서 빠져나갑니다. MAE 논문도 모든 조각에서 손실을 재면 정확도가 조금 떨어졌다고 보고했습니다.</li>
+<li>손실은 '주어진 문제를 얼마나 잘 푸는가'이고, 문제의 어려움은 비율마다 다릅니다. 15%만 가리면 가린 2조각을 옆 조각의 획을 이어 그려 메울 수 있어 손실이 낮지만, 그 일에는 숫자 전체의 모양을 알 필요가 없습니다. 표현의 품질은 사전학습의 손실이 아니라, 그 표현으로 다른 일(숫자 알아보기)을 얼마나 잘하는지로 재야 합니다. 1.11에서 BERT의 빈칸 맞히기 손실이 아니라 미세조정한 과제의 성적으로 BERT를 평가한 것과 같습니다.</li>
+<li>분포가 평평해지는 붕괴가 생깁니다. 가운데 맞추기는 어느 그림에서나 큰 칸을 깎아 칸들 사이의 차이를 줄이는데, 온도까지 높으면 선생님의 분포가 점점 고르게 퍼집니다. 숫자 예시에서도 <span class="arithmatex">\(\tau_t = 1\)</span>이면 <span class="arithmatex">\(P_t = (0.606,\ 0.272,\ 0.122)\)</span>로 <span class="arithmatex">\(\tau_t = 0.5\)</span>일 때보다 평평합니다. 선생님이 모든 그림에 거의 고른 분포를 내면, 학생도 고른 분포를 내는 것으로 손실을 줄일 수 있고 그림마다의 차이는 사라집니다.</li>
+<li>간격이 걸음마다 0.99배로 줄어 100걸음이면 <span class="arithmatex">\(0.99^{100} \approx 0.37\)</span>배이므로, 대략 최근 100걸음 남짓을 평균한 모습입니다(0.996이면 수백 걸음). 선생님이 학생을 더 빨리 따라가 덜 안정적입니다. <span class="arithmatex">\(\lambda = 0\)</span>이면 걸음마다 선생님이 학생을 그대로 베끼므로, 학생이 자기 자신의 지금 출력을 따라 하는 셈이 되어 안정적인 목표가 사라집니다. DINO 논문은 선생님을 학생의 바로 이전 모습으로 두면 학습이 잘 되지 않았다고 보고했습니다.</li>
+</ol>
+</details>
+<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
+<blockquote>
+<ul>
+<li><strong>이 장이 푼 문제</strong>: 정답이 적으면 ViT가 잘 배우지 못한다 → 정답 없는 그림으로 보는 눈을 기른다(MAE, DINO)</li>
+<li><strong>남은 문제</strong>: 이름은 여전히 사람의 정답에 기댄다. 표현 공간에서 7들이 모여도, 그 무리가 '7'이라는 것은 정답을 봐야 안다</li>
+<li><strong>다음 장의 해법</strong>: 2.4 CLIP: 사진과 설명 글을 함께 배워, 그림의 표현에 말로 된 이름표를 붙인다</li>
+</ul>
+</blockquote>
+<p>MAE와 DINO는 정답 없는 그림에서 그림을 보는 눈을 길렀습니다. 그런데 그 눈에 비친 것에 이름을 붙이는 일은 여전히 사람의 정답에 기대야 했습니다. 표현 공간에서 7들은 한데 모였지만, 그 무리가 '7'이라는 것은 정답 1,000개를 보고서야 알았습니다.</p>
+<p>인터넷에는 정답 대신 다른 것이 넘쳐 납니다. 사진마다 딸린 설명 글입니다. '해변에서 공을 쫓는 강아지'라는 글이 붙은 사진은 사람이 따로 정답을 달지 않아도 무엇이 찍혔는지 말해 줍니다. 그림과 글을 함께 배우면, 그림의 표현에 말로 된 이름표를 붙일 수 있지 않을까요? 다음 장에서는 사진과 설명 글 4억 쌍으로 그림과 말을 같은 공간에 놓는 <strong>CLIP</strong>을 만나, 2막의 세 번째 실인 '만남'을 처음으로 이어 봅니다.</p>
+<p>→ 다음: <a href="../ch04-clip/">2.4 그림과 말을 잇다 — CLIP</a></p>
+<hr />
+<details class="appendix">
+<summary>핵심 논문과 자료</summary>
 <ul>
 <li><strong>He et al. (2021)</strong>. <a href="https://arxiv.org/abs/2111.06377">Masked Autoencoders Are Scalable Vision Learners</a>. <em>CVPR 2022</em>. — MAE. 조각 75%를 가리고 픽셀을 복원하는 단순한 사전학습. 보이는 조각만 인코더에 넣어 빠르게 학습</li>
 <li><strong>Chen, Kornblith, Norouzi &amp; Hinton (2020)</strong>. <a href="https://arxiv.org/abs/2002.05709">A Simple Framework for Contrastive Learning of Visual Representations</a>. <em>ICML 2020</em>. — SimCLR. 같은 그림의 두 변형은 가깝게, 다른 그림과는 멀게 하는 대조 학습</li>
@@ -6525,7 +6512,9 @@ L = -(0.805 \ln 0.506 + 0.162 \ln 0.307 + 0.033 \ln 0.186) \approx 0.794
 <blockquote>
 <p>전체 논문을 연도순으로 보려면 <a href="../../../PAPERS/">논문 계보</a>를 참고하세요.</p>
 </blockquote>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
+</details>
+<details class="appendix">
+<summary>실습 노트북</summary>
 <table>
 <thead>
 <tr>
@@ -6556,42 +6545,18 @@ L = -(0.805 \ln 0.506 + 0.162 \ln 0.307 + 0.033 \ln 0.186) \approx 0.794
 <p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
 <p>01은 CPU에서 11분 남짓, 02는 10분 남짓 걸립니다. 03은 처음 실행할 때 DINOv2-small의 가중치(90MB 남짓)와 CIFAR-10(160MB 남짓)을 내려받고, CPU에서 3분 남짓 걸립니다. 01에서 만든 MAE는 <code>llmstudy/mae.py</code>에 담아 두었습니다.</p>
 </blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
+</details>
+<details class="appendix">
+<summary>그림</summary>
 <p>이 장의 그림 1, 2, 3, 9는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/part1-vision/ch03-self-supervised-vision/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 4, 5, 7, 8, 10은 노트북 01이, 그림 6은 노트북 02가 그립니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
 <p>마스크 이미지 모델링(Masked Image Modeling) · 대조 학습(Contrastive Learning) · 오토인코더(Autoencoder) · 비대칭 인코더-디코더(Asymmetric Encoder-Decoder) · 가림 토큰(Mask Token) · 마스킹 비율(Masking Ratio) · 정보 밀도(Information Density) · 표현(Representation) · 선형 탐사(Linear Probing) · 최근접 이웃(k-Nearest Neighbors, k-NN) · 자기 증류(Self-distillation) · 다중 자르기(Multi-crop) · 붕괴(Collapse) · 가운데 맞추기(Centering) · 날카롭게 하기(Sharpening) · 지수 이동 평균(Exponential Moving Average, EMA)</p>
 <blockquote>
 <p>쉬운 설명은 <a href="../../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
 </blockquote>
-<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
-<ol>
-<li>224×224 사진을 16×16 조각으로 자르고 MAE처럼 75%를 가리면, 인코더에 들어가는 토큰은 [CLS]까지 몇 개인가요? 모두 넣을 때와 견주어 어텐션 점수는 몇 분의 1쯤으로 줄어드나요?</li>
-<li>MAE의 손실을 가린 조각이 아니라 16조각 모두에서 잰다면, 학습 초반에 모델은 무엇부터 배우려 할까요? 그것이 왜 좋은 표현에 도움이 되지 않을까요?</li>
-<li>5절의 실험에서 15%를 가렸을 때 손실은 가장 낮았지만 선형 탐사는 가장 나빴습니다. '손실이 낮다'와 '표현이 좋다'가 다른 이유를 설명해 보세요.</li>
-<li>DINO에서 선생님에게 가운데 맞추기만 하고 온도는 학생과 같게 둔다면 어떤 붕괴가 생길까요? 수식 ②의 숫자 예시에서 <span class="arithmatex">\(\tau_t = 1\)</span>일 때의 <span class="arithmatex">\(P_t\)</span>를 떠올려 보세요.</li>
-<li>지수 이동 평균에서 <span class="arithmatex">\(\lambda = 0.99\)</span>로 바꾸면 선생님은 학생의 최근 몇 걸음쯤을 평균한 모습이 될까요? <span class="arithmatex">\(\lambda = 0\)</span>이면 무슨 일이 생기나요?</li>
-</ol>
-<details>
-<summary>답 보기</summary>
-<ol>
-<li>조각은 <span class="arithmatex">\(14 \times 14 = 196\)</span>개이고 75%를 가리면 49개가 남으므로, [CLS]까지 50개입니다. 모두 넣으면 197개입니다. 어텐션 점수는 <span class="arithmatex">\(50^2 = 2{,}500\)</span>개와 <span class="arithmatex">\(197^2 = 38{,}809\)</span>개로, 15분의 1쯤입니다. 피드포워드 신경망의 계산은 토큰 수에 비례하므로 4분의 1쯤입니다. 그래서 MAE 논문은 큰 모델을 빠르게 사전학습할 수 있었습니다.</li>
-<li>보이는 조각을 그대로 베껴 내는 법부터 배우려 할 것입니다. 16조각 가운데 4조각은 입력에 그대로 있으므로 베끼기만 해도 손실의 4분의 1이 쉽게 줄어듭니다. 하지만 베끼기는 그림을 이해하지 않아도 되는 일이라, 그만큼 학습의 힘이 '숫자가 어떻게 생겼는가'를 배우는 데서 빠져나갑니다. MAE 논문도 모든 조각에서 손실을 재면 정확도가 조금 떨어졌다고 보고했습니다.</li>
-<li>손실은 '주어진 문제를 얼마나 잘 푸는가'이고, 문제의 어려움은 비율마다 다릅니다. 15%만 가리면 가린 2조각을 옆 조각의 획을 이어 그려 메울 수 있어 손실이 낮지만, 그 일에는 숫자 전체의 모양을 알 필요가 없습니다. 표현의 품질은 사전학습의 손실이 아니라, 그 표현으로 다른 일(숫자 알아보기)을 얼마나 잘하는지로 재야 합니다. 1.11에서 BERT의 빈칸 맞히기 손실이 아니라 미세조정한 과제의 성적으로 BERT를 평가한 것과 같습니다.</li>
-<li>분포가 평평해지는 붕괴가 생깁니다. 가운데 맞추기는 어느 그림에서나 큰 칸을 깎아 칸들 사이의 차이를 줄이는데, 온도까지 높으면 선생님의 분포가 점점 고르게 퍼집니다. 숫자 예시에서도 <span class="arithmatex">\(\tau_t = 1\)</span>이면 <span class="arithmatex">\(P_t = (0.606,\ 0.272,\ 0.122)\)</span>로 <span class="arithmatex">\(\tau_t = 0.5\)</span>일 때보다 평평합니다. 선생님이 모든 그림에 거의 고른 분포를 내면, 학생도 고른 분포를 내는 것으로 손실을 줄일 수 있고 그림마다의 차이는 사라집니다.</li>
-<li>간격이 걸음마다 0.99배로 줄어 100걸음이면 <span class="arithmatex">\(0.99^{100} \approx 0.37\)</span>배이므로, 대략 최근 100걸음 남짓을 평균한 모습입니다(0.996이면 수백 걸음). 선생님이 학생을 더 빨리 따라가 덜 안정적입니다. <span class="arithmatex">\(\lambda = 0\)</span>이면 걸음마다 선생님이 학생을 그대로 베끼므로, 학생이 자기 자신의 지금 출력을 따라 하는 셈이 되어 안정적인 목표가 사라집니다. DINO 논문은 선생님을 학생의 바로 이전 모습으로 두면 학습이 잘 되지 않았다고 보고했습니다.</li>
-</ol>
 </details>
-<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
-<blockquote>
-<ul>
-<li><strong>이 장이 푼 문제</strong>: 정답이 적으면 ViT가 잘 배우지 못한다 → 정답 없는 그림으로 보는 눈을 기른다(MAE, DINO)</li>
-<li><strong>남은 문제</strong>: 이름은 여전히 사람의 정답에 기댄다. 표현 공간에서 7들이 모여도, 그 무리가 '7'이라는 것은 정답을 봐야 안다</li>
-<li><strong>다음 장의 해법</strong>: 2.4 CLIP: 사진과 설명 글을 함께 배워, 그림의 표현에 말로 된 이름표를 붙인다</li>
-</ul>
-</blockquote>
-<p>MAE와 DINO는 정답 없는 그림에서 그림을 보는 눈을 길렀습니다. 그런데 그 눈에 비친 것에 이름을 붙이는 일은 여전히 사람의 정답에 기대야 했습니다. 표현 공간에서 7들은 한데 모였지만, 그 무리가 '7'이라는 것은 정답 1,000개를 보고서야 알았습니다.</p>
-<p>인터넷에는 정답 대신 다른 것이 넘쳐 납니다. 사진마다 딸린 설명 글입니다. '해변에서 공을 쫓는 강아지'라는 글이 붙은 사진은 사람이 따로 정답을 달지 않아도 무엇이 찍혔는지 말해 줍니다. 그림과 글을 함께 배우면, 그림의 표현에 말로 된 이름표를 붙일 수 있지 않을까요? 다음 장에서는 사진과 설명 글 4억 쌍으로 그림과 말을 같은 공간에 놓는 <strong>CLIP</strong>을 만나, 2막의 세 번째 실인 '만남'을 처음으로 이어 봅니다.</p>
-<p>→ 다음: <a href="../ch04-clip/">2.4 그림과 말을 잇다 — CLIP</a></p>
 
 
 

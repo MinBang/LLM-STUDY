@@ -5932,39 +5932,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6328,34 +6295,6 @@ x = (-1)^{s} \times (1.m)_2 \times 2^{\,e - \text{bias}}
 </tr>
 </tbody>
 </table>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>노트북</th>
-<th>종류</th>
-<th>내용</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="01_lab_exp_log/">01_lab_exp_log.ipynb</a></td>
-<td>실험</td>
-<td><strong>접고, 세고, 줄이고, 담기</strong> — 종이 접기와 <span class="arithmatex">\(\log_2\)</span> / 지수법칙과 로그의 법칙, 자릿수 세기 / 이자를 나눠 붙여 e 만나기 / 행성의 거리와 공전 주기를 로그-로그 그래프로 / 언더플로와 로그 확률, 퍼플렉서티 / 소프트맥스와 온도, 오버플로 / float32·float16·bfloat16 비교</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>CPU에서 몇 초면 끝납니다. 노트북의 7절은 PyTorch를 씁니다.</p>
-</blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~7은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch04-exponents-and-logs/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 8과 9는 노트북 01이 그립니다. 그림 3의 모델 크기는 각 논문이 밝힌 매개변수 수이고, 미니 GPT는 2.8 실습 01의 값입니다. 그림 8의 행성 자료는 태양까지의 평균 거리와 공전 주기를 널리 알려진 값으로 적은 것입니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>거듭제곱(Power) · 지수(Exponent) · 지수 함수(Exponential Function) · 로그(Logarithm) · 로그 눈금(Log Scale) · 로그-로그 그래프(Log-log Plot) · 거듭제곱 법칙(Power Law) · 자연상수(Euler's Number) · 자연로그(Natural Logarithm) · 로그 확률(Log Probability) · 언더플로(Underflow) · 퍼플렉서티(Perplexity) · 기하평균(Geometric Mean) · 로짓(Logit) · 소프트맥스(Softmax) · 온도(Temperature) · 오버플로(Overflow) · 시그모이드(Sigmoid) · 부동소수점(Floating Point) · 가수(Mantissa) · bfloat16 · 혼합 정밀도(Mixed Precision)</p>
-<blockquote>
-<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
-</blockquote>
 <h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
 <ol>
 <li><span class="arithmatex">\(2^{10}\)</span>, <span class="arithmatex">\(2^{-2}\)</span>, <span class="arithmatex">\(9^{0.5}\)</span>를 계산하세요.</li>
@@ -6388,6 +6327,41 @@ x = (-1)^{s} \times (1.m)_2 \times 2^{\,e - \text{bias}}
 </blockquote>
 <p>6절에서 <span class="arithmatex">\(e^x\)</span>는 그래프의 기울기가 자기 값과 같은 함수라고 했습니다. 그런데 곡선의 '기울기'란 정확히 무엇일까요? 1.3에서 신경망은 손실이라는 언덕의 기울기를 따라 한 걸음씩 내려가며 배웁니다. 다음 장에서는 곡선의 기울기를 재는 미분과, 그 기울기로 언덕을 내려가는 경사 하강법을 배웁니다.</p>
 <p>→ 다음: <a href="../ch05-derivatives/">0.5 언덕을 내려가는 법 — 미분과 경사 하강법</a></p>
+<hr />
+<details class="appendix">
+<summary>실습 노트북</summary>
+<table>
+<thead>
+<tr>
+<th>노트북</th>
+<th>종류</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01_lab_exp_log/">01_lab_exp_log.ipynb</a></td>
+<td>실험</td>
+<td><strong>접고, 세고, 줄이고, 담기</strong> — 종이 접기와 <span class="arithmatex">\(\log_2\)</span> / 지수법칙과 로그의 법칙, 자릿수 세기 / 이자를 나눠 붙여 e 만나기 / 행성의 거리와 공전 주기를 로그-로그 그래프로 / 언더플로와 로그 확률, 퍼플렉서티 / 소프트맥스와 온도, 오버플로 / float32·float16·bfloat16 비교</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
+<p>CPU에서 몇 초면 끝납니다. 노트북의 7절은 PyTorch를 씁니다.</p>
+</blockquote>
+</details>
+<details class="appendix">
+<summary>그림</summary>
+<p>이 장의 그림 1~7은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch04-exponents-and-logs/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 8과 9는 노트북 01이 그립니다. 그림 3의 모델 크기는 각 논문이 밝힌 매개변수 수이고, 미니 GPT는 2.8 실습 01의 값입니다. 그림 8의 행성 자료는 태양까지의 평균 거리와 공전 주기를 널리 알려진 값으로 적은 것입니다.</p>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
+<p>거듭제곱(Power) · 지수(Exponent) · 지수 함수(Exponential Function) · 로그(Logarithm) · 로그 눈금(Log Scale) · 로그-로그 그래프(Log-log Plot) · 거듭제곱 법칙(Power Law) · 자연상수(Euler's Number) · 자연로그(Natural Logarithm) · 로그 확률(Log Probability) · 언더플로(Underflow) · 퍼플렉서티(Perplexity) · 기하평균(Geometric Mean) · 로짓(Logit) · 소프트맥스(Softmax) · 온도(Temperature) · 오버플로(Overflow) · 시그모이드(Sigmoid) · 부동소수점(Floating Point) · 가수(Mantissa) · bfloat16 · 혼합 정밀도(Mixed Precision)</p>
+<blockquote>
+<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
+</blockquote>
+</details>
 
 
 

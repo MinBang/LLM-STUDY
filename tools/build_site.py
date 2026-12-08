@@ -47,11 +47,34 @@ INLINE_MATH = re.compile(r"\$`(.+?)`\$")
 LINK = re.compile(r"(\]\()([^)\s]+)(\))")
 
 
+# 장 README 끝의 부가 정보. 사이트에서는 구분선 아래에 절마다 접어 두어, 본문만 먼저 보이게 한다.
+APPENDIX = ("핵심 논문과 자료", "실습 노트북", "그림", "새로 나오는 용어")
+CHAPTER_README = re.compile(r"^act\d-[^/]+/(part[^/]+/)?ch[^/]+/README\.md$")
+
+
+def fold_appendix(text):
+    parts = re.split(r"(?m)^(?=## )", text)
+    names = [p.splitlines()[0][3:].strip() if p.startswith("## ") else None for p in parts]
+    first = next((i for i, n in enumerate(names) if n in APPENDIX), None)
+    if first is None:
+        return text
+    if not all(n in APPENDIX for n in names[first:]):
+        raise SystemExit(f"부가 정보({', '.join(APPENDIX)}) 뒤에 다른 절이 있습니다: {names[first:]}")
+    out = "".join(parts[:first]).rstrip("\n") + "\n\n---\n\n"
+    for p in parts[first:]:
+        title, _, body = p.partition("\n")
+        out += (f'<details class="appendix" markdown="1">\n<summary>{title[3:].strip()}</summary>\n\n'
+                f"{body.strip()}\n\n</details>\n\n")
+    return out
+
+
 def convert_markdown(text, rel_path, ref):
     """GitHub용 README 표기를 MkDocs(arithmatex + KaTeX) 표기로 바꾼다."""
     text = MATH_BLOCK.sub(lambda m: f"{m['indent']}$$\n{m['body']}\n{m['indent']}$$", text)
     text = INLINE_MATH.sub(lambda m: "$" + m.group(1) + "$", text)
     text = re.sub(r"<details>", '<details markdown="1">', text)
+    if CHAPTER_README.match(rel_path.as_posix()):
+        text = fold_appendix(text)
 
     here = rel_path.parent
 

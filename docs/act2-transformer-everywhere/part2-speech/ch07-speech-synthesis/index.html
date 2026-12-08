@@ -5936,50 +5936,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#핵심-논문과-자료" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        핵심 논문과 자료
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6012,7 +5968,7 @@
           
             <div class="md-content" data-md-component="content">
               
-              <article class="md-content__inner md-typeset"><a href="../../../pdf/2.7-speech-synthesis.pdf" download="LLM-STUDY_2.7-speech-synthesis.pdf" class="md-content__button md-icon pdf-download" title="이 장을 PDF로 내려받기 (1.1MB)" aria-label="이 장을 PDF로 내려받기 (1.1MB)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg><span>PDF</span></a>
+              <article class="md-content__inner md-typeset"><a href="../../../pdf/2.7-speech-synthesis.pdf" download="LLM-STUDY_2.7-speech-synthesis.pdf" class="md-content__button md-icon pdf-download" title="이 장을 PDF로 내려받기 (1.2MB)" aria-label="이 장을 PDF로 내려받기 (1.2MB)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg><span>PDF</span></a>
                 
                   
 
@@ -6270,7 +6226,39 @@ P(\mathbf{a}_{1:T} \mid \text{text}, \text{prompt}) = \prod_{t=1}^{T} P(\mathbf{
 </tr>
 </tbody>
 </table>
-<h2 id="핵심-논문과-자료">핵심 논문과 자료<a class="headerlink" href="#핵심-논문과-자료" title="Permanent link">&para;</a></h2>
+<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
+<ol>
+<li>'7시 7분에 만나요'를 TTS가 읽으려면 정규화를 어떻게 해야 할까요? '같이'와 '국물'의 발음 변환 결과는 무엇인가요?</li>
+<li>음소 [s ɛ v ə n]의 길이를 (3, 2, 4, 2, 5)로 예측했는데, 모든 길이를 두 배로 하면 프레임은 몇 개가 되고, 10ms 프레임이라면 몇 초인가요? 이렇게 늘인 'seven'은 어떻게 들릴까요?</li>
+<li>대표가 1,024개인 코드북 하나와, 대표가 32개인 코드북 2개를 RVQ로 쓰는 것은 둘 다 10비트입니다. 저장할 대표의 수는 각각 몇 개인가요? 오차는 어느 쪽이 작을 것 같나요?</li>
+<li>EnCodec 토큰을 코드북 8개, 1초에 75프레임으로 쓰면 비트율은 얼마인가요? 같은 소리를 16비트, 24kHz로 적은 것과 견주면 몇 분의 1인가요?</li>
+<li>실습 02의 미니 코덱 언어 모델은 숫자 토큰만 받습니다. VALL-E처럼 '이 목소리로 말해 줘'를 하려면 학습 데이터와 입력을 어떻게 바꿔야 할까요?</li>
+</ol>
+<details markdown="1">
+<summary>답 보기</summary>
+
+<ol>
+<li>같은 숫자 7이지만 '시' 앞에서는 고유어로 '일곱 시', '분' 앞에서는 한자어로 '칠 분'으로 읽어, '일곱 시 칠 분에 만나요'로 풀어야 합니다. 숫자 뒤에 오는 낱말(단위)을 보고 읽는 법을 고르는 규칙이 필요합니다. '같이'는 구개음화로 [가치], '국물'은 비음화로 [궁물]입니다.</li>
+<li>길이가 (6, 4, 8, 4, 10)이 되어 프레임 <span class="arithmatex">\(T = 32\)</span>개, 0.32초입니다. 음 높이는 그대로이고 소리가 두 배로 늘어나, 같은 목소리로 천천히 말하는 소리가 됩니다. 길이 조절기에서 길이만 바꾸면 되므로 빠르기를 쉽게 조절할 수 있습니다.</li>
+<li>코드북 하나는 대표 1,024개, RVQ는 <span class="arithmatex">\(32 \times 2 = 64\)</span>개만 저장합니다. 오차는 보통 대표 1,024개짜리 코드북 하나가 더 작습니다. 실습 01의 2차원 점에서도 12비트일 때 대표 4,096개짜리 하나(0.0005)가 RVQ 4단계(0.0017)보다 작았습니다. RVQ는 오차를 조금 손해 보는 대신 코드북을 훨씬 작게 유지하고, 앞의 단계만 써서 비트율을 고를 수 있게 해 줍니다.</li>
+<li><span class="arithmatex">\(8 \times 10 \times 75 = 6{,}000\)</span>비트, 곧 6kbps입니다. 16비트, 24kHz는 <span class="arithmatex">\(16 \times 24{,}000 = 384{,}000\)</span>비트(384kbps)이므로 64분의 1입니다.</li>
+<li>학습할 때 같은 사람의 다른 녹음(견본)의 토큰을 숫자 토큰 앞에 함께 두고, 그 뒤에 그 사람이 말한 목표 숫자의 토큰을 잇게 합니다. 그러면 모델은 '앞의 견본과 같은 목소리로 이어 쓰기'를 배웁니다. 말할 때는 새 사람의 견본 토큰과 숫자 토큰을 주고 이어 쓰게 합니다. 그 사람의 동의를 받은 견본만 써야 한다는 것도 잊지 마세요(9절).</li>
+</ol>
+</details>
+<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
+<blockquote>
+<ul>
+<li><strong>이 장이 푼 문제</strong>: 글에서 소리를 만든다 → 음향 모델과 보코더로 멜을 거쳐 파형을 만들고, 소리를 코덱 토큰(RVQ)으로 바꿔 이어 쓴다(VALL-E)</li>
+<li><strong>남은 문제</strong>: 1막부터 되풀이된 '앞을 보고 다음을 맞히기'를 끝까지 키우면 무엇이 될까?</li>
+<li><strong>다음 장의 해법</strong>: 2.8 GPT: 디코더 블록으로 미니 GPT를 만들고, 다음 토큰 맞히기만으로 글을 쓰는 모델이 어떻게 자라는지 본다</li>
+</ul>
+</blockquote>
+<p>이 장에서 소리는 1,024가지 정수의 줄이 되었고, 숫자를 말하는 일은 '다음 토큰 맞히기'가 되었습니다. 2.4에서 그림과 글이 한 공간에서 만났고, 2.6과 2.7에서 소리와 글이 서로를 오갔습니다. 돌아보면 1막부터 줄곧 한 가지 원리가 되풀이되었습니다. 앞을 보고 다음을 맞히는 것입니다.</p>
+<p>이제 이 단순한 원리를 끝까지 키운 주인공을 만날 차례입니다. 다음 장에서는 1.10의 디코더 블록으로 미니 GPT를 직접 만들고, 다음 토큰 맞히기만으로 글을 쓰는 모델이 어떻게 자라는지 따라갑니다.</p>
+<p>→ 다음: <a href="../../part3-generation/ch08-gpt/">2.8 다음 토큰을 맞혀라 — GPT와 언어 생성</a></p>
+<hr />
+<details class="appendix">
+<summary>핵심 논문과 자료</summary>
 <ul>
 <li><strong>Wang et al. (2023)</strong>. <a href="https://arxiv.org/abs/2301.02111">Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers</a>. <em>arXiv</em>. — VALL-E. 코덱 토큰을 언어 모델로 생성, 3초 목소리 복제</li>
 <li><strong>Griffin &amp; Lim (1984)</strong>. <a href="https://doi.org/10.1109/TASSP.1984.1164317">Signal Estimation from Modified Short-Time Fourier Transform</a>. <em>IEEE Transactions on ASSP</em>. — 크기만 있는 스펙트로그램에서 위상을 되풀이해 맞추는 고전 보코더</li>
@@ -6291,7 +6279,9 @@ P(\mathbf{a}_{1:T} \mid \text{text}, \text{prompt}) = \prod_{t=1}^{T} P(\mathbf{
 <blockquote>
 <p>전체 논문을 연도순으로 보려면 <a href="../../../PAPERS/">논문 계보</a>를 참고하세요.</p>
 </blockquote>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
+</details>
+<details class="appendix">
+<summary>실습 노트북</summary>
 <table>
 <thead>
 <tr>
@@ -6322,42 +6312,18 @@ P(\mathbf{a}_{1:T} \mid \text{text}, \text{prompt}) = \prod_{t=1}^{T} P(\mathbf{
 <p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
 <p>CPU에서 01은 6분 남짓, 02는 29분 남짓(토큰 만들기 7분, 학습 15분), 03은 8분 남짓 걸립니다. 01과 02는 Speech Commands(2.4GB)를 처음 한 번 내려받아 숫자 낱말만 풀어 둔 것을 씁니다(앞 장에서 이미 했다면 건너뜁니다). 02와 03은 EnCodec(90MB 남짓)과 AST(350MB 남짓)를, 03은 MMS-TTS 두 벌(각각 145MB 남짓)과 Whisper small(970MB 남짓)을 처음 한 번 내려받습니다. 03은 <code>uroman</code> 패키지가 필요합니다. 만든 함수와 모델은 <code>llmstudy/codec.py</code>에 담아 두었습니다.</p>
 </blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
+</details>
+<details class="appendix">
+<summary>그림</summary>
 <p>이 장의 그림 1~5는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/part2-speech/ch07-speech-synthesis/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6~8은 노트북 01이, 그림 9는 노트북 02가, 그림 10과 11은 노트북 03이 그립니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
 <p>음성 합성(Text-to-Speech, TTS) · 음향 모델(Acoustic Model) · 보코더(Vocoder) · 단위 선택(Unit Selection) · 텍스트 정규화(Text Normalization) · 발음 변환(Grapheme-to-Phoneme, G2P) · 자기회귀(Autoregressive) · 비자기회귀(Non-autoregressive) · 길이 예측기(Duration Predictor) · 오디오 코덱(Audio Codec) · k-평균(k-means) · 잔차 벡터 양자화(Residual Vector Quantization, RVQ) · 코덱 언어 모델(Codec Language Model) · MOS(Mean Opinion Score) · 음성 복제(Voice Cloning) · 딥페이크(Deepfake)</p>
 <blockquote>
 <p>쉬운 설명은 <a href="../../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
 </blockquote>
-<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
-<ol>
-<li>'7시 7분에 만나요'를 TTS가 읽으려면 정규화를 어떻게 해야 할까요? '같이'와 '국물'의 발음 변환 결과는 무엇인가요?</li>
-<li>음소 [s ɛ v ə n]의 길이를 (3, 2, 4, 2, 5)로 예측했는데, 모든 길이를 두 배로 하면 프레임은 몇 개가 되고, 10ms 프레임이라면 몇 초인가요? 이렇게 늘인 'seven'은 어떻게 들릴까요?</li>
-<li>대표가 1,024개인 코드북 하나와, 대표가 32개인 코드북 2개를 RVQ로 쓰는 것은 둘 다 10비트입니다. 저장할 대표의 수는 각각 몇 개인가요? 오차는 어느 쪽이 작을 것 같나요?</li>
-<li>EnCodec 토큰을 코드북 8개, 1초에 75프레임으로 쓰면 비트율은 얼마인가요? 같은 소리를 16비트, 24kHz로 적은 것과 견주면 몇 분의 1인가요?</li>
-<li>실습 02의 미니 코덱 언어 모델은 숫자 토큰만 받습니다. VALL-E처럼 '이 목소리로 말해 줘'를 하려면 학습 데이터와 입력을 어떻게 바꿔야 할까요?</li>
-</ol>
-<details>
-<summary>답 보기</summary>
-<ol>
-<li>같은 숫자 7이지만 '시' 앞에서는 고유어로 '일곱 시', '분' 앞에서는 한자어로 '칠 분'으로 읽어, '일곱 시 칠 분에 만나요'로 풀어야 합니다. 숫자 뒤에 오는 낱말(단위)을 보고 읽는 법을 고르는 규칙이 필요합니다. '같이'는 구개음화로 [가치], '국물'은 비음화로 [궁물]입니다.</li>
-<li>길이가 (6, 4, 8, 4, 10)이 되어 프레임 <span class="arithmatex">\(T = 32\)</span>개, 0.32초입니다. 음 높이는 그대로이고 소리가 두 배로 늘어나, 같은 목소리로 천천히 말하는 소리가 됩니다. 길이 조절기에서 길이만 바꾸면 되므로 빠르기를 쉽게 조절할 수 있습니다.</li>
-<li>코드북 하나는 대표 1,024개, RVQ는 <span class="arithmatex">\(32 \times 2 = 64\)</span>개만 저장합니다. 오차는 보통 대표 1,024개짜리 코드북 하나가 더 작습니다. 실습 01의 2차원 점에서도 12비트일 때 대표 4,096개짜리 하나(0.0005)가 RVQ 4단계(0.0017)보다 작았습니다. RVQ는 오차를 조금 손해 보는 대신 코드북을 훨씬 작게 유지하고, 앞의 단계만 써서 비트율을 고를 수 있게 해 줍니다.</li>
-<li><span class="arithmatex">\(8 \times 10 \times 75 = 6{,}000\)</span>비트, 곧 6kbps입니다. 16비트, 24kHz는 <span class="arithmatex">\(16 \times 24{,}000 = 384{,}000\)</span>비트(384kbps)이므로 64분의 1입니다.</li>
-<li>학습할 때 같은 사람의 다른 녹음(견본)의 토큰을 숫자 토큰 앞에 함께 두고, 그 뒤에 그 사람이 말한 목표 숫자의 토큰을 잇게 합니다. 그러면 모델은 '앞의 견본과 같은 목소리로 이어 쓰기'를 배웁니다. 말할 때는 새 사람의 견본 토큰과 숫자 토큰을 주고 이어 쓰게 합니다. 그 사람의 동의를 받은 견본만 써야 한다는 것도 잊지 마세요(9절).</li>
-</ol>
 </details>
-<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
-<blockquote>
-<ul>
-<li><strong>이 장이 푼 문제</strong>: 글에서 소리를 만든다 → 음향 모델과 보코더로 멜을 거쳐 파형을 만들고, 소리를 코덱 토큰(RVQ)으로 바꿔 이어 쓴다(VALL-E)</li>
-<li><strong>남은 문제</strong>: 1막부터 되풀이된 '앞을 보고 다음을 맞히기'를 끝까지 키우면 무엇이 될까?</li>
-<li><strong>다음 장의 해법</strong>: 2.8 GPT: 디코더 블록으로 미니 GPT를 만들고, 다음 토큰 맞히기만으로 글을 쓰는 모델이 어떻게 자라는지 본다</li>
-</ul>
-</blockquote>
-<p>이 장에서 소리는 1,024가지 정수의 줄이 되었고, 숫자를 말하는 일은 '다음 토큰 맞히기'가 되었습니다. 2.4에서 그림과 글이 한 공간에서 만났고, 2.6과 2.7에서 소리와 글이 서로를 오갔습니다. 돌아보면 1막부터 줄곧 한 가지 원리가 되풀이되었습니다. 앞을 보고 다음을 맞히는 것입니다.</p>
-<p>이제 이 단순한 원리를 끝까지 키운 주인공을 만날 차례입니다. 다음 장에서는 1.10의 디코더 블록으로 미니 GPT를 직접 만들고, 다음 토큰 맞히기만으로 글을 쓰는 모델이 어떻게 자라는지 따라갑니다.</p>
-<p>→ 다음: <a href="../../part3-generation/ch08-gpt/">2.8 다음 토큰을 맞혀라 — GPT와 언어 생성</a></p>
 
 
 

@@ -5936,50 +5936,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#핵심-논문과-자료" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        핵심 논문과 자료
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6361,57 +6317,6 @@ x_q = \mathrm{round}\left(\frac{127}{\max_i |x_i|} \cdot x\right), \qquad \hat{x
 </tr>
 </tbody>
 </table>
-<h2 id="핵심-논문과-자료">핵심 논문과 자료<a class="headerlink" href="#핵심-논문과-자료" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Hu et al. (2021)</strong>. <a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a>. <em>ICLR 2022</em>. — LoRA. 가중치 변화량을 저랭크 행렬 두 개로 학습</li>
-<li><strong>Houlsby et al. (2019)</strong>. <a href="https://arxiv.org/abs/1902.00751">Parameter-Efficient Transfer Learning for NLP</a>. <em>ICML 2019</em>. — 어댑터. 작은 모듈만 끼워 학습</li>
-<li><strong>Rajbhandari, Rasley, Ruwase &amp; He (2019)</strong>. <a href="https://arxiv.org/abs/1910.02054">ZeRO: Memory Optimizations Toward Training Trillion Parameter Models</a>. <em>SC 2020</em>. — 학습 메모리 구성(매개변수·기울기·옵티마이저 상태) 분석</li>
-<li><strong>Reimers &amp; Gurevych (2019)</strong>. <a href="https://arxiv.org/abs/1908.10084">Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks</a>. <em>EMNLP 2019</em>. — 문장 임베딩으로 빠른 의미 검색</li>
-<li><strong>Aghajanyan, Zettlemoyer &amp; Gupta (2020)</strong>. <a href="https://arxiv.org/abs/2012.13255">Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning</a>. <em>ACL 2021</em>. — 미세조정에 필요한 변화는 생각보다 저차원이라는 관찰</li>
-<li><strong>Karpukhin et al. (2020)</strong>. <a href="https://arxiv.org/abs/2004.04906">Dense Passage Retrieval for Open-Domain Question Answering</a>. <em>EMNLP 2020</em>. — DPR. 밀집 벡터 검색</li>
-<li><strong>Lewis et al. (2020)</strong>. <a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>. <em>NeurIPS 2020</em>. — RAG. 검색 결과를 넣어 생성</li>
-<li><strong>Lester, Al-Rfou &amp; Constant (2021)</strong>. <a href="https://arxiv.org/abs/2104.08691">The Power of Scale for Parameter-Efficient Prompt Tuning</a>. <em>EMNLP 2021</em>. — 프롬프트 튜닝</li>
-<li><strong>Dettmers, Lewis, Belkada &amp; Zettlemoyer (2022)</strong>. <a href="https://arxiv.org/abs/2208.07339">LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale</a>. <em>NeurIPS 2022</em>. — 대형 모델의 8비트 양자화와 이상값 문제</li>
-<li><strong>Dettmers, Pagnoni, Holtzman &amp; Zettlemoyer (2023)</strong>. <a href="https://arxiv.org/abs/2305.14314">QLoRA: Efficient Finetuning of Quantized LLMs</a>. <em>NeurIPS 2023</em>. — 4비트 양자화 모델 위에서 LoRA 학습</li>
-<li><strong>Wang et al. (2024)</strong>. <a href="https://arxiv.org/abs/2402.05672">Multilingual E5 Text Embeddings: A Technical Report</a>. <em>arXiv</em>. — 실습 02에서 쓴 다국어 문장 임베딩 모델</li>
-<li><strong>Hugging Face</strong>. <a href="https://github.com/huggingface/peft">PEFT</a>. <em>GitHub 저장소</em>. — 실습 02에서 쓴 LoRA 라이브러리</li>
-</ul>
-<blockquote>
-<p>전체 논문을 연도순으로 보려면 <a href="../../../PAPERS/">논문 계보</a>를 참고하세요.</p>
-</blockquote>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>노트북</th>
-<th>종류</th>
-<th>내용</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="01_build_lora/">01_build_lora.ipynb</a></td>
-<td>만들기</td>
-<td><strong>LoRA와 양자화 직접 구현하기</strong> — 미세조정 메모리 계산 / LoRA 층 구현 / 리뷰만 읽은 미니 GPT를 뉴스 글에 맞추며 전체 미세조정과 LoRA 견주기 / 변화량의 특잇값 / LoRA 합치기 / absmax 양자화 구현과 오차 / 7로 돌아가기</td>
-</tr>
-<tr>
-<td><a href="02_use_peft_and_rag/">02_use_peft_and_rag.ipynb</a></td>
-<td>가져다 쓰기</td>
-<td><strong>PEFT 미세조정과 RAG 만들기</strong> — PEFT로 Qwen2.5-0.5B에 LoRA 미세조정 / 진짜 LLM의 양자화 오차 / 앞선 장 README 22개로 문장 임베딩 문서 창고 만들기 / 검색 → 프롬프트 구성 → 생성으로 RAG 완성 / 읽는 모델의 크기 견주기 / 7로 돌아가기</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>CPU에서 01은 16분 남짓(사전학습 8분), 02는 16분 남짓(LoRA 학습 3분, 문서 임베딩 1분 반, 1.5B 모델의 RAG 4분) 걸립니다. 01은 NSMC(20MB 남짓)와 1.7의 한국어-영어 뉴스 말뭉치를 처음 한 번 내려받습니다. 02는 <code>trl</code>과 <code>peft</code> 패키지가 필요하고, Qwen2.5-0.5B·Qwen2.5-0.5B-Instruct(각각 1GB 남짓), Qwen2.5-1.5B-Instruct(3GB 남짓), multilingual-e5-small(470MB 남짓)을 처음 한 번 내려받습니다. 02의 RAG는 저장소 안의 README 파일을 읽으므로 저장소를 내려받은 채로 실행해야 합니다. 만든 함수는 <code>llmstudy/lora.py</code>에 담아 두었습니다.</p>
-</blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~4는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6과 7은 노트북 01이 그립니다. 그림 1의 숫자는 LLaMA 7B의 층 모양으로 계산했고 활성값은 뺐습니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>매개변수 효율적 미세조정(Parameter-Efficient Fine-Tuning, PEFT) · 어댑터(Adapter) · 프롬프트 튜닝(Prompt Tuning) · LoRA(Low-Rank Adaptation) · 랭크(Rank) · 특잇값 분해(Singular Value Decomposition, SVD) · 양자화(Quantization) · absmax 양자화(Absmax Quantization) · 이상값(Outlier) · 혼합 정밀도(Mixed Precision) · QLoRA(Quantized LoRA) · 검색 증강 생성(Retrieval-Augmented Generation, RAG) · 문장 임베딩(Sentence Embedding) · 벡터 데이터베이스(Vector Database) · 청크(Chunk)</p>
-<blockquote>
-<p>쉬운 설명은 <a href="../../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
-</blockquote>
 <h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
 <ol>
 <li>매개변수 130억 개 모델을 혼합 정밀도와 Adam으로 전체 미세조정하려면 활성값을 빼고 메모리가 얼마나 드나요? 16비트로 추론만 할 때는요?</li>
@@ -6440,6 +6345,66 @@ x_q = \mathrm{round}\left(\frac{127}{\max_i |x_i|} \cdot x\right), \qquad \hat{x
 </blockquote>
 <p>지금까지 트랜스포머가 생성한 것은 글과 소리였습니다. 다음 토큰을 하나씩 이어 쓰는 방식으로 그림도 그릴 수 있을까요? 오늘날 그림을 그리는 모델들은 다른 길을 택했습니다. 노이즈에서 시작해 조금씩 노이즈를 걷어 내는 확산 모델과, 그 몸통이 된 트랜스포머(DiT)를 배웁니다.</p>
 <p>→ 다음: <a href="../ch12-image-generation/">2.12 그림을 그리는 트랜스포머 — 확산 모델과 DiT</a></p>
+<hr />
+<details class="appendix">
+<summary>핵심 논문과 자료</summary>
+<ul>
+<li><strong>Hu et al. (2021)</strong>. <a href="https://arxiv.org/abs/2106.09685">LoRA: Low-Rank Adaptation of Large Language Models</a>. <em>ICLR 2022</em>. — LoRA. 가중치 변화량을 저랭크 행렬 두 개로 학습</li>
+<li><strong>Houlsby et al. (2019)</strong>. <a href="https://arxiv.org/abs/1902.00751">Parameter-Efficient Transfer Learning for NLP</a>. <em>ICML 2019</em>. — 어댑터. 작은 모듈만 끼워 학습</li>
+<li><strong>Rajbhandari, Rasley, Ruwase &amp; He (2019)</strong>. <a href="https://arxiv.org/abs/1910.02054">ZeRO: Memory Optimizations Toward Training Trillion Parameter Models</a>. <em>SC 2020</em>. — 학습 메모리 구성(매개변수·기울기·옵티마이저 상태) 분석</li>
+<li><strong>Reimers &amp; Gurevych (2019)</strong>. <a href="https://arxiv.org/abs/1908.10084">Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks</a>. <em>EMNLP 2019</em>. — 문장 임베딩으로 빠른 의미 검색</li>
+<li><strong>Aghajanyan, Zettlemoyer &amp; Gupta (2020)</strong>. <a href="https://arxiv.org/abs/2012.13255">Intrinsic Dimensionality Explains the Effectiveness of Language Model Fine-Tuning</a>. <em>ACL 2021</em>. — 미세조정에 필요한 변화는 생각보다 저차원이라는 관찰</li>
+<li><strong>Karpukhin et al. (2020)</strong>. <a href="https://arxiv.org/abs/2004.04906">Dense Passage Retrieval for Open-Domain Question Answering</a>. <em>EMNLP 2020</em>. — DPR. 밀집 벡터 검색</li>
+<li><strong>Lewis et al. (2020)</strong>. <a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>. <em>NeurIPS 2020</em>. — RAG. 검색 결과를 넣어 생성</li>
+<li><strong>Lester, Al-Rfou &amp; Constant (2021)</strong>. <a href="https://arxiv.org/abs/2104.08691">The Power of Scale for Parameter-Efficient Prompt Tuning</a>. <em>EMNLP 2021</em>. — 프롬프트 튜닝</li>
+<li><strong>Dettmers, Lewis, Belkada &amp; Zettlemoyer (2022)</strong>. <a href="https://arxiv.org/abs/2208.07339">LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale</a>. <em>NeurIPS 2022</em>. — 대형 모델의 8비트 양자화와 이상값 문제</li>
+<li><strong>Dettmers, Pagnoni, Holtzman &amp; Zettlemoyer (2023)</strong>. <a href="https://arxiv.org/abs/2305.14314">QLoRA: Efficient Finetuning of Quantized LLMs</a>. <em>NeurIPS 2023</em>. — 4비트 양자화 모델 위에서 LoRA 학습</li>
+<li><strong>Wang et al. (2024)</strong>. <a href="https://arxiv.org/abs/2402.05672">Multilingual E5 Text Embeddings: A Technical Report</a>. <em>arXiv</em>. — 실습 02에서 쓴 다국어 문장 임베딩 모델</li>
+<li><strong>Hugging Face</strong>. <a href="https://github.com/huggingface/peft">PEFT</a>. <em>GitHub 저장소</em>. — 실습 02에서 쓴 LoRA 라이브러리</li>
+</ul>
+<blockquote>
+<p>전체 논문을 연도순으로 보려면 <a href="../../../PAPERS/">논문 계보</a>를 참고하세요.</p>
+</blockquote>
+</details>
+<details class="appendix">
+<summary>실습 노트북</summary>
+<table>
+<thead>
+<tr>
+<th>노트북</th>
+<th>종류</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01_build_lora/">01_build_lora.ipynb</a></td>
+<td>만들기</td>
+<td><strong>LoRA와 양자화 직접 구현하기</strong> — 미세조정 메모리 계산 / LoRA 층 구현 / 리뷰만 읽은 미니 GPT를 뉴스 글에 맞추며 전체 미세조정과 LoRA 견주기 / 변화량의 특잇값 / LoRA 합치기 / absmax 양자화 구현과 오차 / 7로 돌아가기</td>
+</tr>
+<tr>
+<td><a href="02_use_peft_and_rag/">02_use_peft_and_rag.ipynb</a></td>
+<td>가져다 쓰기</td>
+<td><strong>PEFT 미세조정과 RAG 만들기</strong> — PEFT로 Qwen2.5-0.5B에 LoRA 미세조정 / 진짜 LLM의 양자화 오차 / 앞선 장 README 22개로 문장 임베딩 문서 창고 만들기 / 검색 → 프롬프트 구성 → 생성으로 RAG 완성 / 읽는 모델의 크기 견주기 / 7로 돌아가기</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
+<p>CPU에서 01은 16분 남짓(사전학습 8분), 02는 16분 남짓(LoRA 학습 3분, 문서 임베딩 1분 반, 1.5B 모델의 RAG 4분) 걸립니다. 01은 NSMC(20MB 남짓)와 1.7의 한국어-영어 뉴스 말뭉치를 처음 한 번 내려받습니다. 02는 <code>trl</code>과 <code>peft</code> 패키지가 필요하고, Qwen2.5-0.5B·Qwen2.5-0.5B-Instruct(각각 1GB 남짓), Qwen2.5-1.5B-Instruct(3GB 남짓), multilingual-e5-small(470MB 남짓)을 처음 한 번 내려받습니다. 02의 RAG는 저장소 안의 README 파일을 읽으므로 저장소를 내려받은 채로 실행해야 합니다. 만든 함수는 <code>llmstudy/lora.py</code>에 담아 두었습니다.</p>
+</blockquote>
+</details>
+<details class="appendix">
+<summary>그림</summary>
+<p>이 장의 그림 1~4는 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/part3-generation/ch11-lora-and-rag/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 6과 7은 노트북 01이 그립니다. 그림 1의 숫자는 LLaMA 7B의 층 모양으로 계산했고 활성값은 뺐습니다.</p>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
+<p>매개변수 효율적 미세조정(Parameter-Efficient Fine-Tuning, PEFT) · 어댑터(Adapter) · 프롬프트 튜닝(Prompt Tuning) · LoRA(Low-Rank Adaptation) · 랭크(Rank) · 특잇값 분해(Singular Value Decomposition, SVD) · 양자화(Quantization) · absmax 양자화(Absmax Quantization) · 이상값(Outlier) · 혼합 정밀도(Mixed Precision) · QLoRA(Quantized LoRA) · 검색 증강 생성(Retrieval-Augmented Generation, RAG) · 문장 임베딩(Sentence Embedding) · 벡터 데이터베이스(Vector Database) · 청크(Chunk)</p>
+<blockquote>
+<p>쉬운 설명은 <a href="../../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
+</blockquote>
+</details>
 
 
 

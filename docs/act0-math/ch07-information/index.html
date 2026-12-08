@@ -5921,39 +5921,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6274,34 +6241,6 @@ D_{\mathrm{KL}}(p \,\|\, q) = \sum_{i} p_i \log_2 \frac{p_i}{q_i} = H(p, q) - H(
 </tr>
 </tbody>
 </table>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>노트북</th>
-<th>종류</th>
-<th>내용</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="01_lab_information/">01_lab_information.ipynb</a></td>
-<td>실험</td>
-<td><strong>비트로 재는 놀람, 헷갈림, 틀림</strong> — 스무고개로 비트 세기 / 놀람과 엔트로피, 퍼플렉서티 / 허프만 부호(NSMC 글자) / 교차 엔트로피와 KL, 뽑아서 확인하기 / <code>F.cross_entropy</code>와 교차 엔트로피 줄이기 / 글자 언어 모델과 압축 프로그램의 글자당 비트 / 온도와 KL 벌점</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>CPU에서 1분 안쪽이면 끝납니다. 노트북의 3절과 6절은 1.5와 같은 NSMC 데이터를 씁니다.</p>
-</blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~7은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch07-information/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 8과 9는 노트북 01이 그립니다. 그림 4의 단어 확률은 설명을 위해 정한 예이고, 그림 8의 1.5, 1.6, 2.8 값은 각 장의 실습에서 잰 시험 데이터의 글자당 퍼플렉서티를 비트로 바꾼 것입니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>비트(Bit) · 놀람(Surprisal) · 나트(Nat) · 엔트로피(Entropy) · 퍼플렉서티(Perplexity) · 허프만 부호(Huffman Code) · 교차 엔트로피(Cross-Entropy) · KL 발산(Kullback-Leibler Divergence) · 조건부 엔트로피(Conditional Entropy)</p>
-<blockquote>
-<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
-</blockquote>
 <h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
 <ol>
 <li>1부터 64까지의 수 가운데 하나를 맞히려면 예/아니오 질문이 몇 번 필요한가요? 1부터 1,000까지라면요?</li>
@@ -6334,6 +6273,41 @@ D_{\mathrm{KL}}(p \,\|\, q) = \sum_{i} p_i \log_2 \frac{p_i}{q_i} = H(p, q) - H(
 </blockquote>
 <p>0막의 마지막 장에서는 지금까지와 결이 다른 수를 만납니다. 소리는 공기의 떨림, 곧 <strong>파동</strong>이고(2.5), 1.10의 위치 인코딩과 2.9의 RoPE는 사인과 코사인으로 자리를 적습니다. 원 위를 도는 점에서 출발해 삼각함수와 주기, 파동을 더하고 나누는 푸리에 변환, 그리고 '돌리기'를 곱셈 한 번으로 해 주는 복소수까지 배웁니다.</p>
 <p>→ 다음: <a href="../ch08-waves-and-rotation/">0.8 돌고 도는 수 — 삼각함수, 복소수, 푸리에 변환</a></p>
+<hr />
+<details class="appendix">
+<summary>실습 노트북</summary>
+<table>
+<thead>
+<tr>
+<th>노트북</th>
+<th>종류</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01_lab_information/">01_lab_information.ipynb</a></td>
+<td>실험</td>
+<td><strong>비트로 재는 놀람, 헷갈림, 틀림</strong> — 스무고개로 비트 세기 / 놀람과 엔트로피, 퍼플렉서티 / 허프만 부호(NSMC 글자) / 교차 엔트로피와 KL, 뽑아서 확인하기 / <code>F.cross_entropy</code>와 교차 엔트로피 줄이기 / 글자 언어 모델과 압축 프로그램의 글자당 비트 / 온도와 KL 벌점</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
+<p>CPU에서 1분 안쪽이면 끝납니다. 노트북의 3절과 6절은 1.5와 같은 NSMC 데이터를 씁니다.</p>
+</blockquote>
+</details>
+<details class="appendix">
+<summary>그림</summary>
+<p>이 장의 그림 1~7은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch07-information/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 8과 9는 노트북 01이 그립니다. 그림 4의 단어 확률은 설명을 위해 정한 예이고, 그림 8의 1.5, 1.6, 2.8 값은 각 장의 실습에서 잰 시험 데이터의 글자당 퍼플렉서티를 비트로 바꾼 것입니다.</p>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
+<p>비트(Bit) · 놀람(Surprisal) · 나트(Nat) · 엔트로피(Entropy) · 퍼플렉서티(Perplexity) · 허프만 부호(Huffman Code) · 교차 엔트로피(Cross-Entropy) · KL 발산(Kullback-Leibler Divergence) · 조건부 엔트로피(Conditional Entropy)</p>
+<blockquote>
+<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
+</blockquote>
+</details>
 
 
 

@@ -221,26 +221,6 @@ y = [x[i:i + k] @ w for i in range(len(x) - k + 1)]
 | ③ | $`\cos(\mathbf{a}, \mathbf{b}) = \frac{\mathbf{a} \cdot \mathbf{b}}{\lVert \mathbf{a} \rVert \lVert \mathbf{b} \rVert}`$ | 길이를 빼고 방향만 견준다(−1~1) |
 | ④ | $`y_i = \sum_j w_j x_{i+j-1}`$ | 무늬를 밀며 자리마다 내적(합성곱) |
 
-## 실습 노트북
-
-| 노트북 | 종류 | 내용 |
-|---|---|---|
-| [01_lab_dot_product.ipynb](01_lab_dot_product.ipynb) | 실험 | **내적으로 재고, 고르고, 찾아보기** — 영수증으로 내적 계산 / 각도를 돌리며 두 계산 견주기 / 문장 네 개의 코사인 유사도 / 쿼리와 키로 고르고 가중합 / 높은 차원의 무작위 벡터 / 손글씨 7 위로 무늬 밀기 |
-
-> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
->
-> CPU에서 몇 초면 끝납니다. 노트북의 6절은 MNIST를 씁니다(0.1에서 내려받았다면 다시 받지 않습니다).
-
-## 그림
-
-이 장의 그림 1~6은 [`images/make_figures.py`](images/make_figures.py)가, 그림 7과 8은 노트북 01이 그립니다. 그림 5의 쿼리와 키는 생각을 보여 주려고 손으로 정한 좌표입니다.
-
-## 새로 나오는 용어
-
-내적(Dot Product) · 가중합(Weighted Sum) · 원소별 곱(Element-wise Product) · 직교(Orthogonal) · 코사인 유사도(Cosine Similarity) · 쿼리(Query) · 키(Key) · 값(Value) · 합성곱(Convolution) · 필터(Filter)
-
-> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
-
 ## 스스로 확인하기
 
 1. $`(2, -1, 3) \cdot (4, 5, -1)`$을 계산하세요. 두 벡터의 사이각은 예각, 직각, 둔각 가운데 무엇인가요?
@@ -269,3 +249,23 @@ y = [x[i:i + k] @ w for i in range(len(x) - k + 1)]
 내적은 두 벡터를 견주어 숫자 하나를 냅니다. 그런데 신경망의 층은 벡터 하나를 받아 **다른 벡터**를 내놓습니다. 내적을 여러 번, 한꺼번에 하면 어떨까요? 그 묶음이 행렬이고, 행렬은 공간 전체를 늘이고 돌리고 비트는 기계입니다.
 
 → 다음: [0.3 공간을 바꾸는 기계 — 행렬](../ch03-matrices/README.md)
+
+## 실습 노트북
+
+| 노트북 | 종류 | 내용 |
+|---|---|---|
+| [01_lab_dot_product.ipynb](01_lab_dot_product.ipynb) | 실험 | **내적으로 재고, 고르고, 찾아보기** — 영수증으로 내적 계산 / 각도를 돌리며 두 계산 견주기 / 문장 네 개의 코사인 유사도 / 쿼리와 키로 고르고 가중합 / 높은 차원의 무작위 벡터 / 손글씨 7 위로 무늬 밀기 |
+
+> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
+>
+> CPU에서 몇 초면 끝납니다. 노트북의 6절은 MNIST를 씁니다(0.1에서 내려받았다면 다시 받지 않습니다).
+
+## 그림
+
+이 장의 그림 1~6은 [`images/make_figures.py`](images/make_figures.py)가, 그림 7과 8은 노트북 01이 그립니다. 그림 5의 쿼리와 키는 생각을 보여 주려고 손으로 정한 좌표입니다.
+
+## 새로 나오는 용어
+
+내적(Dot Product) · 가중합(Weighted Sum) · 원소별 곱(Element-wise Product) · 직교(Orthogonal) · 코사인 유사도(Cosine Similarity) · 쿼리(Query) · 키(Key) · 값(Value) · 합성곱(Convolution) · 필터(Filter)
+
+> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.

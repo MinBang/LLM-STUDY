@@ -251,26 +251,6 @@ np.outer(u, v)               # 랭크 1 행렬, u[:, None] * v[None, :]와 같�
 | ③ | $`R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}`$ | 길이와 사이각을 그대로 두고 돌리기 |
 | ④ | $`\mathbf{u}\mathbf{v}^\top`$, $`W \approx BA`$ | 열 × 행 = 랭크 1. 얇은 행렬 두 개로 큰 행렬을 근사 |
 
-## 실습 노트북
-
-| 노트북 | 종류 | 내용 |
-|---|---|---|
-| [01_lab_matrices.ipynb](01_lab_matrices.ipynb) | 실험 | **행렬로 공간을 비틀고, 잇고, 누르기** — 행렬 × 벡터를 두 가지로 / 숫자를 바꿔 모눈종이 비틀기 / 행렬 곱의 순서와 shape / 텐서, 전치, 어텐션 점수표 / `nn.Linear`와 행렬 / 거듭 곱하기 / 손글씨 7의 저랭크 근사 |
-
-> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
->
-> CPU에서 몇 초면 끝납니다. 노트북의 5절은 PyTorch, 7절은 MNIST를 씁니다.
-
-## 그림
-
-이 장의 그림 1~9는 [`images/make_figures.py`](images/make_figures.py)가, 그림 10과 11은 노트북 01이 그립니다.
-
-## 새로 나오는 용어
-
-행렬(Matrix) · 행과 열(Row and Column) · shape · 선형 변환(Linear Transformation) · 행렬 곱(Matrix Multiplication) · 텐서(Tensor) · 배치(Batch) · 전치(Transpose) · 회전 행렬(Rotation Matrix) · 랭크(Rank) · 외적(Outer Product) · 저랭크 근사(Low-rank Approximation)
-
-> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
-
 ## 스스로 확인하기
 
 1. $`\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}\begin{pmatrix} 1 \\ -1 \end{pmatrix}`$을 행으로, 또 열로 계산하세요.
@@ -299,3 +279,23 @@ np.outer(u, v)               # 랭크 1 행렬, u[:, None] * v[None, :]와 같�
 9절에서 같은 수를 30번 곱하자 1.1이 17로, 0.9가 0.04로 바뀌었습니다. 곱하기를 거듭하는 것, 그리고 그 반대로 '몇 번 곱했나'를 세는 것은 소프트맥스, 퍼플렉서티, 스케일링 법칙, 컴퓨터 속의 수까지 1·2막 곳곳에 나옵니다. 다음 장은 지수와 로그입니다.
 
 → 다음: [0.4 곱셈을 세는 법 — 지수와 로그](../ch04-exponents-and-logs/README.md)
+
+## 실습 노트북
+
+| 노트북 | 종류 | 내용 |
+|---|---|---|
+| [01_lab_matrices.ipynb](01_lab_matrices.ipynb) | 실험 | **행렬로 공간을 비틀고, 잇고, 누르기** — 행렬 × 벡터를 두 가지로 / 숫자를 바꿔 모눈종이 비틀기 / 행렬 곱의 순서와 shape / 텐서, 전치, 어텐션 점수표 / `nn.Linear`와 행렬 / 거듭 곱하기 / 손글씨 7의 저랭크 근사 |
+
+> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
+>
+> CPU에서 몇 초면 끝납니다. 노트북의 5절은 PyTorch, 7절은 MNIST를 씁니다.
+
+## 그림
+
+이 장의 그림 1~9는 [`images/make_figures.py`](images/make_figures.py)가, 그림 10과 11은 노트북 01이 그립니다.
+
+## 새로 나오는 용어
+
+행렬(Matrix) · 행과 열(Row and Column) · shape · 선형 변환(Linear Transformation) · 행렬 곱(Matrix Multiplication) · 텐서(Tensor) · 배치(Batch) · 전치(Transpose) · 회전 행렬(Rotation Matrix) · 랭크(Rank) · 외적(Outer Product) · 저랭크 근사(Low-rank Approximation)
+
+> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.

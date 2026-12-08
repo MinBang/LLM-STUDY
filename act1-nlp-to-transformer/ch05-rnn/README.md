@@ -469,39 +469,6 @@ $`w`$가 4.81에서 4.82로 0.01 바뀌는 사이에 손실이 6.5에서 0.08로
 | ⑤ | $`\lVert W^k \rVert \approx C \cdot \rho(W)^k`$ | 거듭 곱한 결과는 스펙트럼 반지름이 1보다 작으면 소실, 크면 폭주한다 |
 | ⑥ | $`\mathbf{g} \leftarrow \mathbf{g} \cdot \tau / \lVert \mathbf{g} \rVert`$ (if $`\lVert \mathbf{g} \rVert > \tau`$) | 기울기의 방향은 두고 길이만 줄여 폭주를 막는다 |
 
-## 핵심 논문과 자료
-
-- **Elman (1990)**. [Finding Structure in Time](https://doi.org/10.1207/s15516709cog1402_1). *Cognitive Science*. — 단순 순환 신경망(Elman 네트워크). 다음 글자·단어 예측으로 단어 경계와 품사 같은 구조가 드러남을 보임
-- **Werbos (1990)**. [Backpropagation Through Time: What It Does and How to Do It](https://doi.org/10.1109/5.58337). *Proceedings of the IEEE*. — 시간 펼침 역전파(BPTT) 정리
-- **Bengio, Simard & Frasconi (1994)**. [Learning Long-Term Dependencies with Gradient Descent is Difficult](https://doi.org/10.1109/72.279181). *IEEE Transactions on Neural Networks*. — 안정적인 기억과 먼 과거의 학습이 서로 부딪침을 분석(기울기 소실)
-- **Mikolov, Karafiát, Burget, Černocký & Khudanpur (2010)**. [Recurrent Neural Network Based Language Model](https://www.isca-archive.org/interspeech_2010/mikolov10_interspeech.html). *Interspeech 2010*. — RNN 언어 모델로 n-gram을 앞서고, 음성 인식 오류를 줄임
-- **Pascanu, Mikolov & Bengio (2012)**. [On the Difficulty of Training Recurrent Neural Networks](https://arxiv.org/abs/1211.5063). *ICML 2013*. — 기울기 소실·폭주를 스펙트럼 반지름과 손실 지형의 절벽으로 분석하고, 기울기의 길이를 자르는 클리핑을 제안
-- **Karpathy (2015)**. [The Unreasonable Effectiveness of Recurrent Neural Networks](https://karpathy.github.io/2015/05/21/rnn-effectiveness/). 블로그 글. — 여러 층의 LSTM으로 만든 글자 단위 언어 모델로 셰익스피어, 소스 코드 등을 생성해 RNN 언어 모델을 널리 알림
-- **Khandelwal, He, Qi & Jurafsky (2018)**. [Sharp Nearby, Fuzzy Far Away: How Neural Language Models Use Context](https://aclanthology.org/P18-1027/). *ACL 2018*. — 문맥을 잘라 내는 실험으로 LSTM 언어 모델이 가까운 문맥은 또렷이, 먼 문맥은 흐릿하게 씀을 보임
-
-> 전체 논문을 연도순으로 보려면 [논문 계보](../../PAPERS.md)를 참고하세요.
-
-## 실습 노트북
-
-| 노트북 | 종류 | 내용 |
-|---|---|---|
-| [01_build_char_rnn.ipynb](01_build_char_rnn.ipynb) | 만들기 | **RNN 직접 만들기와 글자 단위 언어 모델** — RNN의 한 걸음을 손으로 계산하고 직접 구현해 `nn.RNN`과 비교 / 리뷰를 글자 단위로 준비 / 비교 기준인 글자 n-gram / 잘린 BPTT로 RNN 언어 모델 학습 / 어디서 이기고 지는가, 두 모델 섞기 / 온도를 바꿔 가며 글 생성 / 은닉 상태로 본 순서와 망각 / 실제로 쓰는 과거의 길이 |
-| [02_lab_vanishing_gradient.ipynb](02_lab_vanishing_gradient.ipynb) | 실험 | **기울기 소실을 눈으로 보기** — 같은 수와 행렬을 거듭 곱하기 / 스펙트럼 반지름과 tanh에 따른 소실·폭주 / 학습된 모델에서 기울기가 닿는 거리 / '첫 숫자 기억하기' 과제 / 손실 지형의 절벽과 기울기 클리핑 |
-
-> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
->
-> 01은 CPU에서 15분 안팎(학습 10분 정도), 02는 5분 안팎으로 끝까지 실행됩니다. 02는 01이 저장한 모델을 불러오므로 01을 먼저 실행하세요. 01에서 만든 부품은 같은 코드에 LSTM·GRU 선택지를 더해 [`llmstudy.charlm`](../../llmstudy/charlm.py)에 모아 두었고, 1.6에서 이것을 다시 씁니다.
-
-## 그림
-
-이 장의 그림 1, 2, 4, 7, 12는 [`images/make_figures.py`](images/make_figures.py)가, 그림 3, 5, 6은 노트북 01이, 그림 8~11은 노트북 02가 그립니다.
-
-## 새로 나오는 용어
-
-순환 신경망(Recurrent Neural Network, RNN) · 시퀀스(Sequence) · 은닉 상태(Hidden State) · 가중치 공유(Weight Sharing) · 엘먼 네트워크(Elman Network) · 글자 단위 언어 모델(Character-level Language Model) · 시간 펼침 역전파(Backpropagation Through Time, BPTT) · 잘린 BPTT(Truncated BPTT) · 온도(Temperature) · 야코비 행렬(Jacobian) · 고유벡터(Eigenvector) · 고윳값(Eigenvalue) · 스펙트럼 반지름(Spectral Radius) · 포화(Saturation) · 기울기 소실(Vanishing Gradient) · 기울기 폭주(Exploding Gradient) · 장기 의존성(Long-term Dependency) · 기울기 클리핑(Gradient Clipping) · 다대일(Many-to-one) · 다대다(Many-to-many) · 일대다(One-to-many)
-
-> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
-
 ## 스스로 확인하기
 
 1. 입력이 64칸, 메모가 256칸인 RNN 층의 매개변수는 몇 개일까요? 길이가 1,000인 문장을 넣으면 몇 개가 될까요? (`nn.RNN`처럼 편향을 두 개 두는 경우로 세어 보세요.)
@@ -534,3 +501,36 @@ RNN은 순서를 읽기 시작했습니다. 길이가 제각각인 문장을 같
 필요한 것은 **선택적 기억**입니다. 중요한 내용은 메모에 그대로 남겨 두고, 필요 없는 내용만 골라 지우고, 남겨 둔 내용으로는 기울기가 깎이지 않고 흐르는 길. 다음 장의 LSTM은 메모 옆에 그런 길, 곧 '컨베이어 벨트'를 깔고, 무엇을 지우고 무엇을 적을지 정하는 문(게이트)을 답니다.
 
 → 다음: [1.6 오래 기억하는 법 — LSTM과 GRU](../ch06-lstm-gru/README.md)
+
+## 핵심 논문과 자료
+
+- **Elman (1990)**. [Finding Structure in Time](https://doi.org/10.1207/s15516709cog1402_1). *Cognitive Science*. — 단순 순환 신경망(Elman 네트워크). 다음 글자·단어 예측으로 단어 경계와 품사 같은 구조가 드러남을 보임
+- **Werbos (1990)**. [Backpropagation Through Time: What It Does and How to Do It](https://doi.org/10.1109/5.58337). *Proceedings of the IEEE*. — 시간 펼침 역전파(BPTT) 정리
+- **Bengio, Simard & Frasconi (1994)**. [Learning Long-Term Dependencies with Gradient Descent is Difficult](https://doi.org/10.1109/72.279181). *IEEE Transactions on Neural Networks*. — 안정적인 기억과 먼 과거의 학습이 서로 부딪침을 분석(기울기 소실)
+- **Mikolov, Karafiát, Burget, Černocký & Khudanpur (2010)**. [Recurrent Neural Network Based Language Model](https://www.isca-archive.org/interspeech_2010/mikolov10_interspeech.html). *Interspeech 2010*. — RNN 언어 모델로 n-gram을 앞서고, 음성 인식 오류를 줄임
+- **Pascanu, Mikolov & Bengio (2012)**. [On the Difficulty of Training Recurrent Neural Networks](https://arxiv.org/abs/1211.5063). *ICML 2013*. — 기울기 소실·폭주를 스펙트럼 반지름과 손실 지형의 절벽으로 분석하고, 기울기의 길이를 자르는 클리핑을 제안
+- **Karpathy (2015)**. [The Unreasonable Effectiveness of Recurrent Neural Networks](https://karpathy.github.io/2015/05/21/rnn-effectiveness/). 블로그 글. — 여러 층의 LSTM으로 만든 글자 단위 언어 모델로 셰익스피어, 소스 코드 등을 생성해 RNN 언어 모델을 널리 알림
+- **Khandelwal, He, Qi & Jurafsky (2018)**. [Sharp Nearby, Fuzzy Far Away: How Neural Language Models Use Context](https://aclanthology.org/P18-1027/). *ACL 2018*. — 문맥을 잘라 내는 실험으로 LSTM 언어 모델이 가까운 문맥은 또렷이, 먼 문맥은 흐릿하게 씀을 보임
+
+> 전체 논문을 연도순으로 보려면 [논문 계보](../../PAPERS.md)를 참고하세요.
+
+## 실습 노트북
+
+| 노트북 | 종류 | 내용 |
+|---|---|---|
+| [01_build_char_rnn.ipynb](01_build_char_rnn.ipynb) | 만들기 | **RNN 직접 만들기와 글자 단위 언어 모델** — RNN의 한 걸음을 손으로 계산하고 직접 구현해 `nn.RNN`과 비교 / 리뷰를 글자 단위로 준비 / 비교 기준인 글자 n-gram / 잘린 BPTT로 RNN 언어 모델 학습 / 어디서 이기고 지는가, 두 모델 섞기 / 온도를 바꿔 가며 글 생성 / 은닉 상태로 본 순서와 망각 / 실제로 쓰는 과거의 길이 |
+| [02_lab_vanishing_gradient.ipynb](02_lab_vanishing_gradient.ipynb) | 실험 | **기울기 소실을 눈으로 보기** — 같은 수와 행렬을 거듭 곱하기 / 스펙트럼 반지름과 tanh에 따른 소실·폭주 / 학습된 모델에서 기울기가 닿는 거리 / '첫 숫자 기억하기' 과제 / 손실 지형의 절벽과 기울기 클리핑 |
+
+> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
+>
+> 01은 CPU에서 15분 안팎(학습 10분 정도), 02는 5분 안팎으로 끝까지 실행됩니다. 02는 01이 저장한 모델을 불러오므로 01을 먼저 실행하세요. 01에서 만든 부품은 같은 코드에 LSTM·GRU 선택지를 더해 [`llmstudy.charlm`](../../llmstudy/charlm.py)에 모아 두었고, 1.6에서 이것을 다시 씁니다.
+
+## 그림
+
+이 장의 그림 1, 2, 4, 7, 12는 [`images/make_figures.py`](images/make_figures.py)가, 그림 3, 5, 6은 노트북 01이, 그림 8~11은 노트북 02가 그립니다.
+
+## 새로 나오는 용어
+
+순환 신경망(Recurrent Neural Network, RNN) · 시퀀스(Sequence) · 은닉 상태(Hidden State) · 가중치 공유(Weight Sharing) · 엘먼 네트워크(Elman Network) · 글자 단위 언어 모델(Character-level Language Model) · 시간 펼침 역전파(Backpropagation Through Time, BPTT) · 잘린 BPTT(Truncated BPTT) · 온도(Temperature) · 야코비 행렬(Jacobian) · 고유벡터(Eigenvector) · 고윳값(Eigenvalue) · 스펙트럼 반지름(Spectral Radius) · 포화(Saturation) · 기울기 소실(Vanishing Gradient) · 기울기 폭주(Exploding Gradient) · 장기 의존성(Long-term Dependency) · 기울기 클리핑(Gradient Clipping) · 다대일(Many-to-one) · 다대다(Many-to-many) · 일대다(One-to-many)
+
+> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.

@@ -5910,39 +5910,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6187,34 +6154,6 @@ y_i = \sum_{j=1}^{k} w_j \, x_{i+j-1}
 </tr>
 </tbody>
 </table>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>노트북</th>
-<th>종류</th>
-<th>내용</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="01_lab_dot_product/">01_lab_dot_product.ipynb</a></td>
-<td>실험</td>
-<td><strong>내적으로 재고, 고르고, 찾아보기</strong> — 영수증으로 내적 계산 / 각도를 돌리며 두 계산 견주기 / 문장 네 개의 코사인 유사도 / 쿼리와 키로 고르고 가중합 / 높은 차원의 무작위 벡터 / 손글씨 7 위로 무늬 밀기</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>CPU에서 몇 초면 끝납니다. 노트북의 6절은 MNIST를 씁니다(0.1에서 내려받았다면 다시 받지 않습니다).</p>
-</blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~6은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch02-dot-product/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 7과 8은 노트북 01이 그립니다. 그림 5의 쿼리와 키는 생각을 보여 주려고 손으로 정한 좌표입니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>내적(Dot Product) · 가중합(Weighted Sum) · 원소별 곱(Element-wise Product) · 직교(Orthogonal) · 코사인 유사도(Cosine Similarity) · 쿼리(Query) · 키(Key) · 값(Value) · 합성곱(Convolution) · 필터(Filter)</p>
-<blockquote>
-<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
-</blockquote>
 <h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
 <ol>
 <li><span class="arithmatex">\((2, -1, 3) \cdot (4, 5, -1)\)</span>을 계산하세요. 두 벡터의 사이각은 예각, 직각, 둔각 가운데 무엇인가요?</li>
@@ -6243,6 +6182,41 @@ y_i = \sum_{j=1}^{k} w_j \, x_{i+j-1}
 </blockquote>
 <p>내적은 두 벡터를 견주어 숫자 하나를 냅니다. 그런데 신경망의 층은 벡터 하나를 받아 <strong>다른 벡터</strong>를 내놓습니다. 내적을 여러 번, 한꺼번에 하면 어떨까요? 그 묶음이 행렬이고, 행렬은 공간 전체를 늘이고 돌리고 비트는 기계입니다.</p>
 <p>→ 다음: <a href="../ch03-matrices/">0.3 공간을 바꾸는 기계 — 행렬</a></p>
+<hr />
+<details class="appendix">
+<summary>실습 노트북</summary>
+<table>
+<thead>
+<tr>
+<th>노트북</th>
+<th>종류</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01_lab_dot_product/">01_lab_dot_product.ipynb</a></td>
+<td>실험</td>
+<td><strong>내적으로 재고, 고르고, 찾아보기</strong> — 영수증으로 내적 계산 / 각도를 돌리며 두 계산 견주기 / 문장 네 개의 코사인 유사도 / 쿼리와 키로 고르고 가중합 / 높은 차원의 무작위 벡터 / 손글씨 7 위로 무늬 밀기</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
+<p>CPU에서 몇 초면 끝납니다. 노트북의 6절은 MNIST를 씁니다(0.1에서 내려받았다면 다시 받지 않습니다).</p>
+</blockquote>
+</details>
+<details class="appendix">
+<summary>그림</summary>
+<p>이 장의 그림 1~6은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch02-dot-product/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 7과 8은 노트북 01이 그립니다. 그림 5의 쿼리와 키는 생각을 보여 주려고 손으로 정한 좌표입니다.</p>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
+<p>내적(Dot Product) · 가중합(Weighted Sum) · 원소별 곱(Element-wise Product) · 직교(Orthogonal) · 코사인 유사도(Cosine Similarity) · 쿼리(Query) · 키(Key) · 값(Value) · 합성곱(Convolution) · 필터(Filter)</p>
+<blockquote>
+<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
+</blockquote>
+</details>
 
 
 

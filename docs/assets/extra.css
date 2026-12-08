@@ -11,6 +11,11 @@
 /* 접힌 답 */
 .md-typeset details { border: 1px solid var(--md-default-fg-color--lightest); border-radius: 4px; padding: 0.4em 1em; }
 .md-typeset details > summary { cursor: pointer; font-weight: 600; }
+/* 장 끝의 부가 정보(핵심 논문과 자료, 실습 노트북, 그림, 새로 나오는 용어): 구분선 아래에 회색으로 접어 둔다 */
+.md-typeset details.appendix { margin: 0.5em 0; border-color: var(--md-default-fg-color--lightest); box-shadow: none; }
+.md-typeset details.appendix > summary { background-color: var(--md-code-bg-color); color: var(--md-default-fg-color--light); }
+.md-typeset details.appendix > summary::before { background-color: var(--md-default-fg-color--lighter); }
+.md-typeset details.appendix[open] > summary { color: var(--md-default-fg-color); margin-bottom: 0.4em; }
 /* 인용 상자(상태, 잠깐) */
 .md-typeset blockquote { border-left: 4px solid #6a4ce2; color: var(--md-default-fg-color); background: var(--md-code-bg-color); padding: 0.4em 1em; }
 /* 노트북 페이지의 그림 */
@@ -22,8 +27,18 @@
 .md-typeset table:not([class]) td { vertical-align: top; }
 /* 머리글 칸이 모두 비어 있는 표(그림 둘러보기)는 머리글 줄을 감춘다 */
 .md-typeset table:not([class]) thead tr:not(:has(th:not(:empty))) { display: none; }
-/* 페이지 최대 폭: 기본(61rem)보다 넓히되, 아주 넓은 화면에서도 본문이 가운데에 모이게 76rem에서 멈춘다 */
+/* 페이지 배치: 왼쪽 메뉴와 오른쪽 목차는 화면 양옆으로 밀고, 본문은 읽기 좋은 폭(52rem)으로 가운데에 둔다.
+   본문과 양옆 사이에는 늘 여백을 두어, 목차가 본문에 붙어 보이지 않게 한다. */
 .md-grid { max-width: 76rem; }
+@media screen and (min-width: 60em) {
+  .md-content > .md-content__inner { margin-left: 1.6rem !important; margin-right: 2.4rem !important; }
+}
+@media screen and (min-width: 76.25em) {
+  .md-grid { max-width: 100rem; }
+  .md-sidebar { width: 13rem; }
+  .md-content { max-width: 54rem; margin-left: auto; margin-right: auto; }
+  .md-content > .md-content__inner { margin-left: 3.2rem !important; margin-right: 3.2rem !important; }
+}
 /* 왼쪽 메뉴·오른쪽 목차 접기 버튼(nav-toggle.js). 접어도 본문의 폭과 자리는 그대로 두어, 페이지 가운데에 머물게 한다. */
 .md-header .md-header__button.nav-toggle, .md-header .md-header__button.toc-toggle { display: none; background: none; border: 0; color: inherit; cursor: pointer; }
 /* 중간 폭(왼쪽 메뉴는 원래 서랍 속): 목차를 접으면 본문을 가운데로 옮긴다 */
@@ -38,7 +53,6 @@
   body.nav-collapsed .md-sidebar--primary, body.nav-collapsed .md-sidebar--primary * { visibility: hidden !important; }
   body.toc-collapsed .md-sidebar--secondary { display: block; }
   body.toc-collapsed .md-sidebar--secondary, body.toc-collapsed .md-sidebar--secondary * { visibility: hidden !important; }
-  body.toc-collapsed .md-content { max-width: none; margin-left: 0; margin-right: 0; }
 }
 /* 본문이 넓어져도 그림은 한눈에 들어오는 크기까지만 키운다 */
 .md-typeset img { max-width: min(100%, 48rem); }

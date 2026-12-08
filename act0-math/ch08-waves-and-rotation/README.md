@@ -229,26 +229,6 @@ z * cmath.exp(1j * theta)        # 복소수 z를 θ만큼 돌리기(파이썬�
 | ③ | $`c_f = \sum_n x[n]\cos(2\pi f n / f_s)`$, $`s_f = \sum_n x[n]\sin(2\pi f n / f_s)`$ | 시험 사인파와의 내적으로 주파수 찾기(푸리에 변환) |
 | ④ | $`e^{i\theta} = \cos\theta + i\sin\theta`$, $`e^{i\alpha}e^{i\beta} = e^{i(\alpha+\beta)}`$ | 원 위의 점을 곱하면 각도가 더해진다 = 돌리기 |
 
-## 실습 노트북
-
-| 노트북 | 종류 | 내용 |
-|---|---|---|
-| [01_lab_waves.ipynb](01_lab_waves.ipynb) | 실험 | **돌리고, 펼치고, 더하고, 나누기** — 원 위의 점과 라디안 / 440Hz 사인파 만들기 / 사인파를 더해 네모파 / 내적과 FFT로 화음 나누기, 목소리 'seven'의 스펙트럼 / 복소수의 곱과 오일러 공식 / 위치 인코딩의 내적 / RoPE의 내적 |
-
-> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
->
-> CPU에서 몇 초면 끝납니다. 노트북의 4절은 2.5와 같은 Speech Commands 녹음을 씁니다.
-
-## 그림
-
-이 장의 그림 1~8은 [`images/make_figures.py`](images/make_figures.py)가, 그림 9와 10은 노트북 01이 그립니다.
-
-## 새로 나오는 용어
-
-삼각함수(Trigonometric Function) · 라디안(Radian) · 사인파(Sine Wave) · 주기(Period) · 주파수(Frequency) · 진폭(Amplitude) · 위상(Phase) · 푸리에 변환(Fourier Transform) · 직교(Orthogonal) · 스펙트럼(Spectrum) · 복소수(Complex Number) · 복소평면(Complex Plane) · 오일러 공식(Euler's Formula) · 위치 인코딩(Positional Encoding) · RoPE(Rotary Position Embedding)
-
-> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
-
 ## 스스로 확인하기
 
 1. 원 위의 점이 135°만큼 돌았습니다. $`\cos 135°`$와 $`\sin 135°`$의 부호는 무엇인가요? 135°는 몇 라디안인가요?
@@ -283,3 +263,23 @@ z * cmath.exp(1j * theta)        # 복소수 z를 θ만큼 돌리기(파이썬�
 이제 1막에서 이 도구들로 실제 언어 모델을 처음부터 만들어 봅니다.
 
 → 다음: [1막. 단어에서 트랜스포머까지](../../act1-nlp-to-transformer/README.md)
+
+## 실습 노트북
+
+| 노트북 | 종류 | 내용 |
+|---|---|---|
+| [01_lab_waves.ipynb](01_lab_waves.ipynb) | 실험 | **돌리고, 펼치고, 더하고, 나누기** — 원 위의 점과 라디안 / 440Hz 사인파 만들기 / 사인파를 더해 네모파 / 내적과 FFT로 화음 나누기, 목소리 'seven'의 스펙트럼 / 복소수의 곱과 오일러 공식 / 위치 인코딩의 내적 / RoPE의 내적 |
+
+> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
+>
+> CPU에서 몇 초면 끝납니다. 노트북의 4절은 2.5와 같은 Speech Commands 녹음을 씁니다.
+
+## 그림
+
+이 장의 그림 1~8은 [`images/make_figures.py`](images/make_figures.py)가, 그림 9와 10은 노트북 01이 그립니다.
+
+## 새로 나오는 용어
+
+삼각함수(Trigonometric Function) · 라디안(Radian) · 사인파(Sine Wave) · 주기(Period) · 주파수(Frequency) · 진폭(Amplitude) · 위상(Phase) · 푸리에 변환(Fourier Transform) · 직교(Orthogonal) · 스펙트럼(Spectrum) · 복소수(Complex Number) · 복소평면(Complex Plane) · 오일러 공식(Euler's Formula) · 위치 인코딩(Positional Encoding) · RoPE(Rotary Position Embedding)
+
+> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.

@@ -415,39 +415,6 @@ TF-IDF는 흔한 '▁정말'(idf 2.86)보다 드문 '▁배우들의'(5.56)와 '
 | ③ | $`\text{tf}(t, d) \times \log(N / \text{df}(t))`$ | 이 문서에 잦고 다른 문서에 드문 토큰에 큰 무게를 준다(TF-IDF) |
 | ④ | $`\mathbf{a} \cdot \mathbf{b} / (\lVert \mathbf{a} \rVert \lVert \mathbf{b} \rVert)`$ | 길이는 무시하고 방향이 얼마나 같은지 잰다(코사인 유사도) |
 
-## 핵심 논문과 자료
-
-- **Spärck Jones (1972)**. [A Statistical Interpretation of Term Specificity and Its Application in Retrieval](https://doi.org/10.1108/eb026526). *Journal of Documentation*. — IDF(역문서 빈도) 개념의 출발점
-- **Gage (1994)**. [A New Algorithm for Data Compression](https://www.drdobbs.com/a-new-algorithm-for-data-compression/184402829). *The C Users Journal*. — BPE의 원조. 원래는 자주 붙어 나오는 바이트 쌍을 안 쓰는 바이트로 바꿔 파일을 줄이는 압축 방법
-- **Schuster & Nakajima (2012)**. [Japanese and Korean Voice Search](https://doi.org/10.1109/ICASSP.2012.6289079). *ICASSP 2012*. — WordPiece 토큰화의 원조. 일본어·한국어 음성 검색을 위해 고안
-- **Sennrich, Haddow & Birch (2015)**. [Neural Machine Translation of Rare Words with Subword Units](https://arxiv.org/abs/1508.07909). *ACL 2016*. — BPE를 자연어 처리에 도입해 처음 보는 단어(OOV) 문제를 완화
-- **Kudo (2018)**. [Subword Regularization: Improving Neural Network Translation Models with Multiple Subword Candidates](https://arxiv.org/abs/1804.10959). *ACL 2018*. — 유니그램 언어 모델 기반 서브워드 토큰화
-- **Kudo & Richardson (2018)**. [SentencePiece: A Simple and Language Independent Subword Tokenizer and Detokenizer for Neural Text Processing](https://arxiv.org/abs/1808.06226). *EMNLP 2018 (Demo)*. — 공백 없는 언어까지 다루는 언어 독립적 토크나이저
-- [kiwipiepy](https://github.com/bab2min/kiwipiepy) — 실습 02에서 쓰는 한국어 형태소 분석기
-
-> 전체 논문을 연도순으로 보려면 [논문 계보](../../PAPERS.md)를 참고하세요.
-
-## 실습 노트북
-
-| 노트북 | 종류 | 내용 |
-|---|---|---|
-| [01_build_bpe_and_tfidf.ipynb](01_build_bpe_and_tfidf.ipynb) | 만들기 | **BPE 토크나이저와 TF-IDF 직접 만들기** — 유니코드와 UTF-8 / 어절과 글자 단위의 한계 / 장난감 말뭉치로 BPE 손 계산 / 빠른 BPE로 NSMC 학습하기와 어휘집 크기 비교 / 어휘집, 정수 인코딩, 특수 토큰 / 원-핫 벡터 / BoW, TF-IDF, 코사인 유사도로 비슷한 리뷰 찾기 / 두 문장으로 돌아가기 / 완성한 토크나이저를 `llmstudy` 패키지로 |
-| [02_use_pretrained_tokenizers.ipynb](02_use_pretrained_tokenizers.ipynb) | 가져다 쓰기 | **사전학습 토크나이저 비교하기** — 형태소 분석기 kiwipiepy / SentencePiece로 BPE와 유니그램 토크나이저 학습, 바이트 폴백 / 유니그램 토크나이저의 여러 가지 자르기 / 사전학습 모델(BERT, GPT-2 등)의 토크나이저 비교 / 토큰 수와 비용 |
-
-> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
->
-> 01은 파이썬과 NumPy, matplotlib만 쓰며 CPU에서 1분 남짓이면 끝까지 실행됩니다. 여기서 만든 BPE는 [`llmstudy/tokenizer.py`](../../llmstudy/tokenizer.py)에 정리해 두었고 1.3, 1.7, 1.8, 1.10, 1.11에서 다시 씁니다. 02는 kiwipiepy와 sentencepiece, 그리고 01에서 만든 BPE를 담은 `llmstudy` 패키지가 필요합니다(Colab에서는 노트북 첫머리의 설치 명령을 실행하세요). 02의 4절은 Hugging Face에서 사전학습 모델의 토크나이저 네 개를 내려받습니다.
-
-## 그림
-
-이 장의 그림 1, 2, 3, 6, 7, 8은 [`images/make_figures.py`](images/make_figures.py)가, 그림 4는 노트북 01이, 그림 5는 노트북 02가 그립니다. 그림 1, 2의 토큰과 번호는 노트북 01에서 만든 BPE로 자른 결과입니다.
-
-## 새로 나오는 용어
-
-토큰(Token) · 토큰화(Tokenization) · 유니코드(Unicode) · UTF-8 · 정수 인코딩(Integer Encoding) · 어절 · 교착어(Agglutinative Language) · 형태소(Morpheme) · 형태소 분석기(Morphological Analyzer) · 서브워드(Subword) · BPE(Byte Pair Encoding) · WordPiece · 유니그램 언어 모델(Unigram Language Model) · SentencePiece · 바이트 폴백(Byte Fallback) · OOV(Out-Of-Vocabulary) · 특수 토큰(Special Token) · 원-핫 벡터(One-hot Vector) · 내적(Dot Product) · 직교(Orthogonal) · 문서 표현(Document Representation) · BoW(Bag of Words) · TF-IDF(Term Frequency-Inverse Document Frequency) · 노름(Norm) · 코사인 유사도(Cosine Similarity)
-
-> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
-
 ## 스스로 확인하기
 
 1. 어절 단위로 자르면 어휘집이 29만 개가 넘는데, 글자 단위는 2,576개뿐입니다. 왜 이렇게 차이가 날까요? 한국어의 어떤 성질과 관련이 있나요?
@@ -481,3 +448,36 @@ TF-IDF는 흔한 '▁정말'(idf 2.86)보다 드문 '▁배우들의'(5.56)와 '
 뜻을 담은 벡터를 사람이 일일이 정해 줄 수는 없습니다. 데이터에서 **배우게** 해야 합니다. 그러려면 먼저 기계가 어떻게 배우는지 알아야 합니다. 다음 장에서는 신경망이 무엇이고, 틀린 만큼 조금씩 고쳐 가며 배운다는 것이 무슨 뜻인지 PyTorch로 직접 확인합니다. 그리고 이 장의 TF-IDF 벡터를 입력으로 받아, 영화 리뷰가 긍정인지 부정인지 맞히는 첫 신경망을 만듭니다.
 
 → 다음: [1.3 기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음](../ch03-neural-network-basics/README.md)
+
+## 핵심 논문과 자료
+
+- **Spärck Jones (1972)**. [A Statistical Interpretation of Term Specificity and Its Application in Retrieval](https://doi.org/10.1108/eb026526). *Journal of Documentation*. — IDF(역문서 빈도) 개념의 출발점
+- **Gage (1994)**. [A New Algorithm for Data Compression](https://www.drdobbs.com/a-new-algorithm-for-data-compression/184402829). *The C Users Journal*. — BPE의 원조. 원래는 자주 붙어 나오는 바이트 쌍을 안 쓰는 바이트로 바꿔 파일을 줄이는 압축 방법
+- **Schuster & Nakajima (2012)**. [Japanese and Korean Voice Search](https://doi.org/10.1109/ICASSP.2012.6289079). *ICASSP 2012*. — WordPiece 토큰화의 원조. 일본어·한국어 음성 검색을 위해 고안
+- **Sennrich, Haddow & Birch (2015)**. [Neural Machine Translation of Rare Words with Subword Units](https://arxiv.org/abs/1508.07909). *ACL 2016*. — BPE를 자연어 처리에 도입해 처음 보는 단어(OOV) 문제를 완화
+- **Kudo (2018)**. [Subword Regularization: Improving Neural Network Translation Models with Multiple Subword Candidates](https://arxiv.org/abs/1804.10959). *ACL 2018*. — 유니그램 언어 모델 기반 서브워드 토큰화
+- **Kudo & Richardson (2018)**. [SentencePiece: A Simple and Language Independent Subword Tokenizer and Detokenizer for Neural Text Processing](https://arxiv.org/abs/1808.06226). *EMNLP 2018 (Demo)*. — 공백 없는 언어까지 다루는 언어 독립적 토크나이저
+- [kiwipiepy](https://github.com/bab2min/kiwipiepy) — 실습 02에서 쓰는 한국어 형태소 분석기
+
+> 전체 논문을 연도순으로 보려면 [논문 계보](../../PAPERS.md)를 참고하세요.
+
+## 실습 노트북
+
+| 노트북 | 종류 | 내용 |
+|---|---|---|
+| [01_build_bpe_and_tfidf.ipynb](01_build_bpe_and_tfidf.ipynb) | 만들기 | **BPE 토크나이저와 TF-IDF 직접 만들기** — 유니코드와 UTF-8 / 어절과 글자 단위의 한계 / 장난감 말뭉치로 BPE 손 계산 / 빠른 BPE로 NSMC 학습하기와 어휘집 크기 비교 / 어휘집, 정수 인코딩, 특수 토큰 / 원-핫 벡터 / BoW, TF-IDF, 코사인 유사도로 비슷한 리뷰 찾기 / 두 문장으로 돌아가기 / 완성한 토크나이저를 `llmstudy` 패키지로 |
+| [02_use_pretrained_tokenizers.ipynb](02_use_pretrained_tokenizers.ipynb) | 가져다 쓰기 | **사전학습 토크나이저 비교하기** — 형태소 분석기 kiwipiepy / SentencePiece로 BPE와 유니그램 토크나이저 학습, 바이트 폴백 / 유니그램 토크나이저의 여러 가지 자르기 / 사전학습 모델(BERT, GPT-2 등)의 토크나이저 비교 / 토큰 수와 비용 |
+
+> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
+>
+> 01은 파이썬과 NumPy, matplotlib만 쓰며 CPU에서 1분 남짓이면 끝까지 실행됩니다. 여기서 만든 BPE는 [`llmstudy/tokenizer.py`](../../llmstudy/tokenizer.py)에 정리해 두었고 1.3, 1.7, 1.8, 1.10, 1.11에서 다시 씁니다. 02는 kiwipiepy와 sentencepiece, 그리고 01에서 만든 BPE를 담은 `llmstudy` 패키지가 필요합니다(Colab에서는 노트북 첫머리의 설치 명령을 실행하세요). 02의 4절은 Hugging Face에서 사전학습 모델의 토크나이저 네 개를 내려받습니다.
+
+## 그림
+
+이 장의 그림 1, 2, 3, 6, 7, 8은 [`images/make_figures.py`](images/make_figures.py)가, 그림 4는 노트북 01이, 그림 5는 노트북 02가 그립니다. 그림 1, 2의 토큰과 번호는 노트북 01에서 만든 BPE로 자른 결과입니다.
+
+## 새로 나오는 용어
+
+토큰(Token) · 토큰화(Tokenization) · 유니코드(Unicode) · UTF-8 · 정수 인코딩(Integer Encoding) · 어절 · 교착어(Agglutinative Language) · 형태소(Morpheme) · 형태소 분석기(Morphological Analyzer) · 서브워드(Subword) · BPE(Byte Pair Encoding) · WordPiece · 유니그램 언어 모델(Unigram Language Model) · SentencePiece · 바이트 폴백(Byte Fallback) · OOV(Out-Of-Vocabulary) · 특수 토큰(Special Token) · 원-핫 벡터(One-hot Vector) · 내적(Dot Product) · 직교(Orthogonal) · 문서 표현(Document Representation) · BoW(Bag of Words) · TF-IDF(Term Frequency-Inverse Document Frequency) · 노름(Norm) · 코사인 유사도(Cosine Similarity)
+
+> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.

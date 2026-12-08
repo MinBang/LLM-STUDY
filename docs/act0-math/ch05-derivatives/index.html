@@ -5932,39 +5932,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6308,34 +6275,6 @@ f(x + \Delta) \approx f(x) + f'(x)\,\Delta
 </tr>
 </tbody>
 </table>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>노트북</th>
-<th>종류</th>
-<th>내용</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="01_lab_derivatives/">01_lab_derivatives.ipynb</a></td>
-<td>실험</td>
-<td><strong>기울기를 재고, 언덕을 내려가기</strong> — 할선에서 접선으로, <span class="arithmatex">\(h\)</span>가 너무 작을 때 / 미분 규칙을 수치 미분으로 확인 / 울타리 문제 / 학습률 네 가지로 경사 하강법 / 편미분, 16방향 실험, 2차원 지그재그 / 연쇄 법칙과 기울기 소실(시그모이드, tanh, ReLU) / 섭씨·화씨 공식 찾기</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>CPU에서 몇 초면 끝납니다. 노트북의 6~7절은 PyTorch의 자동 미분을 씁니다.</p>
-</blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~8은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch05-derivatives/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 9~12는 노트북 01이 그립니다. 그림 1의 언덕은 골짜기 두 개를 보이려고 만든 함수입니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>변화율(Rate of Change) · 할선(Secant Line) · 접선(Tangent Line) · 미분(Derivative) · 수치 미분(Numerical Differentiation) · 선형 근사(Linear Approximation) · 도함수(Derivative Function) · 극솟값(Local Minimum) · 경사 하강법(Gradient Descent) · 학습률(Learning Rate) · 편미분(Partial Derivative) · 기울기(Gradient) · 등고선(Contour Line) · 연쇄 법칙(Chain Rule) · 역전파(Backpropagation) · 기울기 소실(Vanishing Gradient) · 잔차 연결(Residual Connection)</p>
-<blockquote>
-<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
-</blockquote>
 <h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
 <ol>
 <li><span class="arithmatex">\(y = -3x + 2\)</span>의 기울기는 얼마인가요? <span class="arithmatex">\(x\)</span>가 2만큼 늘면 <span class="arithmatex">\(y\)</span>는 얼마나 변하나요?</li>
@@ -6368,6 +6307,41 @@ f(x + \Delta) \approx f(x) + f'(x)\,\Delta
 </blockquote>
 <p>이 장에서는 손실이라는 언덕이 이미 있다고 보고 내려가는 법을 배웠습니다. 그런데 언어 모델의 손실은 대개 '정답 단어에 준 <strong>확률</strong>'로 만듭니다(1.3의 교차 엔트로피). 실제 학습에서 데이터를 <strong>무작위로</strong> 골라 미니배치를 만드는 것도, 글을 지을 때 다음 단어를 <strong>뽑는</strong> 것도 확률입니다. 다음 장에서는 경우의 수와 확률에서 출발해, 조건부 확률, 평균과 분산, 정규 분포, 샘플링을 배웁니다.</p>
 <p>→ 다음: <a href="../ch06-probability/">0.6 가능성을 세는 법 — 확률과 통계</a></p>
+<hr />
+<details class="appendix">
+<summary>실습 노트북</summary>
+<table>
+<thead>
+<tr>
+<th>노트북</th>
+<th>종류</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01_lab_derivatives/">01_lab_derivatives.ipynb</a></td>
+<td>실험</td>
+<td><strong>기울기를 재고, 언덕을 내려가기</strong> — 할선에서 접선으로, <span class="arithmatex">\(h\)</span>가 너무 작을 때 / 미분 규칙을 수치 미분으로 확인 / 울타리 문제 / 학습률 네 가지로 경사 하강법 / 편미분, 16방향 실험, 2차원 지그재그 / 연쇄 법칙과 기울기 소실(시그모이드, tanh, ReLU) / 섭씨·화씨 공식 찾기</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
+<p>CPU에서 몇 초면 끝납니다. 노트북의 6~7절은 PyTorch의 자동 미분을 씁니다.</p>
+</blockquote>
+</details>
+<details class="appendix">
+<summary>그림</summary>
+<p>이 장의 그림 1~8은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch05-derivatives/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 9~12는 노트북 01이 그립니다. 그림 1의 언덕은 골짜기 두 개를 보이려고 만든 함수입니다.</p>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
+<p>변화율(Rate of Change) · 할선(Secant Line) · 접선(Tangent Line) · 미분(Derivative) · 수치 미분(Numerical Differentiation) · 선형 근사(Linear Approximation) · 도함수(Derivative Function) · 극솟값(Local Minimum) · 경사 하강법(Gradient Descent) · 학습률(Learning Rate) · 편미분(Partial Derivative) · 기울기(Gradient) · 등고선(Contour Line) · 연쇄 법칙(Chain Rule) · 역전파(Backpropagation) · 기울기 소실(Vanishing Gradient) · 잔차 연결(Residual Connection)</p>
+<blockquote>
+<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
+</blockquote>
+</details>
 
 
 

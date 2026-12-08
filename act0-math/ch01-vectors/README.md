@@ -250,26 +250,6 @@ a / np.linalg.norm(a)
 | ③ | $`d(\mathbf{a}, \mathbf{b}) = \lVert \mathbf{a} - \mathbf{b} \rVert`$ | 거리는 차이 벡터의 길이 |
 | ④ | $`\hat{\mathbf{a}} = \mathbf{a} / \lVert \mathbf{a} \rVert`$ | 길이로 나누면 방향만 남는다 |
 
-## 실습 노트북
-
-| 노트북 | 종류 | 내용 |
-|---|---|---|
-| [01_lab_vectors.ipynb](01_lab_vectors.ipynb) | 실험 | **벡터를 만들고, 더하고, 재 보기** — NumPy로 벡터 만들고 화살표로 그리기 / 더하기와 실수배 / 세 과목 점수로 친구 사이의 거리 재기 / 색 벡터와 단위 벡터 / 손글씨 숫자 784차원 벡터 사이의 거리 / 원-핫 벡터와 단어 지도 |
-
-> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
->
-> CPU에서 몇 초면 끝납니다. 처음 실행하면 MNIST(11MB 남짓)를 내려받습니다. `# 바꿔 보세요`라고 적힌 숫자를 고쳐 다시 실행해 보세요.
-
-## 그림
-
-이 장의 그림 1~10은 [`images/make_figures.py`](images/make_figures.py)가, 그림 11은 노트북 01이 그립니다. 그림 10의 단어 지도는 생각을 보여 주려고 손으로 정한 좌표이고, 실제로 학습한 단어 벡터는 1.4에서 봅니다.
-
-## 새로 나오는 용어
-
-벡터(Vector) · 성분(Component) · 차원(Dimension) · 스칼라(Scalar) · 실수배(Scalar Multiplication) · 노름(Norm) · 유클리드 거리(Euclidean Distance) · 단위 벡터(Unit Vector) · 정규화(Normalization) · 원-핫 벡터(One-hot Vector) · 임베딩(Embedding)
-
-> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
-
 ## 스스로 확인하기
 
 1. $`\mathbf{a} = (2, -1)`$, $`\mathbf{b} = (1, 3)`$일 때 $`\mathbf{a} + \mathbf{b}`$, $`3\mathbf{a}`$, $`\mathbf{a} - \mathbf{b}`$를 구하고, 좌표평면에 그려 보세요.
@@ -298,3 +278,23 @@ a / np.linalg.norm(a)
 거리로 '가깝다'를 잴 수 있게 되었습니다. 그런데 7절에서 본 것처럼, 때로는 길이는 빼고 **방향이 얼마나 같은지**만 알고 싶습니다. 두 화살표가 같은 쪽을 가리키는지, 직각인지, 반대인지를 숫자 하나로 잴 수는 없을까요? 그 숫자가 다음 장의 내적이고, 어텐션의 심장입니다.
 
 → 다음: [0.2 얼마나 닮았나 — 내적과 코사인 유사도](../ch02-dot-product/README.md)
+
+## 실습 노트북
+
+| 노트북 | 종류 | 내용 |
+|---|---|---|
+| [01_lab_vectors.ipynb](01_lab_vectors.ipynb) | 실험 | **벡터를 만들고, 더하고, 재 보기** — NumPy로 벡터 만들고 화살표로 그리기 / 더하기와 실수배 / 세 과목 점수로 친구 사이의 거리 재기 / 색 벡터와 단위 벡터 / 손글씨 숫자 784차원 벡터 사이의 거리 / 원-핫 벡터와 단어 지도 |
+
+> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
+>
+> CPU에서 몇 초면 끝납니다. 처음 실행하면 MNIST(11MB 남짓)를 내려받습니다. `# 바꿔 보세요`라고 적힌 숫자를 고쳐 다시 실행해 보세요.
+
+## 그림
+
+이 장의 그림 1~10은 [`images/make_figures.py`](images/make_figures.py)가, 그림 11은 노트북 01이 그립니다. 그림 10의 단어 지도는 생각을 보여 주려고 손으로 정한 좌표이고, 실제로 학습한 단어 벡터는 1.4에서 봅니다.
+
+## 새로 나오는 용어
+
+벡터(Vector) · 성분(Component) · 차원(Dimension) · 스칼라(Scalar) · 실수배(Scalar Multiplication) · 노름(Norm) · 유클리드 거리(Euclidean Distance) · 단위 벡터(Unit Vector) · 정규화(Normalization) · 원-핫 벡터(One-hot Vector) · 임베딩(Embedding)
+
+> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.

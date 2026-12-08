@@ -5910,39 +5910,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6188,34 +6155,6 @@ e^{i\theta} = \cos\theta + i \sin\theta, \qquad e^{i\alpha} \cdot e^{i\beta} = e
 </tr>
 </tbody>
 </table>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>노트북</th>
-<th>종류</th>
-<th>내용</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="01_lab_waves/">01_lab_waves.ipynb</a></td>
-<td>실험</td>
-<td><strong>돌리고, 펼치고, 더하고, 나누기</strong> — 원 위의 점과 라디안 / 440Hz 사인파 만들기 / 사인파를 더해 네모파 / 내적과 FFT로 화음 나누기, 목소리 'seven'의 스펙트럼 / 복소수의 곱과 오일러 공식 / 위치 인코딩의 내적 / RoPE의 내적</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
-<p>CPU에서 몇 초면 끝납니다. 노트북의 4절은 2.5와 같은 Speech Commands 녹음을 씁니다.</p>
-</blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
-<p>이 장의 그림 1~8은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch08-waves-and-rotation/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 9와 10은 노트북 01이 그립니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>삼각함수(Trigonometric Function) · 라디안(Radian) · 사인파(Sine Wave) · 주기(Period) · 주파수(Frequency) · 진폭(Amplitude) · 위상(Phase) · 푸리에 변환(Fourier Transform) · 직교(Orthogonal) · 스펙트럼(Spectrum) · 복소수(Complex Number) · 복소평면(Complex Plane) · 오일러 공식(Euler's Formula) · 위치 인코딩(Positional Encoding) · RoPE(Rotary Position Embedding)</p>
-<blockquote>
-<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
-</blockquote>
 <h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
 <ol>
 <li>원 위의 점이 135°만큼 돌았습니다. <span class="arithmatex">\(\cos 135°\)</span>와 <span class="arithmatex">\(\sin 135°\)</span>의 부호는 무엇인가요? 135°는 몇 라디안인가요?</li>
@@ -6249,6 +6188,41 @@ e^{i\theta} = \cos\theta + i \sin\theta, \qquad e^{i\alpha} \cdot e^{i\beta} = e
 <p>0막에서 배운 여덟 가지 도구를 한 줄로 이으면, 1·2막의 트랜스포머 한 번의 계산이 됩니다. 단어는 <strong>벡터</strong>(0.1)이고, 어텐션은 쿼리와 키의 <strong>내적</strong>(0.2)으로 닮음을 재고, 층은 <strong>행렬</strong>(0.3)로 공간을 바꿉니다. 점수는 <span class="arithmatex">\(\sqrt{d}\)</span>로 나눠(0.6) <strong>소프트맥스</strong>(0.4)로 확률이 되고, 위치는 <strong>사인과 코사인</strong>이나 <strong>돌리기</strong>(0.8)로 적습니다. 예측은 정답의 <strong>놀람</strong>(0.7)으로 채점하고, 그 손실의 <strong>기울기</strong>를 연쇄 법칙으로 구해 언덕을 내려갑니다(0.5). 글을 지을 때는 확률 분포에서 <strong>뽑습니다</strong>(0.6).</p>
 <p>이제 1막에서 이 도구들로 실제 언어 모델을 처음부터 만들어 봅니다.</p>
 <p>→ 다음: <a href="../../act1-nlp-to-transformer/">1막. 단어에서 트랜스포머까지</a></p>
+<hr />
+<details class="appendix">
+<summary>실습 노트북</summary>
+<table>
+<thead>
+<tr>
+<th>노트북</th>
+<th>종류</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="01_lab_waves/">01_lab_waves.ipynb</a></td>
+<td>실험</td>
+<td><strong>돌리고, 펼치고, 더하고, 나누기</strong> — 원 위의 점과 라디안 / 440Hz 사인파 만들기 / 사인파를 더해 네모파 / 내적과 FFT로 화음 나누기, 목소리 'seven'의 스펙트럼 / 복소수의 곱과 오일러 공식 / 위치 인코딩의 내적 / RoPE의 내적</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
+<p>CPU에서 몇 초면 끝납니다. 노트북의 4절은 2.5와 같은 Speech Commands 녹음을 씁니다.</p>
+</blockquote>
+</details>
+<details class="appendix">
+<summary>그림</summary>
+<p>이 장의 그림 1~8은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act0-math/ch08-waves-and-rotation/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 9와 10은 노트북 01이 그립니다.</p>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
+<p>삼각함수(Trigonometric Function) · 라디안(Radian) · 사인파(Sine Wave) · 주기(Period) · 주파수(Frequency) · 진폭(Amplitude) · 위상(Phase) · 푸리에 변환(Fourier Transform) · 직교(Orthogonal) · 스펙트럼(Spectrum) · 복소수(Complex Number) · 복소평면(Complex Plane) · 오일러 공식(Euler's Formula) · 위치 인코딩(Positional Encoding) · RoPE(Rotary Position Embedding)</p>
+<blockquote>
+<p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
+</blockquote>
+</details>
 
 
 

@@ -5969,50 +5969,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#핵심-논문과-자료" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        핵심 논문과 자료
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#실습-노트북" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        실습 노트북
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#그림" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        그림
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#새로-나오는-용어" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        새로 나오는 용어
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6488,7 +6444,38 @@ N = \frac{H}{P} \times \frac{W}{P}, \qquad \text{어텐션 점수의 수} = (N +
 </tr>
 </tbody>
 </table>
-<h2 id="핵심-논문과-자료">핵심 논문과 자료<a class="headerlink" href="#핵심-논문과-자료" title="Permanent link">&para;</a></h2>
+<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
+<ol>
+<li>384×384 컬러 사진을 16×16 조각으로 자르면 조각은 몇 개이고, [CLS]까지 센 어텐션 점수는 몇 개인가요? 같은 사진을 224×224로 줄였을 때보다 몇 배쯤 많은가요?</li>
+<li>ViT-B/16의 패치 임베딩 행렬 <span class="arithmatex">\(E\)</span>는 몇×몇이고, 이것을 <code>nn.Conv2d</code>로 쓰면 인자는 어떻게 되나요? (토큰은 768차원입니다.)</li>
+<li>위치 임베딩을 빼면 ViT는 조각을 뒤섞은 그림과 원래 그림을 구별하지 못합니다. 그런데 [CLS] 토큰은 뒤섞이지 않는데, 왜 [CLS]의 출력도 똑같을까요?</li>
+<li>실습에서 ViT는 정답 55,000개로도 MLP(97.80%)보다 낮은 97.32%였습니다. 실습 02의 결과를 근거로, ViT가 MLP를 넘으려면 무엇을 바꾸면 좋을지 두 가지를 말해 보세요.</li>
+<li>어텐션 롤아웃에서 <span class="arithmatex">\(I\)</span>를 섞지 않고 <span class="arithmatex">\(R = A_L \cdots A_1\)</span>로 곱하면 어떤 문제가 생길까요? 10절 숫자 예시에서 1층의 어텐션이 '모든 토큰이 [CLS]만 본다'였다면 결과가 어떻게 되는지 생각해 보세요.</li>
+</ol>
+<details>
+<summary>답 보기</summary>
+<ol>
+<li><span class="arithmatex">\(384 / 16 = 24\)</span>이므로 조각은 <span class="arithmatex">\(24 \times 24 = 576\)</span>개, 어텐션 점수는 <span class="arithmatex">\(577^2 = 332{,}929\)</span>개입니다. 224×224에서는 <span class="arithmatex">\(197^2 = 38{,}809\)</span>개이므로 8.6배쯤 많습니다. 조각 수는 <span class="arithmatex">\(576 / 196 \approx 2.9\)</span>배인데 점수는 그 제곱으로 늘어납니다. 원 논문은 미세조정할 때 그림을 384×384로 키워 정확도를 더 올렸고, 이때 위치 임베딩을 14×14에서 24×24로 보간했습니다(실습 03과 같은 방법).</li>
+<li>조각 하나는 <span class="arithmatex">\(16 \times 16 \times 3 = 768\)</span>개의 숫자이므로 <span class="arithmatex">\(E\)</span>는 768×768입니다(편향 768개 별도). 합성곱으로는 <code>nn.Conv2d(3, 768, kernel_size=16, stride=16)</code>입니다. 실습 03의 <code>model.conv_proj</code>가 바로 이것입니다.</li>
+<li>셀프 어텐션은 쿼리가 모든 키와 점수를 매기고 값을 가중합합니다. 조각의 순서를 바꾸면 [CLS]가 매기는 점수들의 <strong>순서만</strong> 바뀌고, 각 조각의 값에 붙는 가중치는 그 조각을 따라갑니다. 가중합은 더하는 순서와 상관없으므로 [CLS]가 받는 정보는 같습니다. 피드포워드 신경망은 토큰마다 따로 계산하므로 순서와 상관이 없습니다. 그래서 층을 몇 번 지나도 [CLS]의 출력은 같습니다(1.10 스스로 확인하기 2번과 같은 이치).</li>
+<li>더 오래 학습하기(실습 02에서 3,900걸음으로 늘리자 97.32%에서 98.50%로 올라 MLP를 넘었습니다)와 데이터 증강(정답 1,000개에서 88.20% → 94.50%, 2,400걸음이면 96.68%)입니다. 둘 다 '가정이 없는 모델이 데이터에서 배울 기회'를 늘려 줍니다.</li>
+<li>롤아웃은 곱셈이므로, 어느 한 층이라도 정보가 한 토큰으로 몰리면 그 아래층의 정보가 모두 사라진 것처럼 계산됩니다. 1층에서 모든 토큰이 [CLS]만 본다면 <span class="arithmatex">\(A_1\)</span>의 모든 행이 <span class="arithmatex">\([1, 0, 0]\)</span>이고, <span class="arithmatex">\(R = A_2 A_1\)</span>의 모든 행도 <span class="arithmatex">\([1, 0, 0]\)</span>이 되어 '[CLS]는 조각에서 아무것도 받지 않았다'는 결과가 나옵니다. 하지만 실제로는 잔차 연결 덕분에 1층을 지난 조각 토큰에 원래 조각의 정보가 그대로 남아 있습니다. <span class="arithmatex">\(I\)</span>를 섞으면 <span class="arithmatex">\(\tilde{A}_1\)</span>의 조각 행이 <span class="arithmatex">\([0.5, 0.5, 0]\)</span>처럼 자기 몫을 지키므로 이 흐름이 살아납니다.</li>
+</ol>
+</details>
+<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
+<blockquote>
+<ul>
+<li><strong>이 장이 푼 문제</strong>: CNN은 멀리 보지 못하고 글과 몸통을 나눠 쓸 수 없다 → 그림 조각을 낱말처럼 다루는 비전 트랜스포머(ViT)</li>
+<li><strong>남은 문제</strong>: 가정이 없는 만큼 데이터가 많이 든다. 정답 1,000개로 CNN을 넘으려면 CNN 선생님(지식 증류)에 기대야 했다</li>
+<li><strong>다음 장의 해법</strong>: 2.3 MAE·DINO: 정답 없는 그림에서 가린 조각을 맞히며 스스로 미리 배운다(자기지도 학습)</li>
+</ul>
+</blockquote>
+<p>ViT는 그림을 낱말처럼 다루는 길을 열었지만, 그 몸통을 채우려면 데이터가 많아야 했습니다. 이 장에서 정답 1,000개로 CNN을 넘은 방법은 CNN 선생님이 정답 없는 그림에 답을 달아 주는 것이었습니다. 하지만 선생님 없이는 어떻게 할까요? 정답이 없는 그림 54,000장이 바로 옆에 있는데, ViT가 그 그림들에서 <strong>스스로</strong> 배울 수는 없을까요?</p>
+<p>1.11에서 BERT는 정답 없는 글에서 빈칸을 맞히며 말을 배웠습니다. 다음 장에서는 그림 조각의 75%를 가리고 가려진 조각을 맞히게 하는 <strong>MAE</strong>로 ViT를 미리 학습시킨 뒤, 관통 과제의 3회차에 도전합니다.</p>
+<p>→ 다음: <a href="../ch03-self-supervised-vision/">2.3 가려진 그림 맞히기 — 비전 자기지도 학습</a></p>
+<hr />
+<details class="appendix">
+<summary>핵심 논문과 자료</summary>
 <ul>
 <li><strong>Dosovitskiy et al. (2020)</strong>. <a href="https://arxiv.org/abs/2010.11929">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</a>. <em>ICLR 2021</em>. — ViT. 그림 조각을 토큰으로 삼은 순수 트랜스포머. 큰 데이터에서 CNN을 넘어섬</li>
 <li><strong>Hinton, Vinyals &amp; Dean (2015)</strong>. <a href="https://arxiv.org/abs/1503.02531">Distilling the Knowledge in a Neural Network</a>. <em>NeurIPS 2014 Deep Learning Workshop</em>. — 지식 증류. 큰 모델의 답을 작은 모델이 따라 배우기</li>
@@ -6502,7 +6489,9 @@ N = \frac{H}{P} \times \frac{W}{P}, \qquad \text{어텐션 점수의 수} = (N +
 <blockquote>
 <p>전체 논문을 연도순으로 보려면 <a href="../../../PAPERS/">논문 계보</a>를 참고하세요.</p>
 </blockquote>
-<h2 id="실습-노트북">실습 노트북<a class="headerlink" href="#실습-노트북" title="Permanent link">&para;</a></h2>
+</details>
+<details class="appendix">
+<summary>실습 노트북</summary>
 <table>
 <thead>
 <tr>
@@ -6533,42 +6522,18 @@ N = \frac{H}{P} \times \frac{W}{P}, \qquad \text{어텐션 점수의 수} = (N +
 <p>종류: <strong>만들기</strong>(직접 구현하고 학습) · <strong>가져다 쓰기</strong>(사전학습 모델 활용) · <strong>실험</strong>(현상을 관찰하는 짧은 실험)</p>
 <p>01은 CPU에서 2분 남짓, 02는 21분 남짓 걸립니다. 03은 처음 실행할 때 ViT-B/16의 가중치(330MB 남짓)를 내려받고, CPU에서 5분 남짓 걸립니다. 03의 미세조정은 GPU가 있을 때만 돌도록 해 두었습니다. 01에서 만든 ViT는 <code>llmstudy/vit.py</code>에 담아 두었고, 2.3과 2.4에서 다시 씁니다.</p>
 </blockquote>
-<h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
+</details>
+<details class="appendix">
+<summary>그림</summary>
 <p>이 장의 그림 1, 3, 4, 10은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act2-transformer-everywhere/part1-vision/ch02-vision-transformer/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 2, 5, 6, 7, 11, 12는 노트북 01이, 그림 8, 9는 노트북 02가 그립니다.</p>
-<h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
+</details>
+<details class="appendix">
+<summary>새로 나오는 용어</summary>
 <p>비전 트랜스포머(Vision Transformer, ViT) · 어텐션 거리(Attention Distance) · 어텐션 롤아웃(Attention Rollout) · 단위 행렬(Identity Matrix) · 지식 증류(Knowledge Distillation) · 의사 레이블(Pseudo-label) · 창 어텐션(Window Attention) · 객체 탐지(Object Detection) · 분할(Segmentation)</p>
 <blockquote>
 <p>쉬운 설명은 <a href="../../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
 </blockquote>
-<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
-<ol>
-<li>384×384 컬러 사진을 16×16 조각으로 자르면 조각은 몇 개이고, [CLS]까지 센 어텐션 점수는 몇 개인가요? 같은 사진을 224×224로 줄였을 때보다 몇 배쯤 많은가요?</li>
-<li>ViT-B/16의 패치 임베딩 행렬 <span class="arithmatex">\(E\)</span>는 몇×몇이고, 이것을 <code>nn.Conv2d</code>로 쓰면 인자는 어떻게 되나요? (토큰은 768차원입니다.)</li>
-<li>위치 임베딩을 빼면 ViT는 조각을 뒤섞은 그림과 원래 그림을 구별하지 못합니다. 그런데 [CLS] 토큰은 뒤섞이지 않는데, 왜 [CLS]의 출력도 똑같을까요?</li>
-<li>실습에서 ViT는 정답 55,000개로도 MLP(97.80%)보다 낮은 97.32%였습니다. 실습 02의 결과를 근거로, ViT가 MLP를 넘으려면 무엇을 바꾸면 좋을지 두 가지를 말해 보세요.</li>
-<li>어텐션 롤아웃에서 <span class="arithmatex">\(I\)</span>를 섞지 않고 <span class="arithmatex">\(R = A_L \cdots A_1\)</span>로 곱하면 어떤 문제가 생길까요? 10절 숫자 예시에서 1층의 어텐션이 '모든 토큰이 [CLS]만 본다'였다면 결과가 어떻게 되는지 생각해 보세요.</li>
-</ol>
-<details>
-<summary>답 보기</summary>
-<ol>
-<li><span class="arithmatex">\(384 / 16 = 24\)</span>이므로 조각은 <span class="arithmatex">\(24 \times 24 = 576\)</span>개, 어텐션 점수는 <span class="arithmatex">\(577^2 = 332{,}929\)</span>개입니다. 224×224에서는 <span class="arithmatex">\(197^2 = 38{,}809\)</span>개이므로 8.6배쯤 많습니다. 조각 수는 <span class="arithmatex">\(576 / 196 \approx 2.9\)</span>배인데 점수는 그 제곱으로 늘어납니다. 원 논문은 미세조정할 때 그림을 384×384로 키워 정확도를 더 올렸고, 이때 위치 임베딩을 14×14에서 24×24로 보간했습니다(실습 03과 같은 방법).</li>
-<li>조각 하나는 <span class="arithmatex">\(16 \times 16 \times 3 = 768\)</span>개의 숫자이므로 <span class="arithmatex">\(E\)</span>는 768×768입니다(편향 768개 별도). 합성곱으로는 <code>nn.Conv2d(3, 768, kernel_size=16, stride=16)</code>입니다. 실습 03의 <code>model.conv_proj</code>가 바로 이것입니다.</li>
-<li>셀프 어텐션은 쿼리가 모든 키와 점수를 매기고 값을 가중합합니다. 조각의 순서를 바꾸면 [CLS]가 매기는 점수들의 <strong>순서만</strong> 바뀌고, 각 조각의 값에 붙는 가중치는 그 조각을 따라갑니다. 가중합은 더하는 순서와 상관없으므로 [CLS]가 받는 정보는 같습니다. 피드포워드 신경망은 토큰마다 따로 계산하므로 순서와 상관이 없습니다. 그래서 층을 몇 번 지나도 [CLS]의 출력은 같습니다(1.10 스스로 확인하기 2번과 같은 이치).</li>
-<li>더 오래 학습하기(실습 02에서 3,900걸음으로 늘리자 97.32%에서 98.50%로 올라 MLP를 넘었습니다)와 데이터 증강(정답 1,000개에서 88.20% → 94.50%, 2,400걸음이면 96.68%)입니다. 둘 다 '가정이 없는 모델이 데이터에서 배울 기회'를 늘려 줍니다.</li>
-<li>롤아웃은 곱셈이므로, 어느 한 층이라도 정보가 한 토큰으로 몰리면 그 아래층의 정보가 모두 사라진 것처럼 계산됩니다. 1층에서 모든 토큰이 [CLS]만 본다면 <span class="arithmatex">\(A_1\)</span>의 모든 행이 <span class="arithmatex">\([1, 0, 0]\)</span>이고, <span class="arithmatex">\(R = A_2 A_1\)</span>의 모든 행도 <span class="arithmatex">\([1, 0, 0]\)</span>이 되어 '[CLS]는 조각에서 아무것도 받지 않았다'는 결과가 나옵니다. 하지만 실제로는 잔차 연결 덕분에 1층을 지난 조각 토큰에 원래 조각의 정보가 그대로 남아 있습니다. <span class="arithmatex">\(I\)</span>를 섞으면 <span class="arithmatex">\(\tilde{A}_1\)</span>의 조각 행이 <span class="arithmatex">\([0.5, 0.5, 0]\)</span>처럼 자기 몫을 지키므로 이 흐름이 살아납니다.</li>
-</ol>
 </details>
-<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
-<blockquote>
-<ul>
-<li><strong>이 장이 푼 문제</strong>: CNN은 멀리 보지 못하고 글과 몸통을 나눠 쓸 수 없다 → 그림 조각을 낱말처럼 다루는 비전 트랜스포머(ViT)</li>
-<li><strong>남은 문제</strong>: 가정이 없는 만큼 데이터가 많이 든다. 정답 1,000개로 CNN을 넘으려면 CNN 선생님(지식 증류)에 기대야 했다</li>
-<li><strong>다음 장의 해법</strong>: 2.3 MAE·DINO: 정답 없는 그림에서 가린 조각을 맞히며 스스로 미리 배운다(자기지도 학습)</li>
-</ul>
-</blockquote>
-<p>ViT는 그림을 낱말처럼 다루는 길을 열었지만, 그 몸통을 채우려면 데이터가 많아야 했습니다. 이 장에서 정답 1,000개로 CNN을 넘은 방법은 CNN 선생님이 정답 없는 그림에 답을 달아 주는 것이었습니다. 하지만 선생님 없이는 어떻게 할까요? 정답이 없는 그림 54,000장이 바로 옆에 있는데, ViT가 그 그림들에서 <strong>스스로</strong> 배울 수는 없을까요?</p>
-<p>1.11에서 BERT는 정답 없는 글에서 빈칸을 맞히며 말을 배웠습니다. 다음 장에서는 그림 조각의 75%를 가리고 가려진 조각을 맞히게 하는 <strong>MAE</strong>로 ViT를 미리 학습시킨 뒤, 관통 과제의 3회차에 도전합니다.</p>
-<p>→ 다음: <a href="../ch03-self-supervised-vision/">2.3 가려진 그림 맞히기 — 비전 자기지도 학습</a></p>
 
 
 

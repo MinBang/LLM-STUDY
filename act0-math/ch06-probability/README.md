@@ -276,26 +276,6 @@ $`\beta`$가 클수록 오래 기억해 매끄럽지만, 흐름이 바뀌면 늦
 | ③ | $`\mathbb{E}[X] = \sum_i p_i x_i`$ | 확률을 무게로 한 가중평균(시소의 받침점) |
 | ④ | $`\mathrm{Var}(X) = \mathbb{E}[(X - \mu)^2]`$, $`\sigma = \sqrt{\mathrm{Var}(X)}`$ | 퍼진 정도. 독립인 값을 더하면 분산도 더해진다(√d) |
 
-## 실습 노트북
-
-| 노트북 | 종류 | 내용 |
-|---|---|---|
-| [01_lab_probability.ipynb](01_lab_probability.ipynb) | 실험 | **던지고, 세고, 뽑고, 더하기** — 큰 수의 법칙 / 작은 말뭉치의 조건부 확률과 문장 확률 / 동전의 최대우도(그래프와 경사 하강법) / 기댓값과 어텐션식 가중평균 / 내적의 분산과 √d, 소프트맥스 포화 / 정규 분포와 표준화(층 정규화) / 막대 나누어 뽑기 / 지수 이동 평균 / 손글씨 7에 노이즈 더하기 / 동적 계획법으로 길의 수와 확률 더하기 |
-
-> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
->
-> CPU에서 몇 초면 끝납니다. 노트북의 9절은 MNIST를 씁니다.
-
-## 그림
-
-이 장의 그림 1~8은 [`images/make_figures.py`](images/make_figures.py)가, 그림 9~13은 노트북 01이 그립니다. 그림 1, 3의 단어 확률과 그림 2의 날씨 기록은 설명을 위해 정한 예이고, 그림 9, 11, 13은 컴퓨터로 던지고 뽑은 무작위 실험, 그림 12의 손실 곡선은 실험을 위해 만든 곡선입니다.
-
-## 새로 나오는 용어
-
-확률(Probability) · 큰 수의 법칙(Law of Large Numbers) · 확률 분포(Probability Distribution) · 조건부 확률(Conditional Probability) · 독립(Independence) · 확률의 연쇄 법칙(Chain Rule of Probability) · 우도(Likelihood) · 최대우도 추정(Maximum Likelihood Estimation) · 가중평균(Weighted Average) · 기댓값(Expected Value) · 분산(Variance) · 표준편차(Standard Deviation) · 표준화(Standardization) · 정규 분포(Normal Distribution) · 중심극한정리(Central Limit Theorem) · 샘플링(Sampling) · 지수 이동 평균(Exponential Moving Average) · 동적 계획법(Dynamic Programming)
-
-> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
-
 ## 스스로 확인하기
 
 1. 주사위 두 개를 던져 눈의 합이 7이 될 확률은 얼마인가요?
@@ -330,3 +310,23 @@ $`\beta`$가 클수록 오래 기억해 매끄럽지만, 흐름이 바뀌면 늦
 4절에서 신경망의 손실은 '정답에 준 확률의 음의 로그'라고 했습니다. 그런데 왜 하필 로그일까요? 확률이 작을수록 큰 값이 되는 $`-\log p`$를, 정보이론에서는 그 일이 일어났을 때의 **놀람**이라고 부릅니다. 다음 장에서는 놀람에서 출발해 엔트로피, 교차 엔트로피, KL 발산, 그리고 1.1부터 쓰게 될 퍼플렉서티까지를 한 줄로 꿰어 봅니다.
 
 → 다음: [0.7 놀람을 재는 법 — 정보이론](../ch07-information/README.md)
+
+## 실습 노트북
+
+| 노트북 | 종류 | 내용 |
+|---|---|---|
+| [01_lab_probability.ipynb](01_lab_probability.ipynb) | 실험 | **던지고, 세고, 뽑고, 더하기** — 큰 수의 법칙 / 작은 말뭉치의 조건부 확률과 문장 확률 / 동전의 최대우도(그래프와 경사 하강법) / 기댓값과 어텐션식 가중평균 / 내적의 분산과 √d, 소프트맥스 포화 / 정규 분포와 표준화(층 정규화) / 막대 나누어 뽑기 / 지수 이동 평균 / 손글씨 7에 노이즈 더하기 / 동적 계획법으로 길의 수와 확률 더하기 |
+
+> 종류: **만들기**(직접 구현하고 학습) · **가져다 쓰기**(사전학습 모델 활용) · **실험**(현상을 관찰하는 짧은 실험)
+>
+> CPU에서 몇 초면 끝납니다. 노트북의 9절은 MNIST를 씁니다.
+
+## 그림
+
+이 장의 그림 1~8은 [`images/make_figures.py`](images/make_figures.py)가, 그림 9~13은 노트북 01이 그립니다. 그림 1, 3의 단어 확률과 그림 2의 날씨 기록은 설명을 위해 정한 예이고, 그림 9, 11, 13은 컴퓨터로 던지고 뽑은 무작위 실험, 그림 12의 손실 곡선은 실험을 위해 만든 곡선입니다.
+
+## 새로 나오는 용어
+
+확률(Probability) · 큰 수의 법칙(Law of Large Numbers) · 확률 분포(Probability Distribution) · 조건부 확률(Conditional Probability) · 독립(Independence) · 확률의 연쇄 법칙(Chain Rule of Probability) · 우도(Likelihood) · 최대우도 추정(Maximum Likelihood Estimation) · 가중평균(Weighted Average) · 기댓값(Expected Value) · 분산(Variance) · 표준편차(Standard Deviation) · 표준화(Standardization) · 정규 분포(Normal Distribution) · 중심극한정리(Central Limit Theorem) · 샘플링(Sampling) · 지수 이동 평균(Exponential Moving Average) · 동적 계획법(Dynamic Programming)
+
+> 쉬운 설명은 [용어 사전](../../GLOSSARY.md)에 있습니다.
