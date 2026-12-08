@@ -7008,6 +7008,7 @@ for w in ["영화", "재밌다", "최고", "송강호", "팝콘", "사과"]:
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="3">3. 분포 가설을 숫자로 확인하기: 이웃 단어 세어 보기<a class="anchor-link" href="#3">¶</a></h2><p>"단어의 뜻은 그 단어의 이웃이 정한다"는 분포 가설을 학습 없이 숫자로 먼저 확인해 봅시다. 단어마다 양옆 세 칸 안에 나온 단어를 셉니다. 조사나 어미처럼 어디에나 붙는 흔한 형태소는 모든 단어의 이웃이라 구분에 도움이 안 되므로, 가장 흔한 100개는 빼고 셉니다.</p>
+<p>단어마다 어휘집 크기만큼 칸을 두고, 칸마다 그 형태소가 이웃으로 나온 횟수를 적은 벡터를 <strong>이웃 세기 벡터</strong>(co-occurrence vector)라고 부릅니다. 아래 <code>count_vector</code>가 이 벡터를 만듭니다.</p>
 </div>
 </div>
 </div>
@@ -7134,7 +7135,7 @@ print(f"이웃 세기 벡터의 코사인 유사도  송강호·최민식 {cos(v
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>배우 두 사람의 이웃은 서로의 이름, 다른 배우 이름, 연기 칭찬으로 겹칩니다. '팝콘'의 이웃은 '무비', '먹다', '맛있다', '콜라'로 전혀 다릅니다. 사람이 뜻을 알려 주지 않았는데도 <strong>이웃만 세어도</strong> 배우는 배우끼리, 먹을 것은 먹을 것끼리 모입니다.</p>
-<p>하지만 이 '이웃 세기 벡터'는 길이가 어휘집 크기(1만 2천여 칸)만큼이고 거의 모든 칸이 0입니다. 배우 이름처럼 드문 단어는 이웃 정보가 적어서 숫자가 들쭉날쭉합니다. 이 정보를 <strong>100칸짜리 촘촘한 벡터</strong>로 압축하면서 비슷한 단어끼리 정보를 나눠 쓰게 하는 것이 Word2Vec입니다.</p>
+<p>하지만 이웃 세기 벡터는 길이가 어휘집 크기(1만 2천여 칸)만큼이고 거의 모든 칸이 0입니다. 배우 이름처럼 드문 단어는 이웃 정보가 적어서 숫자가 들쭉날쭉합니다. 이 정보를 <strong>100칸짜리 촘촘한 벡터</strong>로 압축하면서 비슷한 단어끼리 정보를 나눠 쓰게 하는 것이 Word2Vec입니다.</p>
 </div>
 </div>
 </div>

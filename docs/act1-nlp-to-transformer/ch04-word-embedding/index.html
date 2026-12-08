@@ -6192,7 +6192,14 @@
 <li>면이 불기 전에 ○○를 후루룩 먹었다.</li>
 </ul>
 <p>○○가 무엇인지 정확히는 몰라도 국물이 있는 면 요리라는 것은 압니다. 사전을 찾지 않고 <strong>이웃 단어</strong>만으로 뜻을 짐작했습니다. 언어학자 해리스(Harris)는 1954년에 "비슷한 환경에 나타나는 단어는 뜻도 비슷하다"고 정리했고, 퍼스(Firth)는 1957년에 이를 "단어는 그 단어와 어울리는 이웃을 보면 알 수 있다(You shall know a word by the company it keeps)"라는 유명한 말로 남겼습니다. 이것이 <strong>분포 가설</strong>(distributional hypothesis)입니다. 이 장의 모든 방법이 이 가설 위에 서 있습니다.</p>
-<p>정말 그런지 실습 01에서 숫자로 확인했습니다. 영화 리뷰 15만 개를 형태소로 자르고, 단어마다 양옆 세 칸 안에 어떤 단어가 몇 번 나오는지 셌습니다(조사·어미, 그리고 '영화', '연기', '최고'처럼 어디에나 나오는 가장 흔한 형태소 100개는 뺐습니다).</p>
+<p>정말 그런지 실습 01에서 숫자로 확인했습니다. 단어마다 이웃을 세어 벡터로 만든 것입니다. 만드는 법은 이렇습니다.</p>
+<ol>
+<li>영화 리뷰 15만 개를 형태소로 자르고, 다섯 번 이상 나온 형태소 12,779개로 어휘집을 만듭니다. 형태소마다 번호가 하나씩 붙습니다.</li>
+<li>알고 싶은 단어(예: '송강호')마다 어휘집 크기만큼, 곧 12,779칸짜리 벡터를 하나 마련하고 모두 0으로 채웁니다. 칸 하나가 어휘집의 형태소 하나를 맡습니다.</li>
+<li>말뭉치에서 '송강호'가 나온 자리마다 양옆 세 칸을 보고, 거기 나온 형태소의 칸에 1씩 더합니다. 다만 조사·어미, 그리고 '영화', '연기', '최고'처럼 어디에나 나오는 가장 흔한 형태소 100개는 세지 않습니다. 모든 단어의 이웃이라 단어를 구분하는 데 도움이 안 되기 때문입니다.</li>
+</ol>
+<p>이렇게 만든 벡터를 이 강의에서는 <strong>이웃 세기 벡터</strong>(co-occurrence vector)라고 부릅니다. co-occurrence는 '동시 등장', 곧 함께 나온다는 뜻입니다. 영어 자료에서는 이렇게 횟수를 세어 단어 벡터를 만드는 방법을 통틀어 <strong>count-based</strong>(세기 기반) 방법이라고 부르고, 이 장 뒤쪽의 Word2Vec처럼 이웃을 맞히며 배우는 <strong>predict-based</strong>(예측 기반) 방법과 나눕니다. 모든 단어의 이웃 세기 벡터를 한 줄씩 쌓은 표가 8절의 GloVe에서 쓰는 동시 등장 행렬(co-occurrence matrix)입니다. 1.2의 BoW가 <strong>문서 안에</strong> 나온 단어를 셌다면, 이웃 세기 벡터는 <strong>단어 주변에</strong> 나온 단어를 셉니다.</p>
+<p>아래 표는 세 단어의 이웃 세기 벡터에서 숫자가 큰 칸 몇 개만 골라 보인 것입니다. 나머지 칸은 대부분 0입니다.</p>
 <table>
 <thead>
 <tr>
@@ -6215,16 +6222,16 @@
 </tr>
 </tbody>
 </table>
-<p>이웃 횟수를 늘어놓은 벡터끼리 코사인 유사도를 재면 송강호·최민식은 0.27이고, 송강호·팝콘은 0.05, 최민식·팝콘은 0.03입니다. 아무도 뜻을 알려 주지 않았는데 <strong>이웃만 세어도</strong> 배우는 배우끼리, 먹을 것은 먹을 것끼리 모입니다.</p>
-<p>하지만 이 '이웃 세기 벡터'에는 문제가 두 가지 있습니다.</p>
+<p>이 벡터끼리 코사인 유사도를 재면 송강호·최민식은 0.27이고, 송강호·팝콘은 0.05, 최민식·팝콘은 0.03입니다. 아무도 뜻을 알려 주지 않았는데 <strong>이웃만 세어도</strong> 배우는 배우끼리, 먹을 것은 먹을 것끼리 모입니다.</p>
+<p>하지만 이웃 세기 벡터에는 문제가 두 가지 있습니다.</p>
 <ul>
-<li><strong>너무 깁니다.</strong> 어휘집 크기인 12,779칸이고, 거의 모든 칸이 0입니다.</li>
-<li><strong>드문 단어는 들쭉날쭉합니다.</strong> '송강호'는 15만 개의 리뷰에서 71번 나왔습니다. 이웃을 고작 몇 번씩 본 것이라, 우연히 한 번 옆에 온 단어도 큰 몫을 차지합니다.</li>
+<li><strong>너무 깁니다.</strong> 어휘집 크기인 12,779칸이고, 거의 모든 칸이 0입니다. '송강호'는 15만 개의 리뷰에서 71번 나왔으니 이웃을 세어도 많아야 426번(71번 × 양옆 6칸)입니다. 0이 아닌 칸은 많아야 426칸으로, 전체의 4%도 되지 않습니다.</li>
+<li><strong>드문 단어는 들쭉날쭉합니다.</strong> '송강호'처럼 몇십 번 나온 단어는 이웃을 고작 몇 번씩 본 것이라, 우연히 한 번 옆에 온 단어도 큰 몫을 차지합니다.</li>
 </ul>
 <p>이 장의 나머지는 이 정보를 <strong>짧고 촘촘한 벡터로 압축하는 방법</strong>의 역사입니다. 압축하는 과정에서 비슷한 단어끼리 정보를 나눠 쓰게 되어, 드문 단어도 쓸 만한 벡터를 얻습니다.</p>
 <h2 id="2-희소-벡터와-밀집-벡터-1만-2천-칸에서-100칸으로">2. 희소 벡터와 밀집 벡터: 1만 2천 칸에서 100칸으로<a class="headerlink" href="#2-희소-벡터와-밀집-벡터-1만-2천-칸에서-100칸으로" title="Permanent link">&para;</a></h2>
 <p><img alt="원-핫 벡터는 1만 2천여 칸 중 한 칸만 1이고, 밀집 벡터는 100칸 모두에 숫자가 있다" src="images/fig02_onehot_vs_dense.png" /></p>
-<p>1.2의 원-핫 벡터는 어휘집 크기만큼 길고(실습 01의 어휘집이면 12,779칸) 자기 칸 하나만 1입니다. 이렇게 대부분이 0인 벡터를 <strong>희소 벡터</strong>(sparse vector)라고 합니다. 원-핫 벡터에서는 어떤 두 단어를 골라도 1이 서로 다른 칸에 있으므로 내적이 0이고, 코사인 유사도도 0입니다. '영화'와 '드라마'의 거리가 '영화'와 'ㅋㅋ'의 거리와 똑같습니다.</p>
+<p>1.2의 원-핫 벡터는 어휘집 크기만큼 길고(실습 01의 어휘집이면 12,779칸) 자기 칸 하나만 1입니다. 이렇게 대부분이 0인 벡터를 <strong>희소 벡터</strong>(sparse vector)라고 합니다. 1절의 이웃 세기 벡터도 희소 벡터입니다. 원-핫 벡터에서는 어떤 두 단어를 골라도 1이 서로 다른 칸에 있으므로 내적이 0이고, 코사인 유사도도 0입니다. '영화'와 '드라마'의 거리가 '영화'와 'ㅋㅋ'의 거리와 똑같습니다.</p>
 <p>이 장에서 만드는 벡터는 100칸 남짓이고 거의 모든 칸에 0이 아닌 숫자가 있습니다. 이런 벡터를 <strong>밀집 벡터</strong>(dense vector)라고 합니다. 밀집 벡터에서는 뜻이 한 칸에 담기지 않고 여러 칸에 <strong>나뉘어</strong> 담깁니다. '17번 칸은 감정, 42번 칸은 사람' 같은 식이 아니라, 100개의 숫자가 함께 어우러져 단어 하나를 나타냅니다. 그래서 이런 표현을 <strong>분산 표현</strong>(distributed representation)이라고도 부릅니다.</p>
 <p>밀집 벡터의 진짜 장점은 짧다는 것이 아니라 <strong>비슷한 단어가 비슷한 벡터를 갖는다</strong>는 것입니다. 그러면 한 단어에 대해 배운 것이 비슷한 단어로 저절로 번집니다. '최민식'이 나온 리뷰로 배운 것이 '송강호'에게도 도움이 됩니다.</p>
 <blockquote>
@@ -6492,7 +6499,7 @@ P_n(w) = \frac{f(w)^{3/4}}{\sum_{w'} f(w')^{3/4}}, \qquad P_{\text{keep}}(w) = \
 <p>말뭉치가 크면 달라집니다. 60억 토큰으로 학습한 영어 GloVe(8절)에서 같은 방법으로 재면, man → woman, king → queen, father → mother, son → daughter 네 화살표가 서로 0.44~0.83으로, 무작위 화살표 쌍(95%가 0.22 아래)보다 훨씬 나란합니다. 계산이 답을 바꾸기도 합니다. king의 가장 가까운 이웃은 prince(0.77)이고 queen(0.75)은 2등이지만, king − man + woman을 하면 queen이 1등이 됩니다. 그래도 늘 맞지는 않습니다. walking : walked = swimming : ?의 1등은 swam이 아니라 athletics였습니다(실습 02). 유추가 이웃 찾기를 넘어 <strong>방향</strong>을 쓰려면 그 방향을 새길 만큼 데이터가 많아야 하고, 결과는 늘 기준선과 견줘 읽어야 합니다.</p>
 <h2 id="8-glove-말뭉치-전체의-통계를-한꺼번에">8. GloVe: 말뭉치 전체의 통계를 한꺼번에<a class="headerlink" href="#8-glove-말뭉치-전체의-통계를-한꺼번에" title="Permanent link">&para;</a></h2>
 <p>Word2Vec은 문맥 창을 한 칸씩 밀면서 그때그때 쌍 하나를 학습합니다. 1절처럼 <strong>말뭉치 전체에서 이웃을 먼저 다 세어 두고</strong> 그 통계를 한꺼번에 쓰면 어떨까요? 2014년 스탠퍼드의 페닝턴(Pennington), 소처(Socher), 매닝(Manning)이 발표한 <strong>GloVe</strong>(Global Vectors)가 이 생각에서 나왔습니다.</p>
-<p>먼저 말뭉치 전체에서 '단어 <span class="arithmatex">\(i\)</span>의 문맥 창 안에 단어 <span class="arithmatex">\(j\)</span>가 몇 번 나왔나'를 세어 큰 표 <span class="arithmatex">\(X\)</span>를 만듭니다. 이 표를 <strong>동시 등장 행렬</strong>(co-occurrence matrix)이라고 합니다. GloVe 논문은 이 표에서 뜻을 읽는 법을 다음 예로 보였습니다. 60억 토큰의 말뭉치에서 ice(얼음)와 steam(수증기) 옆에 여러 단어가 나올 확률을 비교한 것입니다.</p>
+<p>먼저 말뭉치 전체에서 '단어 <span class="arithmatex">\(i\)</span>의 문맥 창 안에 단어 <span class="arithmatex">\(j\)</span>가 몇 번 나왔나'를 세어 큰 표 <span class="arithmatex">\(X\)</span>를 만듭니다. 1절의 이웃 세기 벡터를 모든 단어에 대해 만들어 한 줄씩 쌓은 표이고, <strong>동시 등장 행렬</strong>(co-occurrence matrix)이라고 합니다. GloVe 논문은 이 표에서 뜻을 읽는 법을 다음 예로 보였습니다. 60억 토큰의 말뭉치에서 ice(얼음)와 steam(수증기) 옆에 여러 단어가 나올 확률을 비교한 것입니다.</p>
 <table>
 <thead>
 <tr>
@@ -6722,7 +6729,7 @@ J = \sum_{i,j} g(X_{ij}) \left(\mathbf{w}_i^{\top}\tilde{\mathbf{w}}_j + b_i + \
 <h2 id="그림">그림<a class="headerlink" href="#그림" title="Permanent link">&para;</a></h2>
 <p>이 장의 그림 2~6, 8은 <a href="https://github.com/MinBang/LLM-STUDY/blob/main/act1-nlp-to-transformer/ch04-word-embedding/images/make_figures.py"><code>images/make_figures.py</code></a>가, 그림 1과 7은 노트북 01이, 그림 9는 노트북 02가 그립니다.</p>
 <h2 id="새로-나오는-용어">새로 나오는 용어<a class="headerlink" href="#새로-나오는-용어" title="Permanent link">&para;</a></h2>
-<p>임베딩(Embedding) · 분포 가설(Distributional Hypothesis) · 희소 벡터(Sparse Vector) · 밀집 벡터(Dense Vector) · 분산 표현(Distributed Representation) · 신경망 언어 모델(Neural Network Language Model, NNLM) · 임베딩 층(Embedding Layer) · Word2Vec · CBOW(Continuous Bag of Words) · Skip-gram · 문맥 창(Context Window) · 네거티브 샘플링(Negative Sampling) · 서브샘플링(Subsampling) · 유추(Analogy) · 주성분 분석(Principal Component Analysis, PCA) · 동시 등장 행렬(Co-occurrence Matrix) · GloVe(Global Vectors) · FastText · 글자 n-gram(Character n-gram) · 사전학습 임베딩(Pre-trained Embedding) · 정적 임베딩(Static Embedding) · 동음이의어(Homonym) · 다의어(Polysemy)</p>
+<p>임베딩(Embedding) · 분포 가설(Distributional Hypothesis) · 이웃 세기 벡터(Co-occurrence Vector) · 희소 벡터(Sparse Vector) · 밀집 벡터(Dense Vector) · 분산 표현(Distributed Representation) · 신경망 언어 모델(Neural Network Language Model, NNLM) · 임베딩 층(Embedding Layer) · Word2Vec · CBOW(Continuous Bag of Words) · Skip-gram · 문맥 창(Context Window) · 네거티브 샘플링(Negative Sampling) · 서브샘플링(Subsampling) · 유추(Analogy) · 주성분 분석(Principal Component Analysis, PCA) · 동시 등장 행렬(Co-occurrence Matrix) · GloVe(Global Vectors) · FastText · 글자 n-gram(Character n-gram) · 사전학습 임베딩(Pre-trained Embedding) · 정적 임베딩(Static Embedding) · 동음이의어(Homonym) · 다의어(Polysemy)</p>
 <blockquote>
 <p>쉬운 설명은 <a href="../../GLOSSARY/">용어 사전</a>에 있습니다.</p>
 </blockquote>
