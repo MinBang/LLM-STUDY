@@ -5760,6 +5760,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#개요" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개요
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개요">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#비유로-먼저-보기--포스트잇과-오픈북" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5769,8 +5781,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#계보-속-위치" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5780,8 +5792,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#이-장에서-던지는-질문" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5791,8 +5803,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#학습-목표" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5802,8 +5814,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#미리-알아-둘-것" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5811,6 +5823,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5925,6 +5942,18 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#정리하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정리하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="정리하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#핵심-수식-한눈에-보기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5934,8 +5963,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5945,8 +5974,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#남은-문제-그리고-다음-장" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5954,6 +5983,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5978,12 +6012,9 @@
 
 
 <h1 id="211-적은-자원으로-고쳐-쓰기--lora와-rag">2.11 적은 자원으로 고쳐 쓰기 — LoRA와 RAG<a class="headerlink" href="#211-적은-자원으로-고쳐-쓰기--lora와-rag" title="Permanent link">&para;</a></h1>
-<blockquote>
-<p><strong>위치</strong>: <a href="../../">2막</a> › <a href="../">3부 생성</a> › 2.11<br />
-이전: <a href="../ch10-instruction-tuning-and-alignment/">2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬</a> · 다음: <a href="../ch12-image-generation/">2.12 그림을 그리는 트랜스포머 — 확산 모델과 DiT</a></p>
-</blockquote>
 <p><strong>한 줄 요약</strong> — 수십억 개 매개변수를 다 고치지 않고 얇은 행렬 두 개만 학습하는 LoRA, 모델을 더 적은 비트로 담는 양자화, 그리고 모델이 모르는 지식을 검색해서 넣어 주는 RAG로 'LLM을 내 문제에 맞춰 쓰는 법'을 배웁니다. 실습에서는 LoRA와 양자화를 직접 만들고, 이 강의의 앞선 장 README 22개를 문서 창고로 삼아 RAG를 만듭니다.</p>
-<h2 id="비유로-먼저-보기--포스트잇과-오픈북">비유로 먼저 보기 — 포스트잇과 오픈북<a class="headerlink" href="#비유로-먼저-보기--포스트잇과-오픈북" title="Permanent link">&para;</a></h2>
+<h2 id="개요">개요<a class="headerlink" href="#개요" title="Permanent link">&para;</a></h2>
+<h3 id="비유로-먼저-보기--포스트잇과-오픈북">비유로 먼저 보기 — 포스트잇과 오픈북<a class="headerlink" href="#비유로-먼저-보기--포스트잇과-오픈북" title="Permanent link">&para;</a></h3>
 <p>두꺼운 교과서의 내용을 조금 고치고 싶을 때, 책을 처음부터 다시 쓰지는 않습니다. 고칠 곳에 얇은 포스트잇을 붙입니다. 책은 그대로 두고, 포스트잇만 바꿔 붙이면 여러 버전을 만들 수도 있습니다. 이것이 <strong>LoRA</strong>입니다. 그리고 모든 것을 외우게 하는 대신, 시험장에 책을 들고 들어가 필요한 쪽을 찾아보고 답하게 할 수도 있습니다. 오픈북 시험입니다. 이것이 <strong>RAG</strong>입니다.</p>
 <p><img alt="학습 메모리 그림. 제목은 '매개변수 70억 개 모델을 학습할 때(LoRA가 학습하는 매개변수는 약 2,000만 개 = 0.3%)'. 가로 막대 셋이 있다. '전체 미세조정(16비트 + Adam)'은 보라 '가중치 16비트 14GB', 연보라 '기울기 16비트 14GB', 주황 '32비트 사본 + Adam 상태 84GB'로 합계 112.0GB. 'LoRA(r = 8, 선형층 7종)'는 회색 '얼린 가중치 16비트 14GB'와 아주 얇은 주황 조각으로 14.3GB(그 가운데 LoRA 학습 몫 0.32GB). 'QLoRA(4비트 + LoRA)'는 진회색 4비트 가중치와 얇은 주황 조각으로 3.8GB(LoRA 학습 몫 0.32GB). 가로축은 메모리(GB, 활성값 제외)이다." src="images/fig01_memory.png" /></p>
 <ul>
@@ -5997,7 +6028,8 @@
 - 포스트잇은 붙인 곳만 바꾸지만, LoRA는 모델이 어디에 쓰든 그 층의 계산 전체를 바꿉니다. 그래서 LoRA로도 원래 하던 일을 잊을 수 있습니다(3절).
 - 오픈북이라도 책을 잘못 읽으면 틀립니다. 실습에서 검색은 10문제 모두 맞는 쪽을 찾았는데, 작은 모델은 그 쪽을 읽고도 7문제를 틀렸습니다(8절).</p>
 </blockquote>
-<h2 id="계보-속-위치">계보 속 위치<a class="headerlink" href="#계보-속-위치" title="Permanent link">&para;</a></h2>
+<h3 id="계보-속-위치">계보 속 위치<a class="headerlink" href="#계보-속-위치" title="Permanent link">&para;</a></h3>
+<p><img alt="강의 전체 지도에서 2.11 LoRA·RAG의 자리를 표시한 그림. 0막 여덟 장, 1막 열한 장, 2막 열네 장이 줄지어 있다. 0.1부터 2.10까지는 지나온 장으로 칠했고, 2.11에 '지금 여기' 표시가 있다. 2.12부터 2.13까지는 앞으로 갈 장으로 흐리게 그렸다. 33장 가운데 31번째 장이다" src="../../../images/milestones/m2-11.png" /></p>
 <table>
 <thead>
 <tr>
@@ -6020,13 +6052,13 @@
 </tr>
 </tbody>
 </table>
-<h2 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h2>
+<h3 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h3>
 <ul>
 <li>70억 개 매개변수 모델을 미세조정하려면 메모리가 얼마나 필요할까요?</li>
 <li>큰 행렬의 '변화량'도 꼭 큰 행렬이어야 할까요?</li>
 <li>학습이 끝난 뒤에 생긴 일이나 회사 내부 문서는 모델에게 어떻게 알려 줄까요?</li>
 </ul>
-<h2 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h2>
+<h3 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h3>
 <p>이 장을 마치면 다음을 할 수 있습니다.</p>
 <ul>
 <li>전체 미세조정에 드는 메모리를 매개변수·기울기·옵티마이저 상태로 나눠 계산할 수 있습니다.</li>
@@ -6035,7 +6067,7 @@
 <li>문장 임베딩과 벡터 검색으로 RAG 파이프라인을 만들 수 있습니다.</li>
 <li>프롬프트, RAG, 미세조정 가운데 무엇을 언제 쓸지 판단할 수 있습니다.</li>
 </ul>
-<h2 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h2>
+<h3 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>앞선 내용</strong>: <a href="../../../act1-nlp-to-transformer/ch03-neural-network-basics/">1.3</a>의 행렬 곱과 Adam, <a href="../../../act1-nlp-to-transformer/ch04-word-embedding/">1.4</a>의 임베딩과 코사인 유사도, <a href="../../part1-vision/ch04-clip/">2.4</a>의 대조 학습, <a href="../../part2-speech/ch05-audio-as-numbers/">2.5</a>의 양자화(소리), <a href="../ch08-gpt/">2.8 다음 토큰을 맞혀라 — GPT와 언어 생성</a>, <a href="../ch10-instruction-tuning-and-alignment/">2.10 사람의 뜻에 맞추기 — 지시 학습과 AI 정렬</a></li>
 <li><strong>수학</strong> (<a href="../../../act0-math/">0막</a> <a href="../../../act0-math/ch02-dot-product/">0.2</a>, <a href="../../../act0-math/ch03-matrices/">0.3</a>, <a href="../../../act0-math/ch04-exponents-and-logs/">0.4</a>): 행렬의 랭크와 저랭크 분해, 부동소수점과 수의 표현, 내적과 코사인 유사도</li>
@@ -6285,7 +6317,8 @@ x_q = \mathrm{round}\left(\frac{127}{\max_i |x_i|} \cdot x\right), \qquad \hat{x
 <li><strong>③ 만남</strong>: 검색 증강은 글에만 쓰이지 않습니다. 그림을 문장 임베딩과 같은 공간의 벡터로 바꾸면(2.4의 CLIP), 질문에 맞는 그림을 찾아 넣어 주는 멀티모달 RAG가 됩니다. 그림과 글을 함께 읽는 큰 모델(2.13)도 LoRA로 고쳐 씁니다.</li>
 </ul>
 <hr />
-<h2 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h2>
+<h2 id="정리하기">정리하기<a class="headerlink" href="#정리하기" title="Permanent link">&para;</a></h2>
+<h3 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -6317,7 +6350,7 @@ x_q = \mathrm{round}\left(\frac{127}{\max_i |x_i|} \cdot x\right), \qquad \hat{x
 </tr>
 </tbody>
 </table>
-<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
+<h3 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h3>
 <ol>
 <li>매개변수 130억 개 모델을 혼합 정밀도와 Adam으로 전체 미세조정하려면 활성값을 빼고 메모리가 얼마나 드나요? 16비트로 추론만 할 때는요?</li>
 <li><span class="arithmatex">\(d = 896\)</span>, <span class="arithmatex">\(k = 4864\)</span>인 행렬(Qwen2.5-0.5B의 피드포워드 하나)에 <span class="arithmatex">\(r = 8\)</span>의 LoRA를 붙이면 학습할 매개변수는 몇 개이고, 원래 행렬의 몇 분의 1인가요?</li>
@@ -6335,7 +6368,7 @@ x_q = \mathrm{round}\left(\frac{127}{\max_i |x_i|} \cdot x\right), \qquad \hat{x
 <li>읽는 쪽을 고칩니다. 더 큰 모델로 바꾸거나(실습 02에서 0.5B → 1.5B로 3/10 → 7/10), 넣는 청크의 수를 조절하거나, 청크를 더 짧게 잘라 관계없는 숫자를 줄이거나, '자료에 있는 숫자만 그대로 쓰라'처럼 지시를 분명히 할 수 있습니다. 반대로 검색이 틀렸다면 임베딩 모델, 청크 크기, 검색할 개수를 바꿉니다.</li>
 </ol>
 </details>
-<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
+<h3 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h3>
 <blockquote>
 <ul>
 <li><strong>이 장이 푼 문제</strong>: 메모리가 모자라고 새 사실을 모른다 → LoRA와 양자화로 적은 자원으로 고쳐 쓰고, RAG로 문서를 찾아 넣는다</li>

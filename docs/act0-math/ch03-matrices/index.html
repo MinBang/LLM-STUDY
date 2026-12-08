@@ -5767,6 +5767,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#개요" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개요
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개요">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#비유로-먼저-보기--모눈종이를-비트는-기계" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5776,8 +5788,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#12막에서는-여기에-씁니다" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5787,8 +5799,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#이-장에서-던지는-질문" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5798,8 +5810,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#학습-목표" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5809,8 +5821,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#미리-알아-둘-것" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5818,6 +5830,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5932,6 +5949,18 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#정리하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정리하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="정리하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#핵심-수식-한눈에-보기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5941,8 +5970,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5952,8 +5981,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#남은-문제-그리고-다음-장" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5961,6 +5990,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5985,12 +6019,9 @@
 
 
 <h1 id="03-공간을-바꾸는-기계--행렬">0.3 공간을 바꾸는 기계 — 행렬<a class="headerlink" href="#03-공간을-바꾸는-기계--행렬" title="Permanent link">&para;</a></h1>
-<blockquote>
-<p><strong>위치</strong>: <a href="../">0막</a> › 0.3<br />
-이전: <a href="../ch02-dot-product/">0.2 얼마나 닮았나 — 내적과 코사인 유사도</a> · 다음: <a href="../ch04-exponents-and-logs/">0.4 곱셈을 세는 법 — 지수와 로그</a></p>
-</blockquote>
 <p><strong>한 줄 요약</strong> — 숫자를 행과 열로 늘어놓은 <strong>행렬</strong>을 배웁니다. 행렬은 내적을 여러 번 한꺼번에 하는 표이고, 동시에 평면 전체를 늘이고 돌리고 비틀고 누르는 기계입니다. 신경망의 층 하나가 행렬 하나이고, 트랜스포머의 어텐션 점수표도, 2.9의 RoPE도, 2.11의 LoRA도 행렬 이야기입니다.</p>
-<h2 id="비유로-먼저-보기--모눈종이를-비트는-기계">비유로 먼저 보기 — 모눈종이를 비트는 기계<a class="headerlink" href="#비유로-먼저-보기--모눈종이를-비트는-기계" title="Permanent link">&para;</a></h2>
+<h2 id="개요">개요<a class="headerlink" href="#개요" title="Permanent link">&para;</a></h2>
+<h3 id="비유로-먼저-보기--모눈종이를-비트는-기계">비유로 먼저 보기 — 모눈종이를 비트는 기계<a class="headerlink" href="#비유로-먼저-보기--모눈종이를-비트는-기계" title="Permanent link">&para;</a></h3>
 <p>고무로 된 모눈종이를 상상해 보세요. 이 종이를 잡아당기거나 돌리거나 비스듬히 밀면, 모든 칸이 똑같은 모양으로 바뀝니다. 곧은 선은 곧은 선으로 남고, 한가운데(원점)는 움직이지 않습니다. 이런 기계를 하나 정하는 데 필요한 것은 딱 두 가지입니다. <strong>가로 화살표 (1, 0)이 어디로 가는지</strong>, <strong>세로 화살표 (0, 1)이 어디로 가는지</strong>. 그 두 도착점을 나란히 적은 표가 <strong>행렬</strong>(matrix)입니다.</p>
 <p><img alt="모눈종이 비틀기 그림. 왼쪽 '바꾸기 전: 가로 (1, 0), 세로 (0, 1)'에는 반듯한 회색 모눈 위에 연보라 집 모양(오각형, 진보라 문)이 원점 오른쪽 위에 있고, 원점에서 주황 화살표 (1, 0)과 초록 화살표 (0, 1)이 뻗어 있다. 오른쪽 '행렬 [[1.5, 0.6], [0.3, 1.1]]을 곱한 뒤'에는 모눈이 비스듬한 평행사변형 격자로 바뀌어 있고, 주황 화살표는 (1.5, 0.3)으로, 초록 화살표는 (0.6, 1.1)로 옮겨졌으며, 집도 같은 비율로 비스듬히 늘어나 있다. 아래 설명: '행렬의 첫째 열 (1.5, 0.3) = 가로 화살표가 가는 곳, 둘째 열 (0.6, 1.1) = 세로 화살표가 가는 곳. 모눈의 칸은 모두 같은 모양으로 바뀌고, 곧은 선은 곧은 선으로, 원점은 그대로 남는다(선형 변환).'" src="images/fig02_grid.png" /></p>
 <ul>
@@ -6004,7 +6035,8 @@
 - 고무 종이는 2차원이지만, 행렬은 768차원 공간을 1,024차원 공간으로 옮기는 것처럼 입구와 출구의 차원이 달라도 됩니다. 그러면 행렬은 정사각형이 아닌 직사각형 표가 됩니다.
 - 고무 종이는 휘게 당길 수도 있지만, 행렬 기계는 언제나 곧은 선을 곧은 선으로 보냅니다. 휘게 하는 일은 1.3의 활성화 함수가 맡습니다.</p>
 </blockquote>
-<h2 id="12막에서는-여기에-씁니다">1·2막에서는 여기에 씁니다<a class="headerlink" href="#12막에서는-여기에-씁니다" title="Permanent link">&para;</a></h2>
+<h3 id="12막에서는-여기에-씁니다">1·2막에서는 여기에 씁니다<a class="headerlink" href="#12막에서는-여기에-씁니다" title="Permanent link">&para;</a></h3>
+<p><img alt="강의 전체 지도에서 0.3 행렬의 자리를 표시한 그림. 0막 여덟 장, 1막 열한 장, 2막 열네 장이 줄지어 있다. 0.1부터 0.2까지는 지나온 장으로 칠했고, 0.3에 '지금 여기' 표시가 있다. 0.4부터 2.13까지는 앞으로 갈 장으로 흐리게 그렸다. 33장 가운데 3번째 장이다" src="../../images/milestones/m0-03.png" /></p>
 <table>
 <thead>
 <tr>
@@ -6039,7 +6071,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h2>
+<h3 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h3>
 <ul>
 <li>내적을 여러 번 한꺼번에 하려면 숫자를 어떻게 늘어놓아야 할까요?</li>
 <li>숫자 네 개짜리 표가 어떻게 평면 전체를 움직일까요?</li>
@@ -6047,7 +6079,7 @@
 <li>같은 기계를 30번 거듭 쓰면 무슨 일이 생길까요?</li>
 <li>숫자 784개짜리 그림을 더 적은 숫자로 담을 수 있을까요?</li>
 </ul>
-<h2 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h2>
+<h3 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h3>
 <p>이 장을 마치면 다음을 할 수 있습니다.</p>
 <ul>
 <li>행렬 × 벡터를 '행마다 내적'과 '열들을 섞기' 두 가지로 계산하고 설명할 수 있습니다.</li>
@@ -6056,7 +6088,7 @@
 <li>텐서의 shape와 전치를 다루고, <span class="arithmatex">\(QK^\top\)</span>가 무엇을 계산하는지 설명할 수 있습니다.</li>
 <li>신경망 층을 행렬로 쓰고, 거듭 곱하기와 저랭크 근사의 뜻을 설명할 수 있습니다.</li>
 </ul>
-<h2 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h2>
+<h3 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>앞선 내용</strong>: <a href="../ch01-vectors/">0.1 숫자 목록을 화살표로 — 벡터</a> (벡터, 더하기, 실수배), <a href="../ch02-dot-product/">0.2 얼마나 닮았나 — 내적과 코사인 유사도</a> (내적)</li>
 <li><strong>기초 수학</strong>: 연립일차방정식, 삼각비</li>
@@ -6172,7 +6204,8 @@ R(\theta) = \begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \co
 <p><img alt="손글씨 7의 저랭크 근사. 제목은 '손글씨 7(28×28)을 (28 × r) @ (r × 28)로 근사: 랭크가 낮을수록 숫자가 적고 흐릿하다'. 다섯 칸이 가로로 있다. '랭크 1 숫자 56개 (7%)': 위쪽 가로 띠와 흐릿한 세로 기둥만 있는 격자무늬. '랭크 2 숫자 112개 (14%)': 가로획과 흐릿한 덩어리 두 개. '랭크 4 숫자 224개 (29%)': 흐릿하지만 7로 알아볼 수 있다. '랭크 8 숫자 448개 (57%)': 거의 또렷한 7. '랭크 15 숫자 840개 (107%)': 원래 그림과 똑같은 7." src="images/fig11_low_rank.png" /></p>
 <p>2.11의 LoRA가 이 생각입니다. 큰 언어 모델을 고쳐 쓸 때, <span class="arithmatex">\(4096 \times 4096\)</span> 행렬(숫자 1,677만 개)을 통째로 고치지 않고, 바뀌는 몫만 <span class="arithmatex">\(4096 \times 8\)</span>과 <span class="arithmatex">\(8 \times 4096\)</span>의 얇은 행렬 두 개(숫자 6만 5천 개 남짓)로 배웁니다. 손글씨 7이 랭크 8로 거의 다 담겼듯, 고쳐야 할 변화도 몇 방향에 몰려 있다고 보는 것입니다.</p>
 <hr />
-<h2 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h2>
+<h2 id="정리하기">정리하기<a class="headerlink" href="#정리하기" title="Permanent link">&para;</a></h2>
+<h3 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -6204,7 +6237,7 @@ R(\theta) = \begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \co
 </tr>
 </tbody>
 </table>
-<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
+<h3 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h3>
 <ol>
 <li><span class="arithmatex">\(\begin{pmatrix} 1 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}\begin{pmatrix} 1 \\ -1 \end{pmatrix}\)</span>을 행으로, 또 열로 계산하세요.</li>
 <li>가로 화살표를 <span class="arithmatex">\((0, 2)\)</span>로, 세로 화살표를 <span class="arithmatex">\((-1, 0)\)</span>으로 보내는 행렬은 무엇인가요? 이 기계는 무슨 일을 하나요?</li>
@@ -6222,7 +6255,7 @@ R(\theta) = \begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \co
 <li><span class="arithmatex">\(\begin{pmatrix} 2 &amp; 6 \\ 1 &amp; 3 \end{pmatrix}\)</span>이고 랭크 1입니다. 두 행이 서로의 배수(2행의 2배가 1행)라서 평면을 직선 하나로 누릅니다.</li>
 </ol>
 </details>
-<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
+<h3 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h3>
 <blockquote>
 <ul>
 <li><strong>이 장이 푼 문제</strong>: 벡터를 다른 벡터로 바꾼다 → 행렬 곱으로 공간을 늘이고 돌리고 비튼다</li>

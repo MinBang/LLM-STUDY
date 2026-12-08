@@ -5776,6 +5776,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#개요" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개요
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개요">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#비유로-먼저-보기--레고-블록" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5785,8 +5797,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#계보-속-위치" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5813,8 +5825,8 @@
     </nav>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#이-장에서-던지는-질문" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5824,8 +5836,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#학습-목표" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5835,8 +5847,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#미리-알아-둘-것" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5844,6 +5856,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5986,6 +6003,18 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#정리하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정리하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="정리하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#핵심-수식-한눈에-보기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5995,8 +6024,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6006,8 +6035,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#남은-문제-그리고-다음-장" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -6015,6 +6044,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -6039,12 +6073,9 @@
 
 
 <h1 id="12-텍스트를-숫자로--토큰화와-단어-표현">1.2 텍스트를 숫자로 — 토큰화와 단어 표현<a class="headerlink" href="#12-텍스트를-숫자로--토큰화와-단어-표현" title="Permanent link">&para;</a></h1>
-<blockquote>
-<p><strong>위치</strong>: <a href="../">1막</a> › 1.2<br />
-이전: <a href="../ch01-history-of-nlp/">1.1 자연어 처리의 긴 여정 — 규칙에서 통계까지</a> · 다음: <a href="../ch03-neural-network-basics/">1.3 기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음</a></p>
-</blockquote>
 <p><strong>한 줄 요약</strong> — 컴퓨터는 숫자만 계산할 수 있습니다. 문장을 조각(토큰)으로 자르고, 조각마다 번호를 붙이고, 번호를 벡터로 바꾸는 방법을 배웁니다. 그리고 그 벡터에 무엇이 담기지 않는지 확인합니다.</p>
-<h2 id="비유로-먼저-보기--레고-블록">비유로 먼저 보기 — 레고 블록<a class="headerlink" href="#비유로-먼저-보기--레고-블록" title="Permanent link">&para;</a></h2>
+<h2 id="개요">개요<a class="headerlink" href="#개요" title="Permanent link">&para;</a></h2>
+<h3 id="비유로-먼저-보기--레고-블록">비유로 먼저 보기 — 레고 블록<a class="headerlink" href="#비유로-먼저-보기--레고-블록" title="Permanent link">&para;</a></h3>
 <p><img alt="같은 문장을 단어, 서브워드, 글자 단위의 레고 블록으로 나눈 모습" src="images/fig01_lego.png" /></p>
 <p>레고로 만든 작품을 다시 블록으로 나눈다고 해 봅시다. 어떤 크기로 나눌지가 고민입니다.</p>
 <ul>
@@ -6058,7 +6089,8 @@
 - 레고 블록은 모양이 정해져 있지만, 서브워드 블록은 <strong>데이터를 보고 만듭니다</strong>. 영화 리뷰로 만든 블록과 뉴스로 만든 블록은 다릅니다.
 - 레고 블록은 크기와 색이 눈에 보이지만, 토큰에 붙인 번호에는 아무 뜻이 없습니다. '사과'가 9,563번인 것은 그저 그 자리에 놓였기 때문입니다.</p>
 </blockquote>
-<h2 id="계보-속-위치">계보 속 위치<a class="headerlink" href="#계보-속-위치" title="Permanent link">&para;</a></h2>
+<h3 id="계보-속-위치">계보 속 위치<a class="headerlink" href="#계보-속-위치" title="Permanent link">&para;</a></h3>
+<p><img alt="강의 전체 지도에서 1.2 토큰화의 자리를 표시한 그림. 0막 여덟 장, 1막 열한 장, 2막 열네 장이 줄지어 있다. 0.1부터 1.1까지는 지나온 장으로 칠했고, 1.2에 '지금 여기' 표시가 있다. 1.3부터 2.13까지는 앞으로 갈 장으로 흐리게 그렸다. 33장 가운데 10번째 장이다" src="../../images/milestones/m1-02.png" /></p>
 <table>
 <thead>
 <tr>
@@ -6082,7 +6114,7 @@
 </tbody>
 </table>
 <p>1.1의 언어 모델은 단어를 서로 무관한 기호로 다뤘습니다. 이 장은 그 기호를 <strong>숫자와 벡터</strong>로 바꾸는 장입니다. 1막과 2막의 언어 모델은 모두 이 장의 '토큰 → 번호' 방식으로 글을 받아들입니다. 사전학습 모델은 저마다 자기 토크나이저를 쓰지만, 문장을 토큰으로 자르고 번호로 바꾸는 흐름은 같습니다.</p>
-<h3 id="토크나이저-다음의-두-갈래">토크나이저 다음의 두 갈래<a class="headerlink" href="#토크나이저-다음의-두-갈래" title="Permanent link">&para;</a></h3>
+<h4 id="토크나이저-다음의-두-갈래">토크나이저 다음의 두 갈래<a class="headerlink" href="#토크나이저-다음의-두-갈래" title="Permanent link">&para;</a></h4>
 <p><img alt="토크나이저 다음의 두 갈래를 그린 그림. 왼쪽에서 '글' → '토크나이저(1.2)' → '토큰 번호(원-핫)'로 이어진 뒤 두 갈래로 나뉜다. 위 보라 갈래는 '언어 모델 — 토큰의 줄 → 다음 토큰의 확률 · 글 생성, 번역'이고 1.1 n-gram → 1.4 신경망 언어 모델 → 1.5 RNN → 1.7 Seq2Seq → 1.10 트랜스포머 → 2.8 GPT로 이어진다. 아래 초록 갈래는 '문서 표현 — 문서 하나 → 벡터 하나 · 감성 분류, 검색'이고 1.2 BoW·TF-IDF → 1.3 감성 분류 → 1.6 LSTM의 마지막 상태 → 1.11 BERT의 [CLS] 벡터로 이어진다. 위 갈래의 1.10 트랜스포머에서 아래 갈래의 1.11 BERT로 점선 화살표가 내려오고, '1.11에서 만난다: 잘 학습한 언어 모델의 벡터가 가장 좋은 문서 표현이 된다'라고 적혀 있다." src="images/fig08_two_branches.png" /></p>
 <p>1.1은 단어를 세어 확률을 구했지만, 무엇을 '한 단어'로 볼지는 묻지 않았습니다. 그리고 1.3부터 만날 신경망은 숫자로 된 벡터만 받습니다. 그래서 이 장은 두 가지를 정합니다. 글을 어떤 조각으로 자를지(<strong>토크나이저</strong>), 그리고 조각을 어떤 숫자로 바꿀지(번호와 원-핫 벡터)입니다. 이렇게 만든 숫자는 두 갈래로 쓰입니다.</p>
 <ul>
@@ -6090,14 +6122,14 @@
 <li><strong>문서 표현</strong>: 길이가 제각각인 문서 하나를 <strong>정해진 길이의 벡터 하나</strong>로 바꾼 것입니다. 분류기나 검색이 이 벡터를 입력으로 받습니다. 리뷰가 긍정인지 부정인지 맞히는 감성 분류가 이 갈래입니다. 이 장의 BoW와 TF-IDF가 첫걸음이고, 1.3에서 이 벡터로 첫 분류기를 만듭니다.</li>
 </ul>
 <p>두 갈래는 1.11에서 만납니다. 많은 글로 잘 학습한 언어 모델 안의 벡터가 가장 좋은 문서 표현이 되기 때문입니다. 1막의 관통 과제도 이 두 갈래를 따릅니다. '언어 모델과 글 생성'과 '한영 번역'은 언어 모델 갈래이고, '감성 분류'는 문서 표현 갈래입니다.</p>
-<h2 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h2>
+<h3 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h3>
 <ul>
 <li>컴퓨터 안에서 글자는 이미 숫자인데, 왜 따로 번호를 붙여야 할까요?</li>
 <li>문장을 어디서 잘라야 할까요? 띄어쓰기? 글자? 한국어의 '먹었다', '먹었고', '먹었으니'는 어떻게 다뤄야 할까요?</li>
 <li>사전에 없는 단어(신조어, 오타)는 어떻게 처리할까요?</li>
 <li>단어를 벡터로 바꾸는 가장 단순한 방법은 무엇이고, 무엇이 부족할까요?</li>
 </ul>
-<h2 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h2>
+<h3 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h3>
 <p>이 장을 마치면 다음을 할 수 있습니다.</p>
 <ul>
 <li>문장 → 토큰 → 정수 번호 → 벡터로 이어지는 흐름을 설명할 수 있습니다.</li>
@@ -6106,7 +6138,7 @@
 <li>원-핫 벡터, BoW, TF-IDF로 문서를 벡터로 만들고 코사인 유사도로 비교할 수 있습니다.</li>
 <li>원-핫 표현이 왜 단어의 뜻을 담지 못하는지 설명할 수 있습니다.</li>
 </ul>
-<h2 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h2>
+<h3 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>앞선 내용</strong>: <a href="../ch01-history-of-nlp/">1.1 자연어 처리의 긴 여정 — 규칙에서 통계까지</a> (어휘집, <code>&lt;unk&gt;</code>, 언어 모델)</li>
 <li><strong>수학</strong> (<a href="../../act0-math/">0막</a> <a href="../../act0-math/ch01-vectors/">0.1</a>, <a href="../../act0-math/ch02-dot-product/">0.2</a>, <a href="../../act0-math/ch04-exponents-and-logs/">0.4</a>): 벡터와 벡터 공간, 내적과 코사인 유사도, 직교, 로그, argmax</li>
@@ -6525,7 +6557,8 @@
 <p><strong>실 ② 이 '사과'는 과일일까, 사죄일까?</strong> 두 문장의 '사과'는 똑같이 '▁사과'(9,563번)로 잘리고, 형태소 분석기도 둘 다 <code>사과/NNG</code>(일반 명사)로 봅니다. 번호가 같으니 원-핫 벡터도 같습니다. '철수는 영희에게 사과를 건넸다'와 '철수는 영희에게 사과를 했다'는 형태소 9개 가운데 8개를 함께 써서 코사인 유사도가 0.889입니다. 한쪽은 과일을 건넨 이야기, 다른 쪽은 잘못을 비는 이야기로 뜻이 전혀 다른데도 숫자로는 아주 비슷한 문장입니다. 원-핫 벡터에는 애초에 뜻이 담겨 있지 않기 때문입니다. 단어에 뜻을 담는 일은 1.4의 단어 임베딩이 시작합니다.</p>
 <p><strong>실 ① '그것'은 무엇을 가리킬까?</strong> 이 장의 벡터는 토큰을 하나씩 따로 나타낼 뿐, 토큰 사이를 잇지 않습니다. 이 실은 아직 손도 대지 못했습니다.</p>
 <hr />
-<h2 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h2>
+<h2 id="정리하기">정리하기<a class="headerlink" href="#정리하기" title="Permanent link">&para;</a></h2>
+<h3 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -6557,7 +6590,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
+<h3 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h3>
 <ol>
 <li>어절 단위로 자르면 어휘집이 29만 개가 넘는데, 글자 단위는 2,576개뿐입니다. 왜 이렇게 차이가 날까요? 한국어의 어떤 성질과 관련이 있나요?</li>
 <li>3절의 장난감 말뭉치에서 병합을 한 번 더 하면(7번째 병합) 어떤 쌍이 합쳐질까요? 그림 3의 마지막 줄을 보고 쌍의 횟수를 세어 보세요.</li>
@@ -6575,7 +6608,7 @@
 <li>TF-IDF는 같은 토큰이 겹치는지만 봅니다. 드문 토큰 '▁배우들의'와 '▁연기가'가 겹치니 점수가 높습니다. '아깝다'는 '연기만 아까울 만큼 영화가 형편없다'는 혹평이지만, 벡터에는 '아깝다'라는 토큰이 한 번 나왔다는 사실만 남을 뿐 그 말이 리뷰를 혹평으로 만든다는 정보는 없습니다. 이를 막으려면 토큰의 벡터에 뜻이 담겨, 비슷한 말은 가깝고 뜻이 다른 말은 멀리 놓여야 합니다. 1.3에서는 '긍정/부정'이라는 정답을 보고 배우는 신경망으로, 1.4에서는 단어 임베딩으로 이 문제에 다가갑니다.</li>
 </ol>
 </details>
-<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
+<h3 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h3>
 <blockquote>
 <ul>
 <li><strong>이 장이 푼 문제</strong>: 글은 기호라 계산할 수 없다 → 토큰으로 자르고(BPE) 원-핫, BoW, TF-IDF 벡터로 바꾼다</li>

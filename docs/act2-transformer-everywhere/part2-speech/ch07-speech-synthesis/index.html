@@ -5760,6 +5760,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#개요" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개요
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개요">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#비유로-먼저-보기--작곡가와-연주자-그리고-이어-쓰기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5769,8 +5781,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#계보-속-위치" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5780,8 +5792,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#이-장에서-던지는-질문" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5791,8 +5803,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#학습-목표" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5802,8 +5814,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#미리-알아-둘-것" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5811,6 +5823,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5925,6 +5942,18 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#정리하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정리하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="정리하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#핵심-수식-한눈에-보기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5934,8 +5963,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5945,8 +5974,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#남은-문제-그리고-다음-장" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5954,6 +5983,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5978,12 +6012,9 @@
 
 
 <h1 id="27-말하는-트랜스포머--음성-합성tts과-오디오-토큰">2.7 말하는 트랜스포머 — 음성 합성(TTS)과 오디오 토큰<a class="headerlink" href="#27-말하는-트랜스포머--음성-합성tts과-오디오-토큰" title="Permanent link">&para;</a></h1>
-<blockquote>
-<p><strong>위치</strong>: <a href="../../">2막</a> › <a href="../">2부 음성</a> › 2.7<br />
-이전: <a href="../ch06-speech-recognition/">2.6 듣는 트랜스포머 — 음성 인식(ASR)</a> · 다음: <a href="../../part3-generation/ch08-gpt/">2.8 다음 토큰을 맞혀라 — GPT와 언어 생성</a></p>
-</blockquote>
 <p><strong>한 줄 요약</strong> — 글을 소리로 바꾸는 음성 합성의 파이프라인(글 → 멜 스펙트로그램 → 파형)을 따라가고, 소리를 '코덱 토큰'으로 바꿔 언어 모델처럼 이어 쓰는 최신 흐름(VALL-E)까지 살펴봅니다. 벡터 양자화와 RVQ를 직접 만들고, 숫자를 말하는 작은 코덱 언어 모델을 학습해 관통 과제 '말한 숫자'의 3회차로 소리를 만들어 봅니다.</p>
-<h2 id="비유로-먼저-보기--작곡가와-연주자-그리고-이어-쓰기">비유로 먼저 보기 — 작곡가와 연주자, 그리고 이어 쓰기<a class="headerlink" href="#비유로-먼저-보기--작곡가와-연주자-그리고-이어-쓰기" title="Permanent link">&para;</a></h2>
+<h2 id="개요">개요<a class="headerlink" href="#개요" title="Permanent link">&para;</a></h2>
+<h3 id="비유로-먼저-보기--작곡가와-연주자-그리고-이어-쓰기">비유로 먼저 보기 — 작곡가와 연주자, 그리고 이어 쓰기<a class="headerlink" href="#비유로-먼저-보기--작곡가와-연주자-그리고-이어-쓰기" title="Permanent link">&para;</a></h3>
 <p>노래 한 곡이 소리가 되기까지 두 사람이 필요하다고 해 봅시다. 작곡가는 가사를 받아 '언제, 어떤 높이의 음을, 얼마나 길게' 낼지 악보에 적습니다. 연주자는 그 악보를 보고 실제 소리를 냅니다. 오랫동안 음성 합성(TTS)이 이 2인조였습니다. 글을 받아 2.5의 '소리의 악보', 곧 멜 스펙트로그램을 그리는 <strong>음향 모델</strong>이 작곡가이고, 악보를 파형으로 연주하는 <strong>보코더</strong>가 연주자입니다.</p>
 <p>최근에는 다른 길이 열렸습니다. 소리를 '소리 낱말'의 줄, 곧 토큰으로 바꿔 두면, 2.8의 GPT가 글을 이어 쓰듯 소리 토큰을 하나씩 이어 쓸 수 있습니다.</p>
 <p><img alt="두 줄로 된 비유 그림. 위 '① 전통적인 TTS: 작곡가와 연주자의 2인조'는 글 'seven' → 보라 상자 '작곡가 = 음향 모델(Tacotron, FastSpeech)' → '악보 = 멜 스펙트로그램'(실제 'seven'의 멜 스펙트로그램) → 주황 상자 '연주자 = 보코더(WaveNet, HiFi-GAN)' → 청록 파형 '소리'로 이어진다. 아래 '② 코덱 언어 모델: 소리를 토큰으로 바꿔, GPT처럼 다음 소리 토큰을 이어 쓴다'는 글 'seven' → 숫자가 적힌 토큰 칸 일곱 개(앞의 다섯 칸은 청록, 뒤의 두 칸은 비어 있고 위에 주황 글씨로 '다음은?') → 청록 상자 '코덱 디코더: 토큰 → 소리(EnCodec)' → 파형 '소리'로 이어진다. 토큰 칸 아래에 '소리 토큰(오디오 코덱의 코드북 번호, 숫자는 예시)을 하나씩 이어 쓴다'라고 적혀 있다." src="images/fig01_composer.png" /></p>
@@ -5999,7 +6030,8 @@
 - 악보는 연주의 모든 것을 적지 않지만, 연주자는 악보를 보고 자기 해석을 더합니다. 멜 스펙트로그램도 파형의 위상(2.5의 각도)을 버렸으므로, 보코더가 그 빈자리를 그럴듯하게 채워야 합니다(5절).
 - 사람 작곡가는 같은 가사로 매번 다른 곡을 쓰지 않지만, 좋은 TTS는 같은 문장도 매번 조금씩 다르게 읽을 수 있어야 자연스럽습니다(6절).</p>
 </blockquote>
-<h2 id="계보-속-위치">계보 속 위치<a class="headerlink" href="#계보-속-위치" title="Permanent link">&para;</a></h2>
+<h3 id="계보-속-위치">계보 속 위치<a class="headerlink" href="#계보-속-위치" title="Permanent link">&para;</a></h3>
+<p><img alt="강의 전체 지도에서 2.7 음성 합성의 자리를 표시한 그림. 0막 여덟 장, 1막 열한 장, 2막 열네 장이 줄지어 있다. 0.1부터 2.6까지는 지나온 장으로 칠했고, 2.7에 '지금 여기' 표시가 있다. 2.8부터 2.13까지는 앞으로 갈 장으로 흐리게 그렸다. 33장 가운데 27번째 장이다" src="../../../images/milestones/m2-07.png" /></p>
 <table>
 <thead>
 <tr>
@@ -6024,14 +6056,14 @@
 </table>
 <p>음성 합성(TTS, text-to-speech)의 첫 실용적인 방법은 녹음을 잘게 잘라 두었다가 이어 붙이는 것이었습니다. 1996년 헌트(Hunt)와 블랙(Black)이 정리한 <strong>단위 선택</strong>(unit selection) 합성은 한 사람이 읽은 녹음 수십 시간을 음소 단위로 잘라 두고, 문장마다 가장 잘 이어지는 조각을 골라 붙였습니다. 소리는 진짜 사람 목소리라 깨끗했지만, 조각의 이음매가 어색하고 목소리나 말투를 바꾸려면 다시 녹음해야 했습니다. 2000년대에는 HMM(2.6) 같은 통계적 모델로 소리의 특징을 예측해 만드는 통계적 파라메트릭 합성이 널리 쓰였는데, 이음매는 없지만 소리가 웅웅거렸습니다.</p>
 <p>2016년 딥마인드의 <strong>WaveNet</strong>이 파형을 숫자 하나씩 신경망으로 만들어 사람에 가까운 소리를 냈고, 2017년 구글의 <strong>Tacotron</strong>과 Tacotron 2가 1.8의 어텐션 인코더-디코더로 글에서 멜 스펙트로그램을 바로 만들었습니다. 그 뒤 길이를 먼저 정해 한꺼번에 만드는 FastSpeech(2019), 빠른 보코더 HiFi-GAN(2020), 둘을 하나로 합친 VITS(2021)가 나왔습니다. HiFi-GAN과 VITS는 국내 연구진(카카오엔터프라이즈)의 작품입니다. 그리고 2023년 마이크로소프트의 <strong>VALL-E</strong>가 소리를 오디오 코덱의 토큰으로 바꿔, TTS를 GPT와 같은 '다음 토큰 맞히기'로 풀었습니다.</p>
-<h2 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h2>
+<h3 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h3>
 <ul>
 <li>같은 문장도 사람마다, 감정마다 다르게 읽는데 정답이 하나일까요?</li>
 <li>글자 열 개에 소리 프레임 수백 개, 이 길이 차이를 어떻게 맞출까요?</li>
 <li>소리도 '낱말'처럼 토큰으로 만들 수 있을까요? 몇 개면 될까요?</li>
 <li>3초짜리 목소리만 있으면 그 사람처럼 말하게 할 수 있다면, 무엇을 조심해야 할까요?</li>
 </ul>
-<h2 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h2>
+<h3 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h3>
 <p>이 장을 마치면 다음을 할 수 있습니다.</p>
 <ul>
 <li>TTS 파이프라인(텍스트 처리, 음향 모델, 보코더)을 설명할 수 있습니다.</li>
@@ -6040,7 +6072,7 @@
 <li>코덱 언어 모델(VALL-E)이 TTS를 '다음 토큰 맞히기'로 바꾼 방식을 설명하고, 작은 코덱 언어 모델을 만들 수 있습니다.</li>
 <li>음성 합성 기술의 평가(MOS)와 윤리적 문제(음성 복제, 딥페이크)를 설명할 수 있습니다.</li>
 </ul>
-<h2 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h2>
+<h3 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>앞선 내용</strong>: <a href="../ch05-audio-as-numbers/">2.5 소리를 숫자로 — 디지털 오디오와 스펙트로그램</a>(멜 스펙트로그램, 위상, 신호 대 잡음비), <a href="../ch06-speech-recognition/">2.6 듣는 트랜스포머 — 음성 인식(ASR)</a>(정렬, 벡터 양자화와 코드북, Whisper), <a href="../../../act1-nlp-to-transformer/ch05-rnn/">1.5</a>의 글자 단위 언어 모델과 글 생성, <a href="../../../act1-nlp-to-transformer/ch09-self-attention/">1.9</a>의 인과 마스크, <a href="../../../act1-nlp-to-transformer/ch10-transformer/">1.10</a>의 인코더 블록</li>
 <li><strong>수학</strong> (<a href="../../../act0-math/">0막</a> <a href="../../../act0-math/ch01-vectors/">0.1</a>, <a href="../../../act0-math/ch04-exponents-and-logs/">0.4</a>, <a href="../../../act0-math/ch06-probability/">0.6</a>, <a href="../../../act0-math/ch07-information/">0.7</a>): 벡터의 거리(노름), 평균, 확률의 연쇄 법칙, 로그(비트)</li>
@@ -6194,7 +6226,8 @@ P(\mathbf{a}_{1:T} \mid \text{text}, \text{prompt}) = \prod_{t=1}^{T} P(\mathbf{
 <li><strong>③ 만남</strong>: 2.6에서 소리가 글이 되었고, 이 장에서 글이 소리가 되었습니다. 숫자 토큰 '7'을 주자 미니 모델이 'seven'이라는 소리 토큰을 이어 썼고, 그 소리를 2.5의 AST가 다시 seven으로 알아들었습니다. 그림의 7과 소리의 seven과 글자 '7'이 모두 같은 토큰의 세계에서 만난 셈이고, 2.13에서는 이 모두를 하나의 모델이 다룹니다.</li>
 </ul>
 <hr />
-<h2 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h2>
+<h2 id="정리하기">정리하기<a class="headerlink" href="#정리하기" title="Permanent link">&para;</a></h2>
+<h3 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -6226,7 +6259,7 @@ P(\mathbf{a}_{1:T} \mid \text{text}, \text{prompt}) = \prod_{t=1}^{T} P(\mathbf{
 </tr>
 </tbody>
 </table>
-<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
+<h3 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h3>
 <ol>
 <li>'7시 7분에 만나요'를 TTS가 읽으려면 정규화를 어떻게 해야 할까요? '같이'와 '국물'의 발음 변환 결과는 무엇인가요?</li>
 <li>음소 [s ɛ v ə n]의 길이를 (3, 2, 4, 2, 5)로 예측했는데, 모든 길이를 두 배로 하면 프레임은 몇 개가 되고, 10ms 프레임이라면 몇 초인가요? 이렇게 늘인 'seven'은 어떻게 들릴까요?</li>
@@ -6245,7 +6278,7 @@ P(\mathbf{a}_{1:T} \mid \text{text}, \text{prompt}) = \prod_{t=1}^{T} P(\mathbf{
 <li>학습할 때 같은 사람의 다른 녹음(견본)의 토큰을 숫자 토큰 앞에 함께 두고, 그 뒤에 그 사람이 말한 목표 숫자의 토큰을 잇게 합니다. 그러면 모델은 '앞의 견본과 같은 목소리로 이어 쓰기'를 배웁니다. 말할 때는 새 사람의 견본 토큰과 숫자 토큰을 주고 이어 쓰게 합니다. 그 사람의 동의를 받은 견본만 써야 한다는 것도 잊지 마세요(9절).</li>
 </ol>
 </details>
-<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
+<h3 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h3>
 <blockquote>
 <ul>
 <li><strong>이 장이 푼 문제</strong>: 글에서 소리를 만든다 → 음향 모델과 보코더로 멜을 거쳐 파형을 만들고, 소리를 코덱 토큰(RVQ)으로 바꿔 이어 쓴다(VALL-E)</li>

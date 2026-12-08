@@ -5776,6 +5776,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#개요" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개요
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개요">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#비유로-먼저-보기--메모를-모두-펼쳐-놓고-형광펜을-칠하며-통역하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5785,8 +5797,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#계보-속-위치" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5796,8 +5808,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#이-장에서-던지는-질문" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5807,8 +5819,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#학습-목표" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5818,8 +5830,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#미리-알아-둘-것" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5827,6 +5839,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5941,6 +5958,18 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#정리하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정리하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="정리하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#핵심-수식-한눈에-보기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5950,8 +5979,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5961,8 +5990,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#남은-문제-그리고-다음-장" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5970,6 +5999,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5984,7 +6018,7 @@
           
             <div class="md-content" data-md-component="content">
               
-              <article class="md-content__inner md-typeset"><a href="../../pdf/1.8-attention.pdf" download="LLM-STUDY_1.8-attention.pdf" class="md-content__button md-icon pdf-download" title="이 장을 PDF로 내려받기 (0.9MB)" aria-label="이 장을 PDF로 내려받기 (0.9MB)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg><span>PDF</span></a>
+              <article class="md-content__inner md-typeset"><a href="../../pdf/1.8-attention.pdf" download="LLM-STUDY_1.8-attention.pdf" class="md-content__button md-icon pdf-download" title="이 장을 PDF로 내려받기 (1.0MB)" aria-label="이 장을 PDF로 내려받기 (1.0MB)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6m4 18H6V4h7v5h5v11m-6-1-4-4h2.5v-3h3v3H16l-4 4z"/></svg><span>PDF</span></a>
                 
                   
 
@@ -5994,12 +6028,9 @@
 
 
 <h1 id="18-어디를-볼-것인가--어텐션">1.8 어디를 볼 것인가 — 어텐션<a class="headerlink" href="#18-어디를-볼-것인가--어텐션" title="Permanent link">&para;</a></h1>
-<blockquote>
-<p><strong>위치</strong>: <a href="../">1막</a> › 1.8<br />
-이전: <a href="../ch07-seq2seq/">1.7 문장을 문장으로 — Seq2Seq</a> · 다음: <a href="../ch09-self-attention/">1.9 스스로를 바라보는 어텐션 — 셀프 어텐션과 멀티헤드 어텐션</a></p>
-</blockquote>
 <p><strong>한 줄 요약</strong> — 1.7의 디코더는 원문 전체를 담은 메모 한 장, 곧 문맥 벡터 하나만 보고 번역문을 썼습니다. <strong>어텐션</strong>은 디코더가 단어를 하나 쓸 때마다 원문의 모든 시점의 메모를 다시 보고, 지금 필요한 곳에 무게를 실어 새 문맥 벡터를 섞어 만들게 합니다. 점수 → 가중치 → 가중합의 세 단계를 1.7의 번역기에 더하면, 매개변수는 오히려 줄었는데 시험 BLEU가 85.49에서 99.77로 오르고 긴 문장에서 무너지던 번역이 살아납니다. 모델이 스스로 배운 단어의 짝(정렬)을 그림으로 볼 수 있지만, 그 그림을 모델의 판단 근거로 읽을 때는 조심해야 합니다.</p>
-<h2 id="비유로-먼저-보기--메모를-모두-펼쳐-놓고-형광펜을-칠하며-통역하기">비유로 먼저 보기 — 메모를 모두 펼쳐 놓고 형광펜을 칠하며 통역하기<a class="headerlink" href="#비유로-먼저-보기--메모를-모두-펼쳐-놓고-형광펜을-칠하며-통역하기" title="Permanent link">&para;</a></h2>
+<h2 id="개요">개요<a class="headerlink" href="#개요" title="Permanent link">&para;</a></h2>
+<h3 id="비유로-먼저-보기--메모를-모두-펼쳐-놓고-형광펜을-칠하며-통역하기">비유로 먼저 보기 — 메모를 모두 펼쳐 놓고 형광펜을 칠하며 통역하기<a class="headerlink" href="#비유로-먼저-보기--메모를-모두-펼쳐-놓고-형광펜을-칠하며-통역하기" title="Permanent link">&para;</a></h3>
 <p>1.7의 통역사에게는 메모지가 딱 한 장뿐이었습니다. 이번에는 규칙을 바꿉니다. 연사가 말하는 동안 어절을 하나 들을 때마다 메모를 한 장씩 새로 적고, 연사가 말을 마치면 그 메모들을 책상 위에 모두 펼쳐 놓습니다. 그리고 영어 단어를 하나 말할 때마다 지금 옮길 대목의 메모에 형광펜을 칠하고, 진하게 칠한 메모일수록 많이 참고합니다.</p>
 <p><img alt="위아래 두 줄로 비교한 그림. 위 줄(1.7)은 인코더가 '철수는', '영희에게', '사과를', '건넸다'를 읽어 h1~h4를 만들지만 h1~h3은 회색으로 '버림'이라 적혀 있고, h4만 주황색 c가 되어 디코더 s5로 간다. 아래 줄(1.8)은 h1~h4가 모두 주황 형광펜으로 칠해져 있고 진하기가 0.10, 0.04, 0.76, 0.10이다. '사과를'의 h3이 가장 진하다. 네 메모에서 나온 선이 두께대로 모여 c5가 되고, c5가 디코더 s5로 들어가 apple을 쓴다" src="images/fig01_one_memo_vs_all_memos.png" /></p>
 <ul>
@@ -6014,7 +6045,8 @@
 - 사람은 필요한 곳 한두 군데만 짚지만, 어텐션은 모든 메모에 조금씩이라도 칠하고 섞습니다. 다만 학습이 끝난 이 장의 번역기는 실제로 거의 한 곳에만 칠합니다(6절).
 - 어디를 칠할지는 아무도 가르쳐 주지 않습니다. 번역을 잘하도록 학습하는 동안 저절로 생깁니다(6절).</p>
 </blockquote>
-<h2 id="계보-속-위치">계보 속 위치<a class="headerlink" href="#계보-속-위치" title="Permanent link">&para;</a></h2>
+<h3 id="계보-속-위치">계보 속 위치<a class="headerlink" href="#계보-속-위치" title="Permanent link">&para;</a></h3>
+<p><img alt="강의 전체 지도에서 1.8 어텐션의 자리를 표시한 그림. 0막 여덟 장, 1막 열한 장, 2막 열네 장이 줄지어 있다. 0.1부터 1.7까지는 지나온 장으로 칠했고, 1.8에 '지금 여기' 표시가 있다. 1.9부터 2.13까지는 앞으로 갈 장으로 흐리게 그렸다. 33장 가운데 16번째 장이다" src="../../images/milestones/m1-08.png" /></p>
 <table>
 <thead>
 <tr>
@@ -6039,7 +6071,7 @@
 </table>
 <p>2014년 9월, 몬트리올 대학의 바다나우(Bahdanau), 조경현(Cho), 벤지오(Bengio)는 1.7의 RNN 인코더-디코더에서 출발했습니다. 그들도 문장이 길어질수록 번역이 무너지는 것을 보았고(1.7 9절), 원인으로 정해진 길이의 문맥 벡터 하나를 꼽았습니다. 해법은 디코더가 단어를 하나 쓸 때마다 원문에서 관련된 곳을 '부드럽게 찾아보는'(soft-search) 것이었습니다. 논문에서 이 모델의 이름도 RNNsearch였습니다. 영어-프랑스어 번역에서 RNNsearch는 같은 조건의 RNN 인코더-디코더보다 BLEU가 크게 높았고(최대 50단어 문장으로 학습한 모델끼리 26.75 대 17.82), 무엇보다 문장이 길어져도 성능이 거의 떨어지지 않았습니다.</p>
 <p>이듬해 스탠퍼드의 루옹(Luong), 팜(Pham), 매닝(Manning)은 더 단순한 점수 함수와 구조를 여럿 비교했고, 같은 해 이미지 캡션 연구는 어텐션을 그림의 영역에 썼습니다(Xu 등, 2015). 디코더가 캡션의 단어를 하나 쓸 때마다 그림의 어느 부분을 볼지 정한 것입니다. 2016년 구글 번역을 바꾼 GNMT(1.7 1절)도 어텐션을 썼습니다. 그리고 2017년, RNN을 빼고 어텐션만 남긴 트랜스포머(1.10)가 나옵니다.</p>
-<h2 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h2>
+<h3 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h3>
 <ul>
 <li>문장 전체를 벡터 하나로 줄이지 않으려면, 디코더에게 무엇을 넘겨야 할까요?</li>
 <li>'지금 쓸 단어에 이 원문 단어가 필요하다'는 것을 어떻게 숫자로 잴까요?</li>
@@ -6047,7 +6079,7 @@
 <li>1.7의 번역기가 긴 문장에서 무너진 것은 병목 때문이었을까요, 노출 편향 때문이었을까요?</li>
 <li>모델이 어디를 보았는지 알면, 모델이 왜 그렇게 번역했는지도 알 수 있을까요?</li>
 </ul>
-<h2 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h2>
+<h3 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h3>
 <p>이 장을 마치면 다음을 할 수 있습니다.</p>
 <ul>
 <li>어텐션의 3단계(점수 → 가중치 → 가중합)를 수식과 숫자로 계산할 수 있습니다.</li>
@@ -6058,7 +6090,7 @@
 <li>어텐션 맵을 그려 모델이 스스로 배운 정렬을 읽고, 그것을 판단의 근거로 읽을 때의 한계를 설명할 수 있습니다.</li>
 <li>어텐션을 쿼리·키·값을 쓰는 '소프트 검색'으로 다시 볼 수 있습니다(1.9의 예고).</li>
 </ul>
-<h2 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h2>
+<h3 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>앞선 내용</strong>: <a href="../ch07-seq2seq/">1.7</a> 전체(특히 인코더의 시점별 은닉 상태, 문맥 벡터, 9절의 병목 실험, 5절의 노출 편향), <a href="../ch03-neural-network-basics/">1.3</a>의 소프트맥스, <a href="../ch04-word-embedding/">1.4</a>의 내적과 코사인 유사도, <a href="../ch05-rnn/">1.5</a>의 tanh</li>
 <li><strong>수학</strong> (<a href="../../act0-math/">0막</a> <a href="../../act0-math/ch02-dot-product/">0.2</a>, <a href="../../act0-math/ch03-matrices/">0.3</a>, <a href="../../act0-math/ch04-exponents-and-logs/">0.4</a>, <a href="../../act0-math/ch06-probability/">0.6</a>): 벡터의 내적, 가중평균, 소프트맥스, 행렬 곱</li>
@@ -6488,7 +6520,8 @@ e_{t,i} = \mathbf{v}^{\top}\tanh\left(W_s\,\mathbf{s}_{t-1} + W_h\,\mathbf{h}_i\
 <p><strong>실 ② 이 '사과'는 과일일까, 사죄일까?</strong> 어텐션 번역기도 1막의 두 문장을 모두 맞게 옮깁니다. 어텐션 맵을 보면 apple은 '사과를'을, apologized는 '했다'를 봅니다. 앞에서 뒤로 읽는 인코더의 메모는 '사과를'까지 두 문장에서 똑같으므로(1.7 10절), '사과를'의 메모만 봐서는 뜻을 가를 수 없습니다. 그런데 9절에서 보았듯이 이 번역기는 '했다'만 보고 apologized를 고르는 지름길을 배웠고, '사과'라는 단어의 뜻을 문맥에 따라 정한 것은 아니었습니다. 단어 하나하나에 문맥에 맞는 표현을 주는 일은 양방향으로 읽는 인코더(1.6)와 셀프 어텐션(1.9)을 거쳐, 1.11의 ELMo와 BERT에서 본격적으로 다룹니다.</p>
 <p><strong>실 ③ 누가 누구에게 건넸을까?</strong> 어텐션 맵은 한국어의 '주어-받는 사람-목적어-동사'가 영어의 '주어-동사-받는 사람-목적어'로 바뀌는 것을 그대로 따라갑니다(6절). 1.7이 긴 문장에서 놓치던 '누가 누구에게'도 이제 끝까지 지킵니다(7절). 그런데 어텐션 계산 자체에는 '몇 번째 자리'라는 정보가 없다는 점을 눈여겨봐 두세요. 점수는 두 벡터의 내적일 뿐입니다. 이 번역기가 순서를 아는 것은 메모 <span class="arithmatex">\(\mathbf{h}_i\)</span>를 만든 RNN이 단어를 차례로 읽었기 때문입니다. 1.9에서 RNN을 빼면 이 순서 정보도 함께 사라지고, 그것을 되살리는 일이 1.10의 위치 인코딩입니다.</p>
 <hr />
-<h2 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h2>
+<h2 id="정리하기">정리하기<a class="headerlink" href="#정리하기" title="Permanent link">&para;</a></h2>
+<h3 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -6520,7 +6553,7 @@ e_{t,i} = \mathbf{v}^{\top}\tanh\left(W_s\,\mathbf{s}_{t-1} + W_h\,\mathbf{h}_i\
 </tr>
 </tbody>
 </table>
-<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
+<h3 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h3>
 <ol>
 <li>원문이 5토큰이고 번역문이 [EOS]까지 8토큰이라면, 디코더는 어텐션 가중치를 모두 몇 개 계산할까요? 어텐션 맵의 가로줄 하나에 적힌 가중치를 모두 더하면 얼마일까요? 1.7의 번역기를 어텐션 맵으로 그린다면 어떤 모양일까요?</li>
 <li>원문이 3토큰이고 어느 시점의 점수가 <span class="arithmatex">\([2, 2, 2]\)</span>일 때와 <span class="arithmatex">\([10, 0, 0]\)</span>일 때, 가중치는 각각 어떻게 될까요? 두 경우의 문맥 벡터 <span class="arithmatex">\(\mathbf{c}_t\)</span>는 무엇과 같아질까요?</li>
@@ -6539,7 +6572,7 @@ e_{t,i} = \mathbf{v}^{\top}\tanh\left(W_s\,\mathbf{s}_{t-1} + W_h\,\mathbf{h}_i\
 <li>단방향 인코더의 메모 <span class="arithmatex">\(\mathbf{h}_i\)</span>는 그 단어 하나가 아니라 <strong>첫 토큰부터 <span class="arithmatex">\(i\)</span>번째 토큰까지 읽은 내용 전체</strong>를 담습니다. '함께'의 메모에는 바로 앞의 '철수와'도 들어 있으므로, 디코더는 '함께'를 보고도 with와 cheolsu를 모두 쓸 수 있습니다. 양방향 인코더라면 '철수와'의 메모에도 뒤의 '함께'가 담기고, '함께'의 메모에도 앞의 '철수와'가 담깁니다. 어느 자리를 봐도 같은 정보를 얻을 수 있으니, 가중치가 어느 쪽에 놓일지는 학습해 봐야 압니다. 분명한 것은 메모 하나에 주변 단어의 정보가 많이 섞일수록 '가중치가 큰 자리가 곧 그 단어'라는 읽기가 더 위험해진다는 점입니다. 9절의 교훈과 같은 이야기입니다.</li>
 </ol>
 </details>
-<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
+<h3 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h3>
 <blockquote>
 <ul>
 <li><strong>이 장이 푼 문제</strong>: 문장 전체를 벡터 하나에 담기 벅차다(병목) → 단어를 쓸 때마다 원문의 메모를 골라 본다(어텐션)</li>

@@ -5776,6 +5776,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#개요" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개요
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개요">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#비유로-먼저-보기--안개-낀-산-내려가기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5785,8 +5797,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#계보-속-위치" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5796,8 +5808,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#이-장에서-던지는-질문" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5807,8 +5819,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#학습-목표" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5818,8 +5830,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#미리-알아-둘-것" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5827,6 +5839,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5952,6 +5969,18 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#정리하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정리하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="정리하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#핵심-수식-한눈에-보기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5961,8 +5990,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5972,8 +6001,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#남은-문제-그리고-다음-장" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5981,6 +6010,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -6005,12 +6039,9 @@
 
 
 <h1 id="13-기계는-어떻게-배우는가--신경망과-pytorch-첫걸음">1.3 기계는 어떻게 배우는가 — 신경망과 PyTorch 첫걸음<a class="headerlink" href="#13-기계는-어떻게-배우는가--신경망과-pytorch-첫걸음" title="Permanent link">&para;</a></h1>
-<blockquote>
-<p><strong>위치</strong>: <a href="../">1막</a> › 1.3<br />
-이전: <a href="../ch02-text-to-numbers/">1.2 텍스트를 숫자로 — 토큰화와 단어 표현</a> · 다음: <a href="../ch04-word-embedding/">1.4 단어의 뜻을 벡터로 — 단어 임베딩</a></p>
-</blockquote>
 <p><strong>한 줄 요약</strong> — 퍼셉트론에서 출발해 다층 신경망, 손실 함수, 경사 하강법, 역전파까지 '학습'의 원리를 배웁니다. 그리고 PyTorch로 영화 리뷰가 긍정인지 부정인지 맞히는 첫 신경망을 만듭니다.</p>
-<h2 id="비유로-먼저-보기--안개-낀-산-내려가기">비유로 먼저 보기 — 안개 낀 산 내려가기<a class="headerlink" href="#비유로-먼저-보기--안개-낀-산-내려가기" title="Permanent link">&para;</a></h2>
+<h2 id="개요">개요<a class="headerlink" href="#개요" title="Permanent link">&para;</a></h2>
+<h3 id="비유로-먼저-보기--안개-낀-산-내려가기">비유로 먼저 보기 — 안개 낀 산 내려가기<a class="headerlink" href="#비유로-먼저-보기--안개-낀-산-내려가기" title="Permanent link">&para;</a></h3>
 <p><img alt="안개 낀 산을 발밑의 기울기만 느끼며 한 걸음씩 내려가는 모습" src="images/fig01_fog_mountain.png" /></p>
 <p>짙은 안개가 낀 산 중턱에 서 있다고 해 봅시다. 목표는 가장 낮은 골짜기까지 내려가는 것인데, 앞이 보이지 않아 골짜기가 어디 있는지 모릅니다. 알 수 있는 것은 <strong>발밑의 기울기</strong>뿐입니다. 그래서 발로 더듬어 가장 가파르게 내려가는 쪽을 찾고, 그쪽으로 한 걸음 옮깁니다. 그 자리에서 다시 기울기를 느끼고, 또 한 걸음. 이것을 되풀이하면 결국 골짜기 근처에 닿습니다.</p>
 <p>신경망의 학습이 바로 이렇습니다.</p>
@@ -6026,7 +6057,8 @@
 - 등산객은 발로 기울기를 어림하지만, 신경망은 미분으로 기울기를 <strong>정확히 계산</strong>합니다.
 - 실제 학습에서는 데이터를 조금씩 나눠 보기 때문에(9절), 걸음마다 발밑의 땅이 조금씩 흔들립니다.</p>
 </blockquote>
-<h2 id="계보-속-위치">계보 속 위치<a class="headerlink" href="#계보-속-위치" title="Permanent link">&para;</a></h2>
+<h3 id="계보-속-위치">계보 속 위치<a class="headerlink" href="#계보-속-위치" title="Permanent link">&para;</a></h3>
+<p><img alt="강의 전체 지도에서 1.3 신경망의 자리를 표시한 그림. 0막 여덟 장, 1막 열한 장, 2막 열네 장이 줄지어 있다. 0.1부터 1.2까지는 지나온 장으로 칠했고, 1.3에 '지금 여기' 표시가 있다. 1.4부터 2.13까지는 앞으로 갈 장으로 흐리게 그렸다. 33장 가운데 11번째 장이다" src="../../images/milestones/m1-03.png" /></p>
 <table>
 <thead>
 <tr>
@@ -6050,14 +6082,14 @@
 </tbody>
 </table>
 <p>1.1의 언어 모델은 횟수를 세어 나누는 것이 전부였고, 1.2의 TF-IDF는 사람이 정한 공식이었습니다. 이 장부터는 <strong>데이터를 보고 숫자를 스스로 고치는 기계</strong>, 즉 신경망이 등장합니다. 여기서 배우는 학습 방법(손실, 경사 하강법, 역전파)은 1막의 RNN과 트랜스포머는 물론, 2막의 GPT와 오늘날의 대형 언어 모델까지 그대로 씁니다. 모델의 모양은 바뀌어도 배우는 방법은 바뀌지 않습니다.</p>
-<h2 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h2>
+<h3 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h3>
 <ul>
 <li>기계가 '배운다'는 것은 정확히 무엇을 바꾼다는 뜻일까요?</li>
 <li>얼마나 틀렸는지를 어떻게 숫자 하나로 잴까요?</li>
 <li>수백만 개의 숫자(가중치)를 어떻게 한꺼번에 고칠까요?</li>
 <li>학습 데이터에서 잘하는 모델이 처음 보는 데이터에서도 잘할까요?</li>
 </ul>
-<h2 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h2>
+<h3 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h3>
 <p>이 장을 마치면 다음을 할 수 있습니다.</p>
 <ul>
 <li>퍼셉트론과 XOR 문제를 통해 다층 신경망이 필요한 이유를 설명할 수 있습니다.</li>
@@ -6066,7 +6098,7 @@
 <li>PyTorch의 텐서, 자동 미분, <code>nn.Module</code>, <code>DataLoader</code>로 학습 루프를 작성할 수 있습니다.</li>
 <li>과적합을 알아보고 검증 데이터, 드롭아웃, 조기 종료로 대처할 수 있습니다.</li>
 </ul>
-<h2 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h2>
+<h3 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>앞선 내용</strong>: <a href="../ch02-text-to-numbers/">1.2 텍스트를 숫자로 — 토큰화와 단어 표현</a> (BPE 토크나이저, TF-IDF, 벡터와 내적), <a href="../ch01-history-of-nlp/">1.1</a>의 학습·검증·시험 데이터</li>
 <li><strong>수학</strong> (<a href="../../act0-math/">0막</a> <a href="../../act0-math/ch03-matrices/">0.3</a>, <a href="../../act0-math/ch04-exponents-and-logs/">0.4</a>, <a href="../../act0-math/ch05-derivatives/">0.5</a>, <a href="../../act0-math/ch07-information/">0.7</a>): 함수와 그래프, 행렬과 행렬 곱, 미분과 기울기, 편미분과 기울기 벡터, 연쇄 법칙(미분), 지수 함수와 로그, 엔트로피와 교차 엔트로피</li>
@@ -6459,7 +6491,8 @@ L = -\sum_{i} y_i \log \hat{y}_i
 <p><strong>'사과'는 부정적인 말?</strong> <a href="../#1막을-꿰는-두-문장">1막을 꿰는 두 문장</a>의 앞부분은 감정이 없는 평범한 문장입니다. 그런데 고른 모델에 넣으면 문장 A의 "철수는 영희에게 사과를 건넸다"는 긍정 확률 0.088, 문장 B의 "철수는 영희에게 사과를 했다"는 0.150으로 둘 다 꽤 자신 있는 부정입니다. 영화 리뷰에서 '▁사과'는 대개 '감독은 관객에게 사과해라' 같은 사죄의 뜻으로 쓰여, 이 토큰이 든 학습 리뷰 42개 중 76%가 부정 리뷰였습니다. 그러니 '사과' 탓 같지만, 실습 03에서 확인해 보면 아닙니다. 문장 A에서 '사과'를 빼도(0.098), '배'로 바꿔도(0.120) 긍정 확률은 거의 그대로입니다.</p>
 <p>범인은 '영희'의 첫 글자입니다. BPE가 '영희'를 '▁영'과 '희'로 잘랐는데, '▁영'은 "영 아니올시다", "영화가 영 매력없다"의 부사 '영'과 <strong>같은 토큰</strong>입니다. 이 토큰이 든 학습 리뷰 608개 가운데 66%가 부정 리뷰였으므로, 선형 모델에서 이 문장을 가장 세게 부정 쪽으로 민 토큰이 '▁영'이었습니다('▁사과'는 다섯째). 선형 모델은 토큰마다 'TF-IDF 값 × 가중치 차이'를 더해 판단하므로, 토큰 하나하나가 어느 쪽으로 얼마나 밀었는지 이렇게 나눠 볼 수 있습니다. '건넸다'의 조각 '넸'처럼 학습 리뷰 단 한 개에서 본 토큰도 그 리뷰의 정답을 따라 한쪽으로 밉니다. 문제의 뿌리는 1.2에서 본 것과 같습니다. <strong>모양이 같은 토큰은 뜻이 달라도 같은 숫자를 받습니다.</strong> 사람 이름의 '영'과 부사 '영', 과일 '사과'와 사죄 '사과'를 이 모델은 구별할 길이 없습니다. 단어에 뜻을 담는 일은 1.4의 단어 임베딩이 시작합니다.</p>
 <hr />
-<h2 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h2>
+<h2 id="정리하기">정리하기<a class="headerlink" href="#정리하기" title="Permanent link">&para;</a></h2>
+<h3 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -6501,7 +6534,7 @@ L = -\sum_{i} y_i \log \hat{y}_i
 </tr>
 </tbody>
 </table>
-<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
+<h3 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h3>
 <ol>
 <li>활성화 함수 없이 가중합만 하는 층을 10개 쌓으면 층 하나짜리 신경망보다 무엇을 더 할 수 있을까요?</li>
 <li>6절의 <span class="arithmatex">\(L(\theta) = (\theta - 3)^2\)</span>에서 경사 하강법 한 걸음을 쓰면 <span class="arithmatex">\(\theta - 3 \leftarrow (1 - 2\eta)(\theta - 3)\)</span>이 됩니다. 학습률이 1.05일 때 왜 발산하는지 이 식으로 설명해 보세요.</li>
@@ -6519,7 +6552,7 @@ L = -\sum_{i} y_i \log \hat{y}_i
 <li>모델보다 입력을 바꿔야 합니다. TF-IDF는 토큰의 순서('안 아까움')와 뜻('명작'과 '수작'이 비슷하다는 것)을 버린 벡터라서, 그 위에 은닉층을 얹어도 버려진 정보를 되살릴 수 없습니다. 단어의 뜻을 담은 벡터(1.4)와 순서를 읽는 신경망(1.5, 1.6)이 필요합니다. 1.6에서 같은 데이터로 LSTM을 학습해 이 장의 기록 85.24%와 비교합니다.</li>
 </ol>
 </details>
-<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
+<h3 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h3>
 <blockquote>
 <ul>
 <li><strong>이 장이 푼 문제</strong>: 규칙을 사람이 정해야 한다 → 틀린 만큼 고치며 스스로 배우고(역전파, 경사 하강법), 직선으로 안 되는 XOR은 층과 활성화 함수로 푼다</li>

@@ -5767,6 +5767,18 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#개요" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        개요
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="개요">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#비유로-먼저-보기--해가-머리-위에-있을-때의-그림자" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5776,8 +5788,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#12막에서는-여기에-씁니다" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5787,8 +5799,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#이-장에서-던지는-질문" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5798,8 +5810,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#학습-목표" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5809,8 +5821,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#미리-알아-둘-것" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5818,6 +5830,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5899,6 +5916,18 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#정리하기" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정리하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="정리하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#핵심-수식-한눈에-보기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5908,8 +5937,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#스스로-확인하기" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5919,8 +5948,8 @@
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
+        
+          <li class="md-nav__item">
   <a href="#남은-문제-그리고-다음-장" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5928,6 +5957,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -5952,12 +5986,9 @@
 
 
 <h1 id="02-얼마나-닮았나--내적과-코사인-유사도">0.2 얼마나 닮았나 — 내적과 코사인 유사도<a class="headerlink" href="#02-얼마나-닮았나--내적과-코사인-유사도" title="Permanent link">&para;</a></h1>
-<blockquote>
-<p><strong>위치</strong>: <a href="../">0막</a> › 0.2<br />
-이전: <a href="../ch01-vectors/">0.1 숫자 목록을 화살표로 — 벡터</a> · 다음: <a href="../ch03-matrices/">0.3 공간을 바꾸는 기계 — 행렬</a></p>
-</blockquote>
 <p><strong>한 줄 요약</strong> — 두 벡터의 같은 자리 숫자끼리 곱해 모두 더한 <strong>내적</strong>을 배웁니다. 내적은 장보기 영수증의 합계이기도 하고, 한 화살표가 다른 화살표 위에 드리운 그림자이기도 합니다. 그래서 두 화살표가 얼마나 같은 쪽을 가리키는지, 곧 얼마나 닮았는지를 숫자 하나로 알려 줍니다. 어텐션과 CLIP과 검색이 모두 이 숫자로 움직입니다.</p>
-<h2 id="비유로-먼저-보기--해가-머리-위에-있을-때의-그림자">비유로 먼저 보기 — 해가 머리 위에 있을 때의 그림자<a class="headerlink" href="#비유로-먼저-보기--해가-머리-위에-있을-때의-그림자" title="Permanent link">&para;</a></h2>
+<h2 id="개요">개요<a class="headerlink" href="#개요" title="Permanent link">&para;</a></h2>
+<h3 id="비유로-먼저-보기--해가-머리-위에-있을-때의-그림자">비유로 먼저 보기 — 해가 머리 위에 있을 때의 그림자<a class="headerlink" href="#비유로-먼저-보기--해가-머리-위에-있을-때의-그림자" title="Permanent link">&para;</a></h3>
 <p>한낮에 해가 머리 위에 있으면, 비스듬히 세운 막대의 그림자가 땅에 드리웁니다. 막대를 땅과 같은 쪽으로 눕힐수록 그림자가 길어지고, 똑바로 세우면 그림자가 사라집니다. 땅을 화살표 <span class="arithmatex">\(\mathbf{b}\)</span>, 막대를 화살표 <span class="arithmatex">\(\mathbf{a}\)</span>라고 하면, <strong>그림자의 길이</strong>가 '<span class="arithmatex">\(\mathbf{a}\)</span>가 <span class="arithmatex">\(\mathbf{b}\)</span> 쪽으로 얼마나 향해 있는가'를 말해 줍니다. 내적은 이 그림자 길이에 <span class="arithmatex">\(\mathbf{b}\)</span>의 길이를 곱한 값입니다.</p>
 <p><img alt="그림자로 본 내적. 제목은 '내적 a · b = (b 위에 드리운 a의 그림자 길이) × (b의 길이) = |a| |b| cos θ'. 모눈 위에 원점에서 오른쪽으로 뻗은 주황 화살표 'b (길이 |b|)'와, 원점에서 오른쪽 위로 비스듬히 뻗은 보라 화살표 'a (길이 |a|)'가 있다. 위에서 노란 햇빛 화살표 네 개가 똑바로 내려오고('햇빛(위에서 똑바로)'), a의 끝에서 b로 회색 점선이 수직으로 내려와 직각 표시를 이룬다. 원점에서 그 발까지 b 위에 굵은 검은 막대 'a의 그림자: |a| cos θ'가 있고, 두 화살표 사이의 각에 'θ'가 표시되어 있다." src="images/fig02_shadow.png" /></p>
 <ul>
@@ -5971,7 +6002,8 @@
 - 진짜 그림자는 해의 위치에 따라 달라지지만, 내적의 '그림자'는 언제나 <span class="arithmatex">\(\mathbf{b}\)</span>에 수직으로 떨어지는 그림자입니다.
 - 그림자는 두 막대가 같은 평면에 있을 때 그리기 쉽습니다. 숫자가 768개인 벡터에서는 그릴 수 없지만, 계산은 똑같습니다(1절의 '같은 자리끼리 곱해 더하기').</p>
 </blockquote>
-<h2 id="12막에서는-여기에-씁니다">1·2막에서는 여기에 씁니다<a class="headerlink" href="#12막에서는-여기에-씁니다" title="Permanent link">&para;</a></h2>
+<h3 id="12막에서는-여기에-씁니다">1·2막에서는 여기에 씁니다<a class="headerlink" href="#12막에서는-여기에-씁니다" title="Permanent link">&para;</a></h3>
+<p><img alt="강의 전체 지도에서 0.2 내적의 자리를 표시한 그림. 0막 여덟 장, 1막 열한 장, 2막 열네 장이 줄지어 있다. 0.1은 지나온 장으로 칠했고, 0.2에 '지금 여기' 표시가 있다. 0.3부터 2.13까지는 앞으로 갈 장으로 흐리게 그렸다. 33장 가운데 2번째 장이다" src="../../images/milestones/m0-02.png" /></p>
 <table>
 <thead>
 <tr>
@@ -6002,14 +6034,14 @@
 </tr>
 </tbody>
 </table>
-<h2 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h2>
+<h3 id="이-장에서-던지는-질문">이 장에서 던지는 질문<a class="headerlink" href="#이-장에서-던지는-질문" title="Permanent link">&para;</a></h3>
 <ul>
 <li>두 벡터가 '닮았다'는 것을 숫자 하나로 어떻게 잴까요?</li>
 <li>장보기 영수증의 합계와 화살표의 그림자가 왜 같은 계산일까요?</li>
 <li>긴 글과 짧은 글을 공평하게 견주려면 어떻게 해야 할까요?</li>
 <li>숫자가 1,000개인 벡터를 아무렇게나 두 개 만들면, 둘은 얼마나 닮았을까요?</li>
 </ul>
-<h2 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h2>
+<h3 id="학습-목표">학습 목표<a class="headerlink" href="#학습-목표" title="Permanent link">&para;</a></h3>
 <p>이 장을 마치면 다음을 할 수 있습니다.</p>
 <ul>
 <li>두 벡터의 내적을 손으로 계산하고, 가중합(영수증)으로 설명할 수 있습니다.</li>
@@ -6018,7 +6050,7 @@
 <li>내적으로 가장 닮은 벡터를 고르고, 점수로 값을 섞는(가중합) 어텐션의 뼈대를 설명할 수 있습니다.</li>
 <li>작은 무늬를 신호와 그림 위로 밀며 내적하는 합성곱을 설명할 수 있습니다.</li>
 </ul>
-<h2 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h2>
+<h3 id="미리-알아-둘-것">미리 알아 둘 것<a class="headerlink" href="#미리-알아-둘-것" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>앞선 내용</strong>: <a href="../ch01-vectors/">0.1 숫자 목록을 화살표로 — 벡터</a> (벡터, 길이, 단위 벡터)</li>
 <li><strong>기초 수학</strong>: 삼각비의 코사인(직각삼각형에서 밑변 ÷ 빗변)</li>
@@ -6122,7 +6154,8 @@ y_i = \sum_{j=1}^{k} w_j \, x_{i+j-1}
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">y</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="n">k</span><span class="p">]</span> <span class="o">@</span> <span class="n">w</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
 </code></pre></div>
 <hr />
-<h2 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h2>
+<h2 id="정리하기">정리하기<a class="headerlink" href="#정리하기" title="Permanent link">&para;</a></h2>
+<h3 id="핵심-수식-한눈에-보기">핵심 수식 한눈에 보기<a class="headerlink" href="#핵심-수식-한눈에-보기" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -6154,7 +6187,7 @@ y_i = \sum_{j=1}^{k} w_j \, x_{i+j-1}
 </tr>
 </tbody>
 </table>
-<h2 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h2>
+<h3 id="스스로-확인하기">스스로 확인하기<a class="headerlink" href="#스스로-확인하기" title="Permanent link">&para;</a></h3>
 <ol>
 <li><span class="arithmatex">\((2, -1, 3) \cdot (4, 5, -1)\)</span>을 계산하세요. 두 벡터의 사이각은 예각, 직각, 둔각 가운데 무엇인가요?</li>
 <li><span class="arithmatex">\((1, 1)\)</span>과 <span class="arithmatex">\((3, 3)\)</span>의 내적과 코사인 유사도를 구하세요. 왜 코사인 유사도가 1인가요?</li>
@@ -6172,7 +6205,7 @@ y_i = \sum_{j=1}^{k} w_j \, x_{i+j-1}
 <li><span class="arithmatex">\((1 - 2, 2 - 3, 3 - 4) = (-1, -1, -1)\)</span>입니다. 이 무늬는 이웃한 두 값의 차이, 곧 신호가 얼마나 변하는지를 잽니다. 신호가 한 칸에 1씩 늘어나므로 모두 −1입니다(앞 값 − 뒤 값).</li>
 </ol>
 </details>
-<h2 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h2>
+<h3 id="남은-문제-그리고-다음-장">남은 문제, 그리고 다음 장<a class="headerlink" href="#남은-문제-그리고-다음-장" title="Permanent link">&para;</a></h3>
 <blockquote>
 <ul>
 <li><strong>이 장이 푼 문제</strong>: 방향이 얼마나 같은가 → 내적과 코사인 유사도로 닮음을 숫자 하나로 잰다</li>

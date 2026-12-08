@@ -1,4 +1,4 @@
-"""저장소 첫 화면(README.md)의 그림을 그리는 스크립트.
+"""저장소 첫 화면(README.md)의 그림과, 장마다 '계보 속 위치'에 싣는 이정표(milestones/)를 그리는 스크립트.
 
 실행(저장소 최상위 폴더에서):
     pip install koreanize-matplotlib
@@ -75,7 +75,7 @@ def fig01_course_map():
     ax.text(0.2, 4.9, "2막. 트랜스포머, 언어를 넘어서", fontsize=12, weight="bold", color=INK)
     parts = [
         ("1부 이미지", ACCENT_SOFT, ACCENT, [("2.1", "CNN"), ("2.2", "ViT"), ("2.3", "MAE·DINO"), ("2.4", "CLIP")], 0.2),
-        ("2부 음성", GOOD_SOFT, GOOD, [("2.5", "스펙트로그램"), ("2.6", "음성 인식"), ("2.7", "음성 합성")], 5.2),
+        ("2부 음성", GOOD_SOFT, GOOD, [("2.5", "오디오"), ("2.6", "음성 인식"), ("2.7", "음성 합성")], 5.2),
         ("3부 생성", DATA_SOFT, DATA, [("2.8", "GPT"), ("2.9", "현대 LLM"), ("2.10", "정렬"), ("2.11", "LoRA·RAG"), ("2.12", "확산·DiT")], 9.0),
     ]
     for title, fc, ec, chs, x0 in parts:
@@ -142,6 +142,107 @@ def fig02_act1_chain():
             ax.text((xs + xe) / 2, ym + 0.08, text, ha="center", va="bottom", fontsize=11.5, color=INK)
     save(fig, "fig02_act1_chain.png")
 
+
+# ---------------------------------------------------------------- 장마다 붙이는 이정표: 강의 전체 지도에서 '지금 여기'
+COURSE = [
+    ("0", [("0.1", "벡터"), ("0.2", "내적"), ("0.3", "행렬"), ("0.4", "지수·로그"), ("0.5", "미분"), ("0.6", "확률"), ("0.7", "정보이론"),
+           ("0.8", "파동·회전")]),
+    ("1", [("1.1", "n-gram"), ("1.2", "토큰화"), ("1.3", "신경망"), ("1.4", "임베딩"), ("1.5", "RNN"), ("1.6", "LSTM·GRU"),
+           ("1.7", "Seq2Seq"), ("1.8", "어텐션"), ("1.9", "셀프 어텐션"), ("1.10", "트랜스포머"), ("1.11", "BERT·GPT")]),
+    ("2", [("2.0", "프롤로그"), ("2.1", "CNN"), ("2.2", "ViT"), ("2.3", "MAE·DINO"), ("2.4", "CLIP"), ("2.5", "오디오"),
+           ("2.6", "음성 인식"), ("2.7", "음성 합성"), ("2.8", "GPT"), ("2.9", "현대 LLM"), ("2.10", "정렬"), ("2.11", "LoRA·RAG"),
+           ("2.12", "확산·DiT"), ("2.13", "멀티모달")]),
+]
+ORDER = [n for _, chs in COURSE for n, _ in chs]
+NAMES = {n: t for _, chs in COURSE for n, t in chs}
+
+
+def milestone(current):
+    """강의 전체 지도 위에 이 장의 자리를 표시한다. 지나온 장은 색을 칠하고, 앞으로 갈 장은 흐리게 그린다.
+
+    본문 폭에서도 글자가 읽히도록 상자에는 장 번호만 쓰고, 이 장의 이름은 '지금 여기' 표시에 적는다.
+    막 이름은 왼쪽 칸에 두어, 줄 맨 앞 장이 '지금 여기'일 때도 표시가 막 이름과 겹치지 않게 한다.
+    """
+    k = ORDER.index(current)
+    FUT_EC, FUT_TX = "#cfcfcf", "#a3a3a3"
+    W, H, STEP, GAP, X0, RIGHT = 0.58, 0.44, 0.64, 0.1, 1.3, 10.75
+    fig, ax = plt.subplots(figsize=(RIGHT, 3.6))
+    ax.set_xlim(0, RIGHT)
+    ax.set_ylim(-0.55, 3.05)
+    ax.axis("off")
+
+    def chapter(x, y, n, visited_fc, visited_ec):
+        i = ORDER.index(n)
+        if i < k:
+            box(ax, x, y, W, H, n, visited_fc, visited_ec, fs=11.5, color=INK)
+        elif i == k:
+            box(ax, x, y, W, H, n, DATA, DATA, fs=12, color="white", weight="bold", lw=2.0)
+            cx = x + W / 2
+            ha = "left" if cx < X0 + 1.0 else ("right" if cx > RIGHT - 1.2 else "center")
+            tx = {"left": x, "right": x + W, "center": cx}[ha]
+            ax.annotate(f"지금 여기 · {n} {NAMES[n]}", (cx, y + H + 0.03), xytext=(tx, y + H + 0.3), ha=ha, va="bottom",
+                        fontsize=13, weight="bold", color=DATA,
+                        arrowprops=dict(arrowstyle="-|>", color=DATA, lw=1.5, mutation_scale=11, shrinkA=0, shrinkB=0))
+        else:
+            box(ax, x, y, W, H, n, "white", FUT_EC, fs=11.5, color=FUT_TX)
+
+    def row(chs, y, colors, gaps=()):
+        x, prev = X0, None
+        pos = {}
+        for n, _t in chs:
+            if n in gaps:
+                x += GAP
+            if prev is not None:
+                arrow(ax, (prev + 0.005, y + H / 2), (x - 0.005, y + H / 2), color=INK_2 if ORDER.index(n) <= k else FUT_EC,
+                      lw=0.9, ms=6)
+            chapter(x, y, n, *colors(n))
+            pos[n] = x
+            prev = x + W
+            x += STEP
+        return pos
+
+    def act_label(y, text, color, first):
+        ax.text(0.05, y + H / 2, text, fontsize=12.5, weight="bold", va="center", linespacing=1.25,
+                color=color if ORDER.index(first) <= k else FUT_TX)
+
+    act_label(2.45, "0막\n수학", INK_2, "0.1")
+    row(COURSE[0][1], 2.45, lambda n: (NEUTRAL_FILL, INK_2))
+    act_label(1.35, "1막\n언어", DATA, "1.1")
+    row(COURSE[1][1], 1.35, lambda n: (DATA_SOFT, DATA))
+    act_label(0.25, "2막\n언어 너머", INK, "2.0")
+
+    def part_color(n):
+        i = ORDER.index(n) - ORDER.index("2.0")
+        if 1 <= i <= 4:
+            return ACCENT_SOFT, ACCENT
+        if 5 <= i <= 7:
+            return GOOD_SOFT, GOOD
+        if 8 <= i <= 12:
+            return DATA_SOFT, DATA
+        return (DATA_SOFT, DATA) if n == "2.0" else (NEUTRAL_FILL, INK)
+
+    pos = row(COURSE[2][1], 0.25, part_color, gaps=("2.1", "2.5", "2.8", "2.13"))
+    for first, lab, col in [("2.1", "1부 이미지", ACCENT), ("2.5", "2부 음성", GOOD), ("2.8", "3부 생성", DATA)]:
+        ax.text(pos[first], 0.17, lab, fontsize=11, va="top", weight="bold", color=col if ORDER.index(first) <= k else FUT_TX)
+
+    # 범례와 진행 정도
+    for x, fc, ec, t in [(X0, DATA_SOFT, DATA, "지나온 장"), (X0 + 1.4, DATA, DATA, "지금 이 장"), (X0 + 2.85, "white", FUT_EC, "앞으로 갈 장")]:
+        ax.add_patch(FancyBboxPatch((x, -0.5), 0.26, 0.18, boxstyle="round,pad=0,rounding_size=0.04", fc=fc, ec=ec, lw=1.0))
+        ax.text(x + 0.33, -0.41, t, fontsize=11, va="center", color=INK_2)
+    ax.text(RIGHT - 0.05, -0.41, f"33장 가운데 {k + 1}번째 장", fontsize=12, va="center", ha="right", color=INK, weight="bold")
+    act, num = current.split(".")
+    out = OUT / "milestones"
+    out.mkdir(exist_ok=True)
+    fig.savefig(out / f"m{act}-{int(num):02d}.png", bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def fig03_milestones():
+    for n in ORDER:
+        milestone(n)
+    print("saved milestones/ ×", len(ORDER))
+
 if __name__ == "__main__":
     fig01_course_map()
     fig02_act1_chain()
+    fig03_milestones()

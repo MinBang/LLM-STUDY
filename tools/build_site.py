@@ -73,6 +73,8 @@ def convert_markdown(text, rel_path, ref):
     text = MATH_BLOCK.sub(lambda m: f"{m['indent']}$$\n{m['body']}\n{m['indent']}$$", text)
     text = INLINE_MATH.sub(lambda m: "$" + m.group(1) + "$", text)
     text = re.sub(r"<details>", '<details markdown="1">', text)
+    # 장과 막 첫머리의 '위치 / 이전 · 다음' 상자는 GitHub에서 길을 찾는 데만 쓴다. 사이트에는 메뉴와 아래쪽 이전·다음 단추가 있다
+    text = re.sub(r"(?m)^> \*\*위치\*\*:.*\n(?:>.*\n)*\n?", "", text, count=1)
     if CHAPTER_README.match(rel_path.as_posix()):
         text = fold_appendix(text)
 
